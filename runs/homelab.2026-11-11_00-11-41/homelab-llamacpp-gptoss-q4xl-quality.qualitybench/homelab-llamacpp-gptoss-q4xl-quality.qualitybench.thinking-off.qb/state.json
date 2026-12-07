@@ -1,0 +1,9 @@
+{
+ "partials": {},
+ "run": {
+  "model": "model",
+  "quick": true,
+  "thinking": "off"
+ },
+ "quick": true
+}

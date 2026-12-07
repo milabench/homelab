@@ -1,0 +1,19 @@
+{
+ "partials": {},
+ "run": {
+  "model": "model",
+  "quick": false,
+  "thinking": "on"
+ },
+ "quick": false,
+ "caps": {
+  "bfcl": {
+   "replies": 400,
+   "length": 1,
+   "reasoning": 400,
+   "tokens": 150079,
+   "thinking": "on",
+   "max_tokens": 32768
+  }
+ }
+}

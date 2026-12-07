@@ -1,0 +1,2 @@
+[2026-11-14 03:10:09] qualitybench 0.3.0: model at http://127.0.0.1:53369/v1, tasks gsm8k,ifeval,mmlu_pro,humaneval,mbpp,lcb (quick), results /opt/milabench/runs/homelab.2026-11-11_00-11-41/homelab-llamacpp-glm53-flash-q2-quality.qualitybench/homelab-llamacpp-glm53-flash-q2-quality.qualitybench.thinking-on.json
+[2026-11-14 03:10:18] ifeval: start

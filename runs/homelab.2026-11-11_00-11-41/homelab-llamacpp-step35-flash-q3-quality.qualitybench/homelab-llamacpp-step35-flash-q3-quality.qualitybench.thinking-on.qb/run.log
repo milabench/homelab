@@ -1,0 +1,22 @@
+[2026-11-27 08:51:27] qualitybench 0.3.0: model at http://127.0.0.1:46049/v1, tasks gsm8k,ifeval,mmlu_pro,humaneval,mbpp,lcb (quick), results /opt/milabench/runs/homelab.2026-11-11_00-11-41/homelab-llamacpp-step35-flash-q3-quality.qualitybench/homelab-llamacpp-step35-flash-q3-quality.qualitybench.thinking-on.json
+[2026-11-27 08:51:35] ifeval: start
+[2026-11-27 12:03:39] ifeval: 48/55 correct
+[2026-11-27 12:03:39] ifeval: done in 192.1 min
+[2026-11-27 12:03:39] lcb: start
+[2026-11-27 13:32:18] gsm8k: start
+[2026-11-27 14:17:10] gsm8k: 125/132 correct (lm-eval's stock scoring: 119/132)
+[2026-11-27 14:17:10] gsm8k: done in 44.9 min
+[2026-11-27 14:17:10] humaneval: start
+[2026-11-27 15:03:24] humaneval: 16/17 correct
+[2026-11-27 15:03:24] humaneval: done in 46.2 min
+[2026-11-27 15:03:24] mbpp: start
+[2026-11-27 16:23:34] mbpp: 32/38 correct
+[2026-11-27 16:23:34] mbpp: done in 80.2 min
+[2026-11-27 16:23:34] mmlu_pro: start
+[2026-12-01 02:41:13] qualitybench 0.3.0: model at http://127.0.0.1:42281/v1, tasks gsm8k,ifeval,mmlu_pro,humaneval,mbpp,lcb (quick), results /opt/milabench/runs/homelab.2026-11-11_00-11-41/homelab-llamacpp-step35-flash-q3-quality.qualitybench/homelab-llamacpp-step35-flash-q3-quality.qualitybench.thinking-on.json
+[2026-12-01 02:41:19] lcb: start
+[2026-12-01 05:52:28] lcb: 8/18 correct
+[2026-12-01 05:52:28] lcb: done in 191.2 min
+[2026-12-01 05:52:28] mmlu_pro: start
+[2026-12-01 11:44:49] mmlu_pro: 71/100 correct
+[2026-12-01 11:44:49] mmlu_pro: done in 352.4 min

@@ -1,0 +1,241 @@
+{
+    "schema_version": 1,
+    "id": "fb83f020-7821-483d-b29a-12a01109321c",
+    "task_name": "extract-moves-from-video",
+    "trial_name": "extract-moves-from-video__6e3fqKr",
+    "trial_uri": "file:///opt/milabench/runs/homelab.2026-11-11_00-11-41/homelab-tb2-gemma4-26b-a4b-nvfp4-mtp.terminalbench.terminalbench/homelab-tb2-gemma4-26b-a4b-nvfp4-mtp.terminalbench/extract-moves-from-video__6e3fqKr",
+    "task_id": {
+        "path": "/opt/milabench/data/benchserve-tools/terminalbench-data/tasks/terminal-bench/extract-moves-from-video"
+    },
+    "source": "terminal-bench",
+    "task_checksum": "b68e088497574595011efd3e85628866e7f2b6825199ae9b0ac2092aac100aa2",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "/opt/milabench/data/benchserve-tools/terminalbench-data/tasks/terminal-bench/extract-moves-from-video",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "terminal-bench"
+        },
+        "trial_name": "extract-moves-from-video__6e3fqKr",
+        "trials_dir": "/opt/milabench/runs/homelab.2026-11-11_00-11-41/homelab-tb2-gemma4-26b-a4b-nvfp4-mtp.terminalbench.terminalbench/homelab-tb2-gemma4-26b-a4b-nvfp4-mtp.terminalbench",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": 1.0,
+        "verifier_timeout_multiplier": 1.0,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "terminus-2",
+            "import_path": null,
+            "model_name": "hosted_vllm/model",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "api_base": "http://127.0.0.1:8000/v1",
+                "temperature": 0.6,
+                "model_info": {
+                    "max_input_tokens": 49152,
+                    "max_output_tokens": 16384,
+                    "input_cost_per_token": 0,
+                    "output_cost_per_token": 0
+                },
+                "llm_call_kwargs": {
+                    "max_tokens": 16384
+                }
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "podman",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "467dab93-ed97-43cd-a46d-f528c6ad6dc9",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "terminus-2",
+        "version": "2.0.0",
+        "model_info": {
+            "name": "model",
+            "provider": "hosted_vllm"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 2224617,
+        "n_cache_tokens": 0,
+        "n_output_tokens": 20007,
+        "cost_usd": null,
+        "model_usage": {
+            "model": {
+                "n_input_tokens": 2125848,
+                "n_cache_tokens": 0,
+                "n_output_tokens": 17925,
+                "cost_usd": null
+            }
+        },
+        "rollout_details": [],
+        "metadata": {
+            "n_episodes": 78,
+            "api_request_times_msec": [
+                7851.037502288818,
+                4769.3891525268555,
+                3216.425895690918,
+                3376.359224319458,
+                6839.196681976318,
+                9393.815279006958,
+                5451.089382171631,
+                4818.251609802246,
+                6591.869592666626,
+                7341.28999710083,
+                9360.89539527893,
+                7109.320878982544,
+                9277.273416519165,
+                9572.121620178223,
+                5519.805431365967,
+                4371.559381484985,
+                11447.441101074219,
+                6109.744310379028,
+                7001.386880874634,
+                10629.008293151855,
+                9949.919939041138,
+                11168.18118095398,
+                9317.102432250977,
+                6804.042100906372,
+                4621.545791625977,
+                3694.685935974121,
+                4617.401599884033,
+                3626.02162361145,
+                3450.817584991455,
+                5283.370018005371,
+                4860.488176345825,
+                4015.7508850097656,
+                3459.0086936950684,
+                3432.7609539031982,
+                3154.4063091278076,
+                3212.3756408691406,
+                3230.8363914489746,
+                3208.850383758545,
+                7700.915098190308,
+                5578.279972076416,
+                3155.071020126343,
+                6161.751270294189,
+                3211.989402770996,
+                3606.712818145752,
+                7701.338052749634,
+                5153.014183044434,
+                5366.623640060425,
+                3407.6473712921143,
+                3167.717695236206,
+                3986.2542152404785,
+                3263.8864517211914,
+                3262.4783515930176,
+                3258.284568786621,
+                3344.128370285034,
+                3701.3020515441895,
+                3385.146141052246,
+                3338.2623195648193,
+                7684.791326522827,
+                5434.6935749053955,
+                5144.602537155151,
+                3369.553804397583,
+                3489.21275138855,
+                3381.565570831299,
+                18618.572473526,
+                15039.00146484375,
+                27542.920351028442,
+                11128.353834152222,
+                8553.866386413574,
+                7960.614919662476,
+                6310.628175735474,
+                5947.990655899048,
+                6228.856563568115,
+                5388.463497161865,
+                6395.008563995361,
+                5365.960359573364,
+                8048.02680015564,
+                6980.021238327026,
+                10713.185787200928,
+                6852.764368057251,
+                10046.624422073364
+            ],
+            "summarization_count": 1
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": {
+        "exception_type": "AgentTimeoutError",
+        "exception_message": "Agent execution timed out after 1800.0 seconds",
+        "exception_traceback": "Traceback (most recent call last):\n  File \"/usr/lib/python3.12/asyncio/tasks.py\", line 520, in wait_for\n    return await fut\n           ^^^^^^^^^\n  File \"/opt/milabench/data/benchserve-tools/harbor/lib/python3.12/site-packages/harbor/agents/terminus_2/terminus_2.py\", line 1833, in run\n    await self._run_agent_loop(\n  File \"/opt/milabench/data/benchserve-tools/harbor/lib/python3.12/site-packages/harbor/agents/terminus_2/terminus_2.py\", line 1500, in _run_agent_loop\n    ) = await self._handle_llm_interaction(\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/milabench/data/benchserve-tools/harbor/lib/python3.12/site-packages/harbor/agents/terminus_2/terminus_2.py\", line 1378, in _handle_llm_interaction\n    llm_response = await self._query_llm(\n                   ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/milabench/data/benchserve-tools/harbor/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 232, in async_wrapped\n    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/milabench/data/benchserve-tools/harbor/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 126, in __call__\n    do = await self.iter(retry_state=retry_state)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/milabench/data/benchserve-tools/harbor/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 171, in iter\n    result = await action(retry_state)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/milabench/data/benchserve-tools/harbor/lib/python3.12/site-packages/tenacity/_utils.py\", line 130, in inner\n    return call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/milabench/data/benchserve-tools/harbor/lib/python3.12/site-packages/tenacity/__init__.py\", line 462, in <lambda>\n    self._add_action_func(lambda rs: rs.outcome.result())\n                                     ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/_base.py\", line 449, in result\n    return self.__get_result()\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/_base.py\", line 401, in __get_result\n    raise self._exception\n  File \"/opt/milabench/data/benchserve-tools/harbor/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 130, in __call__\n    result = await fn(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/milabench/data/benchserve-tools/harbor/lib/python3.12/site-packages/harbor/agents/terminus_2/terminus_2.py\", line 1218, in _query_llm\n    llm_response = await chat.chat(\n                   ^^^^^^^^^^^^^^^^\n  File \"/opt/milabench/data/benchserve-tools/harbor/lib/python3.12/site-packages/harbor/llms/chat.py\", line 89, in chat\n    llm_response: LLMResponse = await self._model.call(\n                                ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/milabench/data/benchserve-tools/harbor/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 232, in async_wrapped\n    return await copy(fn, *args, **kwargs)  # type: ignore[type-var]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/milabench/data/benchserve-tools/harbor/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 126, in __call__\n    do = await self.iter(retry_state=retry_state)\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/milabench/data/benchserve-tools/harbor/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 171, in iter\n    result = await action(retry_state)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/milabench/data/benchserve-tools/harbor/lib/python3.12/site-packages/tenacity/_utils.py\", line 130, in inner\n    return call(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/milabench/data/benchserve-tools/harbor/lib/python3.12/site-packages/tenacity/__init__.py\", line 462, in <lambda>\n    self._add_action_func(lambda rs: rs.outcome.result())\n                                     ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/_base.py\", line 449, in result\n    return self.__get_result()\n           ^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/concurrent/futures/_base.py\", line 401, in __get_result\n    raise self._exception\n  File \"/opt/milabench/data/benchserve-tools/harbor/lib/python3.12/site-packages/tenacity/asyncio/__init__.py\", line 130, in __call__\n    result = await fn(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/milabench/data/benchserve-tools/harbor/lib/python3.12/site-packages/harbor/llms/lite_llm.py\", line 389, in call\n    response = await litellm.acompletion(**completion_kwargs)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/milabench/data/benchserve-tools/harbor/lib/python3.12/site-packages/litellm/chat_completions/dispatch.py\", line 129, in acompletion\n    return await _ADISPATCH.arun(\n           ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/milabench/data/benchserve-tools/harbor/lib/python3.12/site-packages/litellm/rust_bridge/dispatch.py\", line 108, in arun\n    return await python(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/milabench/data/benchserve-tools/harbor/lib/python3.12/site-packages/litellm/utils.py\", line 2512, in wrapper_async\n    result = await original_function(*args, **call_kwargs)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/milabench/data/benchserve-tools/harbor/lib/python3.12/site-packages/litellm/main.py\", line 944, in acompletion\n    response = await _resolve_dispatched_chat_response(init_response)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/milabench/data/benchserve-tools/harbor/lib/python3.12/site-packages/litellm/main.py\", line 1014, in _resolve_dispatched_chat_response\n    return await pending\n           ^^^^^^^^^^^^^\n  File \"/opt/milabench/data/benchserve-tools/harbor/lib/python3.12/site-packages/litellm/llms/custom_httpx/llm_http_handler.py\", line 845, in async_completion\n    response: Final = await self._make_common_async_call(\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/milabench/data/benchserve-tools/harbor/lib/python3.12/site-packages/litellm/llms/custom_httpx/llm_http_handler.py\", line 731, in _make_common_async_call\n    response = await async_httpx_client.post(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/milabench/data/benchserve-tools/harbor/lib/python3.12/site-packages/litellm/litellm_core_utils/logging_utils.py\", line 372, in async_wrapper\n    result: Final = await func(*args, **kwargs)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/milabench/data/benchserve-tools/harbor/lib/python3.12/site-packages/litellm/llms/custom_httpx/http_handler.py\", line 992, in post\n    response: Final = await self.client.send(req, stream=stream)\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/milabench/data/benchserve-tools/harbor/lib/python3.12/site-packages/httpx/_client.py\", line 1629, in send\n    response = await self._send_handling_auth(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/milabench/data/benchserve-tools/harbor/lib/python3.12/site-packages/httpx/_client.py\", line 1657, in _send_handling_auth\n    response = await self._send_handling_redirects(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/milabench/data/benchserve-tools/harbor/lib/python3.12/site-packages/httpx/_client.py\", line 1694, in _send_handling_redirects\n    response = await self._send_single_request(request)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/milabench/data/benchserve-tools/harbor/lib/python3.12/site-packages/httpx/_client.py\", line 1730, in _send_single_request\n    response = await transport.handle_async_request(request)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/milabench/data/benchserve-tools/harbor/lib/python3.12/site-packages/litellm/llms/custom_httpx/aiohttp_transport.py\", line 463, in handle_async_request\n    response = await self._make_aiohttp_request(\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/milabench/data/benchserve-tools/harbor/lib/python3.12/site-packages/litellm/llms/custom_httpx/aiohttp_transport.py\", line 426, in _make_aiohttp_request\n    response: Final = await client_session.request(\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/milabench/data/benchserve-tools/harbor/lib/python3.12/site-packages/aiohttp/client.py\", line 1756, in __aenter__\n    self._resp: _RetType_co = await self._coro\n                              ^^^^^^^^^^^^^^^^\n  File \"/opt/milabench/data/benchserve-tools/harbor/lib/python3.12/site-packages/aiohttp/client.py\", line 900, in _request\n    resp = await handler(req)\n           ^^^^^^^^^^^^^^^^^^\n  File \"/opt/milabench/data/benchserve-tools/harbor/lib/python3.12/site-packages/aiohttp/client.py\", line 878, in _connect_and_send_request\n    await resp.start(conn)\n  File \"/opt/milabench/data/benchserve-tools/harbor/lib/python3.12/site-packages/aiohttp/client_reqrep.py\", line 745, in start\n    message, payload = await protocol.read()  # type: ignore[union-attr]\n                       ^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/milabench/data/benchserve-tools/harbor/lib/python3.12/site-packages/aiohttp/streams.py\", line 716, in read\n    await self._waiter\nasyncio.exceptions.CancelledError\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/opt/milabench/data/benchserve-tools/harbor/lib/python3.12/site-packages/harbor/trial/trial.py\", line 780, in _run_agent_phase\n    await asyncio.wait_for(\n  File \"/usr/lib/python3.12/asyncio/tasks.py\", line 519, in wait_for\n    async with timeouts.timeout(timeout):\n  File \"/usr/lib/python3.12/asyncio/timeouts.py\", line 115, in __aexit__\n    raise TimeoutError from exc_val\nTimeoutError\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/opt/milabench/data/benchserve-tools/harbor/lib/python3.12/site-packages/harbor/trial/single_step.py\", line 77, in _run_agent\n    await self._run_agent_phase(\n  File \"/opt/milabench/data/benchserve-tools/harbor/lib/python3.12/site-packages/harbor/trial/trial.py\", line 789, in _run_agent_phase\n    raise AgentTimeoutError(\nharbor.trial.errors.AgentTimeoutError: Agent execution timed out after 1800.0 seconds\n",
+        "occurred_at": "2026-11-24T18:41:33.923675Z",
+        "policy": {
+            "should_retry": false,
+            "should_grade": true,
+            "has_valid_reward": true
+        }
+    },
+    "started_at": "2026-11-24T18:11:19.292809Z",
+    "finished_at": "2026-11-24T18:42:11.149849Z",
+    "environment_setup": {
+        "started_at": "2026-11-24T18:11:19.296378Z",
+        "finished_at": "2026-11-24T18:11:23.052790Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-11-24T18:11:23.052885Z",
+        "finished_at": "2026-11-24T18:11:33.913124Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-11-24T18:11:33.913543Z",
+        "finished_at": "2026-11-24T18:41:33.921015Z"
+    },
+    "verifier": {
+        "started_at": "2026-11-24T18:41:34.423805Z",
+        "finished_at": "2026-11-24T18:41:58.715160Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

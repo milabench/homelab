@@ -1,0 +1,4 @@
+[2026-11-28 11:47:16] qualitybench 0.3.0: model at http://127.0.0.1:8000/v1, tasks bfcl, results /opt/milabench/runs/homelab.2026-11-11_00-11-41/homelab-toolcall-qwen38-27b-nvfp4-dflash2.bfcl.qualitybench/homelab-toolcall-qwen38-27b-nvfp4-dflash2.bfcl.qualitybench.thinking-on.json
+[2026-11-28 11:47:17] bfcl: start
+[2026-11-28 11:53:32] bfcl: 364/400 correct
+[2026-11-28 11:53:32] bfcl: done in 6.3 min

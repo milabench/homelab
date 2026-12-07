@@ -1,0 +1,4 @@
+[2026-11-19 09:18:13] qualitybench 0.3.0: model at http://127.0.0.1:8000/v1, tasks lcb, results /opt/milabench/runs/homelab.2026-11-11_00-11-41/homelab-vllm-qwen38-27b-nvfp4-dflash2-think-lcbfull.lcbfull.qualitybench/homelab-vllm-qwen38-27b-nvfp4-dflash2-think-lcbfull.lcbfull.qualitybench.thinking-on.json
+[2026-11-19 09:18:16] lcb: start
+[2026-11-19 13:54:10] lcb: 109/175 correct
+[2026-11-19 13:54:10] lcb: done in 275.9 min

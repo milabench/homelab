@@ -1,0 +1,227 @@
+<!DOCTYPE html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>LLM — Homelab benchmarks</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600&display=swap"><style>
+/* layout: a run dashboard: status strip, model table (summary before detail), charts, failures, per-pass log */
+:root{
+  --bg:#f6f7f6;--surface:#ffffff;--fg:#17201c;--muted:#5d6a64;--line:#dde3df;
+  --accent:#1f6f5c;--ok:#23794f;--bad:#b42318;--run:#a15c07;
+  --c0:#1f6f5c;--c1:#d07a2d;--c2:#4f6fb0;--c3:#a8507e;--c4:#7d8f2e;--c5:#6b5bb5;--c6:#2f8fa3;--c7:#8a8f8c;
+  --font-display:"Space Grotesk",system-ui,sans-serif;--font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-data:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111614;--surface:#18201d;--fg:#e6ece9;--muted:#93a29b;--line:#2a3531;
+  --accent:#5cc2a4;--ok:#6fd19c;--bad:#f2867a;--run:#e8b04a;
+  --c0:#5cc2a4;--c1:#eb9b55;--c2:#86a3e0;--c3:#d88ab2;--c4:#b3c55c;--c5:#a597e6;--c6:#6cc3d6;--c7:#a3aaa6;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111614;--surface:#18201d;--fg:#e6ece9;--muted:#93a29b;--line:#2a3531;
+  --accent:#5cc2a4;--ok:#6fd19c;--bad:#f2867a;--run:#e8b04a;
+  --c0:#5cc2a4;--c1:#eb9b55;--c2:#86a3e0;--c3:#d88ab2;--c4:#b3c55c;--c5:#a597e6;--c6:#6cc3d6;--c7:#a3aaa6;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:14px/1.5 var(--font-body)}
+main{max-width:1500px;margin:0 auto;padding-block:24px 48px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font:600 24px/1.2 var(--font-display);margin:0 0 4px;text-wrap:balance}
+h2{font:600 17px/1.3 var(--font-display);margin:32px 0 8px;text-wrap:balance}
+.sub{color:var(--muted)}
+.now{margin:.35rem 0 0;font-size:.95rem;overflow-wrap:anywhere}
+.cards{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 14px;min-width:110px;
+  font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.card b{display:block;font:600 22px/1.3 var(--font-data);color:var(--fg);letter-spacing:0;text-transform:none}
+.wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:6px;min-width:0}
+table{border-collapse:collapse;width:100%;font:12.5px/1.4 var(--font-data);font-variant-numeric:tabular-nums}
+th,td{padding:5px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{position:sticky;top:0;background:var(--surface);font:600 11px/1.3 var(--font-body);color:var(--muted);
+  text-transform:uppercase;letter-spacing:.04em}
+td:first-child,th:first-child{text-align:left;font-family:var(--font-body)}
+tr:hover td{background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.na{color:var(--muted)}.ok{color:var(--ok)}.bad{color:var(--bad)}.run{color:var(--run)}
+/* Vega's tooltip box: the page's colors (its own theme is light whatever the page's) */
+#vg-tooltip-element.vg-tooltip{background:var(--surface)!important;color:var(--fg)!important;border:1px solid var(--line)!important;box-shadow:0 4px 14px rgba(0,0,0,.35)!important;border-radius:6px!important;font:12px Inter,system-ui,sans-serif!important}
+#vg-tooltip-element.vg-tooltip td.key{color:var(--muted)!important}#vg-tooltip-element.vg-tooltip td.value{color:var(--fg)!important}#vg-tooltip-element.vg-tooltip h2{color:var(--fg)!important}
+.grp{border-left:2px solid var(--line)}
+figure{margin:14px 0;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px;min-width:0}
+figcaption{font:600 14px/1.3 var(--font-display);margin-bottom:6px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:12px}
+.gen{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 12px;min-width:0}
+.gen-head{display:flex;justify-content:space-between;gap:8px;font-size:13px}.gen-head span{font:12px var(--font-data)}
+.gen-prompt{color:var(--muted);font-size:12px;margin:4px 0 8px}
+.gen-media{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.gen-media img,.gen-media video{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:4px;display:block;background:var(--line)}
+.gen-media video{aspect-ratio:16/9;object-fit:contain}.gen-media audio{width:100%;grid-column:1/-1}
+table.same-prompt td{vertical-align:middle}table.same-prompt th.prompt{white-space:normal;min-width:120px;max-width:130px;font-weight:400;font-size:12px}table.same-prompt td.num,table.same-prompt th.num{text-align:right;font-size:12px;white-space:nowrap}table.same-prompt td.eng,table.same-prompt th.eng{text-align:left;font-size:12px;white-space:normal;min-width:12ch;max-width:18ch}table.same-prompt .model{position:sticky;left:0;z-index:1;background:var(--surface);font:12px var(--font-data);white-space:nowrap}table.same-prompt img{width:120px;height:120px;object-fit:cover;border-radius:4px;display:block}ol.prompts{margin:.25rem 0 .75rem;padding-left:1.5rem;font-size:13px;color:var(--muted)}ol.prompts li{margin:.1rem 0}table.same-prompt td.gprompt,table.same-prompt th.gprompt{text-align:left}table.same-prompt td.gprompt div{min-width:26ch;max-width:34ch;text-align:left;font-size:12px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:normal}table.same-prompt td.video video{width:200px;display:block;border-radius:4px}table.same-prompt td.audio audio{width:220px;display:block}
+.vega{width:100%;min-height:120px}.vega svg{max-width:100%}
+#vg-tooltip-element{font:12px var(--font-body)}
+ul{margin:6px 0;padding-left:20px}li{margin:3px 0}code{font:12px var(--font-data)}
+.note{color:var(--muted);font-size:12px;margin-top:6px;max-width:110ch}
+.progress{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin:6px 0 4px}
+.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--line);margin:8px 0 6px}
+.bar span{display:block;height:100%}.bar .s-ok{background:var(--ok)}.bar .s-bad{background:var(--bad)}.bar .s-run{background:var(--run)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-start}
+.chip{display:inline-block;font:11px/1.6 var(--font-data);padding:0 7px;border-radius:9px;border:1px solid var(--line);color:var(--muted)}
+.chip.ok{border-color:color-mix(in srgb,var(--ok) 45%,transparent);color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent)}
+.chip.bad{border-color:color-mix(in srgb,var(--bad) 45%,transparent);color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent)}
+.chip.run{border-color:var(--run);color:var(--run);background:color-mix(in srgb,var(--run) 14%,transparent);font-weight:600}
+td.plan{text-align:left;white-space:normal}
+.desc{display:block;font:11px/1.35 var(--font-body);color:var(--muted);white-space:normal;max-width:46ch}
+td.left{text-align:left;white-space:normal}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.presets button{font:12px var(--font-body);color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:3px 11px;cursor:pointer}
+.presets button:hover{border-color:var(--accent)}
+table.board th.crit{text-align:center;vertical-align:bottom;min-width:96px;white-space:normal}
+table.board th .unit{font-weight:400;text-transform:none;letter-spacing:0}
+table.board th input{width:84px;accent-color:var(--accent);display:block;margin:4px auto 0}
+table.board th output{font:11px var(--font-data);color:var(--fg)}
+table.board td.left{font-family:var(--font-body)}
+table.board td.bc{position:relative;min-width:96px;text-align:right}
+table.board td.bc .bar-bg{position:absolute;left:6px;right:6px;top:50%;height:16px;transform:translateY(-50%);border-radius:3px;overflow:hidden}
+table.board td.bc .bar-bg i{display:block;height:100%;background:color-mix(in srgb,var(--accent) 22%,transparent)}
+table.board td.bc span,table.board td.bc sup{position:relative}
+table.board td.overall .bar-bg i{background:color-mix(in srgb,var(--accent) 50%,transparent)}
+table.board td.overall{border-right:2px solid var(--line)}
+table.board td.bc sup{color:var(--muted);font-size:9px;margin-left:2px}
+tr.skip td{color:var(--muted)}
+.lic{display:inline-block;font:10px/1.5 var(--font-body);padding:0 5px;margin-left:4px;border-radius:7px;cursor:help;
+  border:1px solid color-mix(in srgb,var(--run) 55%,transparent);color:var(--run);background:color-mix(in srgb,var(--run) 10%,transparent);vertical-align:1px}
+table.uc td.model{white-space:nowrap}table.uc td.model .desc{white-space:normal}
+table.same-prompt tr.inputs td{background:color-mix(in srgb,var(--line) 35%,transparent)}
+table.uc-upscale img{width:auto;height:120px;max-width:260px;object-fit:contain}
+summary{cursor:pointer;margin:32px 0 8px}summary h2{margin:0}
+
+body{margin:0}
+main{width:100%;box-sizing:border-box;min-width:0}  /* a grid item with auto margins shrinks to its content: every page takes the full column (up to 1500px) */
+.layout{display:grid;grid-template-columns:236px minmax(0,1fr) 230px;min-height:100vh}
+aside.pick{position:sticky;top:0;height:100vh;overflow-y:auto;box-sizing:border-box;padding:22px 14px;border-left:1px solid var(--line);background:var(--surface);font-size:12.5px}
+aside.pick .title{font:600 14px var(--font-display)}aside.pick .sub2{color:var(--muted);font-size:11.5px;margin:2px 0 10px}
+aside.pick input{width:100%;box-sizing:border-box;font:12.5px var(--font-body);padding:5px 8px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--fg)}
+aside.pick .row{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:8px 0 2px;overflow-wrap:anywhere}
+aside.pick .cur{color:var(--run)}aside.pick .count{color:var(--muted);font-size:11px;margin-bottom:6px}
+aside.pick ul{list-style:none;margin:0;padding:0}
+aside.pick button{font:12px var(--font-data);color:var(--fg);background:none;border:0;border-radius:4px;padding:3px 6px;cursor:pointer;text-align:left;width:100%;overflow-wrap:anywhere}
+aside.pick button:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+aside.pick button.on{background:color-mix(in srgb,var(--run) 22%,transparent);font-weight:600}
+aside.pick button.clear{width:auto;white-space:nowrap;flex:none;color:var(--muted);border:1px solid var(--line);padding:1px 8px}
+aside.side{position:sticky;top:0;height:100vh;overflow-y:auto;box-sizing:border-box;padding:22px 14px 24px 18px;
+  border-right:1px solid var(--line);background:var(--surface);font-size:13.5px}
+aside.side .brand{display:block;font:600 16px/1.25 var(--font-display);color:var(--fg);text-decoration:none}
+aside.side .gpu{color:var(--muted);font-size:12px;margin:2px 0 16px}
+aside.side ul{list-style:none;margin:0;padding:0}aside.side li{margin:0}
+aside.side a{display:block;color:var(--fg);text-decoration:none;padding:4px 8px;border-radius:5px}
+aside.side a:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+aside.side a.here{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);font-weight:600}
+aside.side > nav > ul > li{margin-top:10px}aside.side > nav > ul > li > a{font-weight:600}
+aside.side ul ul{margin:2px 0 0 10px;padding-left:6px;border-left:1px solid var(--line)}
+aside.side ul ul a{color:var(--muted);padding:3px 8px}aside.side ul ul a.here{color:var(--accent)}
+aside.side a.empty{opacity:.55}
+@media (max-width:1250px){.layout{grid-template-columns:236px minmax(0,1fr)}aside.pick{display:none}}
+@media (max-width:900px){.layout{grid-template-columns:1fr}aside.side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}}
+a{color:var(--accent)}
+.tasks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px;margin:12px 0}
+.tasks a{display:block;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;color:var(--fg);text-decoration:none}
+.tasks a:hover{border-color:var(--accent)}.tasks a b{font:600 14px var(--font-display)}.tasks a span{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.update-note{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:6px;padding:10px 14px;margin:12px 0;max-width:110ch}
+.intro{max-width:100ch}
+tr.hl td{background:color-mix(in srgb,var(--run) 16%,transparent)!important}
+tr.hl td:first-child{box-shadow:inset 3px 0 var(--run)}
+tr.new td{background:color-mix(in srgb,#d6336c 10%,transparent)}
+tr.new td:first-child{box-shadow:inset 3px 0 #d6336c}
+.newmodels{display:grid;gap:10px;margin:14px 0}.newmodels>div{border-left:3px solid #d6336c;padding:4px 12px}.newmodels b{font-size:15px}.newmodels p{margin:4px 0 0}
+.newtag{display:inline-block;font:600 10px/1.6 var(--font-body);padding:0 6px;margin-left:6px;border-radius:8px;color:var(--bg);background:var(--run);vertical-align:1px}
+table.board td.left{white-space:nowrap}
+table.uc td.model,table.uc th.model{text-align:left}
+details.tables{margin-top:36px;border-top:1px solid var(--line);padding-top:4px}
+details.tables summary{margin:14px 0 8px}details.tables summary h2{display:inline;margin:0}
+h3.tblgroup{font:600 13px var(--font-display);color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:26px 0 4px}
+footer{margin-top:40px;color:var(--muted);font-size:12px}
+</style></head><body><div class=layout><aside class=side><a class=brand href='index.html'>Homelab benchmarks</a><div class=gpu>NVIDIA GB10</div><nav><ul><li><a href='index.html'>Updates</a><ul><li><a href='update-2026-w49.html'>Week 49 · Nov 30 – Dec 6</a></li></ul></li><li><a href='llm.html' class='here'>LLM</a><ul><li><a href='llm-serving.html'>Serving</a></li><li><a href='llm-agents.html'>Agents</a></li><li><a href='llm-embedding.html'>Embedding</a></li><li><a href='llm-vision.html'>Multi Modality (Image)</a></li><li><a href='llm-finetune.html' class='empty'>Fine Tuning</a></li></ul></li><li><a href='generation.html'>Asset Generation</a><ul><li><a href='generation-image.html'>Image</a></li><li><a href='generation-video.html'>Video</a></li><li><a href='generation-audio.html'>Audio</a></li></ul></li><li><a href='ocr.html'>OCR</a></li><li><a href='tts.html'>Text To Speech</a></li><li><a href='stt.html'>Speech to Text</a></li></ul></nav></aside><main><h1>LLM</h1><div class=sub>Homelab benchmarks — NVIDIA GB10 · run <code>homelab.2026-11-11_00-11-41</code> · updated 2026-12-07 17:43</div><h2>Leaderboard</h2><div class=note>Every model with a quality score, one column per criterion. Each column is scored 0–100 across the models (speeds, efficiency, cost and memory on a log scale; lower-is-better columns flipped), the bar shows that score, the number is the measurement. Set a weight per column (0 leaves it out) or pick a preset: the overall score is the weighted mean of the column scores the model has, and the table re-ranks. A missing measurement does not count against a model, it just has fewer columns (marked –). Your weights stay in this browser and in the page address, to share a ranking.</div><div class=presets><button type=button data-preset='Balanced'>Balanced</button><button type=button data-preset='Coding agent, 1 user'>Coding agent, 1 user</button><button type=button data-preset='Serving many users'>Serving many users</button><button type=button data-preset='Most efficient'>Most efficient</button><button type=button data-preset='Quality only'>Quality only</button></div><div class=wrap><table class=board id=board><thead><tr><th>#</th><th class=left>model</th><th class=crit>Overall</th><th class=crit title='the quality score: weighted accuracy across the QualityBench tasks (red −N: N tasks not run or cut by the deadline; grey −N: left out because the grader can&#x27;t read the model&#x27;s answers; either way the mean of the others)'><div>Quality</div><div class=unit>%</div><input type=range min=0 max=4 step=0.5 value=3 data-key=quality aria-label='weight of Quality'><output>3</output></th><th class=crit title='LiveCodeBench pass rate: the full 175 problems where run (175*: run on another build of the same weights), else the quick 18; N⌛: replies of the full run past the 1 h time-to-solution window, scored as wrong'><div>Coding</div><div class=unit>%</div><input type=range min=0 max=4 step=0.5 value=3 data-key=lcb aria-label='weight of Coding'><output>3</output></th><th class=crit title='output tokens per second one user sees, alone on the server'><div>1-user speed</div><div class=unit>tok/s</div><input type=range min=0 max=4 step=0.5 value=2 data-key=speed aria-label='weight of 1-user speed'><output>2</output></th><th class=crit title='output tokens per second of all 32 users sharing the server'><div>32-user throughput</div><div class=unit>tok/s</div><input type=range min=0 max=4 step=0.5 value=1 data-key=tput aria-label='weight of 32-user throughput'><output>1</output></th><th class=crit title='output tokens per joule of GPU energy, at the model&#x27;s most efficient load'><div>Energy efficiency</div><div class=unit>tok/J</div><input type=range min=0 max=4 step=0.5 value=1 data-key=eff aria-label='weight of Energy efficiency'><output>1</output></th><th class=crit title='GPU energy per LiveCodeBench problem solved (failures included)'><div>Cost per solve</div><div class=unit>kJ, lower better</div><input type=range min=0 max=4 step=0.5 value=1 data-key=solve aria-label='weight of Cost per solve'><output>1</output></th><th class=crit title='memory the weights take, of the machine&#x27;s 119.6 GiB'><div>Memory</div><div class=unit>GiB, lower better</div><input type=range min=0 max=4 step=0.5 value=1 data-key=mem aria-label='weight of Memory'><output>1</output></th></tr></thead><tbody></tbody></table></div><script>(function(){const COLS=[{"key": "quality", "label": "Quality", "unit": "%", "up": true, "log": false, "w": 3, "what": "the quality score: weighted accuracy across the QualityBench tasks (red \u2212N: N tasks not run or cut by the deadline; grey \u2212N: left out because the grader can't read the model's answers; either way the mean of the others)"}, {"key": "lcb", "label": "Coding", "unit": "%", "up": true, "log": false, "w": 3, "what": "LiveCodeBench pass rate: the full 175 problems where run (175*: run on another build of the same weights), else the quick 18; N\u231b: replies of the full run past the 1 h time-to-solution window, scored as wrong"}, {"key": "speed", "label": "1-user speed", "unit": "tok/s", "up": true, "log": true, "w": 2, "what": "output tokens per second one user sees, alone on the server"}, {"key": "tput", "label": "32-user throughput", "unit": "tok/s", "up": true, "log": true, "w": 1, "what": "output tokens per second of all 32 users sharing the server"}, {"key": "eff", "label": "Energy efficiency", "unit": "tok/J", "up": true, "log": true, "w": 1, "what": "output tokens per joule of GPU energy, at the model's most efficient load"}, {"key": "solve", "label": "Cost per solve", "unit": "kJ", "up": false, "log": true, "w": 1, "what": "GPU energy per LiveCodeBench problem solved (failures included)"}, {"key": "mem", "label": "Memory", "unit": "GiB", "up": false, "log": true, "w": 1, "what": "memory the weights take, of the machine's 119.6 GiB"}],DATA=[{"model": "exaone45-33b-awq-mtp", "quality": 64.6, "missing": [], "excluded": [], "lcb": 38.9, "lcb_full": false, "lcb_shared": false, "lcb_timeouts": 0, "lcb_queued": null, "speed": 12.2, "tput": 177.9, "eff": 4.182, "solve": 1.64, "mem": 20.4, "bench": "homelab-vllm-exaone45-33b-awq-mtp"}, {"model": "exaone45-33b-fp8-mtp", "quality": 68.0, "missing": [], "excluded": [], "lcb": 44.4, "lcb_full": false, "lcb_shared": false, "lcb_timeouts": 0, "lcb_queued": null, "speed": 6.1, "tput": 144.2, "eff": 4.459, "solve": 2.16, "mem": 38.1, "bench": "homelab-vllm-exaone45-33b-fp8-mtp"}, {"model": "gemma4-26b-a4b-nvfp4-mtp", "quality": 80.8, "missing": [], "excluded": [], "lcb": 69.1, "lcb_full": true, "lcb_shared": false, "lcb_timeouts": 0, "lcb_queued": null, "speed": 80.2, "tput": 778.9, "eff": 13.247, "solve": 0.65, "mem": 18.9, "bench": "homelab-vllm-gemma4-26b-a4b-nvfp4-mtp"}, {"model": "gemma4-31b-fp8-mtp", "quality": 82.2, "missing": [], "excluded": [], "lcb": 74.3, "lcb_full": true, "lcb_shared": false, "lcb_timeouts": 0, "lcb_queued": null, "speed": 21.1, "tput": 273.2, "eff": 6.4, "solve": 0.59, "mem": 32.8, "bench": "homelab-vllm-gemma4-31b-fp8-mtp"}, {"model": "gemma4-31b-nvfp4-mtp", "quality": 82.6, "missing": [], "excluded": [], "lcb": 70.3, "lcb_full": true, "lcb_shared": false, "lcb_timeouts": 0, "lcb_queued": null, "speed": 37.0, "tput": 412.1, "eff": 6.043, "solve": 0.71, "mem": 20.6, "bench": "homelab-vllm-gemma4-31b-nvfp4-mtp"}, {"model": "gemma4-31b-qat-w4a16-mtp", "quality": 82.1, "missing": [], "excluded": [], "lcb": 69.1, "lcb_full": true, "lcb_shared": false, "lcb_timeouts": 0, "lcb_queued": null, "speed": 26.9, "tput": 187.7, "eff": 4.16, "solve": 1.36, "mem": 20.7, "bench": "homelab-vllm-gemma4-31b-qat-w4a16-mtp"}, {"model": "gemma4-e2b-bf16", "quality": 55.8, "missing": [], "excluded": [], "lcb": 41.1, "lcb_full": true, "lcb_shared": true, "lcb_timeouts": 0, "lcb_queued": null, "speed": 40.0, "tput": 961.2, "eff": 32.456, "solve": 0.31, "mem": 9.9, "bench": "homelab-vllm-gemma4-e2b-bf16"}, {"model": "gemma4-e2b-bf16-mtp", "quality": 55.3, "missing": [], "excluded": [], "lcb": 41.1, "lcb_full": true, "lcb_shared": false, "lcb_timeouts": 0, "lcb_queued": null, "speed": 163.4, "tput": 1705.6, "eff": 47.934, "solve": 0.3, "mem": 10.0, "bench": "homelab-vllm-gemma4-e2b-bf16-mtp"}, {"model": "gemma4-e2b-fp8-runtime", "quality": 56.5, "missing": [], "excluded": [], "lcb": 41.7, "lcb_full": true, "lcb_shared": false, "lcb_timeouts": 0, "lcb_queued": null, "speed": 67.8, "tput": 1344.7, "eff": 49.469, "solve": 0.32, "mem": 7.7, "bench": "homelab-vllm-gemma4-e2b-fp8-runtime"}, {"model": "gemma4-e4b-bf16", "quality": 64.6, "missing": [], "excluded": [], "lcb": 50.3, "lcb_full": true, "lcb_shared": true, "lcb_timeouts": 0, "lcb_queued": null, "speed": 19.8, "tput": 554.0, "eff": 10.043, "solve": 0.95, "mem": 15.2, "bench": "homelab-vllm-gemma4-e4b-bf16"}, {"model": "gemma4-e4b-bf16-mtp", "quality": 65.4, "missing": [], "excluded": [], "lcb": 50.3, "lcb_full": true, "lcb_shared": true, "lcb_timeouts": 0, "lcb_queued": null, "speed": 88.2, "tput": 900.6, "eff": 14.357, "solve": 0.6, "mem": 15.3, "bench": "homelab-vllm-gemma4-e4b-bf16-mtp"}, {"model": "gemma4-e4b-fp8-runtime", "quality": 65.5, "missing": [], "excluded": [], "lcb": 50.3, "lcb_full": true, "lcb_shared": false, "lcb_timeouts": 0, "lcb_queued": null, "speed": 37.5, "tput": 788.8, "eff": 15.266, "solve": 0.38, "mem": 11.1, "bench": "homelab-vllm-gemma4-e4b-fp8-runtime"}, {"model": "gemma4-fp8", "quality": 81.2, "missing": [], "excluded": [], "lcb": 69.1, "lcb_full": true, "lcb_shared": false, "lcb_timeouts": 0, "lcb_queued": null, "speed": 37.2, "tput": 329.3, "eff": 7.411, "solve": 1.41, "mem": 25.8, "bench": "homelab-vllm-gemma4-fp8"}, {"model": "inkling2-mini-dspark", "quality": 77.2, "missing": [], "excluded": [], "lcb": 52.6, "lcb_full": true, "lcb_shared": false, "lcb_timeouts": 0, "lcb_queued": null, "speed": 33.8, "tput": 253.2, "eff": 8.192, "solve": null, "mem": 19.0, "bench": "homelab-vllm-inkling2-mini-dspark"}, {"model": "kimi-linear-48b-a3b-awq", "quality": 56.0, "missing": [], "excluded": [], "lcb": 27.8, "lcb_full": false, "lcb_shared": false, "lcb_timeouts": 0, "lcb_queued": null, "speed": 44.3, "tput": 298.0, "eff": 5.626, "solve": 2.64, "mem": 28.5, "bench": "homelab-vllm-kimi-linear-48b-a3b-awq"}, {"model": "llama8b-bf16", "quality": 44.7, "missing": [], "excluded": [], "lcb": 22.2, "lcb_full": false, "lcb_shared": false, "lcb_timeouts": 0, "lcb_queued": null, "speed": 14.4, "tput": 354.0, "eff": 6.242, "solve": 0.55, "mem": 15.0, "bench": "homelab-vllm-llama8b-bf16"}, {"model": "llama8b-fp8", "quality": 42.0, "missing": [], "excluded": [], "lcb": 11.1, "lcb_full": false, "lcb_shared": false, "lcb_timeouts": 0, "lcb_queued": null, "speed": 26.8, "tput": 503.1, "eff": 9.627, "solve": 3.11, "mem": 8.5, "bench": "homelab-vllm-llama8b-fp8"}, {"model": "llama8b-fp8-runtime", "quality": 44.8, "missing": [], "excluded": [], "lcb": 22.2, "lcb_full": false, "lcb_shared": false, "lcb_timeouts": 0, "lcb_queued": null, "speed": 27.0, "tput": 497.6, "eff": 9.528, "solve": 0.28, "mem": 8.5, "bench": "homelab-vllm-llama8b-fp8-runtime"}, {"model": "* muse-glimmer-30b-bf16-dflash", "quality": 76.9, "missing": [], "excluded": ["GSM8K: Muse answers in one short line (\"$18 per day\"), no \"####\" and no final number QualityBench's GSM8K grader takes: correct replies scored wrong (~35%)"], "lcb": 61.1, "lcb_full": true, "lcb_shared": false, "lcb_timeouts": 0, "lcb_queued": null, "speed": 13.9, "tput": 147.4, "eff": 2.477, "solve": 5.51, "mem": 60.7, "bench": "homelab-vllm-muse-glimmer-30b-bf16-dflash"}, {"model": "* muse-glimmer-30b-fp8-dflash", "quality": 76.7, "missing": [], "excluded": ["GSM8K: Muse answers in one short line (\"$18 per day\"), no \"####\" and no final number QualityBench's GSM8K grader takes: correct replies scored wrong (~35%)"], "lcb": 62.3, "lcb_full": true, "lcb_shared": false, "lcb_timeouts": 0, "lcb_queued": null, "speed": 15.1, "tput": 201.4, "eff": 3.215, "solve": 3.69, "mem": 37.5, "bench": "homelab-vllm-muse-glimmer-30b-fp8-dflash"}, {"model": "* muse-glimmer-30b-nvfp4-dflash", "quality": 76.7, "missing": [], "excluded": ["GSM8K: Muse answers in one short line (\"$18 per day\"), no \"####\" and no final number QualityBench's GSM8K grader takes: correct replies scored wrong (~35%)"], "lcb": 61.1, "lcb_full": true, "lcb_shared": true, "lcb_timeouts": 0, "lcb_queued": null, "speed": 28.6, "tput": 127.3, "eff": 2.384, "solve": 3.37, "mem": 28.3, "bench": "homelab-vllm-muse-glimmer-30b-nvfp4-dflash"}, {"model": "nemotron3-nano-30b-a3b-nvfp4", "quality": 59.9, "missing": [], "excluded": [], "lcb": 33.3, "lcb_full": false, "lcb_shared": false, "lcb_timeouts": 0, "lcb_queued": null, "speed": 63.7, "tput": 383.7, "eff": 6.673, "solve": 0.66, "mem": 18.7, "bench": "homelab-vllm-nemotron3-nano-30b-a3b-nvfp4"}, {"model": "nemotron3-super-120b-a12b-nvfp4-mtp", "quality": 71.9, "missing": [], "excluded": [], "lcb": 59.4, "lcb_full": true, "lcb_shared": false, "lcb_timeouts": 55, "lcb_queued": null, "speed": 25.2, "tput": 55.0, "eff": 1.1, "solve": 8.06, "mem": 75.1, "bench": "homelab-vllm-nemotron3-super-120b-a12b-nvfp4-mtp"}, {"model": "nemotron35-bolt-74b-a9b-nvfp4-w4a16", "quality": 64.8, "missing": [], "excluded": [], "lcb": 33.3, "lcb_full": false, "lcb_shared": false, "lcb_timeouts": 0, "lcb_queued": null, "speed": 17.7, "tput": 170.3, "eff": 3.037, "solve": 1.99, "mem": 48.4, "bench": "homelab-vllm-nemotron35-bolt-74b-a9b-nvfp4-w4a16"}, {"model": "qwen3-8b-bf16", "quality": 60.3, "missing": [], "excluded": [], "lcb": 26.3, "lcb_full": true, "lcb_shared": true, "lcb_timeouts": 16, "lcb_queued": null, "speed": 14.4, "tput": 347.5, "eff": 6.145, "solve": 2.98, "mem": 15.3, "bench": "homelab-vllm-qwen3-8b-bf16"}, {"model": "qwen3-8b-fp8", "quality": 57.4, "missing": [], "excluded": [], "lcb": 26.3, "lcb_full": true, "lcb_shared": false, "lcb_timeouts": 16, "lcb_queued": null, "speed": 22.3, "tput": 532.6, "eff": 9.635, "solve": 3.88, "mem": 8.8, "bench": "homelab-vllm-qwen3-8b-fp8"}, {"model": "qwen3-8b-fp8-runtime", "quality": 58.1, "missing": [], "excluded": [], "lcb": 25.7, "lcb_full": true, "lcb_shared": false, "lcb_timeouts": 16, "lcb_queued": null, "speed": 26.2, "tput": 475.8, "eff": 9.158, "solve": 3.64, "mem": 8.9, "bench": "homelab-vllm-qwen3-8b-fp8-runtime"}, {"model": "qwen3-coder-30b-a3b-awq", "quality": 62.8, "missing": [], "excluded": [], "lcb": 33.3, "lcb_full": false, "lcb_shared": false, "lcb_timeouts": 0, "lcb_queued": null, "speed": 77.2, "tput": 438.6, "eff": 8.233, "solve": 1.07, "mem": 16.9, "bench": "homelab-vllm-qwen3-coder-30b-a3b-awq"}, {"model": "qwen3-coder-next-fp8", "quality": 72.4, "missing": [], "excluded": [], "lcb": 53.7, "lcb_full": true, "lcb_shared": true, "lcb_timeouts": 0, "lcb_queued": null, "speed": 40.9, "tput": 115.7, "eff": 2.238, "solve": 2.83, "mem": 75.5, "bench": "homelab-vllm-qwen3-coder-next-fp8"}, {"model": "qwen3-coder-next-nvfp4", "quality": 74.0, "missing": [], "excluded": [], "lcb": 53.7, "lcb_full": true, "lcb_shared": false, "lcb_timeouts": 0, "lcb_queued": null, "speed": 37.2, "tput": 264.5, "eff": 5.431, "solve": 2.36, "mem": 44.3, "bench": "homelab-vllm-qwen3-coder-next-nvfp4"}, {"model": "qwen36-27b-nvfp4", "quality": 65.1, "missing": [], "excluded": [], "lcb": 22.2, "lcb_full": false, "lcb_shared": false, "lcb_timeouts": 0, "lcb_queued": null, "speed": 12.3, "tput": 171.4, "eff": 2.909, "solve": 5.1, "mem": 19.9, "bench": "homelab-vllm-qwen36-27b-nvfp4"}, {"model": "qwen36-35b-a3b-nvfp4-mtp", "quality": 74.2, "missing": [], "excluded": [], "lcb": 56.0, "lcb_full": true, "lcb_shared": false, "lcb_timeouts": 0, "lcb_queued": null, "speed": 118.1, "tput": 481.7, "eff": 8.517, "solve": 1.11, "mem": 21.9, "bench": "homelab-vllm-qwen36-35b-a3b-nvfp4-mtp"}, {"model": "qwen38-27b-bf16-dflash2", "quality": 74.5, "missing": [], "excluded": [], "lcb": 56.0, "lcb_full": true, "lcb_shared": true, "lcb_timeouts": 0, "lcb_queued": null, "speed": 15.0, "tput": 42.3, "eff": 0.815, "solve": 6.06, "mem": 54.8, "bench": "homelab-vllm-qwen38-27b-bf16-dflash2"}, {"model": "qwen38-27b-fp8-dflash2", "quality": 72.6, "missing": [], "excluded": [], "lcb": 56.0, "lcb_full": true, "lcb_shared": false, "lcb_timeouts": 0, "lcb_queued": null, "speed": 22.2, "tput": 69.8, "eff": 1.475, "solve": 2.35, "mem": 32.2, "bench": "homelab-vllm-qwen38-27b-fp8-dflash2"}, {"model": "qwen38-27b-nvfp4-dflash2", "quality": 73.4, "missing": [], "excluded": [], "lcb": 56.0, "lcb_full": true, "lcb_shared": true, "lcb_timeouts": 0, "lcb_queued": null, "speed": 32.6, "tput": 93.4, "eff": 1.801, "solve": 3.45, "mem": 23.6, "bench": "homelab-vllm-qwen38-27b-nvfp4-dflash2"}, {"model": "qwen4-35b-a3b-fp8-mtp", "quality": 70.2, "missing": [], "excluded": [], "lcb": 43.4, "lcb_full": true, "lcb_shared": false, "lcb_timeouts": 0, "lcb_queued": null, "speed": 37.4, "tput": null, "eff": 4.0, "solve": 0.81, "mem": 37.4, "bench": "homelab-vllm-qwen4-35b-a3b-fp8-mtp"}, {"model": "llama.cpp deepseek-v4-flash-q2", "quality": 65.4, "missing": [], "excluded": [], "lcb": 27.8, "lcb_full": false, "lcb_shared": false, "lcb_timeouts": 0, "lcb_queued": null, "speed": 18.7, "tput": null, "eff": 0.939, "solve": 5.75, "mem": 90.2, "bench": "homelab-llamacpp-deepseek-v4-flash-q2"}, {"model": "llama.cpp gemma4-q4", "quality": 77.4, "missing": [], "excluded": [], "lcb": 60.6, "lcb_full": true, "lcb_shared": false, "lcb_timeouts": 12, "lcb_queued": null, "speed": 68.7, "tput": null, "eff": 2.499, "solve": 4.73, "mem": 13.6, "bench": "homelab-llamacpp-gemma4-q4"}, {"model": "* llama.cpp gptoss-q4xl", "quality": 66.8, "missing": [], "excluded": [], "lcb": 57.7, "lcb_full": true, "lcb_shared": false, "lcb_timeouts": 0, "lcb_queued": null, "speed": 83.1, "tput": null, "eff": 2.167, "solve": 5.78, "mem": 11.1, "bench": "homelab-llamacpp-gptoss-q4xl"}, {"model": "llama.cpp qwen3-30b-q4km", "quality": 70.6, "missing": [], "excluded": [], "lcb": 38.9, "lcb_full": false, "lcb_shared": false, "lcb_timeouts": 0, "lcb_queued": null, "speed": 86.7, "tput": null, "eff": 2.3, "solve": 1.79, "mem": 17.3, "bench": "homelab-llamacpp-qwen3-30b-q4km"}, {"model": "llama.cpp qwen3-8b-q8", "quality": 58.6, "missing": [], "excluded": [], "lcb": 25.1, "lcb_full": true, "lcb_shared": false, "lcb_timeouts": 1, "lcb_queued": null, "speed": 28.4, "tput": null, "eff": 1.891, "solve": 14.78, "mem": 8.1, "bench": "homelab-llamacpp-qwen3-8b-q8"}, {"model": "llama.cpp qwen38-flash-next-q3", "quality": 74.0, "missing": [], "excluded": [], "lcb": 50.0, "lcb_full": false, "lcb_shared": false, "lcb_timeouts": 0, "lcb_queued": null, "speed": 30.0, "tput": null, "eff": 1.345, "solve": 2.89, "mem": 83.3, "bench": "homelab-llamacpp-qwen38-flash-next-q3"}, {"model": "* llama.cpp step35-flash-q3", "quality": 72.8, "missing": [], "excluded": [], "lcb": 44.4, "lcb_full": false, "lcb_shared": false, "lcb_timeouts": 0, "lcb_queued": null, "speed": 26.3, "tput": null, "eff": 1.034, "solve": 51.41, "mem": 84.0, "bench": "homelab-llamacpp-step35-flash-q3"}, {"model": "* llama.cpp xbai-o4-q8", "quality": 73.9, "missing": ["MMLU-Pro"], "excluded": [], "lcb": 50.0, "lcb_full": false, "lcb_shared": false, "lcb_timeouts": 0, "lcb_queued": null, "speed": 6.5, "tput": null, "eff": 0.724, "solve": 37.55, "mem": 32.4, "bench": "homelab-llamacpp-xbai-o4-q8"}],PRESETS={"Balanced": {"quality": 3, "lcb": 3, "speed": 2, "tput": 1, "eff": 1, "solve": 1, "mem": 1}, "Coding agent, 1 user": {"quality": 2, "lcb": 4, "speed": 3, "tput": 0, "eff": 0, "solve": 1, "mem": 0}, "Serving many users": {"quality": 2, "lcb": 1, "speed": 0, "tput": 4, "eff": 2, "solve": 0, "mem": 0}, "Most efficient": {"quality": 2, "lcb": 1, "speed": 0, "tput": 0, "eff": 3, "solve": 3, "mem": 1}, "Quality only": {"quality": 3, "lcb": 2, "speed": 0, "tput": 0, "eff": 0, "solve": 0, "mem": 0}};
+const tb=document.querySelector('#board tbody'),inputs=[...document.querySelectorAll('#board input[type=range]')];
+const range={};for(const c of COLS){const v=DATA.map(d=>d[c.key]).filter(x=>x!=null&&x>0).map(x=>c.log?Math.log(x):x);
+ range[c.key]=[Math.min(...v),Math.max(...v)];}
+function norm(c,x){if(x==null||!(x>0))return null;const [lo,hi]=range[c.key];if(hi<=lo)return 100;
+ let t=((c.log?Math.log(x):x)-lo)/(hi-lo);if(!c.up)t=1-t;return Math.round(100*t);}
+function fmtv(c,x){if(x==null)return '–';return c.key==='eff'?x.toFixed(2):c.key==='solve'?x.toFixed(2):x>=100?Math.round(x).toLocaleString():x.toFixed(1);}
+function weights(){const w={};for(const i of inputs)w[i.dataset.key]=+i.value;return w;}
+function save(w){const q=new URLSearchParams(location.hash.slice(1));q.set('w',COLS.map(c=>w[c.key]).join(','));
+ try{history.replaceState(null,'','#'+q.toString());}catch(e){} try{localStorage.setItem('board-w',JSON.stringify(w));}catch(e){}}
+function load(){let w=null;const q=new URLSearchParams(location.hash.slice(1)).get('w');
+ if(q){const v=q.split(',').map(Number);if(v.length===COLS.length&&v.every(x=>x>=0&&x<=4))w=Object.fromEntries(COLS.map((c,i)=>[c.key,v[i]]));}
+ if(!w){try{w=JSON.parse(localStorage.getItem('board-w')||'null');}catch(e){}}
+ if(w)for(const i of inputs)if(w[i.dataset.key]!=null){i.value=w[i.dataset.key];i.nextElementSibling.textContent=(+i.value).toString();}}
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/'/g,'&#39;').replace(/"/g,'&quot;').replace(/</g,'&lt;');}
+function cell(s,txt,extra){return `<td class="bc${s==null?' na':''}"><div class=bar-bg>${s==null?'':`<i style="width:${s}%"></i>`}</div><span>${txt}</span>${extra||''}</td>`;}
+function render(){const w=weights();const rows=DATA.map(d=>{let num=0,den=0;const s={};
+  for(const c of COLS){s[c.key]=norm(c,d[c.key]);if(s[c.key]!=null&&w[c.key]>0){num+=w[c.key]*s[c.key];den+=w[c.key];}}
+  return {d,s,overall:den?num/den:null};}).sort((a,b)=>(b.overall??-1)-(a.overall??-1));
+ tb.innerHTML=rows.map((r,i)=>`<tr><td>${r.overall==null?'':i+1}</td><td class=left>${r.d.model.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</td>`
+  +cell(r.overall==null?null:Math.round(r.overall),r.overall==null?'–':`<b>${r.overall.toFixed(0)}</b>`,'').replace('class="bc','class="bc overall')
+  +COLS.map(c=>cell(r.s[c.key],fmtv(c,r.d[c.key]),c.key==='quality'?(r.d.missing&&r.d.missing.length?`<sup class=bad title='scored without ${esc(r.d.missing.join(', '))} (not run or cut by the run deadline): the mean of the other tasks, so not comparable with a full score'>−${r.d.missing.length}</sup>`:'')+(r.d.excluded&&r.d.excluded.length?`<sup class=na title='left out: ${esc(r.d.excluded.join('; '))}. The mean of the other tasks'>−${r.d.excluded.length}</sup>`:''):c.key==='lcb'&&r.d.lcb!=null?`<sup${r.d.lcb_shared?" title='the full run of another build of the same weights'":''}>${r.d.lcb_full?(r.d.lcb_shared?'175*':'175'):'18'}</sup>`+(r.d.lcb_timeouts?`<sup class=bad title='${r.d.lcb_timeouts} of 175 replies not back within the 1 h time-to-solution window (16 requests in flight), scored as wrong: the score is time-bounded${r.d.lcb_queued?`. Inflated: the server decodes ${r.d.lcb_queued} at a time, the other requests waited in its queue with their hour running (fixed for later runs)`:''}'>${r.d.lcb_timeouts}⌛</sup>`:''):'')).join('')+'</tr>').join('');
+ save(w);}
+for(const i of inputs)i.addEventListener('input',()=>{i.nextElementSibling.textContent=(+i.value).toString();render();});
+for(const b of document.querySelectorAll('.presets button'))b.addEventListener('click',()=>{const p=PRESETS[b.dataset.preset];
+ for(const i of inputs){i.value=p[i.dataset.key];i.nextElementSibling.textContent=(+i.value).toString();}render();});
+load();render();
+})();</script><script>(function(){
+const PREFIX=/^(?:vllm|toolcall|embed|rerank|longctx|vlm|docparse|tts|voice|batch|ftd?|comfyui|omni|asr|stt|tb2)-/;
+function norm(s){s=String(s||'').trim().replace(/^\*\s*/,'').replace(/^homelab-/,'').replace(/^llamacpp-/,'llama.cpp ');
+ return s.replace(PREFIX,'');}
+window.homelabNorm=norm;
+const names=new Set(),views=[];let pick=null;
+const ONLY=(window.HOMELAB_ONLY||null)&&window.HOMELAB_ONLY.map(norm),UPDATE=window.HOMELAB_MODE==='update',NEW_COLOR='#d6336c';
+function kept(n){return !ONLY||ONLY.some(p=>n===p||n.startsWith(p+' ')||n.startsWith(p+'-think')||n.startsWith(p+'.'));}
+const hitOf=p=>`(datum._m===${p}||indexof(datum._m||'',${p}+' ')===0||indexof(datum._m||'',${p}+'-think')===0||indexof(datum._m||'',${p}+'.')===0)`;
+const HIT=hitOf('pick');
+const NEW=(window.HOMELAB_NEW||[]).map(norm),NEWHIT=NEW.length?'('+NEW.map(m=>hitOf(JSON.stringify(m))).join('||')+')':'false';
+function isNew(n){return n!==null&&NEW.some(p=>n===p||n.startsWith(p+' ')||n.startsWith(p+'-think')||n.startsWith(p+'.'));}
+const TEST="pick!==null&&!"+HIT;
+function aug(node){if(Array.isArray(node)){node.forEach(aug);return;}if(!node||typeof node!=='object')return;
+ const vals=node.data&&node.data.values;
+ if(Array.isArray(vals)){for(const r of vals)if(r&&typeof r==='object'){const m=r.model??r.name;if(typeof m==='string')r._m=norm(m);}
+  if(ONLY)node.data.values=vals.filter(r=>!(r&&typeof r==='object'&&'_m' in r)||kept(r._m));
+  for(const r of node.data.values)if(r&&r._m&&!('repo' in r))names.add(r._m);}
+ if(node.mark&&node.encoding){const e=node.encoding;
+  if(UPDATE&&NEW.length){const c=e.color,mark=typeof node.mark==='object'?node.mark:{};  // the week's new models in their own colour
+   if(c&&c.field){const conds=c.condition?(Array.isArray(c.condition)?c.condition:[c.condition]):[];e.color={...c,condition:[{test:NEWHIT,value:NEW_COLOR},...conds]};}
+   else if(!c||c.value!==undefined||c.condition){const conds=c&&c.condition?(Array.isArray(c.condition)?c.condition:[c.condition]):[];
+    e.color={condition:[{test:NEWHIT,value:NEW_COLOR},...conds],value:c&&c.value!==undefined?c.value:(mark.color??mark.fill??'#2a78d6')};}}
+  const o=e.opacity;  // the picked model: every other one fades
+  if(!o||!o.field){const conds=o&&o.condition?(Array.isArray(o.condition)?o.condition:[o.condition]):[];
+   e.opacity={condition:[{test:TEST,value:0.1},...conds],value:o&&o.value!=null?o.value:(node.mark.opacity??1)};}}
+ for(const k of ['layer','hconcat','vconcat','concat','spec'])if(node[k])aug(node[k]);}
+if(window.vegaEmbed&&!window.vegaEmbed.picked){const orig=window.vegaEmbed;
+ window.vegaEmbed=function(el,spec,opts){try{spec=JSON.parse(JSON.stringify(spec));aug(spec);
+   spec.params=[...(spec.params||[]),{name:'pick',value:pick}];}catch(e){}
+  return orig(el,spec,opts).then(r=>{views.push(r.view);schedule();return r;});};
+ window.vegaEmbed.picked=true;}
+function cellName(tr){const board=tr.closest('table.board');const td=tr.querySelector('td.model')||(board?tr.children[1]:tr.querySelector('td'));if(!td)return null;
+ const first=[...td.childNodes].find(n=>n.nodeType===3?n.textContent.trim():!(n.classList&&(n.classList.contains('desc')||n.classList.contains('lic')||n.classList.contains('newtag'))));
+ const t=first?first.textContent.trim():'';return t&&!/^\d+$/.test(t)?norm(t):null;}
+function match(n){return pick!==null&&n!==null&&(n===pick||n.startsWith(pick+' ')||n.startsWith(pick+'-think')||n.startsWith(pick+'.')||n.startsWith(pick+' ·'));}
+function rows(){for(const tr of document.querySelectorAll('main tr')){const n=cellName(tr);tr.classList.toggle('hl',match(n));if(UPDATE)tr.classList.toggle('new',isNew(n));
+  if(ONLY&&n!==null&&tr.querySelector('td'))tr.style.display=kept(n)?'':'none';}}
+function apply(){for(const v of views){try{v.signal('pick',pick).runAsync();}catch(e){}}
+ rows();
+ for(const b of document.querySelectorAll('aside.pick button[data-m]'))b.classList.toggle('on',b.dataset.m===pick);
+ const cur=document.querySelector('aside.pick .cur');if(cur)cur.textContent=pick||'none';}
+function set(m){pick=m;try{m?localStorage.setItem('homelab-pick',m):localStorage.removeItem('homelab-pick');}catch(e){}apply();}
+function list(){const box=document.querySelector('aside.pick ul');if(!box)return;
+ for(const tr of document.querySelectorAll('main tr')){const n=cellName(tr);if(n&&n.length>2&&tr.querySelector('td')&&kept(n))names.add(n);}
+ const q=(document.querySelector('aside.pick input')||{}).value||'';
+ const PASS=/^(single|fill\d+k|conc\d+(-\d+k)?|ctx\d+k(-\d+)?|needle|ruler|quality|lcbfull)$/;
+ const all=[...names].filter(n=>!/\s\((thinking|on|off)\)$/.test(n)&&!PASS.test(n)).sort();
+ box.innerHTML=all.filter(n=>n.includes(q.toLowerCase())).map(n=>`<li><button type=button data-m="${n.replace(/"/g,'&quot;')}">${n.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</button></li>`).join('');
+ document.querySelector('aside.pick .count').textContent=all.length+' models on this page';
+ for(const b of box.querySelectorAll('button'))b.addEventListener('click',()=>set(pick===b.dataset.m?null:b.dataset.m));apply();}
+let t=null;function schedule(){clearTimeout(t);t=setTimeout(list,150);}
+function init(){const q=new URLSearchParams(location.search).get('pick');
+ try{pick=q??localStorage.getItem('homelab-pick');}catch(e){pick=q;}
+ if(pick)pick=norm(pick);
+ if(pick&&!q&&ONLY&&!kept(pick))pick=null;  // a model picked on another page that this page leaves out: no fade
+ const inp=document.querySelector('aside.pick input');if(inp)inp.addEventListener('input',list);
+ const clr=document.querySelector('aside.pick .clear');if(clr)clr.addEventListener('click',()=>set(null));
+ list();new MutationObserver(rows).observe(document.querySelector('table.board tbody')||document.createElement('i'),{childList:true});
+ // charts take their width from the page once drawn: draw them again at the column's final width
+ const fit=()=>window.dispatchEvent(new Event('resize'));
+ window.addEventListener('load',()=>setTimeout(fit,50));
+ if(window.ResizeObserver){let w=0;new ResizeObserver(es=>{const x=Math.round(es[0].contentRect.width);if(x!==w){w=x;clearTimeout(window._fitT);window._fitT=setTimeout(fit,100);}})
+  .observe(document.querySelector('main'));}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();</script><footer>Generated by <code>report/build_site.py</code> from the run data in this repository. How to reproduce: see the README.</footer></main><aside class=pick><div class=title>Highlight a model</div><div class=sub2>in every chart and table; it stays on as you change page</div><input type=search placeholder='filter…' aria-label='filter models'><div class=row><span>picked: <b class=cur>none</b></span><button type=button class=clear>clear</button></div><div class=count></div><ul></ul></aside></div></body></html>

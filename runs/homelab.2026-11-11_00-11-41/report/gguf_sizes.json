@@ -1,0 +1,13 @@
+{
+ "bartowski/nvidia_OpenReasoning-Nemotron-32B-GGUF/nvidia_OpenReasoning-Nemotron-32B-Q8_0.gguf": 34820883360,
+ "bartowski/stepfun-ai_Step-3.5-Flash-GGUF/stepfun-ai_Step-3.5-Flash-Q3_K_M/stepfun-ai_Step-3.5-Flash-Q3_K_M-00001-of-00003.gguf": 90232418848,
+ "ggml-org/Qwen3-8B-GGUF/Qwen3-8B-Q8_0.gguf": 8709518656,
+ "ggml-org/gemma-4-26B-A4B-it-GGUF/gemma-4-26B-A4B-it-Q4_0.gguf": 14618145824,
+ "mradermacher/OpenCodeReasoning-Nemotron-1.1-32B-GGUF/OpenCodeReasoning-Nemotron-1.1-32B.Q8_0.gguf": 34820885728,
+ "mradermacher/XBai-o4-GGUF/XBai-o4.Q8_0.gguf": 34817719264,
+ "unsloth/DeepSeek-V4-Flash-0731-GGUF/UD-Q2_K_XL/DeepSeek-V4-Flash-0731-UD-Q2_K_XL-00001-of-00003.gguf": 96832508352,
+ "unsloth/GLM-5.3-Flash-GGUF/UD-Q2_K_XL/GLM-5.3-Flash-UD-Q2_K_XL-00001-of-00004.gguf": 108720071552,
+ "unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF/Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf": 18556686752,
+ "unsloth/Qwen3.8-Flash-Next-GGUF/UD-Q3_K_XL/Qwen3.8-Flash-Next-UD-Q3_K_XL-00001-of-00004.gguf": 89464948506,
+ "unsloth/gpt-oss-20b-GGUF/gpt-oss-20b-UD-Q4_K_XL.gguf": 11872347328
+}

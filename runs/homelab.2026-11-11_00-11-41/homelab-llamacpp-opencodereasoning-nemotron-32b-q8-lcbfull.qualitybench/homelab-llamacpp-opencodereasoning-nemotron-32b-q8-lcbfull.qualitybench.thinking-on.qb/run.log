@@ -1,0 +1,2 @@
+[2026-11-20 04:02:39] qualitybench 0.3.0: model at http://127.0.0.1:35485/v1, tasks lcb, results /opt/milabench/runs/homelab.2026-11-11_00-11-41/homelab-llamacpp-opencodereasoning-nemotron-32b-q8-lcbfull.qualitybench/homelab-llamacpp-opencodereasoning-nemotron-32b-q8-lcbfull.qualitybench.thinking-on.json
+[2026-11-20 04:02:55] lcb: start

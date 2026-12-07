@@ -1,0 +1,29 @@
+[2026-11-12 01:17:59] qualitybench 0.3.0: model at http://127.0.0.1:36991/v1, tasks gsm8k,ifeval,mmlu_pro,humaneval,mbpp,lcb (quick), results /opt/milabench/runs/homelab.2026-11-11_00-11-41/homelab-llamacpp-gptoss-q4xl-quality.qualitybench/homelab-llamacpp-gptoss-q4xl-quality.qualitybench.thinking-on.json
+[2026-11-12 01:45:57] gsm8k: start
+[2026-11-12 01:59:21] gsm8k: 124/132 correct (lm-eval's stock scoring: 115/132)
+[2026-11-12 01:59:21] gsm8k: done in 13.4 min
+[2026-11-12 01:59:21] ifeval: start
+[2026-11-12 02:29:01] mmlu_pro: start
+[2026-11-12 02:51:30] mmlu_pro: 44/100 correct
+[2026-11-12 02:51:30] mmlu_pro: done in 22.5 min
+[2026-11-12 02:51:30] humaneval: start
+[2026-11-12 02:53:41] humaneval: 15/17 correct
+[2026-11-12 02:53:41] humaneval: done in 2.2 min
+[2026-11-12 02:53:41] mbpp: start
+[2026-11-12 03:05:49] mbpp: 30/38 correct
+[2026-11-12 03:05:49] mbpp: done in 12.1 min
+[2026-11-12 03:05:49] lcb: start
+[2026-11-12 03:19:08] qualitybench 0.3.0: model at http://127.0.0.1:54739/v1, tasks gsm8k,ifeval,mmlu_pro,humaneval,mbpp,lcb (quick), results /opt/milabench/runs/homelab.2026-11-11_00-11-41/homelab-llamacpp-gptoss-q4xl-quality.qualitybench/homelab-llamacpp-gptoss-q4xl-quality.qualitybench.thinking-on.json
+[2026-11-12 03:20:30] qualitybench 0.3.0: model at http://127.0.0.1:42013/v1, tasks gsm8k,ifeval,mmlu_pro,humaneval,mbpp,lcb (quick), results /opt/milabench/runs/homelab.2026-11-11_00-11-41/homelab-llamacpp-gptoss-q4xl-quality.qualitybench/homelab-llamacpp-gptoss-q4xl-quality.qualitybench.thinking-on.json
+[2026-11-12 03:48:19] ifeval: start
+[2026-11-12 04:14:31] lcb: start
+[2026-11-12 04:21:34] qualitybench 0.3.0: model at http://127.0.0.1:41783/v1, tasks gsm8k,ifeval,mmlu_pro,humaneval,mbpp,lcb (quick), results /opt/milabench/runs/homelab.2026-11-11_00-11-41/homelab-llamacpp-gptoss-q4xl-quality.qualitybench/homelab-llamacpp-gptoss-q4xl-quality.qualitybench.thinking-on.json
+[2026-11-12 04:22:23] ifeval: start
+[2026-11-12 04:22:30] lcb: start
+[2026-11-12 04:23:22] qualitybench 0.3.0: model at http://127.0.0.1:38181/v1, tasks gsm8k,ifeval,mmlu_pro,humaneval,mbpp,lcb (quick), results /opt/milabench/runs/homelab.2026-11-11_00-11-41/homelab-llamacpp-gptoss-q4xl-quality.qualitybench/homelab-llamacpp-gptoss-q4xl-quality.qualitybench.thinking-on.json
+[2026-11-12 05:01:12] ifeval: start
+[2026-11-12 06:57:14] ifeval: 35/55 correct
+[2026-11-12 06:57:14] ifeval: done in 116.0 min
+[2026-11-12 06:57:14] lcb: start
+[2026-11-12 07:18:16] lcb: 10/18 correct
+[2026-11-12 07:18:16] lcb: done in 21.0 min

@@ -1,0 +1,19 @@
+[2026-11-11 23:56:28] qualitybench 0.3.0: model at http://127.0.0.1:8000/v1, tasks gsm8k,ifeval,mmlu_pro,humaneval,mbpp,lcb (quick), results /opt/milabench/runs/homelab.2026-11-11_00-11-41/homelab-vllm-gemma4-e4b-bf16-mtp.quality.qualitybench/homelab-vllm-gemma4-e4b-bf16-mtp.quality.qualitybench.thinking-off.json
+[2026-11-11 23:56:37] gsm8k: start
+[2026-11-11 23:57:24] gsm8k: 123/132 correct (lm-eval's stock scoring: 109/132)
+[2026-11-11 23:57:24] gsm8k: done in 0.8 min
+[2026-11-11 23:57:24] ifeval: start
+[2026-11-11 23:58:23] ifeval: 47/55 correct
+[2026-11-11 23:58:23] ifeval: done in 1.0 min
+[2026-11-11 23:58:23] mmlu_pro: start
+[2026-11-12 00:00:33] mmlu_pro: 59/100 correct
+[2026-11-12 00:00:33] mmlu_pro: done in 2.2 min
+[2026-11-12 00:00:33] humaneval: start
+[2026-11-12 00:01:26] humaneval: 13/17 correct
+[2026-11-12 00:01:26] humaneval: done in 0.9 min
+[2026-11-12 00:01:26] mbpp: start
+[2026-11-12 00:02:51] mbpp: 23/38 correct
+[2026-11-12 00:02:51] mbpp: done in 1.4 min
+[2026-11-12 00:02:51] lcb: start
+[2026-11-12 00:04:13] lcb: 7/18 correct
+[2026-11-12 00:04:13] lcb: done in 1.4 min

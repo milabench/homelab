@@ -1,0 +1,19 @@
+[2026-11-13 15:17:03] qualitybench 0.3.0: model at http://127.0.0.1:8000/v1, tasks gsm8k,ifeval,mmlu_pro,humaneval,mbpp,lcb (quick), results /opt/milabench/runs/homelab.2026-11-11_00-11-41/homelab-vllm-muse-glimmer-30b-fp8-dflash.quality.qualitybench/homelab-vllm-muse-glimmer-30b-fp8-dflash.quality.qualitybench.thinking-on.json
+[2026-11-13 15:17:13] ifeval: start
+[2026-11-13 15:25:07] ifeval: 52/55 correct
+[2026-11-13 15:25:07] ifeval: done in 7.9 min
+[2026-11-13 15:25:07] lcb: start
+[2026-11-13 15:34:39] lcb: 10/18 correct
+[2026-11-13 15:34:39] lcb: done in 9.5 min
+[2026-11-13 15:34:39] gsm8k: start
+[2026-11-13 15:40:34] gsm8k: 46/132 correct (lm-eval's stock scoring: 42/132)
+[2026-11-13 15:40:34] gsm8k: done in 5.9 min
+[2026-11-13 15:40:34] humaneval: start
+[2026-11-13 15:42:43] humaneval: 17/17 correct
+[2026-11-13 15:42:43] humaneval: done in 2.2 min
+[2026-11-13 15:42:43] mbpp: start
+[2026-11-13 15:49:36] mbpp: 30/38 correct
+[2026-11-13 15:49:36] mbpp: done in 6.9 min
+[2026-11-13 15:49:36] mmlu_pro: start
+[2026-11-13 16:01:48] mmlu_pro: 61/100 correct
+[2026-11-13 16:01:48] mmlu_pro: done in 12.2 min

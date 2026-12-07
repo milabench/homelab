@@ -1,0 +1,50 @@
+{
+ "partials": {
+  "humaneval": "humaneval: cut by the deadline after 43 min; rerun to finish",
+  "mbpp": "mbpp: not started, deadline reached",
+  "mmlu_pro": "mmlu_pro: not started, deadline reached"
+ },
+ "run": {
+  "model": "model",
+  "quick": true,
+  "thinking": "on"
+ },
+ "quick": true,
+ "caps": {
+  "ifeval": {
+   "replies": 55,
+   "length": 0,
+   "reasoning": 6,
+   "tokens": 126418,
+   "timeouts": 5,
+   "thinking": "on",
+   "max_tokens": 32768
+  },
+  "lcb": {
+   "replies": 18,
+   "length": 0,
+   "reasoning": 9,
+   "tokens": 56896,
+   "timeouts": 9,
+   "thinking": "on",
+   "max_tokens": 32768
+  },
+  "gsm8k": {
+   "replies": 132,
+   "length": 0,
+   "reasoning": 126,
+   "tokens": 160606,
+   "timeouts": 6,
+   "thinking": "on",
+   "max_tokens": 32768
+  },
+  "humaneval": {
+   "replies": 15,
+   "length": 0,
+   "reasoning": 15,
+   "tokens": 51292,
+   "thinking": "on",
+   "max_tokens": 32768
+  }
+ }
+}

@@ -1,0 +1,202 @@
+<!DOCTYPE html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Speech to Text — Homelab benchmarks</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600&display=swap"><style>
+/* layout: a run dashboard: status strip, model table (summary before detail), charts, failures, per-pass log */
+:root{
+  --bg:#f6f7f6;--surface:#ffffff;--fg:#17201c;--muted:#5d6a64;--line:#dde3df;
+  --accent:#1f6f5c;--ok:#23794f;--bad:#b42318;--run:#a15c07;
+  --c0:#1f6f5c;--c1:#d07a2d;--c2:#4f6fb0;--c3:#a8507e;--c4:#7d8f2e;--c5:#6b5bb5;--c6:#2f8fa3;--c7:#8a8f8c;
+  --font-display:"Space Grotesk",system-ui,sans-serif;--font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-data:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111614;--surface:#18201d;--fg:#e6ece9;--muted:#93a29b;--line:#2a3531;
+  --accent:#5cc2a4;--ok:#6fd19c;--bad:#f2867a;--run:#e8b04a;
+  --c0:#5cc2a4;--c1:#eb9b55;--c2:#86a3e0;--c3:#d88ab2;--c4:#b3c55c;--c5:#a597e6;--c6:#6cc3d6;--c7:#a3aaa6;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111614;--surface:#18201d;--fg:#e6ece9;--muted:#93a29b;--line:#2a3531;
+  --accent:#5cc2a4;--ok:#6fd19c;--bad:#f2867a;--run:#e8b04a;
+  --c0:#5cc2a4;--c1:#eb9b55;--c2:#86a3e0;--c3:#d88ab2;--c4:#b3c55c;--c5:#a597e6;--c6:#6cc3d6;--c7:#a3aaa6;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:14px/1.5 var(--font-body)}
+main{max-width:1500px;margin:0 auto;padding-block:24px 48px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font:600 24px/1.2 var(--font-display);margin:0 0 4px;text-wrap:balance}
+h2{font:600 17px/1.3 var(--font-display);margin:32px 0 8px;text-wrap:balance}
+.sub{color:var(--muted)}
+.now{margin:.35rem 0 0;font-size:.95rem;overflow-wrap:anywhere}
+.cards{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 14px;min-width:110px;
+  font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.card b{display:block;font:600 22px/1.3 var(--font-data);color:var(--fg);letter-spacing:0;text-transform:none}
+.wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:6px;min-width:0}
+table{border-collapse:collapse;width:100%;font:12.5px/1.4 var(--font-data);font-variant-numeric:tabular-nums}
+th,td{padding:5px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{position:sticky;top:0;background:var(--surface);font:600 11px/1.3 var(--font-body);color:var(--muted);
+  text-transform:uppercase;letter-spacing:.04em}
+td:first-child,th:first-child{text-align:left;font-family:var(--font-body)}
+tr:hover td{background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.na{color:var(--muted)}.ok{color:var(--ok)}.bad{color:var(--bad)}.run{color:var(--run)}
+/* Vega's tooltip box: the page's colors (its own theme is light whatever the page's) */
+#vg-tooltip-element.vg-tooltip{background:var(--surface)!important;color:var(--fg)!important;border:1px solid var(--line)!important;box-shadow:0 4px 14px rgba(0,0,0,.35)!important;border-radius:6px!important;font:12px Inter,system-ui,sans-serif!important}
+#vg-tooltip-element.vg-tooltip td.key{color:var(--muted)!important}#vg-tooltip-element.vg-tooltip td.value{color:var(--fg)!important}#vg-tooltip-element.vg-tooltip h2{color:var(--fg)!important}
+.grp{border-left:2px solid var(--line)}
+figure{margin:14px 0;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px;min-width:0}
+figcaption{font:600 14px/1.3 var(--font-display);margin-bottom:6px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:12px}
+.gen{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 12px;min-width:0}
+.gen-head{display:flex;justify-content:space-between;gap:8px;font-size:13px}.gen-head span{font:12px var(--font-data)}
+.gen-prompt{color:var(--muted);font-size:12px;margin:4px 0 8px}
+.gen-media{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.gen-media img,.gen-media video{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:4px;display:block;background:var(--line)}
+.gen-media video{aspect-ratio:16/9;object-fit:contain}.gen-media audio{width:100%;grid-column:1/-1}
+table.same-prompt td{vertical-align:middle}table.same-prompt th.prompt{white-space:normal;min-width:120px;max-width:130px;font-weight:400;font-size:12px}table.same-prompt td.num,table.same-prompt th.num{text-align:right;font-size:12px;white-space:nowrap}table.same-prompt td.eng,table.same-prompt th.eng{text-align:left;font-size:12px;white-space:normal;min-width:12ch;max-width:18ch}table.same-prompt .model{position:sticky;left:0;z-index:1;background:var(--surface);font:12px var(--font-data);white-space:nowrap}table.same-prompt img{width:120px;height:120px;object-fit:cover;border-radius:4px;display:block}ol.prompts{margin:.25rem 0 .75rem;padding-left:1.5rem;font-size:13px;color:var(--muted)}ol.prompts li{margin:.1rem 0}table.same-prompt td.gprompt,table.same-prompt th.gprompt{text-align:left}table.same-prompt td.gprompt div{min-width:26ch;max-width:34ch;text-align:left;font-size:12px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:normal}table.same-prompt td.video video{width:200px;display:block;border-radius:4px}table.same-prompt td.audio audio{width:220px;display:block}
+.vega{width:100%;min-height:120px}.vega svg{max-width:100%}
+#vg-tooltip-element{font:12px var(--font-body)}
+ul{margin:6px 0;padding-left:20px}li{margin:3px 0}code{font:12px var(--font-data)}
+.note{color:var(--muted);font-size:12px;margin-top:6px;max-width:110ch}
+.progress{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin:6px 0 4px}
+.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--line);margin:8px 0 6px}
+.bar span{display:block;height:100%}.bar .s-ok{background:var(--ok)}.bar .s-bad{background:var(--bad)}.bar .s-run{background:var(--run)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-start}
+.chip{display:inline-block;font:11px/1.6 var(--font-data);padding:0 7px;border-radius:9px;border:1px solid var(--line);color:var(--muted)}
+.chip.ok{border-color:color-mix(in srgb,var(--ok) 45%,transparent);color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent)}
+.chip.bad{border-color:color-mix(in srgb,var(--bad) 45%,transparent);color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent)}
+.chip.run{border-color:var(--run);color:var(--run);background:color-mix(in srgb,var(--run) 14%,transparent);font-weight:600}
+td.plan{text-align:left;white-space:normal}
+.desc{display:block;font:11px/1.35 var(--font-body);color:var(--muted);white-space:normal;max-width:46ch}
+td.left{text-align:left;white-space:normal}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.presets button{font:12px var(--font-body);color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:3px 11px;cursor:pointer}
+.presets button:hover{border-color:var(--accent)}
+table.board th.crit{text-align:center;vertical-align:bottom;min-width:96px;white-space:normal}
+table.board th .unit{font-weight:400;text-transform:none;letter-spacing:0}
+table.board th input{width:84px;accent-color:var(--accent);display:block;margin:4px auto 0}
+table.board th output{font:11px var(--font-data);color:var(--fg)}
+table.board td.left{font-family:var(--font-body)}
+table.board td.bc{position:relative;min-width:96px;text-align:right}
+table.board td.bc .bar-bg{position:absolute;left:6px;right:6px;top:50%;height:16px;transform:translateY(-50%);border-radius:3px;overflow:hidden}
+table.board td.bc .bar-bg i{display:block;height:100%;background:color-mix(in srgb,var(--accent) 22%,transparent)}
+table.board td.bc span,table.board td.bc sup{position:relative}
+table.board td.overall .bar-bg i{background:color-mix(in srgb,var(--accent) 50%,transparent)}
+table.board td.overall{border-right:2px solid var(--line)}
+table.board td.bc sup{color:var(--muted);font-size:9px;margin-left:2px}
+tr.skip td{color:var(--muted)}
+.lic{display:inline-block;font:10px/1.5 var(--font-body);padding:0 5px;margin-left:4px;border-radius:7px;cursor:help;
+  border:1px solid color-mix(in srgb,var(--run) 55%,transparent);color:var(--run);background:color-mix(in srgb,var(--run) 10%,transparent);vertical-align:1px}
+table.uc td.model{white-space:nowrap}table.uc td.model .desc{white-space:normal}
+table.same-prompt tr.inputs td{background:color-mix(in srgb,var(--line) 35%,transparent)}
+table.uc-upscale img{width:auto;height:120px;max-width:260px;object-fit:contain}
+summary{cursor:pointer;margin:32px 0 8px}summary h2{margin:0}
+
+body{margin:0}
+main{width:100%;box-sizing:border-box;min-width:0}  /* a grid item with auto margins shrinks to its content: every page takes the full column (up to 1500px) */
+.layout{display:grid;grid-template-columns:236px minmax(0,1fr) 230px;min-height:100vh}
+aside.pick{position:sticky;top:0;height:100vh;overflow-y:auto;box-sizing:border-box;padding:22px 14px;border-left:1px solid var(--line);background:var(--surface);font-size:12.5px}
+aside.pick .title{font:600 14px var(--font-display)}aside.pick .sub2{color:var(--muted);font-size:11.5px;margin:2px 0 10px}
+aside.pick input{width:100%;box-sizing:border-box;font:12.5px var(--font-body);padding:5px 8px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--fg)}
+aside.pick .row{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:8px 0 2px;overflow-wrap:anywhere}
+aside.pick .cur{color:var(--run)}aside.pick .count{color:var(--muted);font-size:11px;margin-bottom:6px}
+aside.pick ul{list-style:none;margin:0;padding:0}
+aside.pick button{font:12px var(--font-data);color:var(--fg);background:none;border:0;border-radius:4px;padding:3px 6px;cursor:pointer;text-align:left;width:100%;overflow-wrap:anywhere}
+aside.pick button:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+aside.pick button.on{background:color-mix(in srgb,var(--run) 22%,transparent);font-weight:600}
+aside.pick button.clear{width:auto;white-space:nowrap;flex:none;color:var(--muted);border:1px solid var(--line);padding:1px 8px}
+aside.side{position:sticky;top:0;height:100vh;overflow-y:auto;box-sizing:border-box;padding:22px 14px 24px 18px;
+  border-right:1px solid var(--line);background:var(--surface);font-size:13.5px}
+aside.side .brand{display:block;font:600 16px/1.25 var(--font-display);color:var(--fg);text-decoration:none}
+aside.side .gpu{color:var(--muted);font-size:12px;margin:2px 0 16px}
+aside.side ul{list-style:none;margin:0;padding:0}aside.side li{margin:0}
+aside.side a{display:block;color:var(--fg);text-decoration:none;padding:4px 8px;border-radius:5px}
+aside.side a:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+aside.side a.here{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);font-weight:600}
+aside.side > nav > ul > li{margin-top:10px}aside.side > nav > ul > li > a{font-weight:600}
+aside.side ul ul{margin:2px 0 0 10px;padding-left:6px;border-left:1px solid var(--line)}
+aside.side ul ul a{color:var(--muted);padding:3px 8px}aside.side ul ul a.here{color:var(--accent)}
+aside.side a.empty{opacity:.55}
+@media (max-width:1250px){.layout{grid-template-columns:236px minmax(0,1fr)}aside.pick{display:none}}
+@media (max-width:900px){.layout{grid-template-columns:1fr}aside.side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}}
+a{color:var(--accent)}
+.tasks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px;margin:12px 0}
+.tasks a{display:block;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;color:var(--fg);text-decoration:none}
+.tasks a:hover{border-color:var(--accent)}.tasks a b{font:600 14px var(--font-display)}.tasks a span{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.update-note{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:6px;padding:10px 14px;margin:12px 0;max-width:110ch}
+.intro{max-width:100ch}
+tr.hl td{background:color-mix(in srgb,var(--run) 16%,transparent)!important}
+tr.hl td:first-child{box-shadow:inset 3px 0 var(--run)}
+tr.new td{background:color-mix(in srgb,#d6336c 10%,transparent)}
+tr.new td:first-child{box-shadow:inset 3px 0 #d6336c}
+.newmodels{display:grid;gap:10px;margin:14px 0}.newmodels>div{border-left:3px solid #d6336c;padding:4px 12px}.newmodels b{font-size:15px}.newmodels p{margin:4px 0 0}
+.newtag{display:inline-block;font:600 10px/1.6 var(--font-body);padding:0 6px;margin-left:6px;border-radius:8px;color:var(--bg);background:var(--run);vertical-align:1px}
+table.board td.left{white-space:nowrap}
+table.uc td.model,table.uc th.model{text-align:left}
+details.tables{margin-top:36px;border-top:1px solid var(--line);padding-top:4px}
+details.tables summary{margin:14px 0 8px}details.tables summary h2{display:inline;margin:0}
+h3.tblgroup{font:600 13px var(--font-display);color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:26px 0 4px}
+footer{margin-top:40px;color:var(--muted);font-size:12px}
+</style></head><body><div class=layout><aside class=side><a class=brand href='index.html'>Homelab benchmarks</a><div class=gpu>NVIDIA GB10</div><nav><ul><li><a href='index.html'>Updates</a><ul><li><a href='update-2026-w49.html'>Week 49 · Nov 30 – Dec 6</a></li></ul></li><li><a href='llm.html'>LLM</a><ul><li><a href='llm-serving.html'>Serving</a></li><li><a href='llm-agents.html'>Agents</a></li><li><a href='llm-embedding.html'>Embedding</a></li><li><a href='llm-vision.html'>Multi Modality (Image)</a></li><li><a href='llm-finetune.html' class='empty'>Fine Tuning</a></li></ul></li><li><a href='generation.html'>Asset Generation</a><ul><li><a href='generation-image.html'>Image</a></li><li><a href='generation-video.html'>Video</a></li><li><a href='generation-audio.html'>Audio</a></li></ul></li><li><a href='ocr.html'>OCR</a></li><li><a href='tts.html'>Text To Speech</a></li><li><a href='stt.html' class='here'>Speech to Text</a></li></ul></nav></aside><main><h1>Speech to Text</h1><div class=sub>Homelab benchmarks — NVIDIA GB10 · run <code>homelab.2026-11-11_00-11-41</code> · updated 2026-12-07 17:43</div><div class=wrap><table class=uc><tr><th class=model>model</th><th>metric</th><th>rate</th><th>peak memory GiB</th><th>power W</th><th>energy kJ</th><th>status</th></tr>
+<tr><td class=model>asr-whisper<span class=desc>openai/whisper-large-v3 · HF transformers (whisper) · FP16 · openslr/librispeech_asr, batch auto (8)</span></td><td>audio samples/s</td><td>1.13</td><td>21.8</td><td>31.7</td><td>14.8</td><td class=ok>ok</td></tr>
+</table></div><div class=note>Transcription speed as the benchmark reports it. No accuracy (word error rate) yet.</div><script>(function(){
+const PREFIX=/^(?:vllm|toolcall|embed|rerank|longctx|vlm|docparse|tts|voice|batch|ftd?|comfyui|omni|asr|stt|tb2)-/;
+function norm(s){s=String(s||'').trim().replace(/^\*\s*/,'').replace(/^homelab-/,'').replace(/^llamacpp-/,'llama.cpp ');
+ return s.replace(PREFIX,'');}
+window.homelabNorm=norm;
+const names=new Set(),views=[];let pick=null;
+const ONLY=(window.HOMELAB_ONLY||null)&&window.HOMELAB_ONLY.map(norm),UPDATE=window.HOMELAB_MODE==='update',NEW_COLOR='#d6336c';
+function kept(n){return !ONLY||ONLY.some(p=>n===p||n.startsWith(p+' ')||n.startsWith(p+'-think')||n.startsWith(p+'.'));}
+const hitOf=p=>`(datum._m===${p}||indexof(datum._m||'',${p}+' ')===0||indexof(datum._m||'',${p}+'-think')===0||indexof(datum._m||'',${p}+'.')===0)`;
+const HIT=hitOf('pick');
+const NEW=(window.HOMELAB_NEW||[]).map(norm),NEWHIT=NEW.length?'('+NEW.map(m=>hitOf(JSON.stringify(m))).join('||')+')':'false';
+function isNew(n){return n!==null&&NEW.some(p=>n===p||n.startsWith(p+' ')||n.startsWith(p+'-think')||n.startsWith(p+'.'));}
+const TEST="pick!==null&&!"+HIT;
+function aug(node){if(Array.isArray(node)){node.forEach(aug);return;}if(!node||typeof node!=='object')return;
+ const vals=node.data&&node.data.values;
+ if(Array.isArray(vals)){for(const r of vals)if(r&&typeof r==='object'){const m=r.model??r.name;if(typeof m==='string')r._m=norm(m);}
+  if(ONLY)node.data.values=vals.filter(r=>!(r&&typeof r==='object'&&'_m' in r)||kept(r._m));
+  for(const r of node.data.values)if(r&&r._m&&!('repo' in r))names.add(r._m);}
+ if(node.mark&&node.encoding){const e=node.encoding;
+  if(UPDATE&&NEW.length){const c=e.color,mark=typeof node.mark==='object'?node.mark:{};  // the week's new models in their own colour
+   if(c&&c.field){const conds=c.condition?(Array.isArray(c.condition)?c.condition:[c.condition]):[];e.color={...c,condition:[{test:NEWHIT,value:NEW_COLOR},...conds]};}
+   else if(!c||c.value!==undefined||c.condition){const conds=c&&c.condition?(Array.isArray(c.condition)?c.condition:[c.condition]):[];
+    e.color={condition:[{test:NEWHIT,value:NEW_COLOR},...conds],value:c&&c.value!==undefined?c.value:(mark.color??mark.fill??'#2a78d6')};}}
+  const o=e.opacity;  // the picked model: every other one fades
+  if(!o||!o.field){const conds=o&&o.condition?(Array.isArray(o.condition)?o.condition:[o.condition]):[];
+   e.opacity={condition:[{test:TEST,value:0.1},...conds],value:o&&o.value!=null?o.value:(node.mark.opacity??1)};}}
+ for(const k of ['layer','hconcat','vconcat','concat','spec'])if(node[k])aug(node[k]);}
+if(window.vegaEmbed&&!window.vegaEmbed.picked){const orig=window.vegaEmbed;
+ window.vegaEmbed=function(el,spec,opts){try{spec=JSON.parse(JSON.stringify(spec));aug(spec);
+   spec.params=[...(spec.params||[]),{name:'pick',value:pick}];}catch(e){}
+  return orig(el,spec,opts).then(r=>{views.push(r.view);schedule();return r;});};
+ window.vegaEmbed.picked=true;}
+function cellName(tr){const board=tr.closest('table.board');const td=tr.querySelector('td.model')||(board?tr.children[1]:tr.querySelector('td'));if(!td)return null;
+ const first=[...td.childNodes].find(n=>n.nodeType===3?n.textContent.trim():!(n.classList&&(n.classList.contains('desc')||n.classList.contains('lic')||n.classList.contains('newtag'))));
+ const t=first?first.textContent.trim():'';return t&&!/^\d+$/.test(t)?norm(t):null;}
+function match(n){return pick!==null&&n!==null&&(n===pick||n.startsWith(pick+' ')||n.startsWith(pick+'-think')||n.startsWith(pick+'.')||n.startsWith(pick+' ·'));}
+function rows(){for(const tr of document.querySelectorAll('main tr')){const n=cellName(tr);tr.classList.toggle('hl',match(n));if(UPDATE)tr.classList.toggle('new',isNew(n));
+  if(ONLY&&n!==null&&tr.querySelector('td'))tr.style.display=kept(n)?'':'none';}}
+function apply(){for(const v of views){try{v.signal('pick',pick).runAsync();}catch(e){}}
+ rows();
+ for(const b of document.querySelectorAll('aside.pick button[data-m]'))b.classList.toggle('on',b.dataset.m===pick);
+ const cur=document.querySelector('aside.pick .cur');if(cur)cur.textContent=pick||'none';}
+function set(m){pick=m;try{m?localStorage.setItem('homelab-pick',m):localStorage.removeItem('homelab-pick');}catch(e){}apply();}
+function list(){const box=document.querySelector('aside.pick ul');if(!box)return;
+ for(const tr of document.querySelectorAll('main tr')){const n=cellName(tr);if(n&&n.length>2&&tr.querySelector('td')&&kept(n))names.add(n);}
+ const q=(document.querySelector('aside.pick input')||{}).value||'';
+ const PASS=/^(single|fill\d+k|conc\d+(-\d+k)?|ctx\d+k(-\d+)?|needle|ruler|quality|lcbfull)$/;
+ const all=[...names].filter(n=>!/\s\((thinking|on|off)\)$/.test(n)&&!PASS.test(n)).sort();
+ box.innerHTML=all.filter(n=>n.includes(q.toLowerCase())).map(n=>`<li><button type=button data-m="${n.replace(/"/g,'&quot;')}">${n.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</button></li>`).join('');
+ document.querySelector('aside.pick .count').textContent=all.length+' models on this page';
+ for(const b of box.querySelectorAll('button'))b.addEventListener('click',()=>set(pick===b.dataset.m?null:b.dataset.m));apply();}
+let t=null;function schedule(){clearTimeout(t);t=setTimeout(list,150);}
+function init(){const q=new URLSearchParams(location.search).get('pick');
+ try{pick=q??localStorage.getItem('homelab-pick');}catch(e){pick=q;}
+ if(pick)pick=norm(pick);
+ if(pick&&!q&&ONLY&&!kept(pick))pick=null;  // a model picked on another page that this page leaves out: no fade
+ const inp=document.querySelector('aside.pick input');if(inp)inp.addEventListener('input',list);
+ const clr=document.querySelector('aside.pick .clear');if(clr)clr.addEventListener('click',()=>set(null));
+ list();new MutationObserver(rows).observe(document.querySelector('table.board tbody')||document.createElement('i'),{childList:true});
+ // charts take their width from the page once drawn: draw them again at the column's final width
+ const fit=()=>window.dispatchEvent(new Event('resize'));
+ window.addEventListener('load',()=>setTimeout(fit,50));
+ if(window.ResizeObserver){let w=0;new ResizeObserver(es=>{const x=Math.round(es[0].contentRect.width);if(x!==w){w=x;clearTimeout(window._fitT);window._fitT=setTimeout(fit,100);}})
+  .observe(document.querySelector('main'));}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();</script><footer>Generated by <code>report/build_site.py</code> from the run data in this repository. How to reproduce: see the README.</footer></main><aside class=pick><div class=title>Highlight a model</div><div class=sub2>in every chart and table; it stays on as you change page</div><input type=search placeholder='filter…' aria-label='filter models'><div class=row><span>picked: <b class=cur>none</b></span><button type=button class=clear>clear</button></div><div class=count></div><ul></ul></aside></div></body></html>

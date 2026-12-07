@@ -1,0 +1,20 @@
+# One file per week the suite changed: <ISO year>-W<ISO week>.toml (Monday to Sunday), e.g. 2026-W49 = Nov 30 – Dec 6.
+# build_site.py writes docs/update-<year>-w<week>.html: the week's new models (in pink) against the leaderboard's top 5,
+# and lists the weeks on the Updates page, newest first.
+
+# title = "..."           # optional: the week's headline, after "Week 49, 2026"
+summary = """
+One new LLM this week: Qwen4 35B-A3B, measured on the full serving and QualityBench suite.
+"""
+
+# one [[model]] per model added this week (none is fine: then the page is the summary, e.g. for a new benchmark)
+[[model]]
+title = "Qwen4 35B-A3B (FP8, MTP)"
+tagline = "vLLM, FP8 weights, MTP speculative decoding"
+date = 2026-12-06            # when its results landed
+# its benchmarks, as the report names them (the serving entry, without the .pass suffix)
+benchmarks = ["homelab-vllm-qwen4-35b-a3b-fp8-mtp"]
+summary = """
+Served with vLLM from a container image (vllm-openai:qwen4) until a vLLM release supports Qwen4Moe; FP8 KV cache.
+Measured with the same serving passes (1 to 32 users, 4k to 256k prompts) and QualityBench tasks as every other model.
+"""

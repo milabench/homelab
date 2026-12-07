@@ -1,0 +1,3867 @@
+[
+ {
+  "bench": "homelab-llm-chat",
+  "passes": [],
+  "definition": "inference",
+  "tags": [
+   "homelab",
+   "inference",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-vllm-qwen3-8b-fp8",
+  "passes": [
+   "single",
+   "fill4k",
+   "conc8",
+   "quality",
+   "conc32"
+  ],
+  "definition": "serving",
+  "tags": [
+   "dense",
+   "fp8",
+   "homelab",
+   "inference",
+   "monogpu",
+   "quant-compare",
+   "text",
+   "vllm"
+  ]
+ },
+ {
+  "bench": "homelab-vllm-llama8b-w8a8",
+  "passes": [
+   "single",
+   "fill4k",
+   "conc8",
+   "quality",
+   "conc32"
+  ],
+  "definition": "serving",
+  "tags": [
+   "dense",
+   "homelab",
+   "inference",
+   "monogpu",
+   "quant-compare",
+   "text",
+   "vllm",
+   "w8a8"
+  ],
+  "skipped": "quarantined (unsupported): vLLM 0.33: 'Int8 not supported on SM121' (INT8 W8A8 cutlass kernels need SM < 100: Blackwell GB10 has none)"
+ },
+ {
+  "bench": "homelab-vllm-gemma4-fp8",
+  "passes": [
+   "single",
+   "fill4k",
+   "conc8",
+   "quality",
+   "conc32"
+  ],
+  "definition": "serving",
+  "tags": [
+   "fp8",
+   "homelab",
+   "inference",
+   "moe",
+   "monogpu",
+   "text",
+   "vllm"
+  ]
+ },
+ {
+  "bench": "homelab-vllm-qwen3-8b-bf16",
+  "passes": [
+   "single",
+   "fill4k",
+   "conc8",
+   "quality",
+   "conc32"
+  ],
+  "definition": "serving",
+  "tags": [
+   "bf16",
+   "dense",
+   "homelab",
+   "inference",
+   "monogpu",
+   "quant-compare",
+   "text",
+   "vllm"
+  ]
+ },
+ {
+  "bench": "homelab-vllm-qwen3-8b-fp8-runtime",
+  "passes": [
+   "single",
+   "fill4k",
+   "conc8",
+   "quality",
+   "conc32"
+  ],
+  "definition": "serving",
+  "tags": [
+   "dense",
+   "fp8",
+   "homelab",
+   "inference",
+   "monogpu",
+   "quant-compare",
+   "text",
+   "vllm"
+  ]
+ },
+ {
+  "bench": "homelab-vllm-llama8b-bf16",
+  "passes": [
+   "single",
+   "fill4k",
+   "conc8",
+   "quality",
+   "conc32"
+  ],
+  "definition": "serving",
+  "tags": [
+   "bf16",
+   "dense",
+   "homelab",
+   "inference",
+   "monogpu",
+   "quant-compare",
+   "text",
+   "vllm"
+  ]
+ },
+ {
+  "bench": "homelab-vllm-llama8b-fp8-runtime",
+  "passes": [
+   "single",
+   "fill4k",
+   "conc8",
+   "quality",
+   "conc32"
+  ],
+  "definition": "serving",
+  "tags": [
+   "dense",
+   "fp8",
+   "homelab",
+   "inference",
+   "monogpu",
+   "quant-compare",
+   "text",
+   "vllm"
+  ]
+ },
+ {
+  "bench": "homelab-vllm-llama8b-fp8",
+  "passes": [
+   "single",
+   "fill4k",
+   "conc8",
+   "quality",
+   "conc32"
+  ],
+  "definition": "serving",
+  "tags": [
+   "dense",
+   "fp8",
+   "homelab",
+   "inference",
+   "monogpu",
+   "quant-compare",
+   "text",
+   "vllm"
+  ]
+ },
+ {
+  "bench": "homelab-vllm-gemma4-e4b-bf16",
+  "passes": [
+   "single",
+   "fill4k",
+   "conc8",
+   "quality",
+   "conc32"
+  ],
+  "definition": "serving",
+  "tags": [
+   "bf16",
+   "dense",
+   "homelab",
+   "inference",
+   "monogpu",
+   "quant-compare",
+   "text",
+   "vllm"
+  ]
+ },
+ {
+  "bench": "homelab-vllm-gemma4-e4b-fp8-runtime",
+  "passes": [
+   "single",
+   "fill4k",
+   "conc8",
+   "quality",
+   "conc32"
+  ],
+  "definition": "serving",
+  "tags": [
+   "dense",
+   "fp8",
+   "homelab",
+   "inference",
+   "monogpu",
+   "quant-compare",
+   "text",
+   "vllm"
+  ]
+ },
+ {
+  "bench": "homelab-vllm-gemma4-e4b-bf16-mtp",
+  "passes": [
+   "single",
+   "fill4k",
+   "conc8",
+   "quality",
+   "conc32"
+  ],
+  "definition": "serving",
+  "tags": [
+   "bf16",
+   "dense",
+   "homelab",
+   "inference",
+   "monogpu",
+   "mtp",
+   "quant-compare",
+   "text",
+   "vllm"
+  ]
+ },
+ {
+  "bench": "homelab-vllm-gemma4-e2b-bf16",
+  "passes": [
+   "single",
+   "fill4k",
+   "conc8",
+   "quality",
+   "conc32"
+  ],
+  "definition": "serving",
+  "tags": [
+   "bf16",
+   "dense",
+   "homelab",
+   "inference",
+   "monogpu",
+   "quant-compare",
+   "text",
+   "vllm"
+  ]
+ },
+ {
+  "bench": "homelab-vllm-gemma4-e2b-fp8-runtime",
+  "passes": [
+   "single",
+   "fill4k",
+   "conc8",
+   "quality",
+   "conc32"
+  ],
+  "definition": "serving",
+  "tags": [
+   "dense",
+   "fp8",
+   "homelab",
+   "inference",
+   "monogpu",
+   "quant-compare",
+   "text",
+   "vllm"
+  ]
+ },
+ {
+  "bench": "homelab-vllm-gemma4-e2b-bf16-mtp",
+  "passes": [
+   "single",
+   "fill4k",
+   "conc8",
+   "quality",
+   "conc32"
+  ],
+  "definition": "serving",
+  "tags": [
+   "bf16",
+   "dense",
+   "homelab",
+   "inference",
+   "monogpu",
+   "mtp",
+   "quant-compare",
+   "text",
+   "vllm"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen3-8b-q8-native-conc1",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "homelab",
+   "inference",
+   "llamacpp",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen3-8b-q8-vulkan-conc1",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "homelab",
+   "inference",
+   "llamacpp",
+   "monogpu",
+   "text"
+  ],
+  "skipped": "quarantined (unsupported): no Vulkan build of llama.cpp on this machine (build-vulkan missing; Vulkan headers and glslc not installed, root needed); native backend here is CUDA"
+ },
+ {
+  "bench": "homelab-llamacpp-qwen3-8b-q8-native-conc8",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "homelab",
+   "inference",
+   "llamacpp",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen3-8b-q8-vulkan-conc8",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "homelab",
+   "inference",
+   "llamacpp",
+   "monogpu",
+   "text"
+  ],
+  "skipped": "quarantined (unsupported): no Vulkan build of llama.cpp on this machine (build-vulkan missing; Vulkan headers and glslc not installed, root needed); native backend here is CUDA"
+ },
+ {
+  "bench": "homelab-llamacpp-gptoss-q4xl-native-conc1",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "homelab",
+   "inference",
+   "llamacpp",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-gptoss-q4xl-vulkan-conc1",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "homelab",
+   "inference",
+   "llamacpp",
+   "monogpu",
+   "text"
+  ],
+  "skipped": "quarantined (unsupported): no Vulkan build of llama.cpp on this machine (build-vulkan missing; Vulkan headers and glslc not installed, root needed); native backend here is CUDA"
+ },
+ {
+  "bench": "homelab-llamacpp-gptoss-q4xl-native-conc8",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "homelab",
+   "inference",
+   "llamacpp",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-gptoss-q4xl-vulkan-conc8",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "homelab",
+   "inference",
+   "llamacpp",
+   "monogpu",
+   "text"
+  ],
+  "skipped": "quarantined (unsupported): no Vulkan build of llama.cpp on this machine (build-vulkan missing; Vulkan headers and glslc not installed, root needed); native backend here is CUDA"
+ },
+ {
+  "bench": "homelab-llamacpp-qwen3-30b-q4km-native-conc1",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "homelab",
+   "inference",
+   "llamacpp",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen3-30b-q4km-vulkan-conc1",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "homelab",
+   "inference",
+   "llamacpp",
+   "monogpu",
+   "text"
+  ],
+  "skipped": "quarantined (unsupported): no Vulkan build of llama.cpp on this machine (build-vulkan missing; Vulkan headers and glslc not installed, root needed); native backend here is CUDA"
+ },
+ {
+  "bench": "homelab-llamacpp-qwen3-30b-q4km-native-conc8",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "homelab",
+   "inference",
+   "llamacpp",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen3-30b-q4km-vulkan-conc8",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "homelab",
+   "inference",
+   "llamacpp",
+   "monogpu",
+   "text"
+  ],
+  "skipped": "quarantined (unsupported): no Vulkan build of llama.cpp on this machine (build-vulkan missing; Vulkan headers and glslc not installed, root needed); native backend here is CUDA"
+ },
+ {
+  "bench": "homelab-llamacpp-gemma4-q4-native-conc1",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "homelab",
+   "inference",
+   "llamacpp",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-gemma4-q4-vulkan-conc1",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "homelab",
+   "inference",
+   "llamacpp",
+   "monogpu",
+   "text"
+  ],
+  "skipped": "quarantined (unsupported): no Vulkan build of llama.cpp on this machine (build-vulkan missing; Vulkan headers and glslc not installed, root needed); native backend here is CUDA"
+ },
+ {
+  "bench": "homelab-llamacpp-gemma4-q4-native-conc8",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "homelab",
+   "inference",
+   "llamacpp",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-gemma4-q4-vulkan-conc8",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "homelab",
+   "inference",
+   "llamacpp",
+   "monogpu",
+   "text"
+  ],
+  "skipped": "quarantined (unsupported): no Vulkan build of llama.cpp on this machine (build-vulkan missing; Vulkan headers and glslc not installed, root needed); native backend here is CUDA"
+ },
+ {
+  "bench": "homelab-llamacpp-qwen3-8b-q8-quality",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "homelab",
+   "inference",
+   "llamacpp",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-gptoss-q4xl-quality",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "homelab",
+   "inference",
+   "llamacpp",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen3-30b-q4km-quality",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "homelab",
+   "inference",
+   "llamacpp",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-gemma4-q4-quality",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "homelab",
+   "inference",
+   "llamacpp",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-openreasoning-nemotron-32b-q8-native-conc1",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "homelab",
+   "inference",
+   "llamacpp",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-openreasoning-nemotron-32b-q8-native-conc8",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "homelab",
+   "inference",
+   "llamacpp",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-openreasoning-nemotron-32b-q8-quality",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "homelab",
+   "inference",
+   "llamacpp",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-opencodereasoning-nemotron-32b-q8-native-conc1",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "homelab",
+   "inference",
+   "llamacpp",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-opencodereasoning-nemotron-32b-q8-native-conc8",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "homelab",
+   "inference",
+   "llamacpp",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-opencodereasoning-nemotron-32b-q8-quality",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "homelab",
+   "inference",
+   "llamacpp",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-xbai-o4-q8-native-conc1",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "homelab",
+   "inference",
+   "llamacpp",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-xbai-o4-q8-native-conc8",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "homelab",
+   "inference",
+   "llamacpp",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-xbai-o4-q8-quality",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "homelab",
+   "inference",
+   "llamacpp",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-vllm-qwen36-35b-a3b-nvfp4-mtp",
+  "passes": [
+   "single",
+   "fill4k",
+   "conc8",
+   "ctx8k",
+   "ctx32k",
+   "ctx64k",
+   "ctx128k",
+   "ctx256k",
+   "conc4-32k",
+   "ctx32k-1",
+   "ctx32k-4",
+   "ctx60k-4",
+   "quality",
+   "bfcl-ext",
+   "bfcl-lat",
+   "ruler",
+   "img1",
+   "img8",
+   "desc1",
+   "desc8",
+   "vqa",
+   "swebench",
+   "terminalbench",
+   "conc32"
+  ],
+  "definition": "vlm",
+  "tags": [
+   "agent",
+   "homelab",
+   "inference",
+   "longctx",
+   "moe",
+   "monogpu",
+   "mtp",
+   "nvfp4",
+   "text",
+   "vllm"
+  ]
+ },
+ {
+  "bench": "homelab-vllm-qwen4-35b-a3b-fp8-mtp",
+  "passes": [
+   "single",
+   "fill4k",
+   "conc8",
+   "ctx8k",
+   "ctx32k",
+   "ctx64k",
+   "ctx128k",
+   "ctx256k",
+   "conc4-32k",
+   "ctx32k-1",
+   "ctx32k-4",
+   "ctx60k-4",
+   "quality",
+   "bfcl-ext",
+   "bfcl-lat",
+   "ruler",
+   "img1",
+   "img8",
+   "desc1",
+   "desc8",
+   "vqa",
+   "swebench",
+   "terminalbench",
+   "conc32"
+  ],
+  "definition": "vlm",
+  "tags": [
+   "agent",
+   "container",
+   "fp8",
+   "homelab",
+   "inference",
+   "longctx",
+   "moe",
+   "monogpu",
+   "mtp",
+   "text",
+   "vllm"
+  ]
+ },
+ {
+  "bench": "homelab-vllm-qwen3-coder-30b-a3b-awq",
+  "passes": [
+   "single",
+   "fill4k",
+   "conc8",
+   "ctx8k",
+   "ctx32k",
+   "ctx64k",
+   "ctx128k",
+   "ctx256k",
+   "conc4-32k",
+   "ctx32k-1",
+   "ctx32k-4",
+   "ctx60k-4",
+   "quality",
+   "bfcl-ext",
+   "bfcl-lat",
+   "ruler",
+   "swebench",
+   "terminalbench",
+   "conc32"
+  ],
+  "definition": "serving",
+  "tags": [
+   "agent",
+   "awq",
+   "homelab",
+   "inference",
+   "longctx",
+   "moe",
+   "monogpu",
+   "text",
+   "vllm"
+  ]
+ },
+ {
+  "bench": "homelab-vllm-nemotron3-nano-30b-a3b-nvfp4",
+  "passes": [
+   "single",
+   "fill4k",
+   "conc8",
+   "ctx8k",
+   "ctx32k",
+   "ctx64k",
+   "ctx128k",
+   "ctx256k",
+   "conc4-32k",
+   "ctx32k-1",
+   "ctx32k-4",
+   "ctx60k-4",
+   "quality",
+   "bfcl-ext",
+   "bfcl-lat",
+   "ruler",
+   "swebench",
+   "terminalbench",
+   "conc32"
+  ],
+  "definition": "serving",
+  "tags": [
+   "agent",
+   "homelab",
+   "inference",
+   "longctx",
+   "moe",
+   "monogpu",
+   "nvfp4",
+   "text",
+   "vllm"
+  ]
+ },
+ {
+  "bench": "homelab-vllm-gemma4-26b-a4b-nvfp4-mtp",
+  "passes": [
+   "single",
+   "fill4k",
+   "conc8",
+   "ctx8k",
+   "ctx32k",
+   "ctx64k",
+   "ctx128k",
+   "ctx256k",
+   "conc4-32k",
+   "ctx32k-1",
+   "ctx32k-4",
+   "ctx60k-4",
+   "quality",
+   "bfcl-ext",
+   "bfcl-lat",
+   "ruler",
+   "img1",
+   "img8",
+   "desc1",
+   "desc8",
+   "vqa",
+   "swebench",
+   "terminalbench",
+   "conc32"
+  ],
+  "definition": "vlm",
+  "tags": [
+   "agent",
+   "homelab",
+   "inference",
+   "longctx",
+   "moe",
+   "monogpu",
+   "mtp",
+   "nvfp4",
+   "text",
+   "vllm"
+  ]
+ },
+ {
+  "bench": "homelab-vllm-qwen38-27b-nvfp4-dflash2",
+  "passes": [
+   "single",
+   "fill4k",
+   "conc8",
+   "ctx8k",
+   "ctx32k",
+   "ctx64k",
+   "ctx128k",
+   "ctx256k",
+   "conc4-32k",
+   "ctx32k-1",
+   "ctx32k-4",
+   "ctx60k-4",
+   "quality",
+   "bfcl-ext",
+   "bfcl-lat",
+   "ruler",
+   "img1",
+   "img8",
+   "desc1",
+   "desc8",
+   "vqa",
+   "swebench",
+   "terminalbench",
+   "conc32"
+  ],
+  "definition": "vlm",
+  "tags": [
+   "agent",
+   "dense",
+   "dflash",
+   "homelab",
+   "inference",
+   "longctx",
+   "monogpu",
+   "nvfp4",
+   "text",
+   "vllm"
+  ]
+ },
+ {
+  "bench": "homelab-vllm-qwen36-27b-nvfp4",
+  "passes": [
+   "single",
+   "fill4k",
+   "conc8",
+   "ctx8k",
+   "ctx32k",
+   "ctx64k",
+   "ctx128k",
+   "ctx256k",
+   "conc4-32k",
+   "ctx32k-1",
+   "ctx32k-4",
+   "ctx60k-4",
+   "quality",
+   "bfcl-ext",
+   "bfcl-lat",
+   "ruler",
+   "img1",
+   "img8",
+   "desc1",
+   "desc8",
+   "vqa",
+   "swebench",
+   "terminalbench",
+   "conc32"
+  ],
+  "definition": "vlm",
+  "tags": [
+   "agent",
+   "dense",
+   "homelab",
+   "inference",
+   "longctx",
+   "monogpu",
+   "nvfp4",
+   "text",
+   "vllm"
+  ]
+ },
+ {
+  "bench": "homelab-vllm-gptoss-120b-mxfp4",
+  "passes": [
+   "single",
+   "fill4k",
+   "conc8",
+   "ctx8k",
+   "ctx32k",
+   "ctx64k",
+   "ctx128k",
+   "ctx256k",
+   "conc4-32k",
+   "ctx32k-1",
+   "ctx32k-4",
+   "ctx60k-4",
+   "quality",
+   "bfcl-ext",
+   "bfcl-lat",
+   "ruler",
+   "swebench",
+   "terminalbench",
+   "conc32",
+   "conc256"
+  ],
+  "definition": "serving",
+  "tags": [
+   "agent",
+   "homelab",
+   "inference",
+   "longctx",
+   "moe",
+   "monogpu",
+   "mxfp4",
+   "text",
+   "vllm"
+  ]
+ },
+ {
+  "bench": "homelab-vllm-qwen3-coder-next-nvfp4",
+  "passes": [
+   "single",
+   "fill4k",
+   "conc8",
+   "ctx8k",
+   "ctx32k",
+   "ctx64k",
+   "ctx128k",
+   "ctx256k",
+   "conc4-32k",
+   "ctx32k-1",
+   "ctx32k-4",
+   "ctx60k-4",
+   "quality",
+   "bfcl-ext",
+   "bfcl-lat",
+   "ruler",
+   "swebench",
+   "terminalbench",
+   "conc32"
+  ],
+  "definition": "serving",
+  "tags": [
+   "agent",
+   "homelab",
+   "inference",
+   "longctx",
+   "moe",
+   "monogpu",
+   "nvfp4",
+   "text",
+   "vllm"
+  ]
+ },
+ {
+  "bench": "homelab-vllm-nemotron35-bolt-74b-a9b-24gb-dflash",
+  "passes": [
+   "single",
+   "fill4k",
+   "conc8",
+   "ctx8k",
+   "ctx32k",
+   "ctx64k",
+   "ctx128k",
+   "ctx256k",
+   "conc4-32k",
+   "ctx32k-1",
+   "ctx32k-4",
+   "ctx60k-4",
+   "quality",
+   "bfcl-ext",
+   "bfcl-lat",
+   "ruler",
+   "img1",
+   "img8",
+   "desc1",
+   "desc8",
+   "vqa",
+   "swebench",
+   "terminalbench",
+   "conc32"
+  ],
+  "definition": "vlm",
+  "tags": [
+   "agent",
+   "dflash",
+   "homelab",
+   "inference",
+   "longctx",
+   "moe",
+   "monogpu",
+   "nvfp4",
+   "text",
+   "vllm"
+  ],
+  "skipped": "quarantined (unsupported): segfault in the b12x NVFP4 blockscaled GEMM (gemm.blockscaled_precision) on the first request, with full and piecewise CUDA graphs alike (vLLM 0.33, GB10 sm_121)"
+ },
+ {
+  "bench": "homelab-vllm-nemotron3-super-120b-a12b-nvfp4-mtp",
+  "passes": [
+   "single",
+   "fill4k",
+   "conc8",
+   "ctx8k",
+   "ctx32k",
+   "ctx64k",
+   "ctx128k",
+   "ctx256k",
+   "conc4-32k",
+   "ctx32k-1",
+   "ctx32k-4",
+   "ctx60k-4",
+   "quality",
+   "bfcl-ext",
+   "bfcl-lat",
+   "ruler",
+   "swebench",
+   "terminalbench",
+   "conc32"
+  ],
+  "definition": "serving",
+  "tags": [
+   "agent",
+   "homelab",
+   "inference",
+   "longctx",
+   "moe",
+   "monogpu",
+   "mtp",
+   "nvfp4",
+   "text",
+   "vllm"
+  ]
+ },
+ {
+  "bench": "homelab-vllm-gemma4-31b-nvfp4-mtp",
+  "passes": [
+   "single",
+   "fill4k",
+   "conc8",
+   "ctx8k",
+   "ctx32k",
+   "ctx64k",
+   "ctx128k",
+   "ctx256k",
+   "conc4-32k",
+   "ctx32k-1",
+   "ctx32k-4",
+   "ctx60k-4",
+   "quality",
+   "bfcl-ext",
+   "bfcl-lat",
+   "ruler",
+   "img1",
+   "img8",
+   "desc1",
+   "desc8",
+   "vqa",
+   "swebench",
+   "terminalbench",
+   "conc32"
+  ],
+  "definition": "vlm",
+  "tags": [
+   "agent",
+   "dense",
+   "homelab",
+   "inference",
+   "longctx",
+   "monogpu",
+   "mtp",
+   "nvfp4",
+   "text",
+   "vllm"
+  ]
+ },
+ {
+  "bench": "homelab-vllm-kimi-linear-48b-a3b-awq",
+  "passes": [
+   "single",
+   "fill4k",
+   "conc8",
+   "ctx8k",
+   "ctx32k",
+   "ctx64k",
+   "ctx128k",
+   "ctx256k",
+   "conc4-32k",
+   "ctx32k-1",
+   "ctx32k-4",
+   "ctx60k-4",
+   "quality",
+   "bfcl-ext",
+   "bfcl-lat",
+   "ruler",
+   "swebench",
+   "terminalbench",
+   "conc32"
+  ],
+  "definition": "serving",
+  "tags": [
+   "agent",
+   "awq",
+   "homelab",
+   "inference",
+   "longctx",
+   "moe",
+   "monogpu",
+   "text",
+   "vllm"
+  ]
+ },
+ {
+  "bench": "homelab-vllm-muse-glimmer-30b-nvfp4-dflash",
+  "passes": [
+   "single",
+   "fill4k",
+   "conc8",
+   "ctx8k",
+   "ctx32k",
+   "ctx64k",
+   "ctx128k",
+   "ctx256k",
+   "conc4-32k",
+   "ctx32k-1",
+   "ctx32k-4",
+   "ctx60k-4",
+   "quality",
+   "bfcl-ext",
+   "bfcl-lat",
+   "ruler",
+   "img1",
+   "img8",
+   "desc1",
+   "desc8",
+   "vqa",
+   "swebench",
+   "terminalbench",
+   "conc32"
+  ],
+  "definition": "vlm",
+  "tags": [
+   "agent",
+   "dense",
+   "dflash",
+   "homelab",
+   "inference",
+   "longctx",
+   "monogpu",
+   "nvfp4",
+   "text",
+   "vllm"
+  ]
+ },
+ {
+  "bench": "homelab-vllm-inkling2-mini-dspark",
+  "passes": [
+   "single",
+   "fill4k",
+   "conc8",
+   "ctx8k",
+   "ctx32k",
+   "ctx64k",
+   "ctx128k",
+   "ctx256k",
+   "conc4-32k",
+   "ctx32k-1",
+   "ctx32k-4",
+   "ctx60k-4",
+   "quality",
+   "bfcl-ext",
+   "bfcl-lat",
+   "ruler",
+   "img1",
+   "img8",
+   "desc1",
+   "desc8",
+   "vqa",
+   "swebench",
+   "terminalbench",
+   "conc32"
+  ],
+  "definition": "vlm",
+  "tags": [
+   "agent",
+   "container",
+   "dspark",
+   "homelab",
+   "inference",
+   "longctx",
+   "moe",
+   "monogpu",
+   "nvfp4",
+   "text",
+   "vllm"
+  ]
+ },
+ {
+  "bench": "homelab-vllm-inkling2-mini-dspark-effort-none",
+  "passes": [
+   "quality"
+  ],
+  "definition": "vlm",
+  "tags": [
+   "agent",
+   "container",
+   "dspark",
+   "homelab",
+   "inference",
+   "longctx",
+   "moe",
+   "monogpu",
+   "nvfp4",
+   "text",
+   "vllm"
+  ]
+ },
+ {
+  "bench": "homelab-vllm-exaone45-33b-awq-mtp",
+  "passes": [
+   "single",
+   "fill4k",
+   "conc8",
+   "ctx8k",
+   "ctx32k",
+   "ctx64k",
+   "ctx128k",
+   "ctx256k",
+   "conc4-32k",
+   "ctx32k-1",
+   "ctx32k-4",
+   "ctx60k-4",
+   "quality",
+   "bfcl-ext",
+   "bfcl-lat",
+   "ruler",
+   "img1",
+   "img8",
+   "desc1",
+   "desc8",
+   "vqa",
+   "swebench",
+   "terminalbench",
+   "conc32"
+  ],
+  "definition": "vlm",
+  "tags": [
+   "agent",
+   "awq",
+   "dense",
+   "homelab",
+   "inference",
+   "longctx",
+   "monogpu",
+   "mtp",
+   "text",
+   "vllm"
+  ]
+ },
+ {
+  "bench": "homelab-vllm-gemma4-31b-qat-w4a16-mtp",
+  "passes": [
+   "single",
+   "fill4k",
+   "conc8",
+   "ctx8k",
+   "ctx32k",
+   "ctx64k",
+   "ctx128k",
+   "ctx256k",
+   "conc4-32k",
+   "ctx32k-1",
+   "ctx32k-4",
+   "ctx60k-4",
+   "quality",
+   "bfcl-ext",
+   "bfcl-lat",
+   "ruler",
+   "img1",
+   "img8",
+   "desc1",
+   "desc8",
+   "vqa",
+   "swebench",
+   "terminalbench",
+   "conc32"
+  ],
+  "definition": "vlm",
+  "tags": [
+   "agent",
+   "dense",
+   "homelab",
+   "inference",
+   "longctx",
+   "monogpu",
+   "mtp",
+   "qat",
+   "text",
+   "vllm",
+   "w4a16"
+  ]
+ },
+ {
+  "bench": "homelab-vllm-gemma4-31b-fp8-mtp",
+  "passes": [
+   "single",
+   "fill4k",
+   "conc8",
+   "ctx8k",
+   "ctx32k",
+   "ctx64k",
+   "ctx128k",
+   "ctx256k",
+   "conc4-32k",
+   "ctx32k-1",
+   "ctx32k-4",
+   "ctx60k-4",
+   "quality",
+   "bfcl-ext",
+   "bfcl-lat",
+   "ruler",
+   "img1",
+   "img8",
+   "desc1",
+   "desc8",
+   "vqa",
+   "swebench",
+   "terminalbench",
+   "conc32"
+  ],
+  "definition": "vlm",
+  "tags": [
+   "agent",
+   "dense",
+   "fp8",
+   "homelab",
+   "inference",
+   "longctx",
+   "monogpu",
+   "mtp",
+   "text",
+   "vllm"
+  ]
+ },
+ {
+  "bench": "homelab-vllm-qwen3-coder-next-fp8",
+  "passes": [
+   "single",
+   "fill4k",
+   "conc8",
+   "ctx8k",
+   "ctx32k",
+   "ctx64k",
+   "ctx128k",
+   "ctx256k",
+   "conc4-32k",
+   "ctx32k-1",
+   "ctx32k-4",
+   "ctx60k-4",
+   "quality",
+   "bfcl-ext",
+   "bfcl-lat",
+   "ruler",
+   "swebench",
+   "terminalbench",
+   "conc32"
+  ],
+  "definition": "serving",
+  "tags": [
+   "agent",
+   "fp8",
+   "homelab",
+   "inference",
+   "longctx",
+   "moe",
+   "monogpu",
+   "text",
+   "vllm"
+  ]
+ },
+ {
+  "bench": "homelab-vllm-nemotron35-bolt-74b-a9b-nvfp4-w4a16",
+  "passes": [
+   "single",
+   "fill4k",
+   "conc8",
+   "ctx8k",
+   "ctx32k",
+   "ctx64k",
+   "ctx128k",
+   "ctx256k",
+   "conc4-32k",
+   "ctx32k-1",
+   "ctx32k-4",
+   "ctx60k-4",
+   "quality",
+   "bfcl-ext",
+   "bfcl-lat",
+   "ruler",
+   "img1",
+   "img8",
+   "desc1",
+   "desc8",
+   "vqa",
+   "swebench",
+   "terminalbench",
+   "conc32"
+  ],
+  "definition": "vlm",
+  "tags": [
+   "agent",
+   "homelab",
+   "inference",
+   "longctx",
+   "moe",
+   "monogpu",
+   "nvfp4",
+   "text",
+   "vllm",
+   "w4a16"
+  ]
+ },
+ {
+  "bench": "homelab-vllm-qwen38-27b-fp8-dflash2",
+  "passes": [
+   "single",
+   "fill4k",
+   "conc8",
+   "ctx8k",
+   "ctx32k",
+   "ctx64k",
+   "ctx128k",
+   "ctx256k",
+   "conc4-32k",
+   "ctx32k-1",
+   "ctx32k-4",
+   "ctx60k-4",
+   "quality",
+   "bfcl-ext",
+   "bfcl-lat",
+   "ruler",
+   "img1",
+   "img8",
+   "desc1",
+   "desc8",
+   "vqa",
+   "swebench",
+   "terminalbench",
+   "conc32"
+  ],
+  "definition": "vlm",
+  "tags": [
+   "agent",
+   "dense",
+   "dflash",
+   "fp8",
+   "homelab",
+   "inference",
+   "longctx",
+   "monogpu",
+   "text",
+   "vllm"
+  ]
+ },
+ {
+  "bench": "homelab-vllm-muse-glimmer-30b-fp8-dflash",
+  "passes": [
+   "single",
+   "fill4k",
+   "conc8",
+   "ctx8k",
+   "ctx32k",
+   "ctx64k",
+   "ctx128k",
+   "ctx256k",
+   "conc4-32k",
+   "ctx32k-1",
+   "ctx32k-4",
+   "ctx60k-4",
+   "quality",
+   "bfcl-ext",
+   "bfcl-lat",
+   "ruler",
+   "img1",
+   "img8",
+   "desc1",
+   "desc8",
+   "vqa",
+   "swebench",
+   "terminalbench",
+   "conc32"
+  ],
+  "definition": "vlm",
+  "tags": [
+   "agent",
+   "dense",
+   "dflash",
+   "fp8",
+   "homelab",
+   "inference",
+   "longctx",
+   "monogpu",
+   "text",
+   "vllm"
+  ]
+ },
+ {
+  "bench": "homelab-vllm-exaone45-33b-fp8-mtp",
+  "passes": [
+   "single",
+   "fill4k",
+   "conc8",
+   "ctx8k",
+   "ctx32k",
+   "ctx64k",
+   "ctx128k",
+   "ctx256k",
+   "conc4-32k",
+   "ctx32k-1",
+   "ctx32k-4",
+   "ctx60k-4",
+   "quality",
+   "bfcl-ext",
+   "bfcl-lat",
+   "ruler",
+   "img1",
+   "img8",
+   "desc1",
+   "desc8",
+   "vqa",
+   "swebench",
+   "terminalbench",
+   "conc32"
+  ],
+  "definition": "vlm",
+  "tags": [
+   "agent",
+   "dense",
+   "fp8",
+   "homelab",
+   "inference",
+   "longctx",
+   "monogpu",
+   "mtp",
+   "text",
+   "vllm"
+  ]
+ },
+ {
+  "bench": "homelab-vllm-qwen38-27b-bf16-dflash2",
+  "passes": [
+   "single",
+   "fill4k",
+   "conc8",
+   "ctx8k",
+   "ctx32k",
+   "ctx64k",
+   "ctx128k",
+   "ctx256k",
+   "conc4-32k",
+   "ctx32k-1",
+   "ctx32k-4",
+   "ctx60k-4",
+   "quality",
+   "bfcl-ext",
+   "bfcl-lat",
+   "ruler",
+   "img1",
+   "img8",
+   "desc1",
+   "desc8",
+   "vqa",
+   "swebench",
+   "terminalbench",
+   "conc32"
+  ],
+  "definition": "vlm",
+  "tags": [
+   "agent",
+   "bf16",
+   "dense",
+   "dflash",
+   "homelab",
+   "inference",
+   "longctx",
+   "monogpu",
+   "text",
+   "vllm"
+  ]
+ },
+ {
+  "bench": "homelab-vllm-muse-glimmer-30b-bf16-dflash",
+  "passes": [
+   "single",
+   "fill4k",
+   "conc8",
+   "ctx8k",
+   "ctx32k",
+   "ctx64k",
+   "ctx128k",
+   "ctx256k",
+   "conc4-32k",
+   "ctx32k-1",
+   "ctx32k-4",
+   "ctx60k-4",
+   "quality",
+   "bfcl-ext",
+   "bfcl-lat",
+   "ruler",
+   "img1",
+   "img8",
+   "desc1",
+   "desc8",
+   "vqa",
+   "swebench",
+   "terminalbench",
+   "conc32"
+  ],
+  "definition": "vlm",
+  "tags": [
+   "agent",
+   "bf16",
+   "dense",
+   "dflash",
+   "homelab",
+   "inference",
+   "longctx",
+   "monogpu",
+   "text",
+   "vllm"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-glm53-flash-q2-quality",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "moe",
+   "monogpu",
+   "quality",
+   "text"
+  ],
+  "skipped": "quarantined (unsupported): does not fit: always reasons (thinking on needed), one 16k slot alongside 102 GB of weights and the QualityBench tools hit memguard's limit after 27 min, IFEval still unfinished at ~16 tok/s (2026-11-14)"
+ },
+ {
+  "bench": "homelab-llamacpp-glm53-flash-q2-conc1",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-glm53-flash-q2-conc4",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "moe",
+   "monogpu",
+   "text"
+  ],
+  "skipped": "quarantined (unsupported): does not fit: 102 GB of Q2 weights + 4 slots x 8k of KV ran a 120 GB GB10 to memguard's limit (2026-11-13); 1 slot works (16.1 tok/s)"
+ },
+ {
+  "bench": "homelab-llamacpp-deepseek-v4-flash-q2-quality",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "moe",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-deepseek-v4-flash-q2-conc1",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-deepseek-v4-flash-q2-conc4",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen38-flash-next-q3-quality",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "moe",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen38-flash-next-q3-conc1",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen38-flash-next-q3-conc4",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-step35-flash-q3-quality",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "moe",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-step35-flash-q3-conc1",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-step35-flash-q3-conc4",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen4-35b-a3b-q4km-quality",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen4-35b-a3b-q4km-conc1",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen4-35b-a3b-q4km-conc4",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen4-35b-a3b-q8-quality",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen4-35b-a3b-q8-conc1",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen4-35b-a3b-q8-conc4",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen4-35b-a3b-ud-iq1s-quality",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen4-35b-a3b-ud-iq1s-conc1",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen4-35b-a3b-ud-iq1s-conc4",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen4-35b-a3b-ud-q2kxl-quality",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen4-35b-a3b-ud-q2kxl-conc1",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen4-35b-a3b-ud-q2kxl-conc4",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen4-35b-a3b-ud-q3kxl-quality",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen4-35b-a3b-ud-q3kxl-conc1",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen4-35b-a3b-ud-q3kxl-conc4",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen4-35b-a3b-ud-iq4xs-quality",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen4-35b-a3b-ud-iq4xs-conc1",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen4-35b-a3b-ud-iq4xs-conc4",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen4-35b-a3b-ud-q4kxl-quality",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen4-35b-a3b-ud-q4kxl-conc1",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen4-35b-a3b-ud-q4kxl-conc4",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen4-35b-a3b-ud-q6kxl-quality",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen4-35b-a3b-ud-q6kxl-conc1",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen4-35b-a3b-ud-q6kxl-conc4",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen4-35b-a3b-ud-q8kxl-quality",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen4-35b-a3b-ud-q8kxl-conc1",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen4-35b-a3b-ud-q8kxl-conc4",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen4-35b-a3b-q4km-mtp-conc1",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "mtp",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen4-35b-a3b-q4km-mtp-conc4",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "mtp",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen4-35b-a3b-q8-mtp-conc1",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "mtp",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen4-35b-a3b-q8-mtp-conc4",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "mtp",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen4-35b-a3b-q4km-bfcl",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "agent",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-raon1-mini-iq4xs-quality",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-raon1-mini-iq4xs-conc1",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-raon1-mini-iq4xs-conc4",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-raon1-mini-q4km-quality",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-raon1-mini-q4km-conc1",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-raon1-mini-q4km-conc4",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-raon1-mini-q6k-quality",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-raon1-mini-q6k-conc1",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-raon1-mini-q6k-conc4",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-raon1-mini-q8-quality",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-raon1-mini-q8-conc1",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-raon1-mini-q8-conc4",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-raon1-mini-q8-dflash-conc1",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "dflash",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-raon1-mini-q8-dflash-conc4",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "dflash",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-raon1-mini-q8-bfcl",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "agent",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-kolibri11-q2k-quality",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-kolibri11-q2k-conc1",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-kolibri11-q2k-conc4",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-kolibri11-iq4xs-quality",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-kolibri11-iq4xs-conc1",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-kolibri11-iq4xs-conc4",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-kolibri11-q4km-quality",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-kolibri11-q4km-conc1",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-kolibri11-q4km-conc4",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-kolibri11-q6k-quality",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-kolibri11-q6k-conc1",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-kolibri11-q6k-conc4",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-kolibri11-q8-quality",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-kolibri11-q8-conc1",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-kolibri11-q8-conc4",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-kolibri11-q4km-bfcl",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "agent",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-mellum21-instruct-mxfp4-quality",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "coding",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-mellum21-instruct-mxfp4-conc1",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "coding",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-mellum21-instruct-mxfp4-conc4",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "coding",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-mellum21-instruct-q4km-quality",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "coding",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-mellum21-instruct-q4km-conc1",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "coding",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-mellum21-instruct-q4km-conc4",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "coding",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-mellum21-instruct-q8-quality",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "coding",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-mellum21-instruct-q8-conc1",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "coding",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-mellum21-instruct-q8-conc4",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "coding",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-mellum21-instruct-bf16-quality",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "coding",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-mellum21-instruct-bf16-conc1",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "coding",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-mellum21-instruct-bf16-conc4",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "coding",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-mellum21-instruct-q8-mtp-conc1",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "coding",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "mtp",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-mellum21-instruct-q8-mtp-conc4",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "coding",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "mtp",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-mellum21-thinking-q4km-quality",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "coding",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-mellum21-thinking-q4km-conc1",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "coding",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-mellum21-thinking-q4km-conc4",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "coding",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-mellum21-thinking-q8-quality",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "coding",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-mellum21-thinking-q8-conc1",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "coding",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-mellum21-thinking-q8-conc4",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "coding",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-mellum21-instruct-q8-bfcl",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "agent",
+   "coding",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-mellum21-thinking-q8-bfcl",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "agent",
+   "coding",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "moe",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen38-27b-q4km-quality",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "dense",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen38-27b-q4km-conc1",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "dense",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen38-27b-q4km-conc4",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "dense",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen38-27b-nvfp4-quality",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "dense",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen38-27b-nvfp4-conc1",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "dense",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen38-27b-nvfp4-conc4",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "dense",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen38-27b-q8-quality",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "dense",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen38-27b-q8-conc1",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "dense",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen38-27b-q8-conc4",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "dense",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen38-27b-q8-mtp-conc1",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "dense",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "monogpu",
+   "mtp",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen38-27b-q8-mtp-conc4",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "dense",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "monogpu",
+   "mtp",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen38-27b-q8-dflash-conc1",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "dense",
+   "dflash",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen38-27b-q8-dflash-conc4",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "dense",
+   "dflash",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-bonsai25-27b-q2-quality",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "dense",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "lowbit",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-bonsai25-27b-q2-conc1",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "dense",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "lowbit",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-bonsai25-27b-q2-conc4",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "dense",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "lowbit",
+   "monogpu",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-bonsai25-27b-q2-mtp-conc1",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "dense",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "lowbit",
+   "monogpu",
+   "mtp",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-bonsai25-27b-q2-mtp-conc4",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "dense",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "lowbit",
+   "monogpu",
+   "mtp",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-bonsai25-27b-q2-bfcl",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "agent",
+   "dense",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "lowbit",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen38-27b-pi-q8-quality",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "adapter",
+   "dense",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen38-27b-think-pi-q8-quality",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "adapter",
+   "dense",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen38-27b-opencode-q8-quality",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "adapter",
+   "dense",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen38-27b-hermes-q8-quality",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "adapter",
+   "dense",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen38-27b-super-q8-quality",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "adapter",
+   "dense",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen38-27b-q8-bfcl",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "agent",
+   "dense",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen38-27b-pi-q8-bfcl",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "adapter",
+   "agent",
+   "dense",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen38-27b-opencode-q8-bfcl",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "adapter",
+   "agent",
+   "dense",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen38-27b-hermes-q8-bfcl",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "adapter",
+   "agent",
+   "dense",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen38-27b-super-q8-bfcl",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "adapter",
+   "agent",
+   "dense",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "llamacpp-b13007",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-vllm-qwen4-35b-a3b-nvfp4-mtp",
+  "passes": [
+   "single",
+   "fill4k",
+   "conc8",
+   "ctx8k",
+   "ctx32k",
+   "ctx64k",
+   "ctx128k",
+   "ctx256k",
+   "conc4-32k",
+   "ctx32k-1",
+   "ctx32k-4",
+   "ctx60k-4",
+   "quality",
+   "bfcl-ext",
+   "bfcl-lat",
+   "ruler",
+   "img1",
+   "img8",
+   "desc1",
+   "desc8",
+   "vqa",
+   "swebench",
+   "terminalbench",
+   "conc32"
+  ],
+  "definition": "vlm",
+  "tags": [
+   "agent",
+   "container",
+   "fp8",
+   "homelab",
+   "inference",
+   "longctx",
+   "moe",
+   "monogpu",
+   "mtp",
+   "nvfp4",
+   "text",
+   "vllm"
+  ]
+ },
+ {
+  "bench": "homelab-vllm-qwen36-35b-a3b-nvfp4-mtp-kvbf16",
+  "passes": [
+   "ctx32k",
+   "ctx128k",
+   "needle",
+   "ruler"
+  ],
+  "definition": "vlm",
+  "tags": [
+   "agent",
+   "homelab",
+   "inference",
+   "kv-compare",
+   "longctx",
+   "moe",
+   "monogpu",
+   "mtp",
+   "nvfp4",
+   "text",
+   "vllm"
+  ]
+ },
+ {
+  "bench": "homelab-vllm-qwen3-8b-fp8-ctx40k",
+  "passes": [
+   "quality"
+  ],
+  "definition": "serving",
+  "tags": [
+   "agent",
+   "dense",
+   "fp8",
+   "homelab",
+   "inference",
+   "monogpu",
+   "quant-compare",
+   "text",
+   "vllm"
+  ]
+ },
+ {
+  "bench": "homelab-vllm-gemma4-e4b-bf16-mtp-ctx40k",
+  "passes": [
+   "quality"
+  ],
+  "definition": "serving",
+  "tags": [
+   "agent",
+   "bf16",
+   "dense",
+   "homelab",
+   "inference",
+   "monogpu",
+   "mtp",
+   "quant-compare",
+   "text",
+   "vllm"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-qwen38-flash-next-q3-bfcl",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "agent",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "moe",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-deepseek-v4-flash-q2-bfcl",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "agent",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "moe",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-llamacpp-glm53-flash-q2-bfcl",
+  "passes": [],
+  "definition": "llamacpp",
+  "tags": [
+   "agent",
+   "gguf",
+   "homelab",
+   "inference",
+   "llamacpp",
+   "moe",
+   "monogpu",
+   "quality",
+   "text"
+  ]
+ },
+ {
+  "bench": "homelab-vllm-qwen36-35b-a3b-nvfp4-mtp-tbsmoke",
+  "passes": [
+   "terminalbench"
+  ],
+  "definition": "vlm",
+  "tags": [
+   "agent",
+   "homelab",
+   "inference",
+   "longctx",
+   "moe",
+   "monogpu",
+   "mtp",
+   "nvfp4",
+   "smoke",
+   "text",
+   "vllm"
+  ]
+ }
+]

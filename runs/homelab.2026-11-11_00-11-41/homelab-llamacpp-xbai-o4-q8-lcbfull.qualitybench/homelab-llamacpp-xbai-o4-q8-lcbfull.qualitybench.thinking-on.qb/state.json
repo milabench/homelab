@@ -1,0 +1,22 @@
+{
+ "partials": {
+  "lcb": "lcb: cut by the deadline after 705 min; rerun to finish"
+ },
+ "run": {
+  "model": "model",
+  "quick": false,
+  "thinking": "on"
+ },
+ "quick": false,
+ "caps": {
+  "lcb": {
+   "replies": 79,
+   "length": 0,
+   "reasoning": 56,
+   "tokens": 379252,
+   "timeouts": 23,
+   "thinking": "on",
+   "max_tokens": 32768
+  }
+ }
+}

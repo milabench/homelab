@@ -1,0 +1,19 @@
+{
+ "partials": {},
+ "run": {
+  "model": "model",
+  "quick": false,
+  "thinking": "on"
+ },
+ "quick": false,
+ "caps": {
+  "lcb": {
+   "replies": 175,
+   "length": 57,
+   "reasoning": 175,
+   "tokens": 2805003,
+   "thinking": "on",
+   "max_tokens": 32768
+  }
+ }
+}
