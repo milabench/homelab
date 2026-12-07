@@ -1,0 +1,227 @@
+{
+    "schema_version": 1,
+    "id": "fa929756-ffd5-44a4-8359-794febdc85b3",
+    "task_name": "video-processing",
+    "trial_name": "video-processing__SEJgPpF",
+    "trial_uri": "file:///opt/milabench/runs/homelab.2026-11-11_00-11-41/homelab-vllm-qwen36-35b-a3b-nvfp4-mtp.terminalbench.terminalbench/homelab-vllm-qwen36-35b-a3b-nvfp4-mtp.terminalbench/video-processing__SEJgPpF",
+    "task_id": {
+        "path": "/opt/milabench/data/benchserve-tools/terminalbench-data/tasks/terminal-bench/video-processing"
+    },
+    "source": "terminal-bench",
+    "task_checksum": "88ba0213a991af4987a83870ded2274d716ab1c33bb8aade347a98de3b9c5df3",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "/opt/milabench/data/benchserve-tools/terminalbench-data/tasks/terminal-bench/video-processing",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "terminal-bench"
+        },
+        "trial_name": "video-processing__SEJgPpF",
+        "trials_dir": "/opt/milabench/runs/homelab.2026-11-11_00-11-41/homelab-vllm-qwen36-35b-a3b-nvfp4-mtp.terminalbench.terminalbench/homelab-vllm-qwen36-35b-a3b-nvfp4-mtp.terminalbench",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": 1.0,
+        "verifier_timeout_multiplier": 1.0,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "terminus-2",
+            "import_path": null,
+            "model_name": "hosted_vllm/model",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "api_base": "http://127.0.0.1:8000/v1",
+                "temperature": 0.6,
+                "model_info": {
+                    "max_input_tokens": 49152,
+                    "max_output_tokens": 16384,
+                    "input_cost_per_token": 0,
+                    "output_cost_per_token": 0
+                },
+                "llm_call_kwargs": {
+                    "max_tokens": 16384
+                }
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "podman",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "5e748919-4a65-4a5c-bde3-d21601c5b811",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "terminus-2",
+        "version": "2.0.0",
+        "model_info": {
+            "name": "model",
+            "provider": "hosted_vllm"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 2169146,
+        "n_cache_tokens": 0,
+        "n_output_tokens": 89374,
+        "cost_usd": null,
+        "model_usage": {
+            "model": {
+                "n_input_tokens": 1836470,
+                "n_cache_tokens": 0,
+                "n_output_tokens": 78790,
+                "cost_usd": null
+            }
+        },
+        "rollout_details": [],
+        "metadata": {
+            "n_episodes": 67,
+            "api_request_times_msec": [
+                4892.7788734436035,
+                5406.144857406616,
+                8990.253686904907,
+                16476.760149002075,
+                10695.460319519043,
+                11402.689933776855,
+                10770.749807357788,
+                6260.780334472656,
+                13691.7724609375,
+                14149.480819702148,
+                15990.859031677246,
+                13144.5631980896,
+                13668.742418289185,
+                16095.730781555176,
+                13232.364177703857,
+                14703.972578048706,
+                10881.78825378418,
+                16859.375,
+                38745.71990966797,
+                12161.174774169922,
+                9088.477373123169,
+                4110.4137897491455,
+                9057.543754577637,
+                11710.890531539917,
+                17651.47590637207,
+                28140.81120491028,
+                16351.656913757324,
+                18098.886489868164,
+                19861.03630065918,
+                20786.587953567505,
+                18274.15633201599,
+                11295.103788375854,
+                20264.458894729614,
+                19134.170293807983,
+                19172.12724685669,
+                14246.161699295044,
+                15277.927160263062,
+                15535.887956619263,
+                15061.549186706543,
+                10502.355337142944,
+                20900.48861503601,
+                38042.991161346436,
+                11166.885614395142,
+                7473.1926918029785,
+                4712.930917739868,
+                14133.64315032959,
+                12792.91582107544,
+                29313.312530517578,
+                29627.45213508606,
+                27801.315307617188,
+                16634.523391723633,
+                32824.788093566895,
+                14834.996938705444,
+                3655.9319496154785,
+                3277.769088745117,
+                63877.67934799194,
+                3801.6347885131836,
+                5576.725959777832,
+                1915.2209758758545,
+                12088.651895523071,
+                22088.30976486206,
+                39495.492696762085,
+                3975.9418964385986,
+                2446.852922439575,
+                16564.27025794983,
+                23807.738542556763,
+                8538.834810256958,
+                11560.803174972534,
+                16566.465854644775,
+                4473.548650741577,
+                34938.45319747925,
+                25499.20392036438,
+                18268.470287322998,
+                62845.426082611084,
+                14797.092914581299,
+                9621.212005615234
+            ],
+            "summarization_count": 3
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-11-26T02:47:09.976131Z",
+    "finished_at": "2026-11-26T03:17:17.722538Z",
+    "environment_setup": {
+        "started_at": "2026-11-26T02:47:09.981734Z",
+        "finished_at": "2026-11-26T02:47:14.683850Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-11-26T02:47:14.683908Z",
+        "finished_at": "2026-11-26T02:47:23.608245Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-11-26T02:47:23.608631Z",
+        "finished_at": "2026-11-26T03:16:48.181449Z"
+    },
+    "verifier": {
+        "started_at": "2026-11-26T03:16:48.698524Z",
+        "finished_at": "2026-11-26T03:17:07.185656Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

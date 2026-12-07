@@ -1,4 +1,0 @@
-[2026-11-23 12:06:27] qualitybench 0.3.0: model at http://127.0.0.1:58259/v1, tasks lcb, results /opt/milabench/runs/homelab.2026-11-11_00-11-41/homelab-llamacpp-qwen3-8b-q8-lcbfull.qualitybench/homelab-llamacpp-qwen3-8b-q8-lcbfull.qualitybench.thinking-off.json
-[2026-11-23 12:06:29] lcb: start
-[2026-11-23 18:12:06] lcb: 44/175 correct
-[2026-11-23 18:12:06] lcb: done in 365.6 min

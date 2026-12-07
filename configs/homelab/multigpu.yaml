@@ -79,6 +79,7 @@ homelab-tp2-dp2-qwen3-8b-fp8:
 # NOTE: gated-ish repo + mistral tokenizer mode + vision tower are
 # the three things this smoke is meant to de-risk. ---
 homelab-tp2-mistral-dense:
+  release_date: 2025-03-11  # mistralai/Mistral-Small-3.1-24B-Instruct-2503: first published on Hugging Face
   inherits: _serving_vllm_32gb
   enabled: true
   weight: 1
@@ -162,6 +163,7 @@ homelab-tp2-omni-wan22-5b-ti2v:
 # --- Wan 2.2 A14B text-to-video (two 14B experts, 126 GB in BF16): FP8 + TP=2 to fit 2x32 GB.
 # Same settings as the ComfyUI workflow (640x640, 81 frames at 16 fps, 20 steps, CFG 3.5). ---
 homelab-tp2-omni-wan22-a14b-t2v:
+  release_date: 2025-07-28  # Wan-AI/Wan2.2-T2V-A14B-Diffusers: first published on Hugging Face
   inherits: _omni
   enabled: true
   weight: 1

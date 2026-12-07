@@ -1,0 +1,28 @@
+# Planned: not measured yet. The figures are AMD's published specifications for the chip; the machine (vendor,
+# storage, power supply) is to be decided. Replace them with the measured machine's once it is set up.
+
+name = "AMD Ryzen AI Max+ 395 machine (Strix Halo)"
+short = "Strix Halo"
+status = "planned"
+unified_memory = true
+
+[chip]
+name = "AMD Ryzen AI Max+ 395 (Strix Halo)"
+gpu = "Radeon 8060S, RDNA 3.5, 40 compute units, up to 2.9 GHz"
+cpu = "16 Zen 5 cores, 32 threads, up to 5.1 GHz"
+ai_compute = "XDNA 2 NPU, 50 TOPS (the GPU does the serving)"
+low_precision = ["FP16", "BF16", "INT8"]
+
+[memory]
+size_gb = 128
+kind = "LPDDR5X-8000, unified (CPU and GPU share it)"
+bandwidth_gbs = 256
+
+[system]
+storage = "to be decided"
+network = "to be decided"
+power = "chip TDP 45–120 W, set by the machine"
+
+[software]
+os = "to be decided"
+stack = "ROCm (HIP) and Vulkan; vLLM and llama.cpp both have ROCm builds"

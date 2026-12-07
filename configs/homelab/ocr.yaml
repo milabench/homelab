@@ -78,6 +78,7 @@ _docparse_vlm_general:
 # --- olmOCR-2 7B FP8 (allenai, Apache-2.0; Qwen2.5-VL-7B fine-tune, 10.1 GB): the olmOCR-bench reference,
 # RL-trained on its unit tests ---
 homelab-docparse-olmocr2-7b-fp8:
+  release_date: 2025-01-26  # Qwen/Qwen2.5-VL-7B-Instruct: first published on Hugging Face
   inherits: _docparse_vllm
   enabled: true
   weight: 1
@@ -111,6 +112,7 @@ homelab-docparse-olmocr2-7b-fp8:
 # --- dots.mocr (rednote / dots-studio, MIT; 3B, 6.1 GB BF16): dots.ocr's March-2026 successor, same
 # architecture; one request returns the page's layout blocks with their text ---
 homelab-docparse-dots-mocr:
+  release_date: 2026-03-19  # dots-studio/dots.mocr: first published on Hugging Face
   inherits: _docparse_vllm
   enabled: true
   weight: 1
@@ -152,6 +154,7 @@ homelab-docparse-dots-mocr:
 
 # dots.ocr (July 2025, MIT, 6.1 GB): the original the user named; same recipe. Off: dots.mocr replaces it
 homelab-docparse-dots-ocr:
+  release_date: 2025-07-30  # dots-studio/dots.ocr: first published on Hugging Face
   inherits: homelab-docparse-dots-mocr
   enabled: false
   url: https://huggingface.co/dots-studio/dots.ocr
@@ -166,6 +169,7 @@ homelab-docparse-dots-ocr:
 # --- DeepSeek-OCR-2 (deepseek-ai, Apache-2.0; 3B MoE decoder + DeepEncoder V2, 6.8 GB BF16): optical
 # compression (few vision tokens per page), vLLM-native (DeepseekOCR2ForCausalLM) ---
 homelab-docparse-deepseek-ocr2:
+  release_date: 2026-01-27  # deepseek-ai/DeepSeek-OCR-2: first published on Hugging Face
   inherits: _docparse_vllm
   enabled: true
   weight: 1
@@ -202,6 +206,7 @@ homelab-docparse-deepseek-ocr2:
 
 # DeepSeek-OCR (v1, Oct 2025, MIT, 6.7 GB): off, v2 replaces it
 homelab-docparse-deepseek-ocr:
+  release_date: 2025-10-17  # deepseek-ai/DeepSeek-OCR: first published on Hugging Face
   inherits: homelab-docparse-deepseek-ocr2
   enabled: false
   url: https://huggingface.co/deepseek-ai/DeepSeek-OCR
@@ -216,6 +221,7 @@ homelab-docparse-deepseek-ocr:
 # --- PaddleOCR-VL 1.6 (Baidu, Apache-2.0; 0.9B, 1.9 GB BF16): a layout model (PP-DocLayoutV3, on the CPU in
 # the client) then one request per region to the served VLM: its own pipeline (adapter paddleocr_vl) ---
 homelab-docparse-paddleocr-vl16:
+  release_date: 2026-05-27  # PaddlePaddle/PaddleOCR-VL-1.6: first published on Hugging Face
   inherits: _docparse_vllm
   enabled: true
   weight: 1
@@ -243,6 +249,7 @@ homelab-docparse-paddleocr-vl16:
 # --- Nanonets-OCR2-3B (Nanonets; Qwen2.5-VL-3B fine-tune, 7.5 GB BF16; no license on the repo: check before
 # commercial use): forms, checkboxes, watermarks, LaTeX + HTML tables ---
 homelab-docparse-nanonets-ocr2-3b:
+  release_date: 2025-10-13  # nanonets/Nanonets-OCR2-3B: first published on Hugging Face
   inherits: _docparse_vllm
   enabled: true
   weight: 1
@@ -277,6 +284,7 @@ homelab-docparse-nanonets-ocr2-3b:
 # Its vendor no-repeat logits processor (mineru_vl_utils:MinerULogitsProcessor) needs mineru-vl-utils in the
 # serving venv: not installed, so it runs without it ---
 homelab-docparse-mineru25-pro:
+  release_date: 2026-05-20  # opendatalab/MinerU2.5-Pro-2605-1.2B: first published on Hugging Face
   inherits: _docparse_vllm
   enabled: true
   weight: 1
@@ -299,6 +307,7 @@ homelab-docparse-mineru25-pro:
 # --- Granite-Docling 258M (IBM, Apache-2.0; 0.5 GB BF16): the smallest; DocTags out (docling-core makes the
 # Markdown). The "untied" revision is the one vLLM loads ---
 homelab-docparse-granite-docling-258m:
+  release_date: 2025-05-19  # ibm-granite/granite-docling-258M: first published on Hugging Face
   inherits: _docparse_vllm
   enabled: true
   weight: 1
@@ -325,6 +334,7 @@ homelab-docparse-granite-docling-258m:
 # personal use and companies under $2M, not to compete with Datalab's API): best open model on
 # omni_parse_bench (Datalab's own benchmark); HTML layout blocks out ---
 homelab-docparse-chandra-ocr2:
+  release_date: 2026-03-16  # datalab-to/chandra-ocr-2: first published on Hugging Face
   inherits: _docparse_vllm
   enabled: true
   weight: 1
@@ -353,6 +363,7 @@ homelab-docparse-chandra-ocr2:
 # The same weights in FP8 (community quantization, llm-compressor FP8-dynamic, 6.5 GB). Off: a quantized
 # build of the same model, run it to see what FP8 costs in accuracy
 homelab-docparse-chandra-ocr2-fp8:
+  release_date: 2026-03-16  # datalab-to/chandra-ocr-2: first published on Hugging Face
   inherits: homelab-docparse-chandra-ocr2
   enabled: false
   tags: [fp8]
@@ -369,6 +380,7 @@ homelab-docparse-chandra-ocr2-fp8:
 # (transcription mode: the image alone, no prompt); best open handwriting score on omni_parse_bench, French
 # vendor ---
 homelab-docparse-lightonocr3-4b:
+  release_date: 2026-10-06  # lightonai/LightOnOCR-3-4B: first published on Hugging Face
   inherits: _docparse_vllm
   enabled: true
   weight: 1
@@ -393,6 +405,7 @@ homelab-docparse-lightonocr3-4b:
 
 # --- LightOnOCR-3 0.8B (1.7 GB BF16): the small one of the same family ---
 homelab-docparse-lightonocr3-0p8b:
+  release_date: 2026-10-07  # lightonai/LightOnOCR-3-0.8B: first published on Hugging Face
   inherits: homelab-docparse-lightonocr3-4b
   url: https://huggingface.co/lightonai/LightOnOCR-3-0.8B
   client:
@@ -408,6 +421,7 @@ homelab-docparse-lightonocr3-0p8b:
 # "Text Recognition:" request per page. Its SDK first runs a layout model and sends one request per region
 # (not wired here: below what its pipeline scores, a lower bound) ---
 homelab-docparse-glm-ocr:
+  release_date: 2026-01-30  # zai-org/GLM-OCR: first published on Hugging Face
   inherits: _docparse_vllm
   enabled: true
   weight: 1
@@ -432,6 +446,7 @@ homelab-docparse-glm-ocr:
 # prompt, Markdown with boxes and classes (stripped). Its DFlash 2 drafter (subfolder dflash2/) is left out:
 # vLLM takes a drafter by path, see the decisions ---
 homelab-docparse-nemotron35-parse:
+  release_date: 2026-09-03  # nvidia/Nemotron-3.5-Parse: first published on Hugging Face
   inherits: _docparse_vllm
   enabled: true
   weight: 1
@@ -462,6 +477,7 @@ homelab-docparse-nemotron35-parse:
 # SGLang with a custom chat template ("unlimited-ocr") and logit processor; vLLM registers the architecture
 # (UnlimitedOCRForCausalLM) but its chat template for vLLM is unverified
 homelab-docparse-unlimited-ocr2:
+  release_date: 2026-10-26  # baidu/Unlimited-OCR-2: first published on Hugging Face
   inherits: _docparse_vllm
   enabled: false
   weight: 1
@@ -487,6 +503,7 @@ homelab-docparse-unlimited-ocr2:
 
 # Qwen3-VL-8B-Instruct FP8 (Qwen, Apache-2.0; 10.6 GB): the 8B general VLM, official FP8 build
 homelab-docparse-qwen3vl-8b-fp8:
+  release_date: 2025-10-11  # Qwen/Qwen3-VL-8B-Instruct: first published on Hugging Face
   inherits: _docparse_vlm_general
   enabled: true
   weight: 1
@@ -503,6 +520,7 @@ homelab-docparse-qwen3vl-8b-fp8:
 # Qwen3-VL-30B-A3B-Instruct FP8 (32 GB): the 30B-A3B named in the request. Off: Qwen3.6-35B-A3B below is its
 # newer equivalent, already in the cache
 homelab-docparse-qwen3vl-30b-a3b-fp8:
+  release_date: 2025-09-30  # Qwen/Qwen3-VL-30B-A3B-Instruct: first published on Hugging Face
   inherits: _docparse_vlm_general
   enabled: false
   weight: 1
@@ -520,6 +538,7 @@ homelab-docparse-qwen3vl-30b-a3b-fp8:
 # Qwen3.6-35B-A3B NVFP4 (23.4 GB, vision tower included): the same weights and MTP draft as text.yaml's
 # homelab-vllm-qwen36-35b-a3b-nvfp4-mtp, already in the cache — newest Qwen MoE, natively multimodal
 homelab-docparse-qwen36-35b-a3b-nvfp4-mtp:
+  release_date: 2026-04-15  # Qwen/Qwen3.6-35B-A3B: first published on Hugging Face
   inherits: _docparse_vlm_general
   enabled: true
   weight: 1
@@ -539,6 +558,7 @@ homelab-docparse-qwen36-35b-a3b-nvfp4-mtp:
 # Gemma 4 26B-A4B NVFP4 (18.8 GB, vision tower included) + its MTP drafter: text.yaml's
 # homelab-vllm-gemma4-26b-a4b-nvfp4-mtp weights, in the cache
 homelab-docparse-gemma4-26b-a4b-nvfp4-mtp:
+  release_date: 2026-03-11  # google/gemma-4-26B-A4B-it: first published on Hugging Face
   inherits: _docparse_vlm_general
   enabled: true
   weight: 1
@@ -557,6 +577,7 @@ homelab-docparse-gemma4-26b-a4b-nvfp4-mtp:
 # Gemma 4 31B dense NVFP4 (RedHatAI, 22 GB; its model.safetensors carries the vision tower, 356 tensors) + its MTP
 # drafter: text.yaml's homelab-vllm-gemma4-31b-nvfp4-mtp weights, in the cache. The dense counterpart of the 26B-A4B
 homelab-docparse-gemma4-31b-nvfp4-mtp:
+  release_date: 2026-03-11  # google/gemma-4-31B-it: first published on Hugging Face
   inherits: _docparse_vlm_general
   enabled: true
   weight: 1
@@ -574,6 +595,7 @@ homelab-docparse-gemma4-31b-nvfp4-mtp:
 
 # Gemma 4 E4B (BF16, 16 GB, in the cache): the small Gemma 4
 homelab-docparse-gemma4-e4b:
+  release_date: 2026-03-02  # google/gemma-4-E4B-it: first published on Hugging Face
   inherits: _docparse_vlm_general
   enabled: true
   weight: 1
@@ -588,6 +610,7 @@ homelab-docparse-gemma4-e4b:
 
 # Qwen3.5-2B (BF16, 4.6 GB): the 2B general VLM, the size of the small OCR specialists
 homelab-docparse-qwen35-2b:
+  release_date: 2026-02-28  # Qwen/Qwen3.5-2B: first published on Hugging Face
   inherits: _docparse_vlm_general
   enabled: true
   weight: 1

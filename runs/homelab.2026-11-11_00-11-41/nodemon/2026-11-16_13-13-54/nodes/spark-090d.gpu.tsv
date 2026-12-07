@@ -1,2 +1,0 @@
-time_ms	gpu	sm_clock_mhz	clocks_event_reasons	power_w	energy_j	temp_c	util	util_mean	util_min	util_samples	xid
-1794834846000	0	208	0x0	5.108	8356.2	43	0	0	0	71	

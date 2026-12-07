@@ -1,0 +1,4 @@
+[2026-11-19 13:57:26] qualitybench 0.3.0: model at http://127.0.0.1:8000/v1, tasks lcb, results /opt/milabench/runs/homelab.2026-11-11_00-11-41/homelab-vllm-gemma4-31b-nvfp4-mtp.quality.qualitybench/homelab-vllm-gemma4-31b-nvfp4-mtp.quality.qualitybench.full1.thinking-on.json
+[2026-11-19 13:57:30] lcb: start
+[2026-11-19 16:14:54] lcb: 113/175 correct
+[2026-11-19 16:14:54] lcb: done in 137.4 min

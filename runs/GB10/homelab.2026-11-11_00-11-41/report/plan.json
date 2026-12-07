@@ -1,0 +1,88 @@
+[
+ {
+  "bench": "homelab-ft-llama32-1b-lora",
+  "passes": [],
+  "definition": "llm-finetune",
+  "tags": [
+   "finetune",
+   "finetune-small",
+   "homelab",
+   "llm",
+   "lora",
+   "monogpu",
+   "training"
+  ]
+ },
+ {
+  "bench": "homelab-ft-llama32-1b-qlora",
+  "passes": [],
+  "definition": "llm-finetune",
+  "tags": [
+   "finetune",
+   "finetune-small",
+   "homelab",
+   "llm",
+   "monogpu",
+   "qlora",
+   "training"
+  ]
+ },
+ {
+  "bench": "homelab-ft-gemma4-e4b-lora",
+  "passes": [],
+  "definition": "llm-finetune",
+  "tags": [
+   "finetune",
+   "finetune-small",
+   "homelab",
+   "llm",
+   "lora",
+   "lora-vs-qlora",
+   "monogpu",
+   "training"
+  ]
+ },
+ {
+  "bench": "homelab-ft-gemma4-e4b-qlora",
+  "passes": [],
+  "definition": "llm-finetune",
+  "tags": [
+   "finetune",
+   "finetune-small",
+   "homelab",
+   "llm",
+   "lora-vs-qlora",
+   "monogpu",
+   "qlora",
+   "training"
+  ]
+ },
+ {
+  "bench": "homelab-ft-qwen3-8b-lora",
+  "passes": [],
+  "definition": "llm-finetune",
+  "tags": [
+   "finetune",
+   "homelab",
+   "llm",
+   "lora",
+   "lora-vs-qlora",
+   "monogpu",
+   "training"
+  ]
+ },
+ {
+  "bench": "homelab-ft-qwen3-8b-qlora",
+  "passes": [],
+  "definition": "llm-finetune",
+  "tags": [
+   "finetune",
+   "homelab",
+   "llm",
+   "lora-vs-qlora",
+   "monogpu",
+   "qlora",
+   "training"
+  ]
+ }
+]

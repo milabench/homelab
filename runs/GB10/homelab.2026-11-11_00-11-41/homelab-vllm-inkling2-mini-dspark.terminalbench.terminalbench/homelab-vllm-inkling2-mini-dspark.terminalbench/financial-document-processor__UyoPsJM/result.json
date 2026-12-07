@@ -1,0 +1,171 @@
+{
+    "schema_version": 1,
+    "id": "3fb2882a-0ee0-4d6f-af35-7571229335d3",
+    "task_name": "financial-document-processor",
+    "trial_name": "financial-document-processor__UyoPsJM",
+    "trial_uri": "file:///opt/milabench/runs/homelab.2026-11-11_00-11-41/homelab-vllm-inkling2-mini-dspark.terminalbench.terminalbench/homelab-vllm-inkling2-mini-dspark.terminalbench/financial-document-processor__UyoPsJM",
+    "task_id": {
+        "path": "/opt/milabench/data/benchserve-tools/terminalbench-data/tasks/terminal-bench/financial-document-processor"
+    },
+    "source": "terminal-bench",
+    "task_checksum": "c77968a77fbb305f1fd40fd62c4a094aacd3de4783d2fdb307571727a73fcd14",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "/opt/milabench/data/benchserve-tools/terminalbench-data/tasks/terminal-bench/financial-document-processor",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "terminal-bench"
+        },
+        "trial_name": "financial-document-processor__UyoPsJM",
+        "trials_dir": "/opt/milabench/runs/homelab.2026-11-11_00-11-41/homelab-vllm-inkling2-mini-dspark.terminalbench.terminalbench/homelab-vllm-inkling2-mini-dspark.terminalbench",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": 1.0,
+        "verifier_timeout_multiplier": 1.0,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "terminus-2",
+            "import_path": null,
+            "model_name": "hosted_vllm/model",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "api_base": "http://127.0.0.1:8000/v1",
+                "temperature": 0.6,
+                "model_info": {
+                    "max_input_tokens": 49152,
+                    "max_output_tokens": 16384,
+                    "input_cost_per_token": 0,
+                    "output_cost_per_token": 0
+                },
+                "llm_call_kwargs": {
+                    "max_tokens": 16384
+                }
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "podman",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "28e08db9-98ad-4ebc-9bf7-41ba0ef7c90c",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "terminus-2",
+        "version": "2.0.0",
+        "model_info": {
+            "name": "model",
+            "provider": "hosted_vllm"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 196842,
+        "n_cache_tokens": 0,
+        "n_output_tokens": 12747,
+        "cost_usd": null,
+        "model_usage": {
+            "model": {
+                "n_input_tokens": 196842,
+                "n_cache_tokens": 0,
+                "n_output_tokens": 12747,
+                "cost_usd": null
+            }
+        },
+        "rollout_details": [],
+        "metadata": {
+            "n_episodes": 20,
+            "api_request_times_msec": [
+                5149.65033531189,
+                8059.013366699219,
+                6860.72039604187,
+                6103.096485137939,
+                4372.683763504028,
+                6654.078960418701,
+                13770.108699798584,
+                2531.888008117676,
+                19249.83787536621,
+                10831.928253173828,
+                11900.350093841553,
+                11235.460758209229,
+                14739.866256713867,
+                11190.788984298706,
+                11996.745347976685,
+                8484.590530395508,
+                125370.23735046387,
+                63653.75089645386,
+                21964.23625946045,
+                9010.49280166626
+            ],
+            "summarization_count": 0
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-11-27T01:53:53.629388Z",
+    "finished_at": "2026-11-27T02:08:47.384612Z",
+    "environment_setup": {
+        "started_at": "2026-11-27T01:53:53.635950Z",
+        "finished_at": "2026-11-27T01:53:57.793977Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-11-27T01:53:57.794019Z",
+        "finished_at": "2026-11-27T01:54:08.453788Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-11-27T01:54:08.454246Z",
+        "finished_at": "2026-11-27T02:08:19.618308Z"
+    },
+    "verifier": {
+        "started_at": "2026-11-27T02:08:20.080880Z",
+        "finished_at": "2026-11-27T02:08:36.645693Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

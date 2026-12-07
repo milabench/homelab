@@ -1,0 +1,4 @@
+[2026-11-17 21:41:57] qualitybench 0.3.0: model at http://127.0.0.1:8000/v1, tasks lcb, results /opt/milabench/runs/homelab.2026-11-11_00-11-41/homelab-vllm-muse-glimmer-30b-bf16-dflash.quality.qualitybench/homelab-vllm-muse-glimmer-30b-bf16-dflash.quality.qualitybench.full1.thinking-on.json
+[2026-11-17 21:42:05] lcb: start
+[2026-11-18 01:09:47] lcb: 107/175 correct
+[2026-11-18 01:09:47] lcb: done in 207.7 min

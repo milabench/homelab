@@ -15,7 +15,9 @@ repository alone. What changes on the way:
                   last 3 copies of each), vLLM's memory accounting and throughput lines, QualityBench's command.
                   GPU samples (gpudata, 4 per second) are kept one per second: memory and temperature the second's
                   peak, power and load its mean, power_peak its peak power; torchmem samples (not read) are dropped.
-  nodemon/        GPU and memory samples only (cpu, pcie, ecc are not read)
+  *.gpu.tsv       those GPU samples, out of the .data file (a table is a quarter of the size of the events)
+  nodemon/        GPU and memory samples only (cpu, pcie, ecc are not read), the columns the report reads
+  report/stack.json  the software of each deployment: engine version, torch, CUDA / HIP, kernel, milabench
   *.qualitybench  state.json, *.thinking-on.json, timing/lcb.jsonl, the LiveCodeBench grades (question id and
                   first verdict), and run.log's "done in" lines
   terminalbench   the job's and each trial's result.json, trials.jsonl
@@ -55,10 +57,15 @@ import report_html as rh  # noqa: E402
 MILABENCH_SRC = os.environ.get("MILABENCH_SRC", "/opt/work/benchdevenv/milabench-inference")
 MILABENCH_BASE = os.environ.get("MILABENCH_BASE", "/opt/milabench")
 
-KEEP_LINE = re.compile(r"Error|error:|FAILED|Traceback|Segfault|generation throughput|QUALITY:")
+KEEP_LINE = re.compile(r"Error|error:|FAILED|Traceback|Segfault|generation throughput|QUALITY:|version \d+\.\d+")
 FOLLOW = re.compile(r"Segfault encountered|ImportError")  # server_error reads the lines after these
 LINE_COPIES = 3
 SUMMARIES = ("pass_summary", "agent_summary", "finetune_summary")
+# GPU samples, one per second, beside each .data file (<file>.gpu.tsv): report.py reads them like gpudata events
+GPU_COLUMNS = ("time", "task", "gpu", "mem_used_mib", "mem_total_mib", "load", "temperature", "power", "power_peak")
+# nodemon: the columns the report reads (and the SM clock and temperature, to see throttling)
+NODEMON_COLUMNS = {"gpu": ("time_ms", "gpu", "power_w", "energy_j", "temp_c", "sm_clock_mhz"),
+                   "mem": ("time_ms", "mem_used_gib", "mem_total_gib")}
 
 
 def read(path: str) -> list[dict]:
@@ -153,6 +160,105 @@ def per_second(events: list[dict]) -> list[dict]:
     return out
 
 
+def split_gpu(events: list[dict]) -> tuple[list[dict], list[list]]:
+    """The GPU sample events out of the stream, as GPU_COLUMNS rows: they are most of a .data file's bytes."""
+    keep, rows = [], []
+    for e in events:
+        d = e.get("data")
+        if (e.get("event") == "data" and isinstance(d, dict) and isinstance(d.get("gpudata"), dict)
+                and set(d) <= {"task", "time", "gpudata"}):
+            for gid, g in d["gpudata"].items():
+                mem = g.get("memory") if isinstance(g.get("memory"), list) else [None, None]
+                rows.append([d.get("time"), d.get("task") or "", gid, mem[0], mem[1] if len(mem) > 1 else None,
+                             g.get("load"), g.get("temperature"), g.get("power"), g.get("power_peak", g.get("power"))])
+        else:
+            keep.append(e)
+    return keep, rows
+
+
+def write_gpu(rows: list[list], dest: str, like: str) -> None:
+    with open(dest, "w") as f:
+        f.write("\t".join(GPU_COLUMNS) + "\n")
+        for r in rows:
+            f.write("\t".join("" if v is None else str(v) for v in r) + "\n")
+    shutil.copystat(like, dest)
+
+
+def gpu_path(data_path: str) -> str:
+    return data_path[:-len(".data")] + ".gpu.tsv"
+
+
+def prune_tsv(src: str, dest: str, keep: tuple) -> None:
+    """A nodemon file with only the `keep` columns (the ones it has)."""
+    with open(src, errors="replace") as f:
+        lines = f.read().split("\n")
+    head = lines[0].split("\t")
+    idx = [head.index(c) for c in keep if c in head]
+    out = []
+    for line in lines:
+        if not line:
+            continue
+        cells = line.split("\t")
+        out.append("\t".join(cells[i] if i < len(cells) else "" for i in idx))
+    tmp = dest + ".tmp"
+    with open(tmp, "w") as f:
+        f.write("\n".join(out) + "\n")
+    shutil.copystat(src, tmp)
+    os.replace(tmp, dest)
+
+
+VLLM_VERSION = re.compile(r"(?:vLLM API server )?version (\d+\.\d+\.\d+[\w.+-]*)")
+
+
+def stack(folder: str) -> dict:
+    """The software each deployment ran with, from the run's own events: its engine and engine version (vLLM's
+    banner), torch and CUDA / HIP, the kernel, and the milabench commit. Plus the run's most common values."""
+    per = {}
+    for path in sorted(glob.glob(os.path.join(folder, "*.data"))):
+        name = os.path.basename(path)
+        entry = name.split(".")[0]
+        e = per.setdefault(entry, {})
+        with open(path, errors="replace") as f:
+            for line in f:
+                if '"event":"meta"' in line or '"event": "meta"' in line:
+                    d = (json.loads(line).get("data") or {})
+                    pt, mb, os_ = d.get("pytorch") or {}, d.get("milabench") or {}, d.get("os") or {}
+                    for k, v in (("torch", pt.get("torch")), ("cuda", pt.get("cuda")), ("hip", pt.get("hip")),
+                                 ("kernel", os_.get("release")), ("milabench", mb.get("tag"))):
+                        if v:
+                            e.setdefault(k, v)
+                elif ".server." in name and "version" in line and (m := VLLM_VERSION.search(line)):
+                    e.setdefault("vllm", m[1])
+    run = {}
+    for key in ("vllm", "torch", "cuda", "hip", "kernel", "milabench"):
+        seen = Counter(e[key] for e in per.values() if e.get(key))
+        if seen:
+            run[key] = seen.most_common(1)[0][0]
+    return {"run": run, "deployments": {k: v for k, v in sorted(per.items()) if v}}
+
+
+def slim(dest: str, stack_from: str | None = None) -> dict:
+    """An export made before the GPU samples moved out of the .data files: convert it in place."""
+    st = Counter()
+    for path in sorted(glob.glob(os.path.join(dest, "*.data"))):
+        events = read(path)
+        keep, rows = split_gpu(events)
+        if rows:
+            st["in_bytes"] += os.path.getsize(path)
+            write_gpu(rows, gpu_path(path), path)
+            tmp = path + ".tmp"
+            write_events(keep, tmp, path)
+            os.replace(tmp, path)
+            st["out_bytes"] += os.path.getsize(path) + os.path.getsize(gpu_path(path))
+            st["files"] += 1
+    for kind, cols in NODEMON_COLUMNS.items():
+        for path in glob.glob(os.path.join(dest, "nodemon", "*", "nodes", f"*.{kind}.tsv")):
+            prune_tsv(path, path, cols)
+            st["nodemon"] += 1
+    json.dump(stack(stack_from or dest), open(os.path.join(dest, "report", "stack.json"), "w"), indent=1)
+    return st
+
+
 def consolidate(events: list[dict]) -> tuple[list[dict], int]:
     parts = attempts(events)
     if len(parts) <= 1:
@@ -202,12 +308,15 @@ def export_data(src: str, dest: str) -> dict:
             merged, n = events, 1
         else:
             merged, n = consolidate(events)
-        lean = per_second(lean_lines(merged))
+        lean, gpu = split_gpu(per_second(lean_lines(merged)))
         stats["files"] += 1
         stats["multi"] += n > 1
         stats["in_bytes"] += os.path.getsize(path)
         out = os.path.join(dest, os.path.basename(path))
         write_events(lean, out, path)
+        if gpu:
+            write_gpu(gpu, gpu_path(out), path)
+            stats["out_bytes"] += os.path.getsize(gpu_path(out))
         stats["out_bytes"] += os.path.getsize(out)
     return stats
 
@@ -215,8 +324,11 @@ def export_data(src: str, dest: str) -> dict:
 def export_nodemon(src: str, dest: str) -> int:
     n = 0
     for path in glob.glob(os.path.join(src, "nodemon", "*", "nodes", "*.tsv")):
-        if path.endswith((".gpu.tsv", ".mem.tsv")):
-            copy(path, os.path.join(dest, os.path.relpath(path, src)))
+        kind = path.rsplit(".", 2)[-2]
+        if kind in NODEMON_COLUMNS:
+            out = os.path.join(dest, os.path.relpath(path, src))
+            os.makedirs(os.path.dirname(out), exist_ok=True)
+            prune_tsv(path, out, NODEMON_COLUMNS[kind])
             n += 1
     return n
 
@@ -255,9 +367,11 @@ def export_qualitybench(src: str, dest: str) -> int:
 
 def export_terminalbench(src: str, dest: str) -> int:
     n = 0
-    for folder in glob.glob(os.path.join(src, "homelab-tb2-*.terminalbench.terminalbench")):
+    # terminalbench.yaml's homelab-tb2-<model> and, since the one-entry-per-deployment configs, the model entry's
+    # own terminalbench pass (homelab-vllm-<model>.terminalbench.terminalbench): the same job layout
+    for folder in glob.glob(os.path.join(src, "homelab-*.terminalbench.terminalbench")):
         bench = os.path.basename(folder).split(".")[0]
-        if bench.startswith("homelab-tb2-smoke-"):
+        if bench.endswith("-tbsmoke"):
             continue
         rel = os.path.relpath(folder, src)
         if os.path.exists(os.path.join(folder, "trials.jsonl")):
@@ -410,10 +524,20 @@ def scrub(dest: str) -> int:
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    parser.add_argument("src", help="the run folder ($MILABENCH_BASE/runs/<run>)")
-    parser.add_argument("dest", help="the export (runs/<name> in this repository)")
+    parser.add_argument("src", help="the run folder ($MILABENCH_BASE/runs/<run>); with --slim, the export to convert")
+    parser.add_argument("dest", nargs="?", help="the export (runs/<machine>/<run> in this repository)")
     parser.add_argument("--force", action="store_true", help="replace dest")
+    parser.add_argument("--slim", action="store_true",
+                        help="convert an older export in place: GPU samples to <file>.gpu.tsv, nodemon pruned, stack.json")
+    parser.add_argument("--stack-from", help="with --slim: read the software versions from this milabench run folder")
     args = parser.parse_args(argv)
+    if args.slim:
+        st = slim(os.path.abspath(args.src), args.stack_from)
+        print(f"slimmed: {st['files']} data files {st['in_bytes'] / 1e6:.0f} MB -> {st['out_bytes'] / 1e6:.0f} MB, "
+              f"{st['nodemon']} nodemon files pruned, report/stack.json written")
+        return
+    if not args.dest:
+        parser.error("dest is required")
     src, dest = os.path.abspath(args.src), os.path.abspath(args.dest)
     if os.path.exists(dest):
         if not args.force:
@@ -434,6 +558,10 @@ def main(argv=None):
     export_report_state(src, dest, rows)
     print(f"scrubbed: {scrub(dest)} files (home folder, LAN addresses)")
     print(f"provenance: {len(provenance(dest))} milabench commits")
+    json.dump(stack(src), open(os.path.join(dest, "report", "stack.json"), "w"), indent=1)  # versions: the raw logs have them
+    import migrate_layout  # a run made with the old configs: into the current layout, the one the report reads
+    notes = migrate_layout.migrate(dest, apply=True)
+    print(f"layout: {notes[-1]}")
     size = subprocess.run(["du", "-sh", dest], capture_output=True, text=True).stdout.split()[0]
     print(f"-> {dest} ({size})")
 

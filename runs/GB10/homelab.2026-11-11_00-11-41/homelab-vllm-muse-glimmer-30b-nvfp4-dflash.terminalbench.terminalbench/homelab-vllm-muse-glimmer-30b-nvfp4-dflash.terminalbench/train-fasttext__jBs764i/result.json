@@ -1,0 +1,232 @@
+{
+    "schema_version": 1,
+    "id": "511ef9a9-4581-4432-bc74-ab95055c6556",
+    "task_name": "train-fasttext",
+    "trial_name": "train-fasttext__jBs764i",
+    "trial_uri": "file:///opt/milabench/runs/homelab.2026-11-11_00-11-41/homelab-vllm-muse-glimmer-30b-nvfp4-dflash.terminalbench.terminalbench/homelab-vllm-muse-glimmer-30b-nvfp4-dflash.terminalbench/train-fasttext__jBs764i",
+    "task_id": {
+        "path": "/opt/milabench/data/benchserve-tools/terminalbench-data/tasks/terminal-bench/train-fasttext"
+    },
+    "source": "terminal-bench",
+    "task_checksum": "517cdfd1d23aa2c5f0419351b36ff457633fcdaef595419c29c6722227a66eb6",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "/opt/milabench/data/benchserve-tools/terminalbench-data/tasks/terminal-bench/train-fasttext",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "terminal-bench"
+        },
+        "trial_name": "train-fasttext__jBs764i",
+        "trials_dir": "/opt/milabench/runs/homelab.2026-11-11_00-11-41/homelab-vllm-muse-glimmer-30b-nvfp4-dflash.terminalbench.terminalbench/homelab-vllm-muse-glimmer-30b-nvfp4-dflash.terminalbench",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": 1.0,
+        "verifier_timeout_multiplier": 1.0,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "terminus-2",
+            "import_path": null,
+            "model_name": "hosted_vllm/model",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "api_base": "http://127.0.0.1:8000/v1",
+                "temperature": 0.6,
+                "model_info": {
+                    "max_input_tokens": 49152,
+                    "max_output_tokens": 16384,
+                    "input_cost_per_token": 0,
+                    "output_cost_per_token": 0
+                },
+                "llm_call_kwargs": {
+                    "max_tokens": 16384
+                }
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "podman",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "f088803e-466e-4e4d-b8d4-b2d467ae5afc",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "terminus-2",
+        "version": "2.0.0",
+        "model_info": {
+            "name": "model",
+            "provider": "hosted_vllm"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 1281115,
+        "n_cache_tokens": 0,
+        "n_output_tokens": 16161,
+        "cost_usd": null,
+        "model_usage": {
+            "model": {
+                "n_input_tokens": 1177477,
+                "n_cache_tokens": 0,
+                "n_output_tokens": 14141,
+                "cost_usd": null
+            }
+        },
+        "rollout_details": [],
+        "metadata": {
+            "n_episodes": 68,
+            "api_request_times_msec": [
+                15235.56637763977,
+                9323.766231536865,
+                13759.617328643799,
+                3855.785608291626,
+                14286.848306655884,
+                10656.091928482056,
+                8683.341026306152,
+                18854.50839996338,
+                10118.22247505188,
+                10484.517097473145,
+                19173.519372940063,
+                10822.033166885376,
+                7279.9811363220215,
+                5713.175535202026,
+                3179.6610355377197,
+                2352.954864501953,
+                1914.0677452087402,
+                1895.0328826904297,
+                1750.7832050323486,
+                1984.7743511199951,
+                1625.842809677124,
+                1783.1099033355713,
+                2015.5014991760254,
+                2511.932373046875,
+                7368.152141571045,
+                4310.745477676392,
+                19379.836082458496,
+                12615.874528884888,
+                6050.6837368011475,
+                12646.105766296387,
+                10436.254501342773,
+                8946.822166442871,
+                6638.414621353149,
+                6717.425346374512,
+                11742.798805236816,
+                8442.653894424438,
+                5997.973680496216,
+                17848.888158798218,
+                6387.74561882019,
+                8543.23697090149,
+                7667.6201820373535,
+                4231.550931930542,
+                3539.3455028533936,
+                9604.027032852173,
+                21287.405967712402,
+                9554.579734802246,
+                10314.952850341797,
+                3578.2907009124756,
+                72382.85326957703,
+                11483.429670333862,
+                31502.82311439514,
+                17819.65208053589,
+                10198.627948760986,
+                7786.656856536865,
+                16081.483364105225,
+                6805.18913269043,
+                3802.029609680176,
+                3566.3158893585205,
+                3001.4872550964355,
+                1931.133508682251,
+                1575.3278732299805,
+                1415.8663749694824,
+                1624.7599124908447,
+                1606.1201095581055,
+                1717.4930572509766,
+                1621.1903095245361,
+                3803.9262294769287,
+                1423.351764678955,
+                1460.810899734497,
+                1637.9492282867432,
+                1623.5013008117676
+            ],
+            "summarization_count": 1
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": {
+        "exception_type": "AgentTimeoutError",
+        "exception_message": "Agent execution timed out after 3600.0 seconds",
+        "exception_traceback": "Traceback (most recent call last):\n  File \"/usr/lib/python3.12/asyncio/tasks.py\", line 520, in wait_for\n    return await fut\n           ^^^^^^^^^\n  File \"/opt/milabench/data/benchserve-tools/harbor/lib/python3.12/site-packages/harbor/agents/terminus_2/terminus_2.py\", line 1833, in run\n    await self._run_agent_loop(\n  File \"/opt/milabench/data/benchserve-tools/harbor/lib/python3.12/site-packages/harbor/agents/terminus_2/terminus_2.py\", line 1613, in _run_agent_loop\n    timeout_occurred, terminal_output = await self._execute_commands(\n                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/milabench/data/benchserve-tools/harbor/lib/python3.12/site-packages/harbor/agents/terminus_2/terminus_2.py\", line 1429, in _execute_commands\n    await session.send_keys(\n  File \"/opt/milabench/data/benchserve-tools/harbor/lib/python3.12/site-packages/harbor/agents/terminus_2/tmux_session.py\", line 825, in send_keys\n    await self._send_non_blocking_keys(\n  File \"/opt/milabench/data/benchserve-tools/harbor/lib/python3.12/site-packages/harbor/agents/terminus_2/tmux_session.py\", line 785, in _send_non_blocking_keys\n    await asyncio.sleep(min_timeout_sec - elapsed_time_sec)\n  File \"/usr/lib/python3.12/asyncio/tasks.py\", line 665, in sleep\n    return await future\n           ^^^^^^^^^^^^\nasyncio.exceptions.CancelledError\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/opt/milabench/data/benchserve-tools/harbor/lib/python3.12/site-packages/harbor/trial/trial.py\", line 780, in _run_agent_phase\n    await asyncio.wait_for(\n  File \"/usr/lib/python3.12/asyncio/tasks.py\", line 519, in wait_for\n    async with timeouts.timeout(timeout):\n  File \"/usr/lib/python3.12/asyncio/timeouts.py\", line 115, in __aexit__\n    raise TimeoutError from exc_val\nTimeoutError\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"/opt/milabench/data/benchserve-tools/harbor/lib/python3.12/site-packages/harbor/trial/single_step.py\", line 77, in _run_agent\n    await self._run_agent_phase(\n  File \"/opt/milabench/data/benchserve-tools/harbor/lib/python3.12/site-packages/harbor/trial/trial.py\", line 789, in _run_agent_phase\n    raise AgentTimeoutError(\nharbor.trial.errors.AgentTimeoutError: Agent execution timed out after 3600.0 seconds\n",
+        "occurred_at": "2026-11-25T05:46:02.171641Z",
+        "policy": {
+            "should_retry": false,
+            "should_grade": true,
+            "has_valid_reward": true
+        }
+    },
+    "started_at": "2026-11-25T04:45:50.432014Z",
+    "finished_at": "2026-11-25T05:46:48.074465Z",
+    "environment_setup": {
+        "started_at": "2026-11-25T04:45:50.446440Z",
+        "finished_at": "2026-11-25T04:45:54.842128Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-11-25T04:45:54.842152Z",
+        "finished_at": "2026-11-25T04:46:02.162226Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-11-25T04:46:02.162604Z",
+        "finished_at": "2026-11-25T05:46:02.170415Z"
+    },
+    "verifier": {
+        "started_at": "2026-11-25T05:46:02.736359Z",
+        "finished_at": "2026-11-25T05:46:37.235663Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

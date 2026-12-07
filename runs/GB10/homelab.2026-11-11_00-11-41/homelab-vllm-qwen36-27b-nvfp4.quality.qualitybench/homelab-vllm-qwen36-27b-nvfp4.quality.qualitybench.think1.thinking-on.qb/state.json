@@ -1,0 +1,61 @@
+{
+ "partials": {
+  "lcb": "lcb: failed (podman exited with status 1 (see homelab-vllm-qwen36-27b-nvfp4.quality.qualitybench.think1.thinking-on.qb/run.log))"
+ },
+ "run": {
+  "model": "model",
+  "quick": true,
+  "thinking": "on"
+ },
+ "quick": true,
+ "caps": {
+  "ifeval": {
+   "replies": 55,
+   "length": 0,
+   "reasoning": 55,
+   "tokens": 173830,
+   "thinking": "on",
+   "max_tokens": 32768
+  },
+  "lcb": {
+   "replies": 8,
+   "length": 0,
+   "reasoning": 8,
+   "tokens": 106418,
+   "thinking": "on",
+   "max_tokens": 32768
+  },
+  "gsm8k": {
+   "replies": 132,
+   "length": 0,
+   "reasoning": 132,
+   "tokens": 190724,
+   "thinking": "on",
+   "max_tokens": 32768
+  },
+  "humaneval": {
+   "replies": 17,
+   "length": 2,
+   "reasoning": 17,
+   "tokens": 142799,
+   "thinking": "on",
+   "max_tokens": 32768
+  },
+  "mbpp": {
+   "replies": 38,
+   "length": 6,
+   "reasoning": 38,
+   "tokens": 398016,
+   "thinking": "on",
+   "max_tokens": 32768
+  },
+  "mmlu_pro": {
+   "replies": 100,
+   "length": 0,
+   "reasoning": 100,
+   "tokens": 308955,
+   "thinking": "on",
+   "max_tokens": 32768
+  }
+ }
+}

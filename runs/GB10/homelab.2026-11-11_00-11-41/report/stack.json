@@ -1,0 +1,1022 @@
+{
+ "run": {
+  "vllm": "0.33.0",
+  "torch": "2.14.0+cu130",
+  "cuda": "13.0",
+  "kernel": "6.17.0-1021-nvidia",
+  "milabench": "v1.3.2-267-g731c4ded"
+ },
+ "deployments": {
+  "homelab-asr-whisper": {
+   "torch": "2.15.0+cu132",
+   "cuda": "13.2",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded"
+  },
+  "homelab-batch-gemma4-26b-a4b-nvfp4": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5",
+   "vllm": "0.33.0"
+  },
+  "homelab-batch-gemma4-31b-nvfp4": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5",
+   "vllm": "0.33.0"
+  },
+  "homelab-batch-gemma4-e2b-fp8": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5",
+   "vllm": "0.33.0"
+  },
+  "homelab-batch-qwen36-35b-a3b-nvfp4": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5",
+   "vllm": "0.33.0"
+  },
+  "homelab-comfyui-ace-step15": {
+   "torch": "2.15.0+cu132",
+   "cuda": "13.2",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded"
+  },
+  "homelab-comfyui-flux-dev-fp8": {
+   "torch": "2.15.0+cu132",
+   "cuda": "13.2",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded"
+  },
+  "homelab-comfyui-flux-schnell": {
+   "torch": "2.15.0+cu132",
+   "cuda": "13.2",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded"
+  },
+  "homelab-comfyui-krea2-turbo": {
+   "torch": "2.15.0+cu132",
+   "cuda": "13.2",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded"
+  },
+  "homelab-comfyui-stable-audio3-music": {
+   "torch": "2.15.0+cu132",
+   "cuda": "13.2",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded"
+  },
+  "homelab-comfyui-stable-audio3-sfx": {
+   "torch": "2.15.0+cu132",
+   "cuda": "13.2",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded"
+  },
+  "homelab-comfyui-wan22-5b-ti2v": {
+   "torch": "2.15.0+cu132",
+   "cuda": "13.2",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded"
+  },
+  "homelab-comfyui-wan22-a14b-t2v": {
+   "torch": "2.15.0+cu132",
+   "cuda": "13.2",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded"
+  },
+  "homelab-comfyui-z-image-turbo": {
+   "torch": "2.15.0+cu132",
+   "cuda": "13.2",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded"
+  },
+  "homelab-docparse-chandra-ocr2": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5",
+   "vllm": "0.33.0"
+  },
+  "homelab-docparse-deepseek-ocr2": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5",
+   "vllm": "0.33.0"
+  },
+  "homelab-docparse-docling": {
+   "torch": "2.15.0+cu132",
+   "cuda": "13.2",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5"
+  },
+  "homelab-docparse-dots-mocr": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5",
+   "vllm": "0.33.0"
+  },
+  "homelab-docparse-gemma4-26b-a4b-nvfp4-mtp": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5",
+   "vllm": "0.33.0"
+  },
+  "homelab-docparse-gemma4-31b-nvfp4-mtp": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5",
+   "vllm": "0.33.0"
+  },
+  "homelab-docparse-gemma4-e4b": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5",
+   "vllm": "0.33.0"
+  },
+  "homelab-docparse-glm-ocr": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5",
+   "vllm": "0.33.0"
+  },
+  "homelab-docparse-granite-docling-258m": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5",
+   "vllm": "0.33.0"
+  },
+  "homelab-docparse-lightonocr3-0p8b": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5",
+   "vllm": "0.33.0"
+  },
+  "homelab-docparse-lightonocr3-4b": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5",
+   "vllm": "0.33.0"
+  },
+  "homelab-docparse-mineru25-pro": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5",
+   "vllm": "0.33.0"
+  },
+  "homelab-docparse-nanonets-ocr2-3b": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5",
+   "vllm": "0.33.0"
+  },
+  "homelab-docparse-nemotron35-parse": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5",
+   "vllm": "0.33.0"
+  },
+  "homelab-docparse-olmocr2-7b-fp8": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5",
+   "vllm": "0.33.0"
+  },
+  "homelab-docparse-paddleocr-vl16": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5",
+   "vllm": "0.33.0"
+  },
+  "homelab-docparse-ppocrv6": {
+   "torch": "2.15.0+cu132",
+   "cuda": "13.2",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5"
+  },
+  "homelab-docparse-qwen35-2b": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5",
+   "vllm": "0.33.0"
+  },
+  "homelab-docparse-qwen36-35b-a3b-nvfp4-mtp": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5",
+   "vllm": "0.33.0"
+  },
+  "homelab-docparse-qwen3vl-8b-fp8": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5",
+   "vllm": "0.33.0"
+  },
+  "homelab-docparse-tesseract": {
+   "torch": "2.15.0+cu132",
+   "cuda": "13.2",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5"
+  },
+  "homelab-embed-bge-m3": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5",
+   "vllm": "0.33.0"
+  },
+  "homelab-embed-embeddinggemma2": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5",
+   "vllm": "0.33.0"
+  },
+  "homelab-embed-harrier-0": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5",
+   "vllm": "0.33.0"
+  },
+  "homelab-embed-nemotron35-1b-bf16": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5",
+   "vllm": "0.33.0"
+  },
+  "homelab-embed-nemotron35-1b-nvfp4": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5",
+   "vllm": "0.33.0"
+  },
+  "homelab-embed-qwen3-0": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5",
+   "vllm": "0.33.0"
+  },
+  "homelab-embed-qwen3-8b-bf16": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5",
+   "vllm": "0.33.0"
+  },
+  "homelab-embed-qwen3-8b-fp8-runtime": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5",
+   "vllm": "0.33.0"
+  },
+  "homelab-ft-gemma4-e4b-lora": {
+   "torch": "2.12.1+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5"
+  },
+  "homelab-ft-gemma4-e4b-qlora": {
+   "torch": "2.12.1+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5"
+  },
+  "homelab-ft-llama32-1b-lora": {
+   "torch": "2.12.1+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5"
+  },
+  "homelab-ft-llama32-1b-qlora": {
+   "torch": "2.12.1+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5"
+  },
+  "homelab-ft-qwen3-8b-lora": {
+   "torch": "2.12.1+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5"
+  },
+  "homelab-ft-qwen3-8b-qlora": {
+   "torch": "2.12.1+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5"
+  },
+  "homelab-llamacpp-deepseek-v4-flash-q2-bfcl": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5"
+  },
+  "homelab-llamacpp-deepseek-v4-flash-q2-conc1": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded"
+  },
+  "homelab-llamacpp-deepseek-v4-flash-q2-conc4": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded"
+  },
+  "homelab-llamacpp-deepseek-v4-flash-q2-quality": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5"
+  },
+  "homelab-llamacpp-gemma4-q4-quality": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded"
+  },
+  "homelab-llamacpp-gemma4-q4-native-conc1": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded"
+  },
+  "homelab-llamacpp-gemma4-q4-native-conc8": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded"
+  },
+  "homelab-llamacpp-gemma4-q4-vulkan-conc1": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded"
+  },
+  "homelab-llamacpp-gemma4-q4-vulkan-conc8": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded"
+  },
+  "homelab-llamacpp-glm53-flash-q2-bfcl": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5"
+  },
+  "homelab-llamacpp-glm53-flash-q2-conc1": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded"
+  },
+  "homelab-llamacpp-glm53-flash-q2-conc4": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded"
+  },
+  "homelab-llamacpp-glm53-flash-q2-quality": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded"
+  },
+  "homelab-llamacpp-gptoss-q4xl-quality": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded"
+  },
+  "homelab-llamacpp-gptoss-q4xl-native-conc1": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded"
+  },
+  "homelab-llamacpp-gptoss-q4xl-native-conc8": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded"
+  },
+  "homelab-llamacpp-gptoss-q4xl-vulkan-conc1": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded"
+  },
+  "homelab-llamacpp-gptoss-q4xl-vulkan-conc8": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded"
+  },
+  "homelab-llamacpp-opencodereasoning-nemotron-32b-q8-quality": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded"
+  },
+  "homelab-llamacpp-opencodereasoning-nemotron-32b-q8-native-conc1": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded"
+  },
+  "homelab-llamacpp-opencodereasoning-nemotron-32b-q8-native-conc8": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded"
+  },
+  "homelab-llamacpp-openreasoning-nemotron-32b-q8-quality": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded"
+  },
+  "homelab-llamacpp-openreasoning-nemotron-32b-q8-native-conc1": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded"
+  },
+  "homelab-llamacpp-openreasoning-nemotron-32b-q8-native-conc8": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded"
+  },
+  "homelab-llamacpp-qwen3-30b-q4km-native-conc1": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded"
+  },
+  "homelab-llamacpp-qwen3-30b-q4km-native-conc8": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded"
+  },
+  "homelab-llamacpp-qwen3-30b-q4km-quality": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded"
+  },
+  "homelab-llamacpp-qwen3-30b-q4km-vulkan-conc1": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded"
+  },
+  "homelab-llamacpp-qwen3-30b-q4km-vulkan-conc8": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded"
+  },
+  "homelab-llamacpp-qwen3-8b-q8-quality": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded"
+  },
+  "homelab-llamacpp-qwen3-8b-q8-native-conc1": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded"
+  },
+  "homelab-llamacpp-qwen3-8b-q8-native-conc8": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded"
+  },
+  "homelab-llamacpp-qwen3-8b-q8-vulkan-conc1": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded"
+  },
+  "homelab-llamacpp-qwen3-8b-q8-vulkan-conc8": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded"
+  },
+  "homelab-llamacpp-qwen38-flash-next-q3-bfcl": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5"
+  },
+  "homelab-llamacpp-qwen38-flash-next-q3-conc1": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded"
+  },
+  "homelab-llamacpp-qwen38-flash-next-q3-conc4": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded"
+  },
+  "homelab-llamacpp-qwen38-flash-next-q3-quality": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded"
+  },
+  "homelab-llamacpp-step35-flash-q3-conc1": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded"
+  },
+  "homelab-llamacpp-step35-flash-q3-conc4": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded"
+  },
+  "homelab-llamacpp-step35-flash-q3-quality": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-268-gba455ec5"
+  },
+  "homelab-llamacpp-xbai-o4-q8-quality": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded"
+  },
+  "homelab-llamacpp-xbai-o4-q8-native-conc1": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded"
+  },
+  "homelab-llamacpp-xbai-o4-q8-native-conc8": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded"
+  },
+  "homelab-llm-chat": {
+   "torch": "2.15.0+cu132",
+   "cuda": "13.2",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded"
+  },
+  "homelab-llm-ft-unsloth": {
+   "torch": "2.12.1+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded"
+  },
+  "homelab-vllm-gemma4-26b-a4b-nvfp4-mtp": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5",
+   "vllm": "0.33.0"
+  },
+  "homelab-vllm-gemma4-31b-nvfp4-mtp": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5",
+   "vllm": "0.33.0"
+  },
+  "homelab-vllm-gptoss-120b-mxfp4": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded",
+   "vllm": "0.33.0"
+  },
+  "homelab-vllm-nemotron3-super-120b-a12b-nvfp4-mtp": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded",
+   "vllm": "0.33.0"
+  },
+  "homelab-vllm-nemotron35-bolt-74b-a9b-24gb-dflash": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5",
+   "vllm": "0.33.0"
+  },
+  "homelab-vllm-qwen3-coder-next-nvfp4": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded",
+   "vllm": "0.33.0"
+  },
+  "homelab-vllm-qwen36-35b-a3b-nvfp4-mtp": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5",
+   "vllm": "0.33.0"
+  },
+  "homelab-vllm-qwen36-35b-a3b-nvfp4-mtp-kvbf16": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5",
+   "vllm": "0.33.0"
+  },
+  "homelab-vllm-qwen38-27b-fp8-dflash2": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5",
+   "vllm": "0.33.0"
+  },
+  "homelab-vllm-qwen38-27b-nvfp4-dflash2": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5",
+   "vllm": "0.33.0"
+  },
+  "homelab-omni-flux-dev-fp8": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded",
+   "vllm": "0.33.0"
+  },
+  "homelab-omni-flux-dev-fp8-cachedit": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded",
+   "vllm": "0.33.0"
+  },
+  "homelab-omni-flux-schnell-fp8": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded",
+   "vllm": "0.33.0"
+  },
+  "homelab-omni-wan22-5b-ti2v": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5",
+   "vllm": "0.33.0"
+  },
+  "homelab-omni-z-image-turbo": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded",
+   "vllm": "0.33.0"
+  },
+  "homelab-rerank-bge-v2-m3": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5",
+   "vllm": "0.33.0"
+  },
+  "homelab-rerank-qwen3-0": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5",
+   "vllm": "0.33.0"
+  },
+  "homelab-rerank-qwen3-8b": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5",
+   "vllm": "0.33.0"
+  },
+  "homelab-vllm-inkling2-mini-dspark": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded"
+  },
+  "homelab-vllm-muse-glimmer-30b-nvfp4-dflash": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded",
+   "vllm": "0.33.0"
+  },
+  "homelab-vllm-qwen36-35b-a3b-nvfp4-mtp-tbsmoke": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded",
+   "vllm": "0.33.0"
+  },
+  "homelab-vllm-exaone45-33b-awq-mtp": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5",
+   "vllm": "0.33.0"
+  },
+  "homelab-vllm-gemma4-e4b-bf16-mtp": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded",
+   "vllm": "0.33.0"
+  },
+  "homelab-vllm-qwen3-8b-fp8": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded",
+   "vllm": "0.33.0"
+  },
+  "homelab-vllm-qwen3-coder-30b-a3b-awq": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded",
+   "vllm": "0.33.0"
+  },
+  "homelab-tts-breeze-tts2": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded",
+   "vllm": "0.33.0"
+  },
+  "homelab-tts-fish-drama3": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-268-gba455ec5",
+   "vllm": "0.33.0"
+  },
+  "homelab-tts-higgs-audio-v3-4b": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded",
+   "vllm": "0.33.0"
+  },
+  "homelab-tts-kokoro-82m": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded",
+   "vllm": "0.33.0"
+  },
+  "homelab-tts-omnivoice": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded",
+   "vllm": "0.33.0"
+  },
+  "homelab-tts-qwen3-tts-0": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded",
+   "vllm": "0.33.0"
+  },
+  "homelab-tts-qwen3-tts-1": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded",
+   "vllm": "0.33.0"
+  },
+  "homelab-tts-voxcpm2": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded",
+   "vllm": "0.33.0"
+  },
+  "homelab-tts-voxtral-4b": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded",
+   "vllm": "0.33.0"
+  },
+  "homelab-vllm-exaone45-33b-fp8-mtp": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded",
+   "vllm": "0.33.0"
+  },
+  "homelab-vllm-gemma4-31b-fp8-mtp": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5",
+   "vllm": "0.33.0"
+  },
+  "homelab-vllm-gemma4-31b-qat-w4a16-mtp": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded",
+   "vllm": "0.33.0"
+  },
+  "homelab-vllm-gemma4-e2b-bf16": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5",
+   "vllm": "0.33.0"
+  },
+  "homelab-vllm-gemma4-e2b-bf16-mtp": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded",
+   "vllm": "0.33.0"
+  },
+  "homelab-vllm-gemma4-e2b-fp8-runtime": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded",
+   "vllm": "0.33.0"
+  },
+  "homelab-vllm-gemma4-e4b-bf16": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5",
+   "vllm": "0.33.0"
+  },
+  "homelab-vllm-gemma4-e4b-fp8-runtime": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded",
+   "vllm": "0.33.0"
+  },
+  "homelab-vllm-gemma4-fp8": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded",
+   "vllm": "0.33.0"
+  },
+  "homelab-vllm-kimi-linear-48b-a3b-awq": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded",
+   "vllm": "0.33.0"
+  },
+  "homelab-vllm-llama8b-bf16": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded",
+   "vllm": "0.33.0"
+  },
+  "homelab-vllm-llama8b-fp8": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded",
+   "vllm": "0.33.0"
+  },
+  "homelab-vllm-llama8b-fp8-runtime": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded",
+   "vllm": "0.33.0"
+  },
+  "homelab-vllm-muse-glimmer-30b-bf16-dflash": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded",
+   "vllm": "0.33.0"
+  },
+  "homelab-vllm-muse-glimmer-30b-fp8-dflash": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded",
+   "vllm": "0.33.0"
+  },
+  "homelab-vllm-nemotron3-nano-30b-a3b-nvfp4": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded",
+   "vllm": "0.33.0"
+  },
+  "homelab-vllm-nemotron35-bolt-74b-a9b-nvfp4-w4a16": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded",
+   "vllm": "0.33.0"
+  },
+  "homelab-vllm-qwen3-8b-bf16": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded",
+   "vllm": "0.33.0"
+  },
+  "homelab-vllm-qwen3-8b-fp8-runtime": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded",
+   "vllm": "0.33.0"
+  },
+  "homelab-vllm-qwen3-coder-next-fp8": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded",
+   "vllm": "0.33.0"
+  },
+  "homelab-vllm-qwen36-27b-nvfp4": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded",
+   "vllm": "0.33.0"
+  },
+  "homelab-vllm-qwen38-27b-bf16-dflash2": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-267-g731c4ded",
+   "vllm": "0.33.0"
+  },
+  "homelab-vllm-qwen4-35b-a3b-fp8-mtp": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5"
+  },
+  "homelab-vllm-minicpmv47-35b-a3b-int4": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5",
+   "vllm": "0.33.0"
+  },
+  "homelab-vllm-qwen35-9b-fp8": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.3.2-270-g0ebc06f5",
+   "vllm": "0.33.0"
+  }
+ }
+}

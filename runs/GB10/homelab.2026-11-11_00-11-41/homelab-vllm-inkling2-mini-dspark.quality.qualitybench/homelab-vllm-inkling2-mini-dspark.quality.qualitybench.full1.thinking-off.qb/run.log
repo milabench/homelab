@@ -1,0 +1,4 @@
+[2026-11-22 22:01:07] qualitybench 0.3.0: model at http://127.0.0.1:8000/v1, tasks lcb, results /opt/milabench/runs/homelab.2026-11-11_00-11-41/homelab-vllm-inkling2-mini-dspark.quality.qualitybench/homelab-vllm-inkling2-mini-dspark.quality.qualitybench.full1.thinking-off.json
+[2026-11-22 22:01:12] lcb: start
+[2026-11-23 00:02:09] lcb: 92/175 correct
+[2026-11-23 00:02:09] lcb: done in 120.9 min

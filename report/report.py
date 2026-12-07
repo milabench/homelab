@@ -388,6 +388,23 @@ FT_KEYS = ("model", "qlora", "seq_length", "tokens_per_step", "lora_r", "trainab
            "loss_drop", "loss_ok", "energy_j", "kwh_per_1m_tokens", "tokens_per_joule", "joules_per_token")
 
 
+def gpu_samples(path: str) -> list[tuple]:
+    """<file>.gpu.tsv beside an exported .data file: its GPU samples, as the gpudata events gave them."""
+    tsv = path[:-len(".data")] + ".gpu.tsv"
+    if not os.path.exists(tsv):
+        return []
+    out = []
+    with open(tsv) as f:
+        head = f.readline().rstrip("\n").split("\t")
+        for line in f:
+            c = dict(zip(head, line.rstrip("\n").split("\t")))
+            val = lambda k: float(c[k]) if c.get(k) not in (None, "") else None
+            g = {"memory": [val("mem_used_mib"), val("mem_total_mib")], "load": val("load"),
+                 "temperature": val("temperature"), "power": val("power"), "power_peak": val("power_peak")}
+            out.append((val("time"), {k: v for k, v in g.items() if v is not None or k == "memory"}))
+    return out
+
+
 def read_bench(path: str, gpu_rows, mem_rows, energy: Energy | None = None) -> dict | None:
     cfg = meta = None
     start = end = None
@@ -397,6 +414,7 @@ def read_bench(path: str, gpu_rows, mem_rows, energy: Energy | None = None) -> d
     passes, evals, agents = [], [], []
     tts, steps, finetune = defaultdict(list), {}, None
     items = []
+    samples.extend(gpu_samples(path))  # an export keeps them beside the events (export_run.py)
     for e in events(path):
         kind, data = e.get("event"), e.get("data")
         if kind == "config":
@@ -521,10 +539,8 @@ def read_bench(path: str, gpu_rows, mem_rows, energy: Energy | None = None) -> d
         mode = re.search(r"\.thinking-(on|off)\.json$", str(ev.get("results") or ""))
         thinking = mode.group(1) if mode else ev.get("thinking")
         bench_name = str(row.get("bench", ""))
-        if bench_name.endswith((".lcbfull", "-lcbfull")):  # the full tier (lcb-full.yaml; llama.cpp benches have no pass)
-            task = f"{task}_full"
-        # the quality pass says its tier: LiveCodeBench at the full tier is the 175 problems, wherever it ran
-        elif task == "lcb" and ev.get("tier") == "full":
+        # the quality pass says its tier: LiveCodeBench at the full tier is the 175 problems
+        if task == "lcb" and ev.get("tier") == "full":
             task = f"{task}_full"
         key = f"acc.{ev.get('suite', 'lmeval')}.{task}" + (f".think-{thinking}" if thinking else "")
         scores = ev.get("scores") or {}
@@ -595,6 +611,95 @@ def read_bench(path: str, gpu_rows, mem_rows, energy: Energy | None = None) -> d
     return row
 
 
+PART_SUM = ("duration_s", "energy_j", "energy_process_j", "work_s")
+PART_MAX = ("mem_peak_gib", "node_mem_peak_gib", "power_peak_w", "temp_peak_c")
+PART_ID = re.compile(r"\.(\d+)\.(?:nolog\.)?data$")
+
+
+def merge_parts(rows: list[dict]) -> list[dict]:
+    """A pass measured in several runs (<bench>.<n>.data, n = 0, 1, ...: a quality pass whose thinking-on run or full
+    LiveCodeBench ran apart) is one row: its scores together (a later part's over an earlier one's, for the same
+    score), its time and energy summed, its peaks the highest. Each run stays in row["parts"]."""
+    by_bench, out = defaultdict(list), []
+    for r in rows:
+        if r.get("bench") and by_bench[r["bench"]]:
+            by_bench[r["bench"]].append(r)
+            continue
+        by_bench[r.get("bench")].append(r)
+        out.append(r)
+    for i, r in enumerate(out):
+        parts = by_bench.get(r.get("bench")) or [r]
+        if len(parts) < 2:
+            continue
+        parts.sort(key=lambda p: int(m.group(1)) if (m := PART_ID.search(p.get("file") or "")) else 0)
+        merged = dict(parts[0])
+        for p in parts[1:]:
+            for key, value in p.items():
+                if key.startswith(("acc.", "ppl.", "swebench.")) or key not in merged or merged[key] is None:
+                    merged[key] = value
+                elif key in PART_SUM and value is not None:
+                    merged[key] = (merged[key] or 0) + value
+                elif key in PART_MAX and value is not None:
+                    merged[key] = max(merged[key] or 0, value)
+                elif key == "evals":
+                    merged[key] = merged[key] + value
+                elif key == "lcb_cost":
+                    merged[key] = {**merged[key], **value}
+        merged["start"] = min(p["start"] for p in parts if p.get("start")) if any(p.get("start") for p in parts) else None
+        merged["end"] = max(p["end"] for p in parts if p.get("end")) if any(p.get("end") for p in parts) else None
+        bad = [p["status"] for p in parts if p.get("status") != "ok"]
+        merged["status"] = bad[0] if bad else "ok"
+        if merged.get("energy_j") and merged.get("duration_s"):
+            merged["power_mean_w"] = round(merged["energy_j"] / merged["duration_s"], 1)
+        merged["parts"] = [{"file": p.get("file"), "start": p.get("start"), "end": p.get("end"), "status": p.get("status"),
+                            "duration_s": p.get("duration_s"), "energy_j": p.get("energy_j"),
+                            "modes": sorted({k.rsplit(".think-", 1)[1] for k in p if k.startswith("acc.") and ".think-" in k
+                                             and not k.endswith(".ci95")}),
+                            "tasks": sorted({k.split(".")[2] for k in p if k.startswith("acc.") and k.count(".") >= 3
+                                             and not k.endswith(".ci95")}),
+                            "full": any(".lcb_full." in k for k in p)} for p in parts]
+        out[i] = merged
+    return out
+
+
+QB_MODE = re.compile(r"\.thinking-(on|off)\.qb$")
+
+
+def lcb_cost(run_dir: str, bench: str, counter: Energy) -> dict | None:
+    """What the bench's LiveCodeBench replies cost, per thinking mode, from QualityBench's per-reply log
+    (timing/lcb.jsonl): the time some reply was in flight (the union of the replies' intervals), the GPU energy
+    over that time, the tokens generated. A pass that runs several tasks, or both modes (QUALITY=full), or was
+    resumed, is costed task by task this way, not by its whole duration. A reply asked again (a resume) counts
+    once, its last attempt. None without the log (runs before it existed)."""
+    replies = defaultdict(dict)  # (mode, tier) -> prompt -> reply
+    for path in sorted(glob.glob(os.path.join(run_dir, f"{bench}.qualitybench", "*.qb", "timing", "lcb.jsonl"))):
+        qb = os.path.basename(os.path.dirname(os.path.dirname(path)))
+        mode = QB_MODE.search(qb)
+        if not mode:
+            continue
+        tier = "full" if re.search(r"\.full\d*\.", qb) else "quick"
+        for line in open(path, errors="replace"):
+            try:
+                x = json.loads(line)
+            except ValueError:
+                continue
+            if x.get("t_start") and x.get("t_end"):
+                replies[(mode[1], tier)][x.get("prompt_sha1") or len(replies[(mode[1], tier)])] = x
+    out = {}
+    for (mode, tier), got in replies.items():
+        spans = sorted((x["t_start"], x["t_end"]) for x in got.values())
+        union = []
+        for a, b in spans:
+            if union and a <= union[-1][1]:
+                union[-1][1] = max(union[-1][1], b)
+            else:
+                union.append([a, b])
+        out[f"{tier}.{mode}"] = {"replies": len(got), "s": round(sum(b - a for a, b in union), 1),
+                                 "j": counter.over(union) if counter else None,
+                                 "tokens": sum(x.get("completion_tokens") or 0 for x in got.values()) or None}
+    return out or None
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("run_dir")
@@ -635,7 +740,11 @@ def main(argv=None):
                 row.update({f"vllm.{k}": v for k, v in memory_at(mem, row["start"]).items()})
         if row["start"] and row["end"] and any(row["start"] <= k["time"] <= row["end"] + 5 for k in kills):
             row["status"] = "killed-oom"
+        if bench and (cost := lcb_cost(args.run_dir, bench, counter)):
+            row["lcb_cost"] = cost
         rows.append(row)
+
+    rows = merge_parts(rows)
 
     # a server that died before its clients ran (killed, failed to start) leaves only its own file: one failed
     # row for its benchmark, so the failure shows in the report

@@ -99,9 +99,9 @@ def pass_definitions(models: list[dict], passes: list[str]) -> str:
 # thinking-on runs left out of the report, with why (bench prefix -> reason)
 THINK_INVALID: dict[str, str] = {}
 
-# long-context runs left out of the report, with why (bench -> reason)
+# long-context passes left out of the report, with why (bench -> reason)
 LONGCTX_DROPPED: dict[str, str] = {
-    "homelab-longctx-gptoss-120b-mxfp4": "user, 2026-12-04: keep gpt-oss-120b out of RULER (its 12-01 run is dropped)",
+    "homelab-vllm-gptoss-120b-mxfp4.ruler": "user, 2026-12-04: keep gpt-oss-120b out of RULER (its 12-01 run is dropped)",
 }
 
 # thinking-on runs shown with a caveat (bench prefix -> what to know)
@@ -136,18 +136,31 @@ def model_key(bench: str) -> tuple[str, str | None]:
     """bench -> (model row, pass). llama.cpp runs one bench per concurrency (and one for accuracy): they share
     the model's row, their 1-stream bench is the `single` pass (same workload since the unified pass set)."""
     head, part = split(bench)
-    if head.endswith("-effort-none-lcbfull"):  # an always-reasoning model at effort none: its "off" (model_rows)
-        return head.removesuffix("-effort-none-lcbfull"), "lcbfull-off"
-    if head.endswith("-lcbfull"):  # lcb-full.yaml: the full LiveCodeBench of a model in text.yaml, its row
-        return head.removesuffix("-lcbfull").removesuffix("-think"), part  # -think-lcbfull: the same, thinking on
-    if head.endswith("-think"):  # thinking.yaml: the same model's accuracy, thinking on
-        return head.removesuffix("-think"), "quality-think" if part == "quality" else part
-    if head.endswith("-effort-none"):  # thinking.yaml: an always-reasoning model at reasoning effort none, its "off"
-        return head.removesuffix("-effort-none"), "quality-off" if part == "quality" else part
     if part is None and (m := LLAMACPP_BENCH.match(head)):
         conc = m.group("conc")
         return m.group("model"), (None if conc is None else "single" if conc == "1" else f"conc{conc}")
     return head, part
+
+
+QUALITY_TASKS = {"gsm8k", "ifeval", "mmlu_pro", "humaneval", "mbpp"}  # a run with one of them is a quality run
+
+
+def mode_costs(r: dict) -> dict[str, tuple]:
+    """thinking mode -> (seconds, joules) of the quality pass run in that mode alone: a pass measured in parts (old
+    runs: thinking on apart, report.merge_parts) has one per part; a pass run in one mode, its own. A pass running
+    both modes at once (the current quality pass) has none: its time is not split by mode."""
+    if (r.get("duration_s") or 0) <= 0:
+        return {}
+    parts = r.get("parts") or [{"modes": sorted({k.rsplit(".think-", 1)[1] for k in r if k.startswith("acc.") and ".think-" in k
+                                                  and not k.endswith(".ci95")}),
+                                "tasks": sorted(QUALITY_TASKS & {k.split(".")[2] for k in r if k.startswith("acc.") and k.count(".") >= 3}),
+                                "duration_s": r["duration_s"], "energy_j": r.get("energy_j"), "status": r.get("status")}]
+    out = {}
+    for p in parts:
+        if len(p.get("modes") or []) == 1 and QUALITY_TASKS & set(p.get("tasks") or []) and p.get("status") == "ok" \
+                and (p.get("duration_s") or 0) > 0:
+            out[p["modes"][0]] = (p["duration_s"], p.get("energy_j") if (p.get("energy_j") or 0) > 0 else None)
+    return out
 
 
 def model_rows(rows: list[dict], exclude: set[str] = frozenset()) -> list[dict]:
@@ -157,8 +170,6 @@ def model_rows(rows: list[dict], exclude: set[str] = frozenset()) -> list[dict]:
     for r in rows:
         if split(r["bench"])[0] in exclude:
             continue
-        if any(split(r["bench"])[0].startswith(p) and split(r["bench"])[0].endswith("-think") for p in THINK_INVALID):
-            continue  # thinking.yaml runs whose scores measure a harness problem, not the model
         head, part = model_key(r["bench"])
         scored = any(k.startswith(("acc.", "ppl.", "swebench.")) for k in r)
         if part is None and not r.get("output_throughput") and not scored:
@@ -172,31 +183,43 @@ def model_rows(rows: list[dict], exclude: set[str] = frozenset()) -> list[dict]:
                 m[key] = r[key]
         if r.get("output_throughput") is not None:
             m["passes"][part or "default"] = r
-        # thinking.yaml's runs (32k cap) over a text.yaml run of an always-reasoning model (8k), whatever the order
-        rank = 2 if part in ("quality-think", "quality-off", "lcbfull-off") else 1
+        invalid_on = any(head.startswith(p) for p in THINK_INVALID)  # thinking-on scores that measure a harness problem
         for key, value in r.items():
-            if key.startswith(("acc.", "ppl.", "swebench.")):
-                if part in ("quality-off", "lcbfull-off"):
-                    key = key.replace(".think-on", ".think-off")
-                if m.setdefault("_rank", {}).get(key, 0) > rank:
-                    continue
-                m["_rank"][key] = rank
+            if key.startswith(("acc.", "ppl.", "swebench.")) and not (invalid_on and ".think-on" in key):
                 m[key] = value
         for key in ("mem_peak_gib", "temp_peak_c", "power_peak_w"):
             if r.get(key) is not None:
                 m[key] = max(m.get(key) or 0, r[key])
         # a run in progress has no cost yet; nor has a rerun appended to a finished run's file (its last end is the
         # earlier run's, before the new start: a negative duration)
-        if part in ("quality", "quality-think", "quality-off") and (r.get("duration_s") or 0) > 0 and r.get("status") == "ok":
-            mode = "off" if part == "quality-off" else "on" if part == "quality-think" or thinking_only(r) else "off"
-            if m.setdefault("_rank", {}).get(f"cost.{mode}", 0) <= rank:
-                m["_rank"][f"cost.{mode}"] = rank
-                m[f"cost.{mode}"] = (r["duration_s"], r.get("energy_j") if (r.get("energy_j") or 0) > 0 else None)
-        if r.get("energy_j") and part not in ("quality-think", "quality-off"):  # thinking.yaml's extra run: in its own section
+        if part == "quality" or (part is None and head.endswith("-quality")):
+            for mode, cost in mode_costs(r).items():
+                m[f"cost.{mode}"] = cost
+        if r.get("energy_j"):
             m["energy_j"] = (m.get("energy_j") or 0) + r["energy_j"]
-    for m in models.values():
-        m.pop("_rank", None)
     return [m for _, m in sorted(models.items(), key=lambda kv: (not kv[0].startswith("homelab-vllm"), kv[0]))]
+
+
+def qb_runs(run_dir: str, head: str) -> list[dict]:
+    """The QualityBench runs of a deployment's quality pass (<head>.quality.qualitybench; llama.cpp: its
+    <model>-quality bench), oldest name first: {"path", "mode", "full" (a full-tier run: full<N>), "caps" (per task,
+    state.json: replies, cut at the cap, timeouts)}."""
+    import glob
+
+    model = LLAMACPP_BENCH.match(head)
+    folders = [f"{head}.quality.qualitybench", f"{head}-quality.qualitybench"] if not model else [f"{model.group('model')}-quality.qualitybench"]
+    out = []
+    for folder in folders:
+        for qb in sorted(glob.glob(os.path.join(run_dir, folder, "*.qb"))):
+            name = os.path.basename(qb)
+            mode = re.search(r"\.thinking-(on|off)\.qb$", name)
+            try:
+                caps = json.load(open(os.path.join(qb, "state.json"))).get("caps") or {}
+            except (OSError, ValueError):
+                caps = {}
+            out.append({"path": qb, "mode": mode.group(1) if mode else None, "full": bool(re.search(r"\.full\d*\.", name)),
+                        "caps": caps})
+    return out
 
 
 def _client_side(error: str) -> bool:
@@ -325,6 +348,7 @@ def share_full_lcb(models: list[dict]) -> None:
                     if k.startswith("acc.qualitybench.lcb_full.") and f".think-{mode}" in k:
                         m[k] = v
                 m["lcb_full_from"] = src["bench"]
+                m[f"lcb_full_from.{mode}"] = src["bench"]
 
 
 def quality_score(m: dict, weights: dict[str, float], min_share=0.75):
@@ -341,7 +365,7 @@ def quality_score(m: dict, weights: dict[str, float], min_share=0.75):
 
 def mode_score(m: dict, weights: dict[str, float], mode: str, min_share=0.75, full: bool = False):
     """The quality score of one thinking mode's run (thinking.yaml models have both), quick-tier tasks only; with
-    full, LiveCodeBench's 175 problems in that mode where run (lcb-full.yaml *-think-lcbfull)."""
+    full, LiveCodeBench's 175 problems in that mode where run."""
     have = {t: acc(m, t, mode) for t in weights if acc(m, t, mode) is not None}
     if full and "lcb" in weights and acc(m, "lcb_full", mode) is not None:
         have["lcb"] = acc(m, "lcb_full", mode)
@@ -404,6 +428,20 @@ def lcb_solutions(rows: list[dict], run_dir: str) -> list[dict]:
         keys = [k for k in r if k.startswith("acc.") and not k.endswith(".ci95") and re.search(r"\.lcb(_full)?\.", k + ".")]
         # > 0: a rerun appends to the data file, so while it runs the row mixes the old attempt's end with its start
         if not keys or (r.get("duration_s") or 0) <= 0:
+            continue
+        if r.get("lcb_cost"):  # costed per mode from the per-reply log (report.lcb_cost): each mode its entry
+            for tier_mode, c in r["lcb_cost"].items():
+                tier, mode = tier_mode.split(".")
+                task = "lcb_full" if tier == "full" else "lcb"
+                key = next((k for k in keys if f".{task}." in k and f"think-{mode}" in k), None)
+                if key is None or r[key] * (n := 175 if tier == "full" else 18) < 0.5:
+                    continue
+                solved = r[key] * n
+                out.append({"head": model_key(bench)[0], "mode": mode, "tier": "full (175)" if tier == "full" else "quick (18)",
+                            "solved": round(solved), "n": n, "LCB %": round(100 * r[key], 1),
+                            "s/solve": round(c["s"] / solved, 1),
+                            "kJ/solve": None if not c.get("j") else round(c["j"] / solved / 1000, 2),
+                            "tok/solve": None if not c.get("tokens") else round(c["tokens"] / solved)})
             continue
         key = keys[0]
         full = ".lcb_full." in key + "."
@@ -499,7 +537,7 @@ THINK_ON, THINK_QUICK = "thinking on", "thinking on · LiveCode quick (18)"
 # speeds, efficiency, memory and cost on a log scale, since they span orders of magnitude; lower-is-better ones
 # flipped), and an overall score from weights the reader sets (kept in their browser and in the page's address)
 BOARD = [  # key, label, unit, higher is better, log scale, default weight, what it is
-    ("quality", "Quality", "%", True, False, 3, "the quality score: weighted accuracy across the QualityBench tasks (red −N: N tasks not run or cut by the deadline; grey −N: left out because the grader can't read the model's answers; either way the mean of the others)"),
+    ("quality", "Quality", "%", True, False, 3, "the quality score: weighted accuracy across the QualityBench tasks, in the thinking mode the model scores best in (* thinking on; Coding and Cost per solve are that mode's too) (red −N: N tasks not run or cut by the deadline; grey −N: left out because the grader can't read the model's answers; either way the mean of the others)"),
     ("lcb", "Coding", "%", True, False, 3, "LiveCodeBench pass rate: the full 175 problems where run (175*: run on another build of the same weights), else the quick 18; N⌛: replies of the full run past the 1 h time-to-solution window, scored as wrong"),
     ("speed", "1-user speed", "tok/s", True, True, 2, "output tokens per second one user sees, alone on the server"),
     ("tput", "32-user throughput", "tok/s", True, True, 1, "output tokens per second of all 32 users sharing the server"),
@@ -516,36 +554,49 @@ PRESETS = {
 }
 
 
+def best_mode(m: dict, weights: dict[str, float]) -> tuple[str, float] | None:
+    """The thinking mode the model scores best in, and that score: every task in that one mode (LiveCodeBench's
+    175 problems where run in it, else the quick 18). A mode needs min_share of the weight to count, so a mode
+    with a lone extra run (only LiveCodeBench thinking on) does not stand in for the whole score."""
+    scores = {mode: mode_score(m, weights, mode, full=True) for mode in ("off", "on")}
+    scores = {mode: s for mode, s in scores.items() if s is not None}
+    return max(scores.items(), key=lambda kv: (kv[1], kv[0] == "off")) if scores else None
+
+
 def board_data(models: list[dict], weights: dict[str, float], run_dir: str, rows: list[dict]) -> list[dict]:
-    """The leaderboard's rows: one per model with a quality score, its measurement per BOARD criterion."""
+    """The leaderboard's rows: one per model with a quality score, its measurement per BOARD criterion. Each model
+    is ranked in its best thinking mode (best_mode); what depends on the mode (the coding score, the energy per
+    LiveCodeBench solve) is that mode's. The serving passes (speed, throughput, tokens per joule) are fixed
+    workloads, 512 tokens out whatever the mode: the same for both."""
     solves = defaultdict(list)
     for e in lcb_solutions(rows, run_dir):
         if e.get("kJ/solve"):
             solves[e["head"]].append(e)
     data = []
     for m in models:
-        score = quality_score(m, weights)
-        if score is None:
+        best = best_mode(m, weights)
+        if best is None:
             continue
-        think = thinking_only(m)
+        mode, score = best
+        think = mode == "on"
         single = m["passes"].get("single") or m["passes"].get("conc1")
         conc32 = m["passes"].get("conc32")
         effs = [r.get("output_tokens_per_joule") for r in m["passes"].values() if r.get("output_tokens_per_joule")]
-        lcb_full, lcb = acc(m, "lcb_full"), acc(m, "lcb")
-        # thinking off unless the model always thinks; the full run over the quick one
-        mine = [x for x in solves.get(m["bench"], []) if x["mode"] == ("on" if think else "off")]
+        lcb_full, lcb = acc(m, "lcb_full", mode), acc(m, "lcb", mode)
+        # the solves of the scored mode; the full run over the quick one
+        mine = [x for x in solves.get(m["bench"], []) if x["mode"] == mode]
         e = max(mine, key=lambda x: x["tier"].startswith("full"), default=None)
         gib = weights_gib(m, run_dir)
         name = ("* " if think else "") + m["bench"].replace("homelab-", "").replace("vllm-", "").replace("llamacpp-", "llama.cpp ")
         label = dict(TASKS)
-        gone = [t for t in weights if acc(m, t) is None and not (t == "lcb" and acc(m, "lcb_full") is not None)]
+        gone = [t for t in weights if acc(m, t, mode) is None and not (t == "lcb" and lcb_full is not None)]
         missing = [label.get(t, t) for t in gone if not invalid(m, t)]  # not run, or cut by the run deadline
         excluded = [f"{label.get(t, t)}: {invalid(m, t)}" for t in gone if invalid(m, t)]  # run, but the grader fails
-        data.append({"model": name, "quality": round(score, 1), "missing": missing, "excluded": excluded,
+        data.append({"model": name, "thinking": mode, "quality": round(score, 1), "missing": missing, "excluded": excluded,
                      "lcb": None if (lcb_full if lcb_full is not None else lcb) is None else round(100 * (lcb_full if lcb_full is not None else lcb), 1),
-                     "lcb_full": lcb_full is not None, "lcb_shared": bool(m.get("lcb_full_from")),
-                     "lcb_timeouts": lcb_full is not None and lcb_full_timeouts(run_dir, m.get("lcb_full_from") or m["bench"], think) or 0,
-                     "lcb_queued": lcb_full is not None and queue_wait(run_dir, (m.get("lcb_full_from") or m["bench"]) + "-lcbfull") or None,
+                     "lcb_full": lcb_full is not None, "lcb_shared": bool(m.get(f"lcb_full_from.{mode}")),
+                     "lcb_timeouts": lcb_full is not None and lcb_full_timeouts(run_dir, m.get(f"lcb_full_from.{mode}") or m["bench"], think) or 0,
+                     "lcb_queued": lcb_full is not None and queue_wait(run_dir, (m.get(f"lcb_full_from.{mode}") or m["bench"]) + "-quality") or None,
                      "speed": per_user(single) and round(per_user(single), 1),
                      "tput": conc32 and conc32.get("output_throughput") and round(conc32["output_throughput"], 1),
                      "eff": max(effs) if effs else None,
@@ -565,7 +616,11 @@ def leaderboard(models: list[dict], weights: dict[str, float], run_dir: str, row
         f"<input type=range min=0 max=4 step=0.5 value={c['w']} data-key={c['key']} aria-label='weight of {esc(c['label'])}'>"
         f"<output>{c['w']:g}</output></th>" for c in cols)
     presets = "".join(f"<button type=button data-preset='{esc(n)}'>{esc(n)}</button>" for n in PRESETS)
-    return ("<h2>Leaderboard</h2><div class=note>Every model with a quality score, one column per criterion. Each column "
+    return ("<h2>Leaderboard</h2><div class=note>Every model with a quality score, one column per criterion. "
+            "<b>* before a name: thinking mode on.</b> A model is ranked in the thinking mode it scores best in (on, "
+            "or off when thinking does no better; models that cannot turn it off are always on): its quality, coding score and energy per "
+            "solve are all that mode's. Speed, throughput and tokens per joule come from fixed serving workloads, the "
+            "same in either mode. Each column "
             "is scored 0–100 across the models (speeds, efficiency, cost and memory on a log scale; lower-is-better columns "
             "flipped), the bar shows that score, the number is the measurement. Set a weight per column (0 leaves it out) "
             "or pick a preset: the overall score is the weighted mean of the column scores the model has, and the table "
@@ -637,7 +692,9 @@ def charts(models: list[dict], weights: dict[str, float], run_dir: str = "", row
             (t_off, e_off), (t_on, e_on) = m.get("cost.off", (None, None)), m.get("cost.on", (None, None))
             if on is not None and t_off and t_on:
                 row["think_cost"] = f"{t_on / t_off:.1f}× time" + (f", {e_on / e_off:.1f}× energy" if e_off and e_on else "")
-            row.update({label[t]: round(acc(m, t) * 100, 1) for t in weights if acc(m, t) is not None})
+            # per task, the accuracy the score used: LiveCode is the full 175 problems where run (the tier says so)
+            used = {t: acc(m, "lcb_full") if t == "lcb" and full else acc(m, t) for t in weights}
+            row.update({label[t]: round(v * 100, 1) for t, v in used.items() if v is not None})
             quality.append(row)
             if gib:
                 row["GiB"] = round(gib, 1)
@@ -1003,20 +1060,26 @@ def reply_timings(run_dir: str) -> list[dict]:
                                                           "lcb_prompt_sha1.json"))).items()}
     except (OSError, ValueError):
         ids = {}
-    runs = []
+    runs, picked = [], {}
+    # the full runs: the quality pass's at the full tier (its qb is <bench>.qualitybench.full<N>.thinking-<mode>.qb),
+    # the last attempt per model and thinking mode
     for log in sorted(glob.glob(os.path.join(run_dir, "*.qualitybench", "*.qb", "timing", "lcb.jsonl"))):
         qb = os.path.dirname(os.path.dirname(log))
         bench = os.path.basename(os.path.dirname(qb)).removesuffix(".qualitybench")
-        head, _ = split(bench)
-        if not head.endswith("-lcbfull"):
+        head = model_key(bench)[0]
+        tier_full = re.search(r"\.full\d*\.thinking-(on|off)\.qb$", os.path.basename(qb))
+        if not tier_full:
             continue
+        mode = tier_full[1]
+        picked[(head, mode)] = (log, qb, head, mode)
+    for log, qb, head, mode in picked.values():
         try:
             graded = {e["question_id"]: bool(e.get("graded_list") and e["graded_list"][0])
                       for e in json.load(open(os.path.join(qb, "lcb", "custom_codegeneration_output_eval_all.json")))}
         except (OSError, ValueError, KeyError):
             graded = {}
-        replies = []
-        for line in open(log):
+        by_prompt = {}  # a problem asked again (the run resumed after its server went down): its last reply
+        for i, line in enumerate(open(log)):
             try:
                 r = json.loads(line)
             except ValueError:
@@ -1024,12 +1087,13 @@ def reply_timings(run_dir: str) -> list[dict]:
             if not r.get("t_start") or not r.get("t_end"):
                 continue
             qid = ids.get(r.get("prompt_sha1"))
-            replies.append({"min": (r["t_end"] - r["t_start"]) / 60, "end": r.get("finish_reason"),
-                            "loop": (r.get("loop_ratio") or 1) < LOOP_RATIO, "qid": qid,
-                            "ok": graded.get(qid) if graded else None})
-        if replies:
-            name = head.removesuffix("-lcbfull").replace("homelab-", "").replace("vllm-", "").replace("llamacpp-", "llama.cpp ")
-            runs.append({"name": name.replace("-think", " (thinking)"), "bench": head, "replies": replies,
+            by_prompt[r.get("prompt_sha1") or i] = {"min": (r["t_end"] - r["t_start"]) / 60, "end": r.get("finish_reason"),
+                                                    "loop": (r.get("loop_ratio") or 1) < LOOP_RATIO, "qid": qid,
+                                                    "ok": graded.get(qid) if graded else None}
+        replies = list(by_prompt.values())
+        name = head.replace("homelab-", "").replace("vllm-", "").replace("llamacpp-", "llama.cpp ") + (" (thinking)" if mode == "on" else "")
+        if replies and name not in {x["name"] for x in runs}:
+            runs.append({"name": name, "bench": head, "replies": replies,
                          "graded": bool(graded), "running": not graded and head in live_benches(os.path.basename(run_dir.rstrip("/")))})
     return runs
 
@@ -1191,10 +1255,12 @@ def tb_section(run_dir: str, models: list[dict], weights: dict[str, float]) -> s
         name = re.sub(r"^homelab-(vllm-|llamacpp-)?", "", m["bench"])
         by_name[name] = m
     data, rows = [], []
-    for folder in sorted(glob.glob(os.path.join(run_dir, "homelab-tb2-*.terminalbench.terminalbench"))):
+    seen = set()
+    # terminalbench.yaml's homelab-tb2-<model>, and the model entry's own terminalbench pass (one entry per deployment)
+    for folder in sorted(glob.glob(os.path.join(run_dir, "homelab-*.terminalbench.terminalbench"))):
         bench = os.path.basename(folder).split(".")[0]
-        name = bench[len("homelab-tb2-"):]
-        if name.startswith("smoke-"):
+        name = re.sub(r"^homelab-(tb2-|vllm-|llamacpp-)?", "", bench)
+        if name.startswith("smoke-") or name.endswith("-tbsmoke") or name in seen:
             continue
         job = os.path.join(folder, bench + ".terminalbench")
         trials = tb_trials(job)
@@ -1204,6 +1270,7 @@ def tb_section(run_dir: str, models: list[dict], weights: dict[str, float]) -> s
         state = "running" if bench in live else "done" if os.path.exists(os.path.join(folder, "trials.jsonl")) else "stopped"
         if state != "done":  # finished runs only: a partial rate over a few tasks reads as a result
             continue
+        seen.add(name)
         try:
             jr = json.load(open(os.path.join(job, "result.json")))
             t0 = datetime.datetime.fromisoformat(jr["started_at"])
@@ -1274,23 +1341,38 @@ def tb_section(run_dir: str, models: list[dict], weights: dict[str, float]) -> s
             + UC_JS.replace("__SPECS__", json.dumps({"q-tb": spec}).replace("</", "<\\/")))
 
 
+def release_date(m: dict, config: dict[str, dict], known: dict[str, dict]) -> dict | None:
+    """{"date", "repo"} of the model: its config entry's release_date (config_dates.py), else the date
+    release_dates.py found for its weights (report/release_dates.json)."""
+    for bench in sorted(m.get("benches") or [m["bench"]], key=lambda b: (b != m["bench"], b)):
+        if bench in config:
+            got = config[bench]
+            return {"date": got["date"], "repo": got.get("repo") or (known.get(base_weights(m)) or {}).get("repo") or ""}
+    return known.get(base_weights(m))
+
+
 def release_section(models: list[dict], weights: dict[str, float]) -> str:
-    """Quality score by the model's release date (release_dates.json, from release_dates.py): one point per set of
-    weights, its best-scoring build here, and the best score any model released by that date reaches."""
+    """Quality score by the model's release date (its config entry's release_date, else release_dates.json): one
+    point per set of weights, its best-scoring build here in its best thinking mode (as the leaderboard), and the
+    best score any model released by that date reaches."""
+    import config_dates
+    here = os.path.dirname(os.path.abspath(__file__))
     try:
-        dates = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "release_dates.json")))
+        known = json.load(open(os.path.join(here, "release_dates.json")))
     except (OSError, ValueError):
-        return ""
+        known = {}
+    config = config_dates.release_dates()
     best = {}
     for m in models:
-        key, score = base_weights(m), quality_score(m, weights)
-        if score is None or key not in dates:
+        key, got, scored = base_weights(m), release_date(m, config, known), best_mode(m, weights)
+        if scored is None or got is None:
             continue
+        mode, score = scored
         if key not in best or score > best[key]["score"]:
             build = m["bench"].replace("homelab-", "").replace("vllm-", "").replace("llamacpp-", "llama.cpp ")
-            best[key] = {"model": key, "family": (re.match(r"[a-z]+", key) or [key])[0], "date": dates[key]["date"],
-                         "score": round(score, 1), "build": ("* " if thinking_only(m) else "") + build,
-                         "repo": dates[key]["repo"]}
+            best[key] = {"model": key, "family": (re.match(r"[a-z]+", key) or [key])[0], "date": got["date"],
+                         "score": round(score, 1), "build": ("* " if mode == "on" else "") + build,
+                         "repo": got["repo"]}
     points = sorted(best.values(), key=lambda d: d["date"])
     if len(points) < 3:
         return ""
@@ -1346,19 +1428,25 @@ def release_section(models: list[dict], weights: dict[str, float]) -> str:
             + UC_JS.replace("__SPECS__", json.dumps({"q-release": spec}).replace("</", "<\\/")))
 
 
+def quality_run(run_dir: str, bench: str, mode: str) -> dict | None:
+    """The deployment's quality run in that thinking mode: the QualityBench run with the most tasks (a lone full
+    LiveCodeBench run is not one), the later of equals (an always-reasoning model's 32k thinking-on run over its
+    first 8k one)."""
+    runs = [q for q in qb_runs(run_dir, bench) if q["mode"] == mode and set(q["caps"]) - {"lcb"}]
+    return max(runs, key=lambda q: len(q["caps"]), default=None) if runs else None
+
+
 def reply_cap(run_dir: str, bench: str) -> str | None:
     """The thinking-on run's reply cap (tokens), from its QualityBench results file; None when there is none (the
     first runs, at 8k, whose files are archived)."""
-    import glob
-
-    for path in glob.glob(os.path.join(run_dir, f"{bench}-think.quality.qualitybench", "*.thinking-on.json")):
-        try:
-            cap = json.load(open(path)).get("env", {}).get("thinking_on_min_max_tokens")
-        except (OSError, ValueError):
-            continue
-        if cap:
-            return f"{int(cap) // 1024}k"
-    return None
+    q = quality_run(run_dir, bench, "on")
+    if q is None:
+        return None
+    try:
+        cap = json.load(open(q["path"].removesuffix(".qb") + ".json")).get("env", {}).get("thinking_on_min_max_tokens")
+    except (OSError, ValueError):
+        cap = None
+    return f"{int(cap) // 1024}k" if cap else None
 
 
 THINKING_LOWER = """<div class=note><b>Why thinking on sometimes scores lower.</b> Thinking does not make a model worse
@@ -1380,21 +1468,10 @@ not the model.</div>"""
 
 
 def lcb_full_timeouts(run_dir: str, bench: str, think: bool = False) -> int:
-    """Replies of the model's full LiveCodeBench run (lcb-full.yaml) not back within the time-to-solution window:
-    scored as wrong, so a slow model's full score is time-bounded (qb_launch.py counts them in state.json)."""
-    import glob
-
-    # an always-thinking model: either name; an always-reasoning one's "off" is its effort-none run
-    suffixes = ("-lcbfull", "-think-lcbfull") if think else ("-lcbfull", "-effort-none-lcbfull")
-    for path in (p for x in suffixes
-                 for d in (f"{bench}{x}.lcbfull.qualitybench", f"{bench}{x}.qualitybench")  # vLLM pass / llama.cpp bench
-                 for p in glob.glob(os.path.join(run_dir, d, "*.qb", "state.json"))):
-        try:
-            caps = json.load(open(path)).get("caps") or {}
-        except (OSError, ValueError):
-            continue
-        return sum(c.get("timeouts", 0) for c in caps.values())
-    return 0
+    """Replies of the model's full LiveCodeBench run not back within the time-to-solution window: scored as wrong,
+    so a slow model's full score is time-bounded (qb_launch.py counts them in state.json)."""
+    full = [q for q in qb_runs(run_dir, bench) if q["full"] and q["mode"] == ("on" if think else "off") and "lcb" in q["caps"]]
+    return full[-1]["caps"]["lcb"].get("timeouts", 0) if full else 0
 
 
 def queue_wait(run_dir: str, bench: str) -> int | None:
@@ -1421,17 +1498,11 @@ def queue_wait(run_dir: str, bench: str) -> int | None:
 def replies_cut(run_dir: str, bench: str) -> tuple[int, int, int] | None:
     """The thinking-on run's replies stopped at the reply cap, out of all, and those past the time-to-solution
     window (QualityBench's state.json; qb_launch.py counts the timeouts)."""
-    import glob
-
-    for path in glob.glob(os.path.join(run_dir, f"{bench}-think.quality.qualitybench", "*.qb", "state.json")):
-        try:
-            caps = json.load(open(path)).get("caps") or {}
-        except (OSError, ValueError):
-            continue
-        if caps:
-            return (sum(c.get("length", 0) for c in caps.values()), sum(c.get("replies", 0) for c in caps.values()),
-                    sum(c.get("timeouts", 0) for c in caps.values()))
-    return None
+    q = quality_run(run_dir, bench, "on")
+    if q is None or not q["caps"]:
+        return None
+    caps = q["caps"].values()
+    return sum(c.get("length", 0) for c in caps), sum(c.get("replies", 0) for c in caps), sum(c.get("timeouts", 0) for c in caps)
 
 
 def thinking_section(models: list[dict], weights: dict[str, float], run_dir: str = "") -> str:
@@ -1765,19 +1836,20 @@ def uc_split(bench: str) -> tuple[str, str | None]:
     return bench, None
 
 
-UC_PREFIX = re.compile(r"^homelab-(?:toolcall-|embed-|rerank-|longctx-|vlm-|docparse-|tts-|voice-|batch-|ft-|ftd-|"
+UC_PREFIX = re.compile(r"^homelab-(?:vllm-|embed-|rerank-|docparse-|tts-|voice-|batch-|ft-|ftd-|"
                        r"comfyui-edit-|omni-edit-|comfyui-sr-|comfyui-)?")
 
 
 def uc_name(head: str) -> str:
-    return UC_PREFIX.sub("", head)
+    name = UC_PREFIX.sub("", head)
+    return "llama.cpp " + name.removeprefix("llamacpp-").removesuffix("-quality") if name.startswith("llamacpp-") else name
 
 
 # one config entry per LLM deployment (homelab config v2: homelab-vllm-<model> runs every kind of pass): its tags
 # are the deployment's, so a pass's use case comes from its name
 DEPLOYMENT_PASS_CASE = {
-    **{p: "longctx" for p in ("ctx8k", "ctx32k", "ctx64k", "ctx128k", "ctx256k", "conc4-32k", "needle", "ruler")},
-    **{p: "toolcall" for p in ("bfcl", "bfcl-ext", "bfcl-lat")},
+    **{p: "longctx" for p in ("ctx8k", "ctx32k", "ctx64k", "ctx128k", "ctx256k", "conc4-32k", "ruler")},
+    **{p: "toolcall" for p in ("bfcl-ext", "bfcl-lat")},
     **{p: "vision" for p in ("vqa", "img1", "img8", "desc1", "desc8")},
 }
 
@@ -1788,14 +1860,12 @@ def use_case(r: dict) -> str | None:
     head, part = split(bench)
     if head.startswith(("homelab-vllm-", "homelab-llamacpp-")) and part:
         return DEPLOYMENT_PASS_CASE.get(part)
-    if bench.startswith("homelab-toolcall-") or "toolcall" in tags:
+    if "toolcall" in tags:  # llama.cpp's tool-call benches
         return "toolcall"
     if "retrieval" in tags or bench.startswith(("homelab-embed-", "homelab-rerank-")):
         return "embed"
-    if "longctx" in tags or bench.startswith("homelab-longctx-"):
+    if "longctx" in tags:
         return "longctx"
-    if bench.startswith("homelab-vlm-"):
-        return "vision"
     if "docparse" in tags or bench.startswith("homelab-docparse-"):
         return "ocr"
     if "tts" in tags or bench.startswith(("homelab-tts-", "homelab-voice-")):
@@ -1835,7 +1905,21 @@ def uc_groups(rows: list[dict], case: str) -> dict[str, dict]:
         for key in ("models", "what", "disk_gb"):
             if r.get(key) and key not in g:
                 g[key] = r[key]
+    # the quality pass's own tasks of the use case (BFCL, the needle test): the deployment's quality row joins its
+    # group (in "rows", for the scores; not a pass), and makes one for a deployment with no other pass of the case
+    task = QUALITY_CASE_TASK.get(case)
+    for r in rows if task else []:
+        head, part = uc_split(r["bench"])
+        if part != "quality" or not any(k.startswith(f"acc.qualitybench.{task}.") for k in r):
+            continue
+        g = out.setdefault(head, {"bench": head, "passes": {}, "rows": [], "tags": set(), "evals": [], "status": {r["status"]},
+                                  **{k: r[k] for k in ("models", "what", "disk_gb") if r.get(k)}})
+        g["rows"].append(r)
+        g["evals"] += [e for e in r.get("evals") or [] if task in str(e.get("task", ""))]
     return out
+
+
+QUALITY_CASE_TASK = {"toolcall": "bfcl", "longctx": "needle"}
 
 
 def uc_cell(g: dict, seen: dict | None = None) -> str:
@@ -2128,7 +2212,7 @@ def kv_capacity(run_dir: str) -> dict:
 
 
 def longctx_section(rows: list[dict], specs: dict, run_dir: str) -> str:
-    rows = [r for r in rows if split(r["bench"])[0] not in LONGCTX_DROPPED]
+    rows = [r for r in rows if r["bench"] not in LONGCTX_DROPPED]
     groups = uc_groups(rows, "longctx")
     shown = [g for g in groups.values() if any(p in g["passes"] for p, _ in CTX_PASSES)
              or any(r.get("acc.qualitybench.needle.think-off") is not None for r in g["rows"]) or g["evals"]]

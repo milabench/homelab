@@ -15,6 +15,7 @@ include:
   - _base.yaml
 
 homelab-asr-whisper:
+  release_date: 2023-11-07  # openai/whisper-large-v3: first published on Hugging Face
   inherits: _inference
   tags:
     - audio
@@ -36,6 +37,7 @@ homelab-asr-whisper:
 # --- ACE-Step 1.5 turbo (Apache-2.0): all-in-one checkpoint, 10 GB (DiT + Qwen3 LM + VAE).
 # The LM writes the audio codes (generate_audio_codes), then 8 diffusion steps. ---
 homelab-comfyui-ace-step15:
+  release_date: 2026-02-03  # Comfy-Org/ACE-Step-1.5: first published on Hugging Face
   name: homelab-comfyui-ace-step15
   tags:
     - audio
@@ -55,6 +57,7 @@ homelab-comfyui-ace-step15:
 
 # --- Stable Audio 3 (Stability AI community license): checkpoint + T5Gemma text encoder (1.2 GB) ---
 homelab-comfyui-stable-audio3-music:
+  release_date: 2026-05-12  # Comfy-Org/stable-audio-3: first published on Hugging Face
   name: homelab-comfyui-stable-audio3-music
   tags:
     - audio
@@ -76,6 +79,7 @@ homelab-comfyui-stable-audio3-music:
       - TE=t5gemma_b_b_ul2.safetensors
 
 homelab-comfyui-stable-audio3-sfx:
+  release_date: 2026-05-12  # Comfy-Org/stable-audio-3: first published on Hugging Face
   name: homelab-comfyui-stable-audio3-sfx
   tags:
     - audio

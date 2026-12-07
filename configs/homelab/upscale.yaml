@@ -40,6 +40,7 @@ _h_sr_model:
     --workflow: workflows/upscale_model_x4.json
 
 homelab-comfyui-sr-realesrgan:
+  release_date: 2025-07-04  # Comfy-Org/Real-ESRGAN: first published on Hugging Face
   name: homelab-comfyui-sr-realesrgan
   inherits: _h_sr_model
   enabled: true
@@ -56,6 +57,7 @@ homelab-comfyui-sr-realesrgan:
 
 # CC-BY-4.0 (Phips / Philip Hofmann, Oct 2024)
 homelab-comfyui-sr-nomos2-dat2:
+  release_date: 2024-10-09  # Phips/4xNomos2_hq_dat2: first published on Hugging Face
   name: homelab-comfyui-sr-nomos2-dat2
   inherits: _h_sr_model
   enabled: true
@@ -72,6 +74,7 @@ homelab-comfyui-sr-nomos2-dat2:
 
 # CC-BY-NC-SA-4.0 (Kim2091, May 2025): non-commercial
 homelab-comfyui-sr-ultrasharpv2:
+  release_date: 2025-05-12  # Kim2091/UltraSharpV2: first published on Hugging Face
   name: homelab-comfyui-sr-ultrasharpv2
   inherits: _h_sr_model
   enabled: true
@@ -102,6 +105,7 @@ _h_seedvr2:
     --workflow: workflows/seedvr2_x4.json
 
 homelab-comfyui-seedvr2-3b-fp16:
+  release_date: 2025-06-10  # ByteDance-Seed/SeedVR2-3B: first published on Hugging Face
   name: homelab-comfyui-seedvr2-3b-fp16
   inherits: _h_seedvr2
   enabled: true
@@ -119,6 +123,7 @@ homelab-comfyui-seedvr2-3b-fp16:
       - UNET=seedvr2_3b_fp16.safetensors
 
 homelab-comfyui-seedvr2-3b-nvfp4:
+  release_date: 2025-06-10  # ByteDance-Seed/SeedVR2-3B: first published on Hugging Face
   name: homelab-comfyui-seedvr2-3b-nvfp4
   inherits: _h_seedvr2
   enabled: true
@@ -194,6 +199,7 @@ homelab-comfyui-seedvr2-7b-fp8:
 # input (Z-Image's ae.safetensors, already cached) -> 4096 px, 4 steps (lcm), text encoder Gemma-2-2B (fp8) for
 # the empty prompt. The PiD 1.5 files (pid_1.5_*) are newer than this ComfyUI's templates: not used ---
 homelab-comfyui-pid-flux1-4step:
+  release_date: 2026-05-25  # Comfy-Org/PixelDiT: first published on Hugging Face
   name: homelab-comfyui-pid-flux1-4step
   inherits: _comfyui
   enabled: true
@@ -219,6 +225,7 @@ homelab-comfyui-pid-flux1-4step:
 # 5 steps at denoise 0.33 (template utility_z_image_turbo_2k_upscaler, here at x4 instead of x2). 65k latent
 # tokens per step: minutes per image ---
 homelab-comfyui-zimage-refine:
+  release_date: 2025-11-25  # Tongyi-MAI/Z-Image-Turbo: first published on Hugging Face
   name: homelab-comfyui-zimage-refine
   inherits: _comfyui
   enabled: true

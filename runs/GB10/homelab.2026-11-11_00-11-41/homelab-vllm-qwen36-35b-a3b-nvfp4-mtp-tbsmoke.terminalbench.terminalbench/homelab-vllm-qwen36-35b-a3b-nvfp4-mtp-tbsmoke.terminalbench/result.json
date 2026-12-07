@@ -1,0 +1,42 @@
+{
+    "schema_version": 1,
+    "id": "b4a882f2-75c6-4994-9a78-5ec3488c775a",
+    "started_at": "2026-11-22T21:45:09.713823",
+    "updated_at": "2026-11-22T21:55:59.998756",
+    "finished_at": "2026-11-22T21:55:59.998756",
+    "n_total_trials": 3,
+    "stats": {
+        "n_completed_trials": 3,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "terminus-2__model__terminal-bench": {
+                "n_trials": 3,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 1.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "1.0": [
+                            "cobol-modernization__DQxd83H",
+                            "fix-git__STthFwR",
+                            "overfull-hbox__RDYsHK8"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": 261572,
+        "n_cache_tokens": 0,
+        "n_output_tokens": 55546,
+        "cost_usd": null
+    }
+}

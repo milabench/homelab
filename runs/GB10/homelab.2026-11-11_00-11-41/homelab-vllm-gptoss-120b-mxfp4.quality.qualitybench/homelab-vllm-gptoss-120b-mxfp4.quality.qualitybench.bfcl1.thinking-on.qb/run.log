@@ -1,0 +1,4 @@
+[2026-11-28 12:35:50] qualitybench 0.3.0: model at http://127.0.0.1:8000/v1, tasks bfcl, results /opt/milabench/runs/homelab.2026-11-11_00-11-41/homelab-vllm-gptoss-120b-mxfp4.quality.qualitybench/homelab-vllm-gptoss-120b-mxfp4.quality.qualitybench.bfcl1.thinking-on.json
+[2026-11-28 12:35:51] bfcl: start
+[2026-11-28 12:42:53] bfcl: 169/400 correct
+[2026-11-28 12:42:53] bfcl: done in 7.0 min

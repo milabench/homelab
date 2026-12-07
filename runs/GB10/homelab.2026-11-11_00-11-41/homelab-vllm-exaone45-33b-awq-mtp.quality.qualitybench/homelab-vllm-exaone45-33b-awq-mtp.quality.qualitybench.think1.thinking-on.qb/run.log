@@ -1,0 +1,21 @@
+[2026-11-16 13:16:25] qualitybench 0.3.0: model at http://127.0.0.1:8000/v1, tasks gsm8k,ifeval,mmlu_pro,humaneval,mbpp,lcb (quick), results /opt/milabench/runs/homelab.2026-11-11_00-11-41/homelab-vllm-exaone45-33b-awq-mtp.quality.qualitybench/homelab-vllm-exaone45-33b-awq-mtp.quality.qualitybench.think1.thinking-on.json
+[2026-11-16 13:16:49] ifeval: start
+[2026-11-19 03:33:20] qualitybench 0.3.0: model at http://127.0.0.1:8000/v1, tasks gsm8k,ifeval,mmlu_pro,humaneval,mbpp,lcb (quick), results /opt/milabench/runs/homelab.2026-11-11_00-11-41/homelab-vllm-exaone45-33b-awq-mtp.quality.qualitybench/homelab-vllm-exaone45-33b-awq-mtp.quality.qualitybench.think1.thinking-on.json
+[2026-11-19 03:33:46] ifeval: start
+[2026-11-19 04:45:19] ifeval: 43/55 correct
+[2026-11-19 04:45:19] ifeval: done in 71.6 min
+[2026-11-19 04:45:19] lcb: start
+[2026-11-19 05:47:27] lcb: 11/18 correct
+[2026-11-19 05:47:27] lcb: done in 62.1 min
+[2026-11-19 05:47:27] gsm8k: start
+[2026-11-19 06:04:26] gsm8k: 126/132 correct (lm-eval's stock scoring: 61/132)
+[2026-11-19 06:04:26] gsm8k: done in 17.0 min
+[2026-11-19 06:04:26] humaneval: start
+[2026-11-19 06:22:51] humaneval: 16/17 correct
+[2026-11-19 06:22:51] humaneval: done in 18.4 min
+[2026-11-19 06:22:51] mbpp: start
+[2026-11-19 07:30:31] mbpp: 28/38 correct
+[2026-11-19 07:30:31] mbpp: done in 67.7 min
+[2026-11-19 07:30:31] mmlu_pro: start
+[2026-11-19 09:15:09] mmlu_pro: 72/100 correct
+[2026-11-19 09:15:09] mmlu_pro: done in 104.6 min

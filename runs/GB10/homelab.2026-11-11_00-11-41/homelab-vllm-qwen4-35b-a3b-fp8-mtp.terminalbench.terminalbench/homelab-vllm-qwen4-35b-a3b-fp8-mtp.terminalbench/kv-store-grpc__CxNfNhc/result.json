@@ -1,0 +1,161 @@
+{
+    "schema_version": 1,
+    "id": "ec8bbc2a-8cc4-4b43-81da-69acdbc0a2b4",
+    "task_name": "kv-store-grpc",
+    "trial_name": "kv-store-grpc__CxNfNhc",
+    "trial_uri": "file:///opt/milabench/runs/homelab.2026-11-11_00-11-41/homelab-vllm-qwen4-35b-a3b-fp8-mtp.terminalbench.terminalbench/homelab-vllm-qwen4-35b-a3b-fp8-mtp.terminalbench/kv-store-grpc__CxNfNhc",
+    "task_id": {
+        "path": "/opt/milabench/data/benchserve-tools/terminalbench-data/tasks/terminal-bench/kv-store-grpc"
+    },
+    "source": "terminal-bench",
+    "task_checksum": "b90c9b7dba3acd60940d1ee86e43f7777bb5704365213d604654f0c8b3fda046",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "/opt/milabench/data/benchserve-tools/terminalbench-data/tasks/terminal-bench/kv-store-grpc",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "terminal-bench"
+        },
+        "trial_name": "kv-store-grpc__CxNfNhc",
+        "trials_dir": "/opt/milabench/runs/homelab.2026-11-11_00-11-41/homelab-vllm-qwen4-35b-a3b-fp8-mtp.terminalbench.terminalbench/homelab-vllm-qwen4-35b-a3b-fp8-mtp.terminalbench",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": 1.0,
+        "verifier_timeout_multiplier": 1.0,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "terminus-2",
+            "import_path": null,
+            "model_name": "hosted_vllm/model",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "api_base": "http://127.0.0.1:8100/v1",
+                "temperature": 0.6,
+                "model_info": {
+                    "max_input_tokens": 49152,
+                    "max_output_tokens": 16384,
+                    "input_cost_per_token": 0,
+                    "output_cost_per_token": 0
+                },
+                "llm_call_kwargs": {
+                    "max_tokens": 16384
+                }
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "podman",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "55fa0416-1a98-4cc3-ad6e-4e98b129fa9d",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "terminus-2",
+        "version": "2.0.0",
+        "model_info": {
+            "name": "model",
+            "provider": "hosted_vllm"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 47791,
+        "n_cache_tokens": 0,
+        "n_output_tokens": 10441,
+        "cost_usd": null,
+        "model_usage": {
+            "model": {
+                "n_input_tokens": 47791,
+                "n_cache_tokens": 0,
+                "n_output_tokens": 10441,
+                "cost_usd": null
+            }
+        },
+        "rollout_details": [],
+        "metadata": {
+            "n_episodes": 10,
+            "api_request_times_msec": [
+                11283.034086227417,
+                7071.64454460144,
+                84689.36967849731,
+                60212.745666503906,
+                73709.9096775055,
+                61501.595973968506,
+                28337.80789375305,
+                54948.58407974243,
+                29857.02085494995,
+                19342.880964279175
+            ],
+            "summarization_count": 0
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 1.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-07T12:38:16.138704Z",
+    "finished_at": "2026-12-07T12:47:18.706564Z",
+    "environment_setup": {
+        "started_at": "2026-12-07T12:38:16.140649Z",
+        "finished_at": "2026-12-07T12:38:21.106053Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-07T12:38:21.106154Z",
+        "finished_at": "2026-12-07T12:38:29.293106Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-07T12:38:29.293610Z",
+        "finished_at": "2026-12-07T12:47:04.492444Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-07T12:47:05.007572Z",
+        "finished_at": "2026-12-07T12:47:08.058080Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

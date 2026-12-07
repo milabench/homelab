@@ -1,0 +1,281 @@
+<!DOCTYPE html><html lang=en><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Serving Stacks — Homelab benchmarks</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600&display=swap"><style>
+/* layout: a run dashboard: status strip, model table (summary before detail), charts, failures, per-pass log */
+:root{
+  --bg:#f6f7f6;--surface:#ffffff;--fg:#17201c;--muted:#5d6a64;--line:#dde3df;
+  --accent:#1f6f5c;--ok:#23794f;--bad:#b42318;--run:#a15c07;
+  --c0:#1f6f5c;--c1:#d07a2d;--c2:#4f6fb0;--c3:#a8507e;--c4:#7d8f2e;--c5:#6b5bb5;--c6:#2f8fa3;--c7:#8a8f8c;
+  --font-display:"Space Grotesk",system-ui,sans-serif;--font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-data:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111614;--surface:#18201d;--fg:#e6ece9;--muted:#93a29b;--line:#2a3531;
+  --accent:#5cc2a4;--ok:#6fd19c;--bad:#f2867a;--run:#e8b04a;
+  --c0:#5cc2a4;--c1:#eb9b55;--c2:#86a3e0;--c3:#d88ab2;--c4:#b3c55c;--c5:#a597e6;--c6:#6cc3d6;--c7:#a3aaa6;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111614;--surface:#18201d;--fg:#e6ece9;--muted:#93a29b;--line:#2a3531;
+  --accent:#5cc2a4;--ok:#6fd19c;--bad:#f2867a;--run:#e8b04a;
+  --c0:#5cc2a4;--c1:#eb9b55;--c2:#86a3e0;--c3:#d88ab2;--c4:#b3c55c;--c5:#a597e6;--c6:#6cc3d6;--c7:#a3aaa6;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:14px/1.5 var(--font-body)}
+main{max-width:1500px;margin:0 auto;padding-block:24px 48px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font:600 24px/1.2 var(--font-display);margin:0 0 4px;text-wrap:balance}
+h2{font:600 17px/1.3 var(--font-display);margin:32px 0 8px;text-wrap:balance}
+.sub{color:var(--muted)}
+.now{margin:.35rem 0 0;font-size:.95rem;overflow-wrap:anywhere}
+.cards{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 14px;min-width:110px;
+  font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.card b{display:block;font:600 22px/1.3 var(--font-data);color:var(--fg);letter-spacing:0;text-transform:none}
+.wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:6px;min-width:0}
+table{border-collapse:collapse;width:100%;font:12.5px/1.4 var(--font-data);font-variant-numeric:tabular-nums}
+th,td{padding:5px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{position:sticky;top:0;background:var(--surface);font:600 11px/1.3 var(--font-body);color:var(--muted);
+  text-transform:uppercase;letter-spacing:.04em}
+td:first-child,th:first-child{text-align:left;font-family:var(--font-body)}
+tr:hover td{background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.na{color:var(--muted)}.ok{color:var(--ok)}.bad{color:var(--bad)}.run{color:var(--run)}
+/* Vega's tooltip box: the page's colors (its own theme is light whatever the page's) */
+#vg-tooltip-element.vg-tooltip{background:var(--surface)!important;color:var(--fg)!important;border:1px solid var(--line)!important;box-shadow:0 4px 14px rgba(0,0,0,.35)!important;border-radius:6px!important;font:12px Inter,system-ui,sans-serif!important}
+#vg-tooltip-element.vg-tooltip td.key{color:var(--muted)!important}#vg-tooltip-element.vg-tooltip td.value{color:var(--fg)!important}#vg-tooltip-element.vg-tooltip h2{color:var(--fg)!important}
+.grp{border-left:2px solid var(--line)}
+figure{margin:14px 0;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px;min-width:0}
+figcaption{font:600 14px/1.3 var(--font-display);margin-bottom:6px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:12px}
+.gen{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 12px;min-width:0}
+.gen-head{display:flex;justify-content:space-between;gap:8px;font-size:13px}.gen-head span{font:12px var(--font-data)}
+.gen-prompt{color:var(--muted);font-size:12px;margin:4px 0 8px}
+.gen-media{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.gen-media img,.gen-media video{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:4px;display:block;background:var(--line)}
+.gen-media video{aspect-ratio:16/9;object-fit:contain}.gen-media audio{width:100%;grid-column:1/-1}
+table.same-prompt td{vertical-align:middle}table.same-prompt th.prompt{white-space:normal;min-width:120px;max-width:130px;font-weight:400;font-size:12px}table.same-prompt td.num,table.same-prompt th.num{text-align:right;font-size:12px;white-space:nowrap}table.same-prompt td.eng,table.same-prompt th.eng{text-align:left;font-size:12px;white-space:normal;min-width:12ch;max-width:18ch}table.same-prompt .model{position:sticky;left:0;z-index:1;background:var(--surface);font:12px var(--font-data);white-space:nowrap}table.same-prompt img{width:120px;height:120px;object-fit:cover;border-radius:4px;display:block}ol.prompts{margin:.25rem 0 .75rem;padding-left:1.5rem;font-size:13px;color:var(--muted)}ol.prompts li{margin:.1rem 0}table.same-prompt td.gprompt,table.same-prompt th.gprompt{text-align:left}table.same-prompt td.gprompt div{min-width:26ch;max-width:34ch;text-align:left;font-size:12px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:normal}table.same-prompt td.video video{width:200px;display:block;border-radius:4px}table.same-prompt td.audio audio{width:220px;display:block}
+.vega{width:100%;min-height:120px}.vega svg{max-width:100%}
+#vg-tooltip-element{font:12px var(--font-body)}
+ul{margin:6px 0;padding-left:20px}li{margin:3px 0}code{font:12px var(--font-data)}
+.note{color:var(--muted);font-size:12px;margin-top:6px;max-width:110ch}
+.progress{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin:6px 0 4px}
+.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--line);margin:8px 0 6px}
+.bar span{display:block;height:100%}.bar .s-ok{background:var(--ok)}.bar .s-bad{background:var(--bad)}.bar .s-run{background:var(--run)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-start}
+.chip{display:inline-block;font:11px/1.6 var(--font-data);padding:0 7px;border-radius:9px;border:1px solid var(--line);color:var(--muted)}
+.chip.ok{border-color:color-mix(in srgb,var(--ok) 45%,transparent);color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,transparent)}
+.chip.bad{border-color:color-mix(in srgb,var(--bad) 45%,transparent);color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,transparent)}
+.chip.run{border-color:var(--run);color:var(--run);background:color-mix(in srgb,var(--run) 14%,transparent);font-weight:600}
+td.plan{text-align:left;white-space:normal}
+.desc{display:block;font:11px/1.35 var(--font-body);color:var(--muted);white-space:normal;max-width:46ch}
+td.left{text-align:left;white-space:normal}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.presets button{font:12px var(--font-body);color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:3px 11px;cursor:pointer}
+.presets button:hover{border-color:var(--accent)}
+table.board th.crit{text-align:center;vertical-align:bottom;min-width:96px;white-space:normal}
+table.board th .unit{font-weight:400;text-transform:none;letter-spacing:0}
+table.board th input{width:84px;accent-color:var(--accent);display:block;margin:4px auto 0}
+table.board th output{font:11px var(--font-data);color:var(--fg)}
+table.board td.left{font-family:var(--font-body)}
+table.board td.bc{position:relative;min-width:96px;text-align:right}
+table.board td.bc .bar-bg{position:absolute;left:6px;right:6px;top:50%;height:16px;transform:translateY(-50%);border-radius:3px;overflow:hidden}
+table.board td.bc .bar-bg i{display:block;height:100%;background:color-mix(in srgb,var(--accent) 22%,transparent)}
+table.board td.bc span,table.board td.bc sup{position:relative}
+table.board td.overall .bar-bg i{background:color-mix(in srgb,var(--accent) 50%,transparent)}
+table.board td.overall{border-right:2px solid var(--line)}
+table.board td.bc sup{color:var(--muted);font-size:9px;margin-left:2px}
+tr.skip td{color:var(--muted)}
+.lic{display:inline-block;font:10px/1.5 var(--font-body);padding:0 5px;margin-left:4px;border-radius:7px;cursor:help;
+  border:1px solid color-mix(in srgb,var(--run) 55%,transparent);color:var(--run);background:color-mix(in srgb,var(--run) 10%,transparent);vertical-align:1px}
+table.uc td.model{white-space:nowrap}table.uc td.model .desc{white-space:normal}
+table.same-prompt tr.inputs td{background:color-mix(in srgb,var(--line) 35%,transparent)}
+table.uc-upscale img{width:auto;height:120px;max-width:260px;object-fit:contain}
+summary{cursor:pointer;margin:32px 0 8px}summary h2{margin:0}
+
+body{margin:0}
+main{width:100%;box-sizing:border-box;min-width:0}
+h1,h2,h3,h4{scroll-margin-top:16px}
+a.anchor{margin-left:.35em;color:var(--muted);text-decoration:none;font-weight:400;opacity:0;transition:opacity .15s}
+h1:hover>a.anchor,h2:hover>a.anchor,h3:hover>a.anchor,h4:hover>a.anchor,a.anchor:focus{opacity:1}
+:target{animation:hlflash 1.6s ease-out}@keyframes hlflash{from{background:color-mix(in srgb,var(--accent) 22%,transparent)}}  /* a grid item with auto margins shrinks to its content: every page takes the full column (up to 1500px) */
+.layout{display:grid;grid-template-columns:236px minmax(0,1fr) 230px;min-height:100vh}
+aside.pick{position:sticky;top:0;height:100vh;overflow-y:auto;box-sizing:border-box;padding:22px 14px;border-left:1px solid var(--line);background:var(--surface);font-size:12.5px}
+aside.pick .title{font:600 14px var(--font-display)}aside.pick .sub2{color:var(--muted);font-size:11.5px;margin:2px 0 10px}
+aside.pick input{width:100%;box-sizing:border-box;font:12.5px var(--font-body);padding:5px 8px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--fg)}
+aside.pick .row{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:8px 0 2px;overflow-wrap:anywhere}
+aside.pick .cur{color:var(--run)}aside.pick .count{color:var(--muted);font-size:11px;margin-bottom:6px}
+aside.pick ul{list-style:none;margin:0;padding:0}
+aside.pick button{font:12px var(--font-data);color:var(--fg);background:none;border:0;border-radius:4px;padding:3px 6px;cursor:pointer;text-align:left;width:100%;overflow-wrap:anywhere}
+aside.pick button:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+aside.pick button.on{background:color-mix(in srgb,var(--run) 22%,transparent);font-weight:600}
+aside.pick button.clear{width:auto;white-space:nowrap;flex:none;color:var(--muted);border:1px solid var(--line);padding:1px 8px}
+aside.side{position:sticky;top:0;height:100vh;overflow-y:auto;box-sizing:border-box;padding:22px 14px 24px 18px;
+  border-right:1px solid var(--line);background:var(--surface);font-size:13.5px}
+aside.side .brand{display:block;font:600 16px/1.25 var(--font-display);color:var(--fg);text-decoration:none}
+aside.side .repo{margin-top:22px;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:10px}aside.side .repo a.issue{display:block;text-align:center;padding:7px 10px;border-radius:6px;background:var(--accent);color:#fff;font-weight:600;font-size:12.5px;text-decoration:none}aside.side .repo a.issue:hover{filter:brightness(1.1)}aside.side .repo a.gh{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12.5px;text-decoration:none}aside.side .repo a.gh:hover{color:var(--fg)}
+aside.side .gpu{color:var(--muted);font-size:12px;margin:2px 0 16px}
+aside.side ul{list-style:none;margin:0;padding:0}aside.side li{margin:0}
+aside.side a{display:block;color:var(--fg);text-decoration:none;padding:4px 8px;border-radius:5px}
+aside.side a:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+aside.side a.here{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);font-weight:600}
+aside.side > nav > ul > li{margin-top:10px}aside.side > nav > ul > li > a{font-weight:600}
+aside.side ul ul{margin:2px 0 0 10px;padding-left:6px;border-left:1px solid var(--line)}
+aside.side ul ul a{color:var(--muted);padding:3px 8px}aside.side ul ul a.here{color:var(--accent)}
+aside.side a.empty{opacity:.55}
+@media (max-width:1250px){.layout{grid-template-columns:236px minmax(0,1fr)}aside.pick{display:none}}
+@media (max-width:900px){.layout{grid-template-columns:1fr}aside.side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}}
+a{color:var(--accent)}
+.tasks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px;margin:12px 0}
+.tasks a{display:block;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;color:var(--fg);text-decoration:none}
+.tasks a:hover{border-color:var(--accent)}.tasks a b{font:600 14px var(--font-display)}.tasks a span{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.update-note{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:6px;padding:10px 14px;margin:12px 0;max-width:110ch}
+.intro{max-width:100ch}
+tr.hl td{background:color-mix(in srgb,var(--run) 16%,transparent)!important}
+tr.hl td:first-child{box-shadow:inset 3px 0 var(--run)}
+tr.new td{background:color-mix(in srgb,#d6336c 10%,transparent)}
+tr.new td:first-child{box-shadow:inset 3px 0 #d6336c}
+.newmodels{display:grid;gap:10px;margin:14px 0}.newmodels>div{border-left:3px solid #d6336c;padding:4px 12px}.newmodels b{font-size:15px}.newmodels p{margin:4px 0 0}
+.newtag{display:inline-block;font:600 10px/1.6 var(--font-body);padding:0 6px;margin-left:6px;border-radius:8px;color:var(--bg);background:var(--run);vertical-align:1px}
+table.board td.left{white-space:nowrap}
+table.uc td.model,table.uc th.model{text-align:left}
+details.tables{margin-top:36px;border-top:1px solid var(--line);padding-top:4px}
+details.tables summary{margin:14px 0 8px}details.tables summary h2{display:inline;margin:0}
+h3.tblgroup{font:600 13px var(--font-display);color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:26px 0 4px}
+footer{margin-top:40px;color:var(--muted);font-size:12px}
+</style></head><body><div class=layout><aside class=side><a class=brand href='index.html'>Homelab benchmarks</a><div class=gpu>AI on prosumer machines</div><nav><ul><li><a href='index.html'>Updates</a><ul><li><a href='update-2026-w49.html'>Week 49 · Nov 30 – Dec 6</a></li></ul></li><li><a href='llm.html'>LLM</a><ul><li><a href='llm-serving.html'>Serving</a></li><li><a href='llm-agents.html'>Agents</a></li><li><a href='llm-embedding.html'>Embedding</a></li><li><a href='llm-vision.html'>Multi Modality (Image)</a></li><li><a href='llm-finetune.html' class='empty'>Fine Tuning</a></li></ul></li><li><a href='generation.html'>Asset Generation</a><ul><li><a href='generation-image.html'>Image</a></li><li><a href='generation-video.html'>Video</a></li><li><a href='generation-audio.html'>Audio</a></li></ul></li><li><a href='ocr.html'>OCR</a></li><li><a href='tts.html'>Text To Speech</a></li><li><a href='stt.html'>Speech to Text</a></li><li><a href='hardware.html'>Hardware</a></li><li><a href='stacks.html' class='here'>Serving Stacks</a></li></ul></nav><div class=repo><a class=issue href='https://github.com/milabench/homelab/issues/new?title=&amp;body=Page%3A+https%3A%2F%2Fmilabench.github.io%2Fhomelab%2Fstacks.html%0A%0AWhat+I+noticed+%2F+what+I+suggest%3A%0A' target=_blank rel=noopener>Report an issue or suggest a model</a><a class=gh href='https://github.com/milabench/homelab' target=_blank rel=noopener><svg viewBox='0 0 16 16' width=14 height=14 aria-hidden=true><path fill=currentColor d='M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z'/></svg>milabench/homelab on GitHub</a></div></aside><main><h1 id='serving-stacks'>Serving Stacks<a class=anchor href='#serving-stacks' aria-label='link to this section'>#</a></h1><div class=sub>Measured on <a href='hardware.html' title='Dell Pro Max with GB10'>GB10</a> · run <code>homelab.2026-11-11_00-11-41</code> · updated 2026-12-07 19:41</div><script src="https://cdn.jsdelivr.net/npm/vega@5.30.0/build/vega.min.js"></script><script src="https://cdn.jsdelivr.net/npm/vega-lite@5.21.0/build/vega-lite.min.js"></script><script src="https://cdn.jsdelivr.net/npm/vega-embed@6.26.0/build/vega-embed.min.js"></script><script>(function(){
+const PREFIX=/^(?:vllm|toolcall|embed|rerank|longctx|vlm|docparse|tts|voice|batch|ftd?|comfyui|omni|asr|stt|tb2)-/;
+function norm(s){s=String(s||'').trim().replace(/^\*\s*/,'').replace(/^homelab-/,'').replace(/^llamacpp-/,'llama.cpp ');
+ return s.replace(PREFIX,'');}
+window.homelabNorm=norm;
+const names=new Set(),views=[];let pick=null;
+const ONLY=(window.HOMELAB_ONLY||null)&&window.HOMELAB_ONLY.map(norm),UPDATE=window.HOMELAB_MODE==='update',NEW_COLOR='#d6336c';
+function kept(n){return !ONLY||ONLY.some(p=>n===p||n.startsWith(p+' ')||n.startsWith(p+'.'));}
+const hitOf=p=>`(datum._m===${p}||indexof(datum._m||'',${p}+' ')===0||indexof(datum._m||'',${p}+'.')===0)`;
+const HIT=hitOf('pick');
+const NEW=(window.HOMELAB_NEW||[]).map(norm),NEWHIT=NEW.length?'('+NEW.map(m=>hitOf(JSON.stringify(m))).join('||')+')':'false';
+const MODEL_FIELDS=new Set(['model','family','_m','name','build','bench']);  // colour fields that name the model itself
+function isNew(n){return n!==null&&NEW.some(p=>n===p||n.startsWith(p+' ')||n.startsWith(p+'.'));}
+const TEST="pick!==null&&!"+HIT+"&&!datum.frontier";  // the optimal frontier stays in full colour: where the pick lies
+function aug(node){if(Array.isArray(node)){node.forEach(aug);return;}if(!node||typeof node!=='object')return;
+ const vals=node.data&&node.data.values;
+ if(Array.isArray(vals)){for(const r of vals)if(r&&typeof r==='object'){const m=r.model??r.name;if(typeof m==='string')r._m=norm(m);}
+  if(ONLY)node.data.values=vals.filter(r=>!(r&&typeof r==='object'&&'_m' in r)||kept(r._m));
+  for(const r of node.data.values)if(r&&r._m&&!('repo' in r))names.add(r._m);}
+ if(node.mark&&node.encoding){const e=node.encoding;
+  let fadeOld=false;
+  if(UPDATE&&NEW.length){const c=e.color,mark=typeof node.mark==='object'?node.mark:{},type=mark.type||node.mark;
+   const conds=c&&c.condition?(Array.isArray(c.condition)?c.condition:[c.condition]):[];
+   if(c&&c.field&&!MODEL_FIELDS.has(c.field)){
+    // coloured by series (users, thinking mode, tier): the colours carry meaning, keep them; the new models get an
+    // outline (a thicker line), the others fade
+    if(type==='line'||type==='rule'||type==='trail'){if(!e.strokeWidth)e.strokeWidth={condition:{test:NEWHIT,value:3.5},value:mark.strokeWidth??1.5};}
+    else if(type!=='text'&&!e.stroke){e.stroke={condition:{test:NEWHIT,value:NEW_COLOR},value:null};
+     if(!e.strokeWidth)e.strokeWidth={condition:{test:NEWHIT,value:2.5},value:0};}
+    fadeOld=type!=='text';}
+   else if(c&&c.field){e.color={...c,condition:[{test:NEWHIT,value:NEW_COLOR},...conds]};}  // coloured by model: theirs
+   else if(!c||c.value!==undefined||c.condition){
+    e.color={condition:[{test:NEWHIT,value:NEW_COLOR},...conds],value:c&&c.value!==undefined?c.value:(mark.color??mark.fill??'#2a78d6')};}}
+  const o=e.opacity;  // the picked model: every other one fades
+  if(!o||!o.field){const conds=o&&o.condition?(Array.isArray(o.condition)?o.condition:[o.condition]):[];
+   e.opacity={condition:[{test:TEST,value:0.1},...(fadeOld?[{test:'pick===null&&!'+NEWHIT,value:0.35}]:[]),...conds],
+    value:o&&o.value!=null?o.value:(node.mark.opacity??1)};}}
+ for(const k of ['layer','hconcat','vconcat','concat','spec'])if(node[k])aug(node[k]);}
+if(window.vegaEmbed&&!window.vegaEmbed.picked){const orig=window.vegaEmbed;
+ window.vegaEmbed=function(el,spec,opts){try{spec=JSON.parse(JSON.stringify(spec));aug(spec);
+   spec.params=[...(spec.params||[]),{name:'pick',value:pick}];}catch(e){}
+  return orig(el,spec,opts).then(r=>{views.push(r.view);schedule();return r;});};
+ window.vegaEmbed.picked=true;}
+function cellName(tr){if(tr.closest('table.nopick'))return null;const board=tr.closest('table.board');const td=tr.querySelector('td.model')||(board?tr.children[1]:tr.querySelector('td'));if(!td)return null;
+ const first=[...td.childNodes].find(n=>n.nodeType===3?n.textContent.trim():!(n.classList&&(n.classList.contains('desc')||n.classList.contains('lic')||n.classList.contains('newtag'))));
+ const t=first?first.textContent.trim():'';return t&&!/^\d+$/.test(t)?norm(t):null;}
+function match(n){return pick!==null&&n!==null&&(n===pick||n.startsWith(pick+' ')||n.startsWith(pick+'.')||n.startsWith(pick+' ·'));}
+function rows(){for(const tr of document.querySelectorAll('main tr')){const n=cellName(tr);tr.classList.toggle('hl',match(n));if(UPDATE)tr.classList.toggle('new',isNew(n));
+  if(ONLY&&n!==null&&tr.querySelector('td'))tr.style.display=kept(n)?'':'none';}}
+function apply(){for(const v of views){try{v.signal('pick',pick).runAsync();}catch(e){}}
+ rows();
+ for(const b of document.querySelectorAll('aside.pick button[data-m]'))b.classList.toggle('on',b.dataset.m===pick);
+ const cur=document.querySelector('aside.pick .cur');if(cur)cur.textContent=pick||'none';}
+function set(m){pick=m;try{m?localStorage.setItem('homelab-pick',m):localStorage.removeItem('homelab-pick');}catch(e){}
+ try{const u=new URL(location.href);m?u.searchParams.set('pick',m):u.searchParams.delete('pick');history.replaceState(history.state,'',u);}catch(e){}  // ?pick= in the URL: a shareable link
+ apply();}
+function list(){const box=document.querySelector('aside.pick ul');if(!box)return;
+ for(const tr of document.querySelectorAll('main tr')){const n=cellName(tr);if(n&&n.length>2&&tr.querySelector('td')&&kept(n))names.add(n);}
+ const q=(document.querySelector('aside.pick input')||{}).value||'';
+ const PASS=/^(single|fill\d+k|conc\d+(-\d+k)?|ctx\d+k(-\d+)?|ruler|quality)$/;
+ const all=[...names].filter(n=>!/\s\((thinking|on|off)\)$/.test(n)&&!PASS.test(n)).sort();
+ box.innerHTML=all.filter(n=>n.includes(q.toLowerCase())).map(n=>`<li><button type=button data-m="${n.replace(/"/g,'&quot;')}">${n.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</button></li>`).join('');
+ document.querySelector('aside.pick .count').textContent=all.length+' models on this page';
+ for(const b of box.querySelectorAll('button'))b.addEventListener('click',()=>set(pick===b.dataset.m?null:b.dataset.m));apply();}
+let t=null;function schedule(){clearTimeout(t);t=setTimeout(list,150);}
+function init(){const q=new URLSearchParams(location.search).get('pick');
+ try{pick=q??localStorage.getItem('homelab-pick');}catch(e){pick=q;}
+ if(pick)pick=norm(pick);
+ if(pick&&!q&&ONLY&&!kept(pick))pick=null;  // a model picked on another page that this page leaves out: no fade
+ const inp=document.querySelector('aside.pick input');if(inp)inp.addEventListener('input',list);
+ const clr=document.querySelector('aside.pick .clear');if(clr)clr.addEventListener('click',()=>set(null));
+ const reveal=()=>{const id=decodeURIComponent(location.hash.slice(1));const el=id&&document.getElementById(id);if(!el)return;
+  for(let d=el.closest('details');d;d=d.parentElement&&d.parentElement.closest('details'))d.open=true;
+  setTimeout(()=>el.scrollIntoView(),60);};
+ addEventListener('hashchange',reveal);addEventListener('load',()=>setTimeout(reveal,300));
+ list();new MutationObserver(rows).observe(document.querySelector('table.board tbody')||document.createElement('i'),{childList:true});
+ // charts take their width from the page once drawn: draw them again at the column's final width
+ const fit=()=>window.dispatchEvent(new Event('resize'));
+ window.addEventListener('load',()=>setTimeout(fit,50));
+ if(window.ResizeObserver){let w=0;new ResizeObserver(es=>{const x=Math.round(es[0].contentRect.width);if(x!==w){w=x;clearTimeout(window._fitT);window._fitT=setTimeout(fit,100);}})
+  .observe(document.querySelector('main'));}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();</script>
+<p class=intro>The same model served by different stacks on the same machine: vLLM, SGLang, llama.cpp. Each stack runs the precision it does best (vLLM FP8 or NVFP4 safetensors, llama.cpp GGUF quants), so a gap is the stack and its quantization together; the precision is on every bar. Same client and passes for every stack: 1 user, 8 and 32 users, a 4k prompt.</p>
+<h2 id='gb10'>GB10<a class=anchor href='#gb10' aria-label='link to this section'>#</a></h2>
+<p class=sub>2 models on more than one stack: llama.cpp, vLLM.</p>
+<figure><figcaption>1 user</figcaption><div class=vega id=st-GB10-speed></div></figure><script>(function(){const specs={"st-GB10-speed": {"data": {"values": [{"model": "llama.cpp gemma4-q4", "base": "gemma-4-26b-a4b-it", "stack": "llama.cpp", "precision": "GGUF Q4_0", "speed": 68.65256911948748}, {"model": "gemma4-fp8", "base": "gemma-4-26b-a4b-it", "stack": "vLLM", "precision": "FP8", "speed": 37.24179247957128}, {"model": "llama.cpp qwen3-8b-q8", "base": "qwen3-8b", "stack": "llama.cpp", "precision": "GGUF Q8_0", "speed": 28.36230399061709}, {"model": "qwen3-8b-bf16", "base": "qwen3-8b", "stack": "vLLM", "precision": "BF16", "speed": 14.35065920555612}, {"model": "qwen3-8b-fp8", "base": "qwen3-8b", "stack": "vLLM", "precision": "FP8", "speed": 22.29465836080809}, {"model": "qwen3-8b-fp8-runtime", "base": "qwen3-8b", "stack": "vLLM", "precision": "FP8 (quantized at load)", "speed": 26.195912352854396}]}, "height": {"step": 18}, "mark": {"type": "bar", "cornerRadiusEnd": 2, "height": {"band": 0.8}}, "encoding": {"y": {"field": "model", "type": "nominal", "title": null, "sort": null}, "x": {"field": "speed", "type": "quantitative", "title": "1 user (tok/s)", "stack": null}, "color": {"field": "stack", "type": "nominal", "title": null, "legend": {"orient": "top"}, "scale": {"range": ["SERIES0", "SERIES1"], "domain": ["llama.cpp", "vLLM"]}}, "tooltip": [{"field": "model", "title": "deployment"}, {"field": "base"}, {"field": "stack"}, {"field": "precision"}, {"field": "speed", "format": ",.1f", "title": "1 user tok/s"}]}}};
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function theme(){const dark=document.documentElement.dataset.theme==='dark'||(document.documentElement.dataset.theme!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);
+ return {SERIES0:dark?'#3987e5':'#2a78d6',SERIES1:dark?'#d95926':'#eb6834',SERIES2:dark?'#199e70':'#1baf7a',SERIES3:dark?'#c98500':'#eda100',
+  TEXT:css('--fg'),MUTED:css('--muted'),SURFACE:css('--surface'),LINE:css('--line')};}
+function fill(o,t){if(typeof o==='string')return t[o]??o;if(Array.isArray(o))return o.map(x=>fill(x,t));if(o&&typeof o==='object'){const r={};for(const k in o)r[k]=fill(o[k],t);return r;}return o;}
+let views=[];
+function render(){if(!window.vegaEmbed){if(document.readyState!=='complete')addEventListener('load',render,{once:true});return;}const t=theme();for(const v of views)v.finalize();views=[];
+ for(const id in specs){const el=document.getElementById(id);if(!el)continue;
+  const spec=Object.assign({$schema:'https://vega.github.io/schema/vega-lite/v5.json',width:'container',autosize:{type:'fit-x',contains:'padding'}},fill(specs[id],t));
+  spec.config={background:'transparent',font:'Inter, system-ui, sans-serif',view:{stroke:null},
+   axis:{labelColor:t.MUTED,titleColor:t.MUTED,gridColor:t.LINE,domainColor:t.LINE,tickColor:t.LINE,labelFontSize:10.5,titleFontSize:11,titleFontWeight:600},
+   axisX:{grid:false},legend:{labelColor:t.TEXT,titleColor:t.MUTED,titleFontSize:11,titleFontWeight:600,labelFontSize:11,symbolStrokeWidth:0},text:{font:'JetBrains Mono, ui-monospace, monospace'}};
+  vegaEmbed(el,spec,{actions:false,renderer:'svg'}).then(r=>views.push(r.view)).catch(e=>{el.textContent='chart failed to render: '+e.message;});}}
+render();matchMedia('(prefers-color-scheme: dark)').addEventListener('change',render);
+new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+})();</script>
+<figure><figcaption>8 users</figcaption><div class=vega id=st-GB10-c8></div></figure><script>(function(){const specs={"st-GB10-c8": {"data": {"values": [{"model": "llama.cpp gemma4-q4", "base": "gemma-4-26b-a4b-it", "stack": "llama.cpp", "precision": "GGUF Q4_0", "c8": 130.52578045444466}, {"model": "gemma4-fp8", "base": "gemma-4-26b-a4b-it", "stack": "vLLM", "precision": "FP8", "c8": 152.8493096372151}, {"model": "llama.cpp qwen3-8b-q8", "base": "qwen3-8b", "stack": "llama.cpp", "precision": "GGUF Q8_0", "c8": 144.1399946136146}, {"model": "qwen3-8b-bf16", "base": "qwen3-8b", "stack": "vLLM", "precision": "BF16", "c8": 111.49594926838031}, {"model": "qwen3-8b-fp8", "base": "qwen3-8b", "stack": "vLLM", "precision": "FP8", "c8": 166.83480239900922}, {"model": "qwen3-8b-fp8-runtime", "base": "qwen3-8b", "stack": "vLLM", "precision": "FP8 (quantized at load)", "c8": 182.25843699469613}]}, "height": {"step": 18}, "mark": {"type": "bar", "cornerRadiusEnd": 2, "height": {"band": 0.8}}, "encoding": {"y": {"field": "model", "type": "nominal", "title": null, "sort": null}, "x": {"field": "c8", "type": "quantitative", "title": "8 users (tok/s)", "stack": null}, "color": {"field": "stack", "type": "nominal", "title": null, "legend": {"orient": "top"}, "scale": {"range": ["SERIES0", "SERIES1"], "domain": ["llama.cpp", "vLLM"]}}, "tooltip": [{"field": "model", "title": "deployment"}, {"field": "base"}, {"field": "stack"}, {"field": "precision"}, {"field": "c8", "format": ",.1f", "title": "8 users tok/s"}]}}};
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function theme(){const dark=document.documentElement.dataset.theme==='dark'||(document.documentElement.dataset.theme!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);
+ return {SERIES0:dark?'#3987e5':'#2a78d6',SERIES1:dark?'#d95926':'#eb6834',SERIES2:dark?'#199e70':'#1baf7a',SERIES3:dark?'#c98500':'#eda100',
+  TEXT:css('--fg'),MUTED:css('--muted'),SURFACE:css('--surface'),LINE:css('--line')};}
+function fill(o,t){if(typeof o==='string')return t[o]??o;if(Array.isArray(o))return o.map(x=>fill(x,t));if(o&&typeof o==='object'){const r={};for(const k in o)r[k]=fill(o[k],t);return r;}return o;}
+let views=[];
+function render(){if(!window.vegaEmbed){if(document.readyState!=='complete')addEventListener('load',render,{once:true});return;}const t=theme();for(const v of views)v.finalize();views=[];
+ for(const id in specs){const el=document.getElementById(id);if(!el)continue;
+  const spec=Object.assign({$schema:'https://vega.github.io/schema/vega-lite/v5.json',width:'container',autosize:{type:'fit-x',contains:'padding'}},fill(specs[id],t));
+  spec.config={background:'transparent',font:'Inter, system-ui, sans-serif',view:{stroke:null},
+   axis:{labelColor:t.MUTED,titleColor:t.MUTED,gridColor:t.LINE,domainColor:t.LINE,tickColor:t.LINE,labelFontSize:10.5,titleFontSize:11,titleFontWeight:600},
+   axisX:{grid:false},legend:{labelColor:t.TEXT,titleColor:t.MUTED,titleFontSize:11,titleFontWeight:600,labelFontSize:11,symbolStrokeWidth:0},text:{font:'JetBrains Mono, ui-monospace, monospace'}};
+  vegaEmbed(el,spec,{actions:false,renderer:'svg'}).then(r=>views.push(r.view)).catch(e=>{el.textContent='chart failed to render: '+e.message;});}}
+render();matchMedia('(prefers-color-scheme: dark)').addEventListener('change',render);
+new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+})();</script>
+<figure><figcaption>1 user TTFT</figcaption><div class=vega id=st-GB10-ttft></div></figure><script>(function(){const specs={"st-GB10-ttft": {"data": {"values": [{"model": "llama.cpp gemma4-q4", "base": "gemma-4-26b-a4b-it", "stack": "llama.cpp", "precision": "GGUF Q4_0", "ttft": 463.5258089983836}, {"model": "gemma4-fp8", "base": "gemma-4-26b-a4b-it", "stack": "vLLM", "precision": "FP8", "ttft": 198.5968750000211}, {"model": "llama.cpp qwen3-8b-q8", "base": "qwen3-8b", "stack": "llama.cpp", "precision": "GGUF Q8_0", "ttft": 423.9721419980924}, {"model": "qwen3-8b-bf16", "base": "qwen3-8b", "stack": "vLLM", "precision": "BF16", "ttft": 257.5966129998051}, {"model": "qwen3-8b-fp8", "base": "qwen3-8b", "stack": "vLLM", "precision": "FP8", "ttft": 140.5158620000293}, {"model": "qwen3-8b-fp8-runtime", "base": "qwen3-8b", "stack": "vLLM", "precision": "FP8 (quantized at load)", "ttft": 134.84072200026276}]}, "height": {"step": 18}, "mark": {"type": "bar", "cornerRadiusEnd": 2, "height": {"band": 0.8}}, "encoding": {"y": {"field": "model", "type": "nominal", "title": null, "sort": null}, "x": {"field": "ttft", "type": "quantitative", "title": "1 user TTFT (ms)", "stack": null}, "color": {"field": "stack", "type": "nominal", "title": null, "legend": {"orient": "top"}, "scale": {"range": ["SERIES0", "SERIES1"], "domain": ["llama.cpp", "vLLM"]}}, "tooltip": [{"field": "model", "title": "deployment"}, {"field": "base"}, {"field": "stack"}, {"field": "precision"}, {"field": "ttft", "format": ",.1f", "title": "1 user TTFT ms"}]}}};
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+function theme(){const dark=document.documentElement.dataset.theme==='dark'||(document.documentElement.dataset.theme!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);
+ return {SERIES0:dark?'#3987e5':'#2a78d6',SERIES1:dark?'#d95926':'#eb6834',SERIES2:dark?'#199e70':'#1baf7a',SERIES3:dark?'#c98500':'#eda100',
+  TEXT:css('--fg'),MUTED:css('--muted'),SURFACE:css('--surface'),LINE:css('--line')};}
+function fill(o,t){if(typeof o==='string')return t[o]??o;if(Array.isArray(o))return o.map(x=>fill(x,t));if(o&&typeof o==='object'){const r={};for(const k in o)r[k]=fill(o[k],t);return r;}return o;}
+let views=[];
+function render(){if(!window.vegaEmbed){if(document.readyState!=='complete')addEventListener('load',render,{once:true});return;}const t=theme();for(const v of views)v.finalize();views=[];
+ for(const id in specs){const el=document.getElementById(id);if(!el)continue;
+  const spec=Object.assign({$schema:'https://vega.github.io/schema/vega-lite/v5.json',width:'container',autosize:{type:'fit-x',contains:'padding'}},fill(specs[id],t));
+  spec.config={background:'transparent',font:'Inter, system-ui, sans-serif',view:{stroke:null},
+   axis:{labelColor:t.MUTED,titleColor:t.MUTED,gridColor:t.LINE,domainColor:t.LINE,tickColor:t.LINE,labelFontSize:10.5,titleFontSize:11,titleFontWeight:600},
+   axisX:{grid:false},legend:{labelColor:t.TEXT,titleColor:t.MUTED,titleFontSize:11,titleFontWeight:600,labelFontSize:11,symbolStrokeWidth:0},text:{font:'JetBrains Mono, ui-monospace, monospace'}};
+  vegaEmbed(el,spec,{actions:false,renderer:'svg'}).then(r=>views.push(r.view)).catch(e=>{el.textContent='chart failed to render: '+e.message;});}}
+render();matchMedia('(prefers-color-scheme: dark)').addEventListener('change',render);
+new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+})();</script>
+<details class=tables><summary><h2 id='tables'>Tables<a class=anchor href='#tables' aria-label='link to this section'>#</a></h2> every deployment of these models</summary><div class=wrap><table class=uc><tr><th>model</th><th class=model>deployment</th><th>1 user <span class=unit>tok/s</span></th><th>1 user TTFT <span class=unit>ms</span></th><th>8 users <span class=unit>tok/s</span></th><th>32 users <span class=unit>tok/s</span></th><th>quality <span class=unit>%</span></th><th>efficiency <span class=unit>tok/J</span></th><th>weights <span class=unit>GiB</span></th></tr><tr><td class=left>gemma-4-26b-a4b-it</td><td class=model>llama.cpp gemma4-q4<span class=desc>llama.cpp · GGUF Q4_0</span></td><td>68.7</td><td>464</td><td>131</td><td><span class=na>–</span></td><td>77.4</td><td>2.50</td><td>13.6</td></tr><tr><td class=left></td><td class=model>gemma4-fp8<span class=desc>vLLM · FP8</span></td><td>37.2</td><td>199</td><td>153</td><td>329</td><td>81.2</td><td>7.41</td><td>25.8</td></tr><tr><td class=left>qwen3-8b</td><td class=model>llama.cpp qwen3-8b-q8<span class=desc>llama.cpp · GGUF Q8_0</span></td><td>28.4</td><td>424</td><td>144</td><td><span class=na>–</span></td><td>58.6</td><td>1.89</td><td>8.1</td></tr><tr><td class=left></td><td class=model>qwen3-8b-bf16<span class=desc>vLLM · BF16</span></td><td>14.4</td><td>258</td><td>111</td><td>347</td><td>60.3</td><td>6.14</td><td>15.3</td></tr><tr><td class=left></td><td class=model>qwen3-8b-fp8<span class=desc>vLLM · FP8</span></td><td>22.3</td><td>141</td><td>167</td><td>533</td><td>65.5</td><td>9.63</td><td>8.8</td></tr><tr><td class=left></td><td class=model>qwen3-8b-fp8-runtime<span class=desc>vLLM · FP8 (quantized at load)</span></td><td>26.2</td><td>135</td><td>182</td><td>476</td><td>58.1</td><td>9.16</td><td>8.9</td></tr></table></div></details>
+<div class=note>Not measured on this machine:<ul><li><code>llamacpp-gemma4-q4-vulkan-conc1</code>, <code>llamacpp-gemma4-q4-vulkan-conc8</code>, <code>llamacpp-gptoss-q4xl-vulkan-conc1</code>, <code>llamacpp-gptoss-q4xl-vulkan-conc8</code>, <code>llamacpp-qwen3-30b-q4km-vulkan-conc1</code>, <code>llamacpp-qwen3-30b-q4km-vulkan-conc8</code>, <code>llamacpp-qwen3-8b-q8-vulkan-conc1</code>, <code>llamacpp-qwen3-8b-q8-vulkan-conc8</code>: no Vulkan build of llama.cpp on this machine</li><li><code>llamacpp-glm53-flash-q2-conc4</code>: does not fit: 102 GB of Q2 weights + 4 slots x 8k of KV ran a 120 GB GB10 to memguard&#x27;s limit</li><li><code>llamacpp-glm53-flash-q2-quality</code>: does not fit: always reasons</li><li><code>tp2-llama8b-w8a8</code>: same checkpoint as homelab-vllm-llama8b-w8a8: INT8 W8A8 not supported on SM121</li><li><code>vllm-llama8b-w8a8</code>: vLLM 0.33: &#x27;Int8 not supported on SM121&#x27;</li></ul></div>
+<h2 id='stack-versions'>Stack versions<a class=anchor href='#stack-versions' aria-label='link to this section'>#</a></h2>
+<p class=sub>Each machine has one run so far. When a deployment is measured again in a new run (a new vLLM, llama.cpp or driver), its numbers in each run show here, side by side.</p>
+<div class=note>SGLang: configured (<code>homelab-sglang-*</code> in <code>configs/homelab/text.yaml</code>) but not measured yet: it needs its own environment, which milabench does not install yet.</div><footer>Generated by <code>report/build_site.py</code> from the run data in this repository. How to reproduce: see the README.</footer></main><aside class=pick><div class=title>Highlight a model</div><div class=sub2>in every chart and table; it stays on as you change page</div><input type=search placeholder='filter…' aria-label='filter models'><div class=row><span>picked: <b class=cur>none</b></span><button type=button class=clear>clear</button></div><div class=count></div><ul></ul></aside></div></body></html>

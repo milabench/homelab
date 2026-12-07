@@ -25,6 +25,7 @@ import os
 import re
 import sys
 import tomllib
+import urllib.parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -34,11 +35,14 @@ ROOT = os.path.dirname(HERE)
 
 # the sidebar: (page stem, title, the parts it shows, children); a part is a report_html.page part, "gallery:<kind>"
 # (report_html.gallery's pieces) or "build:<name>" (built here)
+REPO = "https://github.com/milabench/homelab"
+PAGES_URL = "https://milabench.github.io/homelab/"
+
 SITE = [
     ("index", "Updates", ["build:updates"], []),
     ("llm", "LLM", ["leaderboard"], [
         ("llm-serving", "Serving", ["charts", "release", "case:longctx", "case:batch", "thinking", "llm_tables_core", "llm_baselines"]),
-        ("llm-agents", "Agents", ["timing", "tb", "case:toolcall"]),
+        ("llm-agents", "Agents", ["tb", "timing", "case:toolcall"]),
         ("llm-embedding", "Embedding", ["case:embed"]),
         ("llm-vision", "Multi Modality (Image)", ["case:vision"]),
         ("llm-finetune", "Fine Tuning", ["case:finetune"]),
@@ -51,11 +55,17 @@ SITE = [
     ("ocr", "OCR", ["case:ocr"], []),
     ("tts", "Text To Speech", ["case:tts"], []),
     ("stt", "Speech to Text", ["build:stt"], []),
+    ("hardware", "Hardware", ["build:hardware"], []),
+    ("stacks", "Serving Stacks", ["build:stacks"], []),
 ]
 
 EXTRA_CSS = """
 body{margin:0}
-main{width:100%;box-sizing:border-box;min-width:0}  /* a grid item with auto margins shrinks to its content: every page takes the full column (up to 1500px) */
+main{width:100%;box-sizing:border-box;min-width:0}
+h1,h2,h3,h4{scroll-margin-top:16px}
+a.anchor{margin-left:.35em;color:var(--muted);text-decoration:none;font-weight:400;opacity:0;transition:opacity .15s}
+h1:hover>a.anchor,h2:hover>a.anchor,h3:hover>a.anchor,h4:hover>a.anchor,a.anchor:focus{opacity:1}
+:target{animation:hlflash 1.6s ease-out}@keyframes hlflash{from{background:color-mix(in srgb,var(--accent) 22%,transparent)}}  /* a grid item with auto margins shrinks to its content: every page takes the full column (up to 1500px) */
 .layout{display:grid;grid-template-columns:236px minmax(0,1fr) 230px;min-height:100vh}
 aside.pick{position:sticky;top:0;height:100vh;overflow-y:auto;box-sizing:border-box;padding:22px 14px;border-left:1px solid var(--line);background:var(--surface);font-size:12.5px}
 aside.pick .title{font:600 14px var(--font-display)}aside.pick .sub2{color:var(--muted);font-size:11.5px;margin:2px 0 10px}
@@ -70,6 +80,7 @@ aside.pick button.clear{width:auto;white-space:nowrap;flex:none;color:var(--mute
 aside.side{position:sticky;top:0;height:100vh;overflow-y:auto;box-sizing:border-box;padding:22px 14px 24px 18px;
   border-right:1px solid var(--line);background:var(--surface);font-size:13.5px}
 aside.side .brand{display:block;font:600 16px/1.25 var(--font-display);color:var(--fg);text-decoration:none}
+aside.side .repo{margin-top:22px;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:10px}aside.side .repo a.issue{display:block;text-align:center;padding:7px 10px;border-radius:6px;background:var(--accent);color:#fff;font-weight:600;font-size:12.5px;text-decoration:none}aside.side .repo a.issue:hover{filter:brightness(1.1)}aside.side .repo a.gh{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12.5px;text-decoration:none}aside.side .repo a.gh:hover{color:var(--fg)}
 aside.side .gpu{color:var(--muted);font-size:12px;margin:2px 0 16px}
 aside.side ul{list-style:none;margin:0;padding:0}aside.side li{margin:0}
 aside.side a{display:block;color:var(--fg);text-decoration:none;padding:4px 8px;border-radius:5px}
@@ -102,7 +113,7 @@ footer{margin-top:40px;color:var(--muted);font-size:12px}
 """
 
 # the right sidebar: pick a model, it stands out in every chart (the others fade) and every table of the page; the
-# pick follows you from page to page (localStorage). vegaEmbed is wrapped right after Vega loads, so every chart
+# pick follows you from page to page (localStorage) and sits in the URL (?pick=) so a link shares it. vegaEmbed is wrapped right after Vega loads, so every chart
 # of the page (report_html's scripts call it later) gets a "pick" parameter and an opacity rule on it.
 PICK_JS = r"""<script>(function(){
 const PREFIX=/^(?:vllm|toolcall|embed|rerank|longctx|vlm|docparse|tts|voice|batch|ftd?|comfyui|omni|asr|stt|tb2)-/;
@@ -111,46 +122,59 @@ function norm(s){s=String(s||'').trim().replace(/^\*\s*/,'').replace(/^homelab-/
 window.homelabNorm=norm;
 const names=new Set(),views=[];let pick=null;
 const ONLY=(window.HOMELAB_ONLY||null)&&window.HOMELAB_ONLY.map(norm),UPDATE=window.HOMELAB_MODE==='update',NEW_COLOR='#d6336c';
-function kept(n){return !ONLY||ONLY.some(p=>n===p||n.startsWith(p+' ')||n.startsWith(p+'-think')||n.startsWith(p+'.'));}
-const hitOf=p=>`(datum._m===${p}||indexof(datum._m||'',${p}+' ')===0||indexof(datum._m||'',${p}+'-think')===0||indexof(datum._m||'',${p}+'.')===0)`;
+function kept(n){return !ONLY||ONLY.some(p=>n===p||n.startsWith(p+' ')||n.startsWith(p+'.'));}
+const hitOf=p=>`(datum._m===${p}||indexof(datum._m||'',${p}+' ')===0||indexof(datum._m||'',${p}+'.')===0)`;
 const HIT=hitOf('pick');
 const NEW=(window.HOMELAB_NEW||[]).map(norm),NEWHIT=NEW.length?'('+NEW.map(m=>hitOf(JSON.stringify(m))).join('||')+')':'false';
-function isNew(n){return n!==null&&NEW.some(p=>n===p||n.startsWith(p+' ')||n.startsWith(p+'-think')||n.startsWith(p+'.'));}
-const TEST="pick!==null&&!"+HIT;
+const MODEL_FIELDS=new Set(['model','family','_m','name','build','bench']);  // colour fields that name the model itself
+function isNew(n){return n!==null&&NEW.some(p=>n===p||n.startsWith(p+' ')||n.startsWith(p+'.'));}
+const TEST="pick!==null&&!"+HIT+"&&!datum.frontier";  // the optimal frontier stays in full colour: where the pick lies
 function aug(node){if(Array.isArray(node)){node.forEach(aug);return;}if(!node||typeof node!=='object')return;
  const vals=node.data&&node.data.values;
  if(Array.isArray(vals)){for(const r of vals)if(r&&typeof r==='object'){const m=r.model??r.name;if(typeof m==='string')r._m=norm(m);}
   if(ONLY)node.data.values=vals.filter(r=>!(r&&typeof r==='object'&&'_m' in r)||kept(r._m));
   for(const r of node.data.values)if(r&&r._m&&!('repo' in r))names.add(r._m);}
  if(node.mark&&node.encoding){const e=node.encoding;
-  if(UPDATE&&NEW.length){const c=e.color,mark=typeof node.mark==='object'?node.mark:{};  // the week's new models in their own colour
-   if(c&&c.field){const conds=c.condition?(Array.isArray(c.condition)?c.condition:[c.condition]):[];e.color={...c,condition:[{test:NEWHIT,value:NEW_COLOR},...conds]};}
-   else if(!c||c.value!==undefined||c.condition){const conds=c&&c.condition?(Array.isArray(c.condition)?c.condition:[c.condition]):[];
+  let fadeOld=false;
+  if(UPDATE&&NEW.length){const c=e.color,mark=typeof node.mark==='object'?node.mark:{},type=mark.type||node.mark;
+   const conds=c&&c.condition?(Array.isArray(c.condition)?c.condition:[c.condition]):[];
+   if(c&&c.field&&!MODEL_FIELDS.has(c.field)){
+    // coloured by series (users, thinking mode, tier): the colours carry meaning, keep them; the new models get an
+    // outline (a thicker line), the others fade
+    if(type==='line'||type==='rule'||type==='trail'){if(!e.strokeWidth)e.strokeWidth={condition:{test:NEWHIT,value:3.5},value:mark.strokeWidth??1.5};}
+    else if(type!=='text'&&!e.stroke){e.stroke={condition:{test:NEWHIT,value:NEW_COLOR},value:null};
+     if(!e.strokeWidth)e.strokeWidth={condition:{test:NEWHIT,value:2.5},value:0};}
+    fadeOld=type!=='text';}
+   else if(c&&c.field){e.color={...c,condition:[{test:NEWHIT,value:NEW_COLOR},...conds]};}  // coloured by model: theirs
+   else if(!c||c.value!==undefined||c.condition){
     e.color={condition:[{test:NEWHIT,value:NEW_COLOR},...conds],value:c&&c.value!==undefined?c.value:(mark.color??mark.fill??'#2a78d6')};}}
   const o=e.opacity;  // the picked model: every other one fades
   if(!o||!o.field){const conds=o&&o.condition?(Array.isArray(o.condition)?o.condition:[o.condition]):[];
-   e.opacity={condition:[{test:TEST,value:0.1},...conds],value:o&&o.value!=null?o.value:(node.mark.opacity??1)};}}
+   e.opacity={condition:[{test:TEST,value:0.1},...(fadeOld?[{test:'pick===null&&!'+NEWHIT,value:0.35}]:[]),...conds],
+    value:o&&o.value!=null?o.value:(node.mark.opacity??1)};}}
  for(const k of ['layer','hconcat','vconcat','concat','spec'])if(node[k])aug(node[k]);}
 if(window.vegaEmbed&&!window.vegaEmbed.picked){const orig=window.vegaEmbed;
  window.vegaEmbed=function(el,spec,opts){try{spec=JSON.parse(JSON.stringify(spec));aug(spec);
    spec.params=[...(spec.params||[]),{name:'pick',value:pick}];}catch(e){}
   return orig(el,spec,opts).then(r=>{views.push(r.view);schedule();return r;});};
  window.vegaEmbed.picked=true;}
-function cellName(tr){const board=tr.closest('table.board');const td=tr.querySelector('td.model')||(board?tr.children[1]:tr.querySelector('td'));if(!td)return null;
+function cellName(tr){if(tr.closest('table.nopick'))return null;const board=tr.closest('table.board');const td=tr.querySelector('td.model')||(board?tr.children[1]:tr.querySelector('td'));if(!td)return null;
  const first=[...td.childNodes].find(n=>n.nodeType===3?n.textContent.trim():!(n.classList&&(n.classList.contains('desc')||n.classList.contains('lic')||n.classList.contains('newtag'))));
  const t=first?first.textContent.trim():'';return t&&!/^\d+$/.test(t)?norm(t):null;}
-function match(n){return pick!==null&&n!==null&&(n===pick||n.startsWith(pick+' ')||n.startsWith(pick+'-think')||n.startsWith(pick+'.')||n.startsWith(pick+' ·'));}
+function match(n){return pick!==null&&n!==null&&(n===pick||n.startsWith(pick+' ')||n.startsWith(pick+'.')||n.startsWith(pick+' ·'));}
 function rows(){for(const tr of document.querySelectorAll('main tr')){const n=cellName(tr);tr.classList.toggle('hl',match(n));if(UPDATE)tr.classList.toggle('new',isNew(n));
   if(ONLY&&n!==null&&tr.querySelector('td'))tr.style.display=kept(n)?'':'none';}}
 function apply(){for(const v of views){try{v.signal('pick',pick).runAsync();}catch(e){}}
  rows();
  for(const b of document.querySelectorAll('aside.pick button[data-m]'))b.classList.toggle('on',b.dataset.m===pick);
  const cur=document.querySelector('aside.pick .cur');if(cur)cur.textContent=pick||'none';}
-function set(m){pick=m;try{m?localStorage.setItem('homelab-pick',m):localStorage.removeItem('homelab-pick');}catch(e){}apply();}
+function set(m){pick=m;try{m?localStorage.setItem('homelab-pick',m):localStorage.removeItem('homelab-pick');}catch(e){}
+ try{const u=new URL(location.href);m?u.searchParams.set('pick',m):u.searchParams.delete('pick');history.replaceState(history.state,'',u);}catch(e){}  // ?pick= in the URL: a shareable link
+ apply();}
 function list(){const box=document.querySelector('aside.pick ul');if(!box)return;
  for(const tr of document.querySelectorAll('main tr')){const n=cellName(tr);if(n&&n.length>2&&tr.querySelector('td')&&kept(n))names.add(n);}
  const q=(document.querySelector('aside.pick input')||{}).value||'';
- const PASS=/^(single|fill\d+k|conc\d+(-\d+k)?|ctx\d+k(-\d+)?|needle|ruler|quality|lcbfull)$/;
+ const PASS=/^(single|fill\d+k|conc\d+(-\d+k)?|ctx\d+k(-\d+)?|ruler|quality)$/;
  const all=[...names].filter(n=>!/\s\((thinking|on|off)\)$/.test(n)&&!PASS.test(n)).sort();
  box.innerHTML=all.filter(n=>n.includes(q.toLowerCase())).map(n=>`<li><button type=button data-m="${n.replace(/"/g,'&quot;')}">${n.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</button></li>`).join('');
  document.querySelector('aside.pick .count').textContent=all.length+' models on this page';
@@ -162,6 +186,10 @@ function init(){const q=new URLSearchParams(location.search).get('pick');
  if(pick&&!q&&ONLY&&!kept(pick))pick=null;  // a model picked on another page that this page leaves out: no fade
  const inp=document.querySelector('aside.pick input');if(inp)inp.addEventListener('input',list);
  const clr=document.querySelector('aside.pick .clear');if(clr)clr.addEventListener('click',()=>set(null));
+ const reveal=()=>{const id=decodeURIComponent(location.hash.slice(1));const el=id&&document.getElementById(id);if(!el)return;
+  for(let d=el.closest('details');d;d=d.parentElement&&d.parentElement.closest('details'))d.open=true;
+  setTimeout(()=>el.scrollIntoView(),60);};
+ addEventListener('hashchange',reveal);addEventListener('load',()=>setTimeout(reveal,300));
  list();new MutationObserver(rows).observe(document.querySelector('table.board tbody')||document.createElement('i'),{childList:true});
  // charts take their width from the page once drawn: draw them again at the column's final width
  const fit=()=>window.dispatchEvent(new Event('resize'));
@@ -232,18 +260,54 @@ def sidebar(here: str, ctx: dict, updates: list[dict], filled: set[str]) -> str:
         cls = " ".join(c for c in ("here" if stem == here else "", "" if stem in filled else "empty") if c)
         return f"<a href='{esc(stem)}.html'" + (f" class='{cls}'" if cls else "") + f">{esc(title)}</a>"
 
-    out = [f"<aside class=side><a class=brand href='index.html'>Homelab benchmarks</a><div class=gpu>{esc(ctx['gpu'])}</div><nav><ul>"]
+    out = [f"<aside class=side><a class=brand href='index.html'>Homelab benchmarks</a><div class=gpu>AI on prosumer machines</div><nav><ul>"]
     for stem, title, _, children in SITE:
         subs = [(f"update-{u['slug']}", u["label"]) for u in updates] if stem == "index" else [(s, t) for s, t, _ in children]
         out.append("<li>" + link(stem, title))
         if subs:
             out.append("<ul>" + "".join(f"<li>{link(s, t)}</li>" for s, t in subs) + "</ul>")
         out.append("</li>")
-    return "".join(out) + "</ul></nav></aside>"
+    issue = f"{REPO}/issues/new?" + urllib.parse.urlencode(
+        {"title": "", "body": f"Page: {PAGES_URL}{here}.html\n\nWhat I noticed / what I suggest:\n"})
+    out.append("</ul></nav><div class=repo>"
+               f"<a class=issue href='{esc(issue)}' target=_blank rel=noopener>Report an issue or suggest a model</a>"
+               f"<a class=gh href='{REPO}' target=_blank rel=noopener>"
+               "<svg viewBox='0 0 16 16' width=14 height=14 aria-hidden=true><path fill=currentColor d='M8 0C3.58 0 0 3.58 0 "
+               "8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48"
+               "-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78"
+               "-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27"
+               ".68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75"
+               "-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8"
+               "-8-8z'/></svg>milabench/homelab on GitHub</a></div>")
+    return "".join(out) + "</aside>"
+
+
+HEADING_TAG = re.compile(r"<h([1-4])((?:\s[^>]*)?)>(.*?)</h\1>", re.S)
+
+
+def permalinks(body: str) -> str:
+    """Every heading gets an id (from its text, unique on the page) and a # link to itself, to share a section."""
+    seen = {}
+
+    def one(m):
+        level, attrs, inner = m.groups()
+        found = re.search(r"\bid=['\"]?([\w-]+)", attrs)
+        if found:
+            hid = found[1]
+        else:
+            text = html.unescape(re.sub(r"<[^>]+>", " ", inner))
+            hid = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")[:60] or "section"
+            n = seen.get(hid, 0)
+            seen[hid] = n + 1
+            hid = f"{hid}-{n + 1}" if n else hid
+            attrs += f" id='{hid}'"
+        return f"<h{level}{attrs}>{inner}<a class=anchor href='#{hid}' aria-label='link to this section'>#</a></h{level}>"
+    pieces = re.split(r"(<script\b.*?</script>|<style\b.*?</style>)", body, flags=re.S)  # headings in JS strings: left alone
+    return "".join(x if i % 2 else HEADING_TAG.sub(one, x) for i, x in enumerate(pieces))
 
 
 def document(title: str, body: str, side: str, extra: str = "") -> str:
-    body = dedupe_vega(body)
+    body = permalinks(dedupe_vega(body))
     at = body.find(rh.VEGA)
     body = body[:at + len(rh.VEGA)] + PICK_JS + body[at + len(rh.VEGA):] if at >= 0 else body + PICK_JS
     return ("<!DOCTYPE html><html lang=en><head><meta charset=utf-8>"
@@ -289,22 +353,13 @@ def load_updates(folder: str) -> list[dict]:
 
 
 def mini_header(ctx: dict, title: str) -> str:
-    return (f"<h1>{esc(title)}</h1><div class=sub>Homelab benchmarks — {esc(ctx['gpu'])} · run <code>{esc(ctx['run'])}</code>"
+    return (f"<h1>{esc(title)}</h1><div class=sub>Measured on {ctx['machine']} · run <code>{esc(ctx['run'])}</code>"
             f" · updated {esc(ctx['updated'])}</div>")
 
 
 def updates_page(ctx: dict, rows: list[dict], updates: list[dict]) -> str:
-    ok = [r for r in rows if r.get("status") == "ok"]
-    gen = getattr(rh.gallery, "catalog", [])
-    cards = [("LLMs measured", len(ctx["models"])), ("generation models", len(gen)), ("results", len(ok)),
-             ("GPU energy, results", f"{sum(r.get('energy_j') or 0 for r in ok) / 3.6e6:.1f} kWh"),
-             ("GPU time, results", f"{sum(max(r.get('duration_s') or 0, 0) for r in ok) / 3600:.0f} h")]
-    h = [f"<h1>Homelab benchmarks — {esc(ctx['gpu'])}</h1>",
-         f"<div class=sub>run <code>{esc(ctx['run'])}</code> · updated {esc(ctx['updated'])}</div>",
-         "<p class=intro>What one prosumer AI machine can do, measured the same way for every model: chat and coding "
-         "models (accuracy, speed, memory, energy), agents, embeddings, vision, image / video / audio generation, OCR, "
-         "speech. Pick a section on the left; the LLM leaderboard weighs the criteria the way you set them.</p>",
-         "<div class=cards>" + "".join(f"<div class=card>{esc(k)}<b>{esc(v)}</b></div>" for k, v in cards) + "</div>",
+    h = ["<h1>Homelab benchmarks</h1>",
+         f"<div class=sub>Measured on {ctx['machine']} · run <code>{esc(ctx['run'])}</code> · updated {esc(ctx['updated'])}</div>",
          "<h2>Updates</h2>"]
     if updates:
         h.append("<p class=sub>One update per week the suite changed: the models added that week, against the "
@@ -436,7 +491,7 @@ def update_page(u: dict, parts: dict, ctx: dict, run_dir: str, rows: list[dict])
     new = [board_name(b) for b in u["models"]]
     only = [d["model"].lstrip("* ") for d in top] + new
     body = [f"<h1>{esc(u['heading'])}" + (f": {esc(u['title'])}" if u.get("title") else "") + "</h1>",
-            f"<div class=sub>Homelab benchmarks — {esc(ctx['gpu'])} · run <code>{esc(ctx['run'])}</code>"
+            f"<div class=sub>Measured on {ctx['machine']} · run <code>{esc(ctx['run'])}</code>"
             f" · {len(u['new'])} new model{'' if len(u['new']) == 1 else 's'}</div>"]
     if u.get("summary"):
         body.append("<div class=update-note>" + "".join(f"<p>{esc(p.strip())}</p>" for p in u["summary"].split("\n\n") if p.strip())
@@ -467,19 +522,41 @@ def update_page(u: dict, parts: dict, ctx: dict, run_dir: str, rows: list[dict])
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    parser.add_argument("run_dir", help="runs/<run>: an exported run with report/report.json")
+    parser.add_argument("run_dir", nargs="?", help="one exported run (runs/<machine>/<run>) instead of a machine's runs")
+    parser.add_argument("--machine", help="hardware/<id>: the pages show its runs, each benchmark from the newest run "
+                                          "that measured it (default: the first machine with runs)")
     parser.add_argument("--out", default=os.path.join(ROOT, "docs"))
     parser.add_argument("--updates", default=os.path.join(ROOT, "updates"))
     args = parser.parse_args(argv)
-    rows = json.load(open(os.path.join(args.run_dir, "report", "report.json")))
+    import compare
+    import machines as mc
+    machines = compare.load_hardware()
+    view_tmp = None
+    if args.run_dir:
+        run_dir = os.path.abspath(args.run_dir)
+        here = next((m for m in machines if run_dir in m["runs"]), None)
+        label = os.path.basename(run_dir)
+    else:
+        here = next((m for m in machines if m["id"] == args.machine), None) if args.machine else \
+            next((m for m in machines if m["runs"]), None)
+        if not here or not here["runs"]:
+            sys.exit(f"no runs for machine {args.machine or '(any)'}: runs/<machine>/<run>/report/report.json")
+        run_dir, _ = mc.build_view(here["runs"])  # a temporary folder of links: removed at the end
+        view_tmp = os.path.dirname(run_dir)
+        names = [os.path.basename(r) for r in here["runs"]]
+        label = names[-1] if len(names) == 1 else f"{len(names)} runs, latest {names[-1]}"
+    rows = json.load(open(os.path.join(run_dir, "report", "report.json")))
     import report
-    report.use_clock(args.run_dir)  # log time stamps in the run machine's zone (report_html reads vLLM's too)
+    report.use_clock(run_dir)  # log time stamps in the run machine's zone (report_html reads vLLM's too)
     os.makedirs(args.out, exist_ok=True)
     out = os.path.abspath(args.out)
 
-    rh.page(args.run_dir, rows, out)  # every section's html (page.parts); publishes the media under <out>/gallery
+    rh.page(run_dir, rows, out)  # every section's html (page.parts); publishes the media under <out>/gallery
     parts, ctx = dict(rh.page.parts), rh.page.ctx
     parts.update({f"gallery:{k}": v for k, v in getattr(rh.gallery, "pieces", {}).items()})
+    ctx["run"] = label
+    ctx["machine"] = (f"<a href='hardware.html' title='{esc(here['name'])}'>{esc(here['short'])}</a>" if here
+                      else esc(ctx["gpu"]))
     updates = load_updates(args.updates)
     known = {m["bench"] for m in ctx["models"]} | {rh.model_key(r["bench"])[0] for r in rows} | {rh.split(r["bench"])[0] for r in rows}
     for u in updates:
@@ -488,6 +565,8 @@ def main(argv=None):
     parts["build:updates"] = updates_page(ctx, rows, updates)
     parts["build:generation"] = generation_overview(rows)
     parts["build:stt"] = stt_section(rows)
+    parts["build:hardware"] = compare.hardware_page(machines)
+    parts["build:stacks"] = compare.stacks_page(machines)
 
     pages = [(stem, title, keys) for stem, title, keys, _ in SITE] + [c for *_, children in SITE for c in children]
     filled = {stem for stem, _, keys in pages if any(parts.get(k) for k in keys)} | {f"update-{u['slug']}" for u in updates}
@@ -501,7 +580,7 @@ def main(argv=None):
     for stem, title, keys in pages:
         shown = [parts[k] for k in keys if parts.get(k)]
         if stem == "index":
-            write(stem, f"Homelab benchmarks — {ctx['gpu']}", "\n".join(shown))
+            write(stem, "Homelab benchmarks", "\n".join(shown))
             continue
         if stem in PLOTS_FIRST and shown:
             names = {"charts": "Quality, speed, memory and energy", "release": "Quality by release date",
@@ -512,7 +591,7 @@ def main(argv=None):
         body = "\n".join(shown) if shown else "<p class=sub>No results in this run yet.</p>"
         write(stem, f"{title} — Homelab benchmarks", mini_header(ctx, title) + body)
     for u in updates:
-        body, extra = update_page(u, parts, ctx, args.run_dir, rows)
+        body, extra = update_page(u, parts, ctx, run_dir, rows)
         write(f"update-{u['slug']}", f"{u['heading']} — Homelab benchmarks", body, extra)
 
     # pages and media of earlier builds that nothing links any more: removed, so the site is this build's
@@ -525,6 +604,9 @@ def main(argv=None):
             os.remove(path)
     open(os.path.join(out, ".nojekyll"), "w").close()  # serve the files as they are
     print(f"{len(rows)} rows -> {out}: {', '.join(written)}; {len(linked)} media files")
+    if view_tmp and os.path.basename(view_tmp).startswith("homelab-view-"):
+        import shutil
+        shutil.rmtree(view_tmp)  # links only: the runs are not touched
 
 
 if __name__ == "__main__":

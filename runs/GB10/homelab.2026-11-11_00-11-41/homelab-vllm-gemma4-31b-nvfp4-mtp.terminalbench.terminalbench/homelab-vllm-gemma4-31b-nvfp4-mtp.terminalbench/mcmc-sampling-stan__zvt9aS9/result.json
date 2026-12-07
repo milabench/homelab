@@ -1,0 +1,175 @@
+{
+    "schema_version": 1,
+    "id": "d32f1228-80ea-4c5e-a6c4-e98e33371882",
+    "task_name": "mcmc-sampling-stan",
+    "trial_name": "mcmc-sampling-stan__zvt9aS9",
+    "trial_uri": "file:///opt/milabench/runs/homelab.2026-11-11_00-11-41/homelab-vllm-gemma4-31b-nvfp4-mtp.terminalbench.terminalbench/homelab-vllm-gemma4-31b-nvfp4-mtp.terminalbench/mcmc-sampling-stan__zvt9aS9",
+    "task_id": {
+        "path": "/opt/milabench/data/benchserve-tools/terminalbench-data/tasks/terminal-bench/mcmc-sampling-stan"
+    },
+    "source": "terminal-bench",
+    "task_checksum": "309d592a1cd7f31389615a19f8c84b6f6441a498f93947915197599683398623",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "/opt/milabench/data/benchserve-tools/terminalbench-data/tasks/terminal-bench/mcmc-sampling-stan",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "terminal-bench"
+        },
+        "trial_name": "mcmc-sampling-stan__zvt9aS9",
+        "trials_dir": "/opt/milabench/runs/homelab.2026-11-11_00-11-41/homelab-vllm-gemma4-31b-nvfp4-mtp.terminalbench.terminalbench/homelab-vllm-gemma4-31b-nvfp4-mtp.terminalbench",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": 1.0,
+        "verifier_timeout_multiplier": 1.0,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "terminus-2",
+            "import_path": null,
+            "model_name": "hosted_vllm/model",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {
+                "api_base": "http://127.0.0.1:8000/v1",
+                "temperature": 0.6,
+                "model_info": {
+                    "max_input_tokens": 49152,
+                    "max_output_tokens": 16384,
+                    "input_cost_per_token": 0,
+                    "output_cost_per_token": 0
+                },
+                "llm_call_kwargs": {
+                    "max_tokens": 16384
+                }
+            },
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "podman",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "ae816624-da6f-4375-b430-4c17b64e7d78",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "terminus-2",
+        "version": "2.0.0",
+        "model_info": {
+            "name": "model",
+            "provider": "hosted_vllm"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 552261,
+        "n_cache_tokens": 0,
+        "n_output_tokens": 8080,
+        "cost_usd": null,
+        "model_usage": {
+            "model": {
+                "n_input_tokens": 552261,
+                "n_cache_tokens": 0,
+                "n_output_tokens": 8080,
+                "cost_usd": null
+            }
+        },
+        "rollout_details": [],
+        "metadata": {
+            "n_episodes": 24,
+            "api_request_times_msec": [
+                14680.486679077148,
+                11691.430807113647,
+                10515.77091217041,
+                14296.79560661316,
+                9191.774845123291,
+                11854.671478271484,
+                10601.080894470215,
+                8415.011405944824,
+                8657.931089401245,
+                27911.328077316284,
+                33221.06885910034,
+                24281.752824783325,
+                26858.327627182007,
+                23174.0779876709,
+                16662.219762802124,
+                8926.605224609375,
+                23332.733869552612,
+                11594.980478286743,
+                23833.813428878784,
+                9774.117946624756,
+                11937.817335128784,
+                12111.41848564148,
+                8538.788557052612,
+                6462.136745452881
+            ],
+            "summarization_count": 0
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-11-24T00:55:38.505268Z",
+    "finished_at": "2026-11-24T01:21:48.615259Z",
+    "environment_setup": {
+        "started_at": "2026-11-24T00:55:38.518743Z",
+        "finished_at": "2026-11-24T00:55:50.533221Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-11-24T00:55:50.533285Z",
+        "finished_at": "2026-11-24T00:55:57.114695Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-11-24T00:55:57.115218Z",
+        "finished_at": "2026-11-24T01:18:15.509995Z"
+    },
+    "verifier": {
+        "started_at": "2026-11-24T01:18:15.968848Z",
+        "finished_at": "2026-11-24T01:21:35.907670Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

@@ -1,0 +1,4 @@
+[2026-11-28 11:37:00] qualitybench 0.3.0: model at http://127.0.0.1:8000/v1, tasks bfcl, results /opt/milabench/runs/homelab.2026-11-11_00-11-41/homelab-vllm-qwen3-coder-30b-a3b-awq.quality.qualitybench/homelab-vllm-qwen3-coder-30b-a3b-awq.quality.qualitybench.bfcl1.thinking-off.json
+[2026-11-28 11:37:00] bfcl: start
+[2026-11-28 11:39:21] bfcl: 360/400 correct
+[2026-11-28 11:39:21] bfcl: done in 2.3 min

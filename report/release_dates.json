@@ -1,7 +1,115 @@
 {
+ "4xnomos2_hq_dat2": {
+  "repo": "Phips/4xNomos2_hq_dat2",
+  "date": "2024-10-09"
+ },
+ "ace-step-1.5": {
+  "repo": "Comfy-Org/ACE-Step-1.5",
+  "date": "2026-02-03"
+ },
+ "allenai_dr-tulu2-4b": {
+  "repo": "allenai/DR-Tulu2-4B",
+  "date": "2026-11-30"
+ },
+ "bge-m3": {
+  "repo": "BAAI/bge-m3",
+  "date": "2024-01-27"
+ },
+ "bge-m3-zeroshot-v2.0": {
+  "repo": "MoritzLaurer/bge-m3-zeroshot-v2.0",
+  "date": "2024-04-02"
+ },
+ "bge-reranker-v2-m3": {
+  "repo": "BAAI/bge-reranker-v2-m3",
+  "date": "2024-03-15"
+ },
+ "breeze-tts-2": {
+  "repo": "BreezeBlue/Breeze-TTS-2",
+  "date": "2026-08-25"
+ },
+ "chandra-ocr-2": {
+  "repo": "datalab-to/chandra-ocr-2",
+  "date": "2026-03-16"
+ },
+ "d3-flash": {
+  "repo": "vllm-sr/d3-flash",
+  "date": "2026-10-10"
+ },
+ "d3-mini": {
+  "repo": "vllm-sr/d3-mini",
+  "date": "2026-10-10"
+ },
+ "d3-ultra": {
+  "repo": "vllm-sr/d3-ultra",
+  "date": "2026-10-24"
+ },
+ "d3.1-nano": {
+  "repo": "vllm-sr/d3.1-nano",
+  "date": "2026-11-12"
+ },
+ "deberta-v3-large-zeroshot-v2.0": {
+  "repo": "MoritzLaurer/deberta-v3-large-zeroshot-v2.0",
+  "date": "2024-04-01"
+ },
+ "deepseek-ocr": {
+  "repo": "deepseek-ai/DeepSeek-OCR",
+  "date": "2025-10-17"
+ },
+ "deepseek-ocr-2": {
+  "repo": "deepseek-ai/DeepSeek-OCR-2",
+  "date": "2026-01-27"
+ },
+ "deepseek-v4-flash-0731": {
+  "repo": "deepseek-ai/DeepSeek-V4-Flash-0731",
+  "date": "2026-07-31"
+ },
+ "dots.mocr": {
+  "repo": "dots-studio/dots.mocr",
+  "date": "2026-03-19"
+ },
+ "dots.ocr": {
+  "repo": "dots-studio/dots.ocr",
+  "date": "2025-07-30"
+ },
+ "drama-3": {
+  "repo": "fishaudio/drama-3",
+  "date": "2026-10-01"
+ },
+ "embeddinggemma-2": {
+  "repo": "google/embeddinggemma-2",
+  "date": "2026-09-14"
+ },
+ "ernie-5.5-flash-preview": {
+  "repo": "baidu/ERNIE-5.5-Flash-Preview",
+  "date": "2026-11-23"
+ },
  "exaone-4.5-33b": {
   "repo": "LGAI-EXAONE/EXAONE-4.5-33B",
   "date": "2026-04-04"
+ },
+ "flux.1-dev": {
+  "repo": "black-forest-labs/FLUX.1-dev",
+  "date": "2024-07-31"
+ },
+ "flux.1-schnell": {
+  "repo": "black-forest-labs/FLUX.1-schnell",
+  "date": "2024-07-31"
+ },
+ "flux.2-klein-4b": {
+  "repo": "black-forest-labs/FLUX.2-klein-4B",
+  "date": "2026-01-14"
+ },
+ "flux.2-klein-base-4b": {
+  "repo": "black-forest-labs/FLUX.2-klein-base-4B",
+  "date": "2026-01-14"
+ },
+ "flux1-dev": {
+  "repo": "Comfy-Org/flux1-dev",
+  "date": "2024-08-03"
+ },
+ "flux1-schnell": {
+  "repo": "Comfy-Org/FLUX1-schnell",
+  "date": "2024-08-04"
  },
  "gemma-4-26b-a4b": {
   "repo": "google/gemma-4-26B-A4B-it",
@@ -19,11 +127,23 @@
   "repo": "google/gemma-4-E4B-it",
   "date": "2026-03-02"
  },
+ "gigachat4-37b-a4b": {
+  "repo": "ai-sage/GigaChat4-37B-A4B-bf16",
+  "date": "2026-11-20"
+ },
  "glm-5.3-flash": {
   "repo": "zai-org/GLM-5.3-Flash",
   "date": "2026-08-25"
  },
+ "glm-ocr": {
+  "repo": "zai-org/GLM-OCR",
+  "date": "2026-01-30"
+ },
  "gpt-oss-120b": {
+  "repo": "openai/gpt-oss-120b",
+  "date": "2025-08-04"
+ },
+ "gpt-oss-120b-unsloth-bnb": {
   "repo": "openai/gpt-oss-120b",
   "date": "2025-08-04"
  },
@@ -31,21 +151,109 @@
   "repo": "openai/gpt-oss-20b",
   "date": "2025-08-04"
  },
+ "granite-docling-258m": {
+  "repo": "ibm-granite/granite-docling-258M",
+  "date": "2025-05-19"
+ },
+ "harrier-oss-v1-0.6b": {
+  "repo": "microsoft/harrier-oss-v1-0.6b",
+  "date": "2026-03-30"
+ },
+ "higgs-audio-v3-tts-4b": {
+  "repo": "bosonai/higgs-audio-v3-tts-4b",
+  "date": "2026-06-04"
+ },
+ "hunyuan3d-2.1": {
+  "repo": "tencent/Hunyuan3D-2.1",
+  "date": "2025-06-13"
+ },
+ "hunyuanimage-3.0-distil-mxfp4-mixed-autoround": {
+  "repo": "tencent/HunyuanImage-3.0-Instruct-Distil",
+  "date": "2026-01-25"
+ },
+ "hunyuanimage-3.0-distil-mxfp8-autoround": {
+  "repo": "tencent/HunyuanImage-3.0-Instruct-Distil",
+  "date": "2026-01-25"
+ },
+ "idol": {
+  "repo": "speridlabs/idol",
+  "date": "2026-10-28"
+ },
  "inkling-2-mini": {
   "repo": "thinkingmachines/Inkling-2-Mini",
   "date": "2026-11-17"
+ },
+ "kanana-2-v-decide-3b-2611": {
+  "repo": "kakaocorp/kanana-2-v-decide-3b-2611",
+  "date": "2026-10-26"
  },
  "kimi-linear-48b-a3b": {
   "repo": "moonshotai/Kimi-Linear-48B-A3B-Instruct",
   "date": "2025-10-30"
  },
+ "kokoro-82m": {
+  "repo": "hexgrad/Kokoro-82M",
+  "date": "2024-12-26"
+ },
+ "kolibri-1.1": {
+  "repo": "Aleph-Alpha/Kolibri-1.1",
+  "date": "2026-11-20"
+ },
+ "krea-2": {
+  "repo": "Comfy-Org/Krea-2",
+  "date": "2026-06-16"
+ },
+ "lightonocr-3-0.8b": {
+  "repo": "lightonai/LightOnOCR-3-0.8B",
+  "date": "2026-10-07"
+ },
+ "lightonocr-3-4b": {
+  "repo": "lightonai/LightOnOCR-3-4B",
+  "date": "2026-10-06"
+ },
  "llama-3.1-8b": {
   "repo": "meta-llama/Llama-3.1-8B-Instruct",
   "date": "2024-07-18"
  },
+ "llama-3.2-1b": {
+  "repo": "unsloth/Llama-3.2-1B",
+  "date": "2024-09-25"
+ },
+ "mellum2.1-12b-a2.5b": {
+  "repo": "JetBrains/Mellum2.1-12B-A2.5B-Instruct",
+  "date": "2026-11-13"
+ },
+ "mellum2.1-12b-a2.5b-thinking": {
+  "repo": "JetBrains/Mellum2.1-12B-A2.5B-Thinking",
+  "date": "2026-09-20"
+ },
+ "mineru2.5-pro-2605-1.2b": {
+  "repo": "opendatalab/MinerU2.5-Pro-2605-1.2B",
+  "date": "2026-05-20"
+ },
+ "minicpm-o-4_5": {
+  "repo": "openbmb/MiniCPM-o-4_5",
+  "date": "2026-02-03"
+ },
+ "minicpm-v-4.7-35b-a3b": {
+  "repo": "openbmb/MiniCPM-V-4.7-35B-A3B",
+  "date": "2026-10-07"
+ },
+ "minicpm-v-4.7-35b-a3b-int4": {
+  "repo": "openbmb/MiniCPM-V-4.7-35B-A3B",
+  "date": "2026-10-07"
+ },
+ "mistral-small-3.1-24b-2503": {
+  "repo": "mistralai/Mistral-Small-3.1-24B-Instruct-2503",
+  "date": "2025-03-11"
+ },
  "muse-glimmer-30b": {
   "repo": "meta-models/Muse-Glimmer-30B",
   "date": "2026-08-09"
+ },
+ "nanonets-ocr2-3b": {
+  "repo": "nanonets/Nanonets-OCR2-3B",
+  "date": "2025-10-13"
  },
  "nemotron-3-nano-30b-a3b": {
   "repo": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16",
@@ -63,13 +271,77 @@
   "repo": "nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16",
   "date": "2026-10-09"
  },
+ "nemotron-3.5-embed-1b": {
+  "repo": "nvidia/Nemotron-3.5-Embed-1B-BF16",
+  "date": "2026-10-07"
+ },
+ "nemotron-3.5-embed-8b": {
+  "repo": "nvidia/Nemotron-3.5-Embed-8B-BF16",
+  "date": "2026-10-07"
+ },
+ "nemotron-3.5-parse": {
+  "repo": "nvidia/Nemotron-3.5-Parse",
+  "date": "2026-09-03"
+ },
+ "nemotron-3.5-rerank-8b": {
+  "repo": "nvidia/Nemotron-3.5-Rerank-8B-BF16",
+  "date": "2026-10-15"
+ },
+ "nemotron-3.5-super-vl-120b-a12b": {
+  "repo": "nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16",
+  "date": "2026-10-12"
+ },
  "nvidia_openreasoning-nemotron-32b": {
   "repo": "nvidia/OpenReasoning-Nemotron-32B",
   "date": "2025-07-15"
  },
+ "obit-mallard-1.0-27b": {
+  "repo": "Qwen/Qwen3.8-27B",
+  "date": "2026-08-05"
+ },
+ "obit-mallard-1.0-9b": {
+  "repo": "Qwen/Qwen3.5-9B",
+  "date": "2026-02-27"
+ },
+ "olmocr-2-7b-1025": {
+  "repo": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "date": "2025-01-26"
+ },
+ "omnivoice": {
+  "repo": "k2-fsa/OmniVoice",
+  "date": "2026-03-30"
+ },
  "opencodereasoning-nemotron-1.1-32b": {
   "repo": "nvidia/OpenCodeReasoning-Nemotron-1.1-32B",
   "date": "2025-06-12"
+ },
+ "openjev": {
+  "repo": "openjev/openjev",
+  "date": "2026-09-20"
+ },
+ "paddleocr-vl-1.6": {
+  "repo": "PaddlePaddle/PaddleOCR-VL-1.6",
+  "date": "2026-05-27"
+ },
+ "pixal3d": {
+  "repo": "TencentARC/Pixal3D",
+  "date": "2026-04-30"
+ },
+ "pixeldit": {
+  "repo": "Comfy-Org/PixelDiT",
+  "date": "2026-05-25"
+ },
+ "pplx-decider-flash-v1.3": {
+  "repo": "perplexity-ai/pplx-decider-flash-v1.3",
+  "date": "2026-11-09"
+ },
+ "qwen-image-2.1": {
+  "repo": "Qwen/Qwen-Image-2.1",
+  "date": "2026-09-14"
+ },
+ "qwen-image-edit-2511": {
+  "repo": "Qwen/Qwen-Image-Edit-2511",
+  "date": "2025-12-17"
  },
  "qwen3-30b-a3b-2507": {
   "repo": "Qwen/Qwen3-30B-A3B-Instruct-2507",
@@ -87,6 +359,54 @@
   "repo": "Qwen/Qwen3-Coder-Next-FP8",
   "date": "2026-02-01"
  },
+ "qwen3-embedding-0.6b": {
+  "repo": "Qwen/Qwen3-Embedding-0.6B",
+  "date": "2025-06-03"
+ },
+ "qwen3-embedding-8b": {
+  "repo": "Qwen/Qwen3-Embedding-8B",
+  "date": "2025-06-03"
+ },
+ "qwen3-omni-30b-a3b": {
+  "repo": "Qwen/Qwen3-Omni-30B-A3B-Instruct",
+  "date": "2025-09-20"
+ },
+ "qwen3-reranker-0.6b": {
+  "repo": "Qwen/Qwen3-Reranker-0.6B",
+  "date": "2025-05-29"
+ },
+ "qwen3-reranker-8b": {
+  "repo": "Qwen/Qwen3-Reranker-8B",
+  "date": "2025-05-29"
+ },
+ "qwen3-tts-12hz-0.6b-customvoice": {
+  "repo": "Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice",
+  "date": "2026-01-21"
+ },
+ "qwen3-tts-12hz-1.7b-customvoice": {
+  "repo": "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
+  "date": "2026-01-21"
+ },
+ "qwen3-vl-30b-a3b": {
+  "repo": "Qwen/Qwen3-VL-30B-A3B-Instruct",
+  "date": "2025-09-30"
+ },
+ "qwen3-vl-8b": {
+  "repo": "Qwen/Qwen3-VL-8B-Instruct",
+  "date": "2025-10-11"
+ },
+ "qwen3.5-122b-a10b": {
+  "repo": "Qwen/Qwen3.5-122B-A10B",
+  "date": "2026-02-24"
+ },
+ "qwen3.5-2b": {
+  "repo": "Qwen/Qwen3.5-2B",
+  "date": "2026-02-28"
+ },
+ "qwen3.5-9b": {
+  "repo": "Qwen/Qwen3.5-9B",
+  "date": "2026-02-27"
+ },
  "qwen3.6-27b": {
   "repo": "Qwen/Qwen3.6-27B",
   "date": "2026-04-21"
@@ -99,8 +419,124 @@
   "repo": "Qwen/Qwen3.8-27B",
   "date": "2026-08-05"
  },
+ "qwen3.8-27b-pi-adapted": {
+  "repo": "harness-hub/Qwen3.8-27B-pi-adapted",
+  "date": "2026-11-16"
+ },
+ "qwen3.8-27b-think-pi-adapted": {
+  "repo": "harness-hub/Qwen3.8-27B-think-pi-adapted",
+  "date": "2026-11-23"
+ },
+ "qwen3.8-27b-unsloth-bnb": {
+  "repo": "Qwen/Qwen3.8-27B",
+  "date": "2026-08-05"
+ },
+ "qwen3.8-flash-next": {
+  "repo": "Qwen/Qwen3.8-Flash-Next",
+  "date": "2026-08-24"
+ },
+ "qwen4-35b-a3b": {
+  "repo": "Qwen/Qwen4-35B-A3B",
+  "date": "2026-12-03"
+ },
+ "raon-1-mini": {
+  "repo": "KRAFTON/Raon-1-mini",
+  "date": "2026-11-24"
+ },
+ "real-esrgan": {
+  "repo": "Comfy-Org/Real-ESRGAN",
+  "date": "2025-07-04"
+ },
+ "seedvr2-3b": {
+  "repo": "ByteDance-Seed/SeedVR2-3B",
+  "date": "2025-06-10"
+ },
+ "stable-audio-3": {
+  "repo": "Comfy-Org/stable-audio-3",
+  "date": "2026-05-12"
+ },
+ "stable-diffusion-2": {
+  "repo": "Milabench/stable-diffusion-2",
+  "date": "2025-11-14"
+ },
+ "stable-diffusion-xl-base-1.0": {
+  "repo": "stabilityai/stable-diffusion-xl-base-1.0",
+  "date": "2023-07-25"
+ },
+ "stepfun-ai_step-3.5-flash": {
+  "repo": "stepfun-ai/Step-3.5-Flash",
+  "date": "2026-02-01"
+ },
+ "ternary-bonsai-2.5-27b": {
+  "repo": "Qwen/Qwen3.8-27B",
+  "date": "2026-08-05"
+ },
+ "thx-02": {
+  "repo": "HAL-X-AI/THX-02",
+  "date": "2026-10-23"
+ },
+ "trellis.2-4b": {
+  "repo": "microsoft/TRELLIS.2-4B",
+  "date": "2025-12-01"
+ },
+ "triposplat": {
+  "repo": "VAST-AI/TripoSplat",
+  "date": "2026-05-31"
+ },
+ "ultrasharpv2": {
+  "repo": "Kim2091/UltraSharpV2",
+  "date": "2025-05-12"
+ },
+ "unlimited-ocr-2": {
+  "repo": "baidu/Unlimited-OCR-2",
+  "date": "2026-10-26"
+ },
+ "vela3.1-pico-150m": {
+  "repo": "vllm-sr/vela3.1-pico-150m",
+  "date": "2026-11-02"
+ },
+ "vela3.1-pico-380m": {
+  "repo": "vllm-sr/vela3.1-pico-380m",
+  "date": "2026-11-04"
+ },
+ "voxcpm2": {
+  "repo": "openbmb/VoxCPM2",
+  "date": "2026-04-03"
+ },
+ "voxtral-4b-tts-2603": {
+  "repo": "mistralai/Voxtral-4B-TTS-2603",
+  "date": "2025-11-17"
+ },
+ "wan2.2-t2v-a14b-diffusers": {
+  "repo": "Wan-AI/Wan2.2-T2V-A14B-Diffusers",
+  "date": "2025-07-28"
+ },
+ "wan2.2-t2v-a14b-diffusers-int4-autoround": {
+  "repo": "Wan-AI/Wan2.2-T2V-A14B-Diffusers",
+  "date": "2025-07-28"
+ },
+ "wan2.2-ti2v-5b-diffusers": {
+  "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+  "date": "2025-07-28"
+ },
+ "wan_2.2_comfyui_repackaged": {
+  "repo": "Comfy-Org/Wan_2.2_ComfyUI_Repackaged",
+  "date": "2025-07-27"
+ },
+ "whisper-large-v3": {
+  "repo": "openai/whisper-large-v3",
+  "date": "2023-11-07"
+ },
  "xbai-o4": {
   "repo": "MetaStoneTec/XBai-o4",
   "date": "2025-08-01"
+ },
+ "z-image-turbo": {
+  "repo": "Tongyi-MAI/Z-Image-Turbo",
+  "date": "2025-11-25"
+ },
+ "z_image_turbo": {
+  "repo": "Comfy-Org/z_image_turbo",
+  "date": "2025-11-26"
  }
 }

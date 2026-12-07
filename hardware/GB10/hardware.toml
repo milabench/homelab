@@ -1,0 +1,35 @@
+# One folder per machine the homelab suite runs on: hardware/<id>/hardware.toml.
+# build_site.py reads every one for the Hardware page (the specs side by side) and, for the machines with runs,
+# compares the same deployments across machines. Measured from this machine (nvidia-smi, lscpu, /proc/meminfo).
+
+name = "Dell Pro Max with GB10"
+short = "GB10"
+status = "measured"                         # measured | planned
+unified_memory = true                       # the GPU allocates from the system memory (peak memory = the machine's)
+# its runs: runs/GB10/<run>/
+
+[chip]
+name = "NVIDIA GB10 Grace Blackwell superchip"
+gpu = "Blackwell GPU, compute capability 12.1, SM clock up to 3.0 GHz"
+cpu = "20 Arm cores: 10 Cortex-X925 (3.9 GHz) + 10 Cortex-A725 (2.8 GHz)"
+ai_compute = "1 PFLOP FP4 (sparse), NVIDIA's figure"
+low_precision = ["NVFP4", "MXFP4", "FP8", "BF16"]   # formats with hardware support
+
+[memory]
+size_gb = 128
+kind = "LPDDR5X, unified (CPU and GPU share it)"
+bandwidth_gbs = 273                          # NVIDIA's figure; decode speed is bound by it
+usable_gib = 119.6                           # MemTotal as the OS sees it
+
+[system]
+storage = "4 TB NVMe"
+network = "ConnectX-7 (2 × QSFP, 200 Gb/s), 10 GbE"
+power = "240 W external supply"
+
+[software]                                   # at export time (2026-12); each benchmark's .data records its own
+os = "Ubuntu 24.04.4 LTS (DGX OS kernel 6.17.0-1021-nvidia)"
+driver = "NVIDIA 580.159.03"
+cuda = "13.0"
+vllm = "0.33.0 (homelab-serving venv); some models in their own container image"
+llama_cpp = "built by milabench, native CUDA backend (no Vulkan build on this machine yet)"
+containers = "podman 5.8.4"
