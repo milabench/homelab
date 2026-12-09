@@ -1,5 +1,5 @@
-PORT ?= 8000
-HOST ?= 127.0.0.1
+PORT ?= 8123
+HOST ?= 0.0.0.0
 PY   ?= python3
 
 # the machine (hardware/<id>/) and the run (runs/<machine>/<run>/, default: the machine's newest)
@@ -19,7 +19,7 @@ SRC := $(patsubst %/,%,$(MILABENCH_BASE))/runs/$(notdir $(RUN))
 endif
 WEEK ?= $(shell date +%G-W%V)
 
-.PHONY: help serve site report all export refresh whatsnew week check bench status runs dates
+.PHONY: help serve site report all export refresh whatsnew week check bench status runs dates milabench-clone
 
 ## help: list the targets
 help:
@@ -93,3 +93,10 @@ bench:
 	  echo "queue your benchmarks with it, or wait; FORCE=1 to run anyway."; exit 1; fi
 	CONFIG=$(abspath configs/homelab/$(CONFIG)) SELECT=$(SELECT) $(if $(RESUME),RESUME=$(RESUME)) $(if $(RUN_NAME),RUN_NAME=$(RUN_NAME)) \
 	  MILABENCH_BASE=$(MILABENCH_BASE) $(MILABENCH_SRC)/scripts/homelab/run.sh
+
+## milabench-clone: the implementer's own milabench clone in workspace/milabench (agents/implementer.md): git pull there to update it
+milabench-clone:
+	@if [ -d workspace/milabench/.git ]; then echo "workspace/milabench exists: git -C workspace/milabench pull"; else \
+	  git clone $(MILABENCH_SRC) workspace/milabench && \
+	  git -C workspace/milabench remote add github "$$(git -C $(MILABENCH_SRC) remote get-url origin)" && \
+	  echo "workspace/milabench: origin = $(MILABENCH_SRC) (the shared checkout), github = the GitHub repository"; fi

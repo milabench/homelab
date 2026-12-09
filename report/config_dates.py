@@ -106,7 +106,7 @@ def main(argv=None):
         for path, adds in by_file.items():
             lines = open(path).read().split("\n")
             for line, date, repo in sorted(adds, reverse=True):  # bottom up: the line numbers stay right
-                lines.insert(line + 1, f"  release_date: {date}  # {repo}: first published on Hugging Face")
+                lines.insert(line + 1, f"  release_date: \"{date}\"  # {repo}: first published on Hugging Face")
             open(path, "w").write("\n".join(lines))
         json.dump(dict(sorted(known.items())), open(rd.OUT, "w"), indent=1)
         print(f"added to {len(by_file)} files")

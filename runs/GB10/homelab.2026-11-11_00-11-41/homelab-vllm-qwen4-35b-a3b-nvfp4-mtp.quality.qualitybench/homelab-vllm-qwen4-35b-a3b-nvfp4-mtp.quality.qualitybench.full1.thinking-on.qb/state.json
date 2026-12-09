@@ -1,0 +1,61 @@
+{
+ "partials": {
+  "needle": "needle: failed (python exited with status 1 (see homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.quality.qualitybench.full1.thinking-on.qb/run.log). The tokenizer comes from --t)"
+ },
+ "run": {
+  "model": "model",
+  "quick": false,
+  "thinking": "on"
+ },
+ "quick": false,
+ "caps": {
+  "bfcl": {
+   "replies": 400,
+   "length": 0,
+   "reasoning": 388,
+   "tokens": 60271,
+   "thinking": "on",
+   "max_tokens": 32768
+  },
+  "ifeval": {
+   "replies": 541,
+   "length": 10,
+   "reasoning": 541,
+   "tokens": 1268233,
+   "thinking": "on",
+   "max_tokens": 32768
+  },
+  "gsm8k": {
+   "replies": 1319,
+   "length": 0,
+   "reasoning": 1319,
+   "tokens": 293600,
+   "thinking": "on",
+   "max_tokens": 32768
+  },
+  "humaneval": {
+   "replies": 164,
+   "length": 1,
+   "reasoning": 164,
+   "tokens": 189216,
+   "thinking": "on",
+   "max_tokens": 32768
+  },
+  "mbpp": {
+   "replies": 378,
+   "length": 6,
+   "reasoning": 378,
+   "tokens": 676188,
+   "thinking": "on",
+   "max_tokens": 32768
+  },
+  "mmlu_pro": {
+   "replies": 1000,
+   "length": 16,
+   "reasoning": 995,
+   "tokens": 1567027,
+   "thinking": "on",
+   "max_tokens": 32768
+  }
+ }
+}

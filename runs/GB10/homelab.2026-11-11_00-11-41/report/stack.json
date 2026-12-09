@@ -106,7 +106,7 @@
    "torch": "2.14.0+cu130",
    "cuda": "13.0",
    "kernel": "6.17.0-1021-nvidia",
-   "milabench": "v1.3.2-270-g0ebc06f5",
+   "milabench": "v1.4.0-rc-168-g32c27585",
    "vllm": "0.33.0"
   },
   "homelab-docparse-docling": {
@@ -323,13 +323,13 @@
    "torch": "2.12.1+cu130",
    "cuda": "13.0",
    "kernel": "6.17.0-1021-nvidia",
-   "milabench": "v1.3.2-270-g0ebc06f5"
+   "milabench": "v1.4.0-rc-168-g32c27585"
   },
   "homelab-ft-qwen3-8b-qlora": {
    "torch": "2.12.1+cu130",
    "cuda": "13.0",
    "kernel": "6.17.0-1021-nvidia",
-   "milabench": "v1.3.2-270-g0ebc06f5"
+   "milabench": "v1.4.0-rc-168-g32c27585"
   },
   "homelab-llamacpp-deepseek-v4-flash-q2-bfcl": {
    "torch": "2.14.0+cu130",
@@ -1003,6 +1003,12 @@
    "cuda": "13.0",
    "kernel": "6.17.0-1021-nvidia",
    "milabench": "v1.3.2-270-g0ebc06f5"
+  },
+  "homelab-vllm-qwen4-35b-a3b-nvfp4-mtp": {
+   "torch": "2.14.0+cu130",
+   "cuda": "13.0",
+   "kernel": "6.17.0-1021-nvidia",
+   "milabench": "v1.4.0-rc-168-g32c27585"
   },
   "homelab-vllm-minicpmv47-35b-a3b-int4": {
    "torch": "2.14.0+cu130",

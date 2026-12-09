@@ -484,7 +484,7 @@ _omni_edit:
 
 # Qwen-Image 2.1 BF16 (QwenImage21Pipeline): image.yaml's homelab-omni-qwen-image-21-bf16 snapshot (33 GB)
 homelab-omni-edit-qwen-image-21-bf16:
-  release_date: 2026-09-14  # Qwen/Qwen-Image-2.1: first published on Hugging Face
+  release_date: "2026-09-14"  # Qwen/Qwen-Image-2.1: first published on Hugging Face
   inherits: _omni_edit
   enabled: true
   weight: 1
@@ -506,7 +506,7 @@ homelab-omni-edit-qwen-image-21-fp8:
 
 # FLUX.2 klein 4B (Flux2KleinPipeline, Apache-2.0, 24 GB snapshot): the small point on the other engine
 homelab-omni-edit-flux2-klein-4b:
-  release_date: 2026-01-14  # black-forest-labs/FLUX.2-klein-4B: first published on Hugging Face
+  release_date: "2026-01-14"  # black-forest-labs/FLUX.2-klein-4B: first published on Hugging Face
   inherits: _omni_edit
   enabled: true
   weight: 1
@@ -524,7 +524,7 @@ homelab-omni-edit-flux2-klein-4b:
 # Qwen-Image-Edit 2511 (QwenImageEditPlusPipeline): true CFG 4, 20 steps, as the ComfyUI fp8 entry; online fp8
 # (the 58 GB BF16 snapshot is one download for both). DISK: +58 GB
 homelab-omni-edit-qwen-image-edit-2511-fp8:
-  release_date: 2025-12-17  # Qwen/Qwen-Image-Edit-2511: first published on Hugging Face
+  release_date: "2025-12-17"  # Qwen/Qwen-Image-Edit-2511: first published on Hugging Face
   inherits: _omni_edit
   enabled: false
   weight: 1

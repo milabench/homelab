@@ -31,7 +31,7 @@ include:
 
 # --- TRELLIS.2 (Microsoft, MIT, 4B, Dec 2025): image -> textured mesh, the open image-to-3D leader ---
 homelab-comfyui-trellis2-int8-textured:
-  release_date: 2025-12-01  # microsoft/TRELLIS.2-4B: first published on Hugging Face
+  release_date: "2025-12-01"  # microsoft/TRELLIS.2-4B: first published on Hugging Face
   name: homelab-comfyui-trellis2-int8-textured
   tags:
     - 3d
@@ -64,7 +64,7 @@ homelab-comfyui-trellis2-int8-textured:
 
 # the geometry only (structure 12 steps, shape 20, shape at 1536 12): the GPU part, comparable with Hunyuan3D
 homelab-comfyui-trellis2-int8:
-  release_date: 2025-12-01  # microsoft/TRELLIS.2-4B: first published on Hugging Face
+  release_date: "2025-12-01"  # microsoft/TRELLIS.2-4B: first published on Hugging Face
   name: homelab-comfyui-trellis2-int8
   tags:
     - 3d
@@ -117,7 +117,7 @@ homelab-comfyui-trellis2-bf16:
 # --- Pixal3D (TencentARC, MIT, Apr 2026): TRELLIS.2 architecture conditioned on pixel-aligned features and the
 # camera field of view (MoGe-2 estimate); ComfyUI's template default. Same stages and shape VAE as TRELLIS.2 ---
 homelab-comfyui-pixal3d-int8:
-  release_date: 2026-04-30  # TencentARC/Pixal3D: first published on Hugging Face
+  release_date: "2026-04-30"  # TencentARC/Pixal3D: first published on Hugging Face
   name: homelab-comfyui-pixal3d-int8
   tags:
     - 3d
@@ -150,7 +150,7 @@ homelab-comfyui-pixal3d-int8:
 # --- Hunyuan3D 2.1 shape (Tencent, Jun 2025; Tencent Hunyuan Community License: not licensed in the EU, UK and
 # South Korea, >1M MAU needs a license): 30 steps, CFG 5, octree 256, as ComfyUI's template. Mesh only ---
 homelab-comfyui-hunyuan3d21:
-  release_date: 2025-06-13  # tencent/Hunyuan3D-2.1: first published on Hugging Face
+  release_date: "2025-06-13"  # tencent/Hunyuan3D-2.1: first published on Hugging Face
   name: homelab-comfyui-hunyuan3d21
   tags:
     - 3d
@@ -177,7 +177,7 @@ homelab-comfyui-hunyuan3d21:
 # --- Idol (speridlabs, Apache-2.0, Oct 2026; trending image-to-3D): a TripoSplat fine-tune, 262k Gaussians in
 # seconds (~7 GB). Comfy-Org's repack runs on the TripoSplat nodes. Splat (.spz) + a mesh from it ---
 homelab-comfyui-idol:
-  release_date: 2026-10-28  # speridlabs/idol: first published on Hugging Face
+  release_date: "2026-10-28"  # speridlabs/idol: first published on Hugging Face
   name: homelab-comfyui-idol
   tags:
     - 3d
@@ -205,7 +205,7 @@ homelab-comfyui-idol:
 
 # TripoSplat (VAST, MIT, May 2026), the base model Idol was tuned from: same graph and settings
 homelab-comfyui-triposplat:
-  release_date: 2026-05-31  # VAST-AI/TripoSplat: first published on Hugging Face
+  release_date: "2026-05-31"  # VAST-AI/TripoSplat: first published on Hugging Face
   name: homelab-comfyui-triposplat
   tags:
     - 3d

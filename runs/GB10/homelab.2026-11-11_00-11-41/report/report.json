@@ -270,7 +270,7 @@
   "duration_s": 1271.2479786872864,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 23.3,
+  "disk_gb": 23.33,
   "what": {
    "engine": "vLLM",
    "precision": "NVFP4",
@@ -338,7 +338,7 @@
   "duration_s": 2534.8310208320618,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 23.3,
+  "disk_gb": 23.33,
   "what": {
    "engine": "vLLM",
    "precision": "NVFP4",
@@ -406,7 +406,7 @@
   "duration_s": 2529.047131538391,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 23.3,
+  "disk_gb": 23.33,
   "what": {
    "engine": "vLLM",
    "precision": "NVFP4",
@@ -1424,17 +1424,332 @@
   "models": [
    "deepseek-ai/DeepSeek-OCR-2"
   ],
-  "gpu": null,
-  "start": null,
-  "end": null,
-  "duration_s": null,
-  "return_code": null,
-  "status": "missing-end",
+  "gpu": "NVIDIA GB10",
+  "start": 1796685434.9982152,
+  "end": 1796685619.4663327,
+  "duration_s": 184.46811747550964,
+  "return_code": 0,
+  "status": "ok",
   "disk_gb": 6.79,
   "what": {
    "engine": "vLLM",
    "precision": "BF16"
-  }
+  },
+  "output_throughput": 134.66659843528612,
+  "total_throughput": null,
+  "request_throughput": 0.15142137340224446,
+  "ttft_ms_p50": 384.65282798279077,
+  "ttft_ms_p99": null,
+  "tpot_ms_p50": null,
+  "tpot_ms_p99": null,
+  "itl_ms_p50": null,
+  "e2el_ms_p50": 6898.947421985213,
+  "completed": 20,
+  "failed": 0,
+  "mean_input_len": null,
+  "mean_output_len": 889.35,
+  "e2el_ms_p90": 10454.944834986236,
+  "pages_per_min": 9.085282404134668,
+  "concurrency": 1,
+  "truncated": 0,
+  "pass_duration_s": 132.08175009000115,
+  "window": [
+   1796685487.023686,
+   1796685619.105436
+  ],
+  "mem_peak_gib": 29.88,
+  "mem_total_gib": 119.6,
+  "power_mean_w": 22.2,
+  "power_peak_w": 27.4,
+  "temp_peak_c": 67.0,
+  "energy_j": 2900.0,
+  "energy_source": "nvml-counter",
+  "energy_window": "requests",
+  "node_mem_peak_gib": 29.83,
+  "output_tokens_per_joule": 6.133,
+  "vllm.weights_gib": 6.33,
+  "vllm.kv_cache_gib": 11.25,
+  "vllm.kv_cache_tokens": 196608.0,
+  "vllm.max_concurrency_x": 24.0,
+  "vllm.cuda_graph_gib": 0.2
+ },
+ {
+  "bench": "homelab-docparse-deepseek-ocr2.c8",
+  "file": "homelab-docparse-deepseek-ocr2.c8.0.data",
+  "tags": [
+   "bf16",
+   "docparse",
+   "homelab",
+   "inference",
+   "monogpu",
+   "ocr-dedicated",
+   "vllm"
+  ],
+  "group": "docparse",
+  "engine": "vllm",
+  "models": [
+   "deepseek-ai/DeepSeek-OCR-2"
+  ],
+  "gpu": "NVIDIA GB10",
+  "start": 1796685620.7266743,
+  "end": 1796686093.7823162,
+  "duration_s": 473.05564188957214,
+  "return_code": 0,
+  "status": "ok",
+  "disk_gb": 6.79,
+  "what": {
+   "engine": "vLLM",
+   "precision": "BF16"
+  },
+  "output_throughput": 321.1386802440953,
+  "total_throughput": null,
+  "request_throughput": 0.28126442536901325,
+  "ttft_ms_p50": 454.6332759782672,
+  "ttft_ms_p99": null,
+  "tpot_ms_p50": null,
+  "tpot_ms_p99": null,
+  "itl_ms_p50": null,
+  "e2el_ms_p50": 19808.244232961442,
+  "completed": 56,
+  "failed": 0,
+  "mean_input_len": null,
+  "mean_output_len": 1141.767857142857,
+  "e2el_ms_p90": 40209.36983800493,
+  "pages_per_min": 16.875865522140796,
+  "concurrency": 8,
+  "truncated": 1,
+  "pass_duration_s": 199.10089918598533,
+  "window": [
+   1796685894.3359115,
+   1796686093.4368107
+  ],
+  "mem_peak_gib": 33.83,
+  "mem_total_gib": 119.6,
+  "power_mean_w": 24.3,
+  "power_peak_w": 41.8,
+  "temp_peak_c": 72.0,
+  "energy_j": 4790.0,
+  "energy_source": "nvml-counter",
+  "energy_window": "requests",
+  "node_mem_peak_gib": 33.79,
+  "output_tokens_per_joule": 13.348,
+  "vllm.weights_gib": 6.33,
+  "vllm.kv_cache_gib": 11.25,
+  "vllm.kv_cache_tokens": 196608.0,
+  "vllm.max_concurrency_x": 24.0,
+  "vllm.cuda_graph_gib": 0.2
+ },
+ {
+  "bench": "homelab-docparse-deepseek-ocr2.quality",
+  "file": "homelab-docparse-deepseek-ocr2.quality.0.nolog.data",
+  "tags": [
+   "bf16",
+   "docparse",
+   "homelab",
+   "inference",
+   "monogpu",
+   "ocr-dedicated",
+   "vllm"
+  ],
+  "group": "docparse",
+  "engine": "vllm",
+  "models": [
+   "deepseek-ai/DeepSeek-OCR-2"
+  ],
+  "gpu": "NVIDIA GB10",
+  "start": 1796686095.0855153,
+  "end": 1796688814.2976522,
+  "duration_s": 2719.2121369838715,
+  "return_code": 0,
+  "status": "ok",
+  "disk_gb": 6.79,
+  "what": {
+   "engine": "vLLM",
+   "precision": "BF16"
+  },
+  "evals": [
+   {
+    "suite": "docparse",
+    "task": "olmocr",
+    "tier": "quick",
+    "samples": 105,
+    "errors": 0,
+    "scores": {
+     "acc": 0.753,
+     "olmocr_pass_rate": 0.753,
+     "by_category": {
+      "baseline": 0.99,
+      "arxiv_math.jsonl": 0.7440000000000001,
+      "headers_footers.jsonl": 0.9570000000000001,
+      "long_tiny_text.jsonl": 0.752,
+      "multi_column.jsonl": 0.7959999999999999,
+      "old_scans.jsonl": 0.342,
+      "old_scans_math.jsonl": 0.737,
+      "table_tests.jsonl": 0.703
+     },
+     "by_test_type": {
+      "absent": 0.963,
+      "baseline": 0.99,
+      "math": 0.7390000000000001,
+      "order": 0.62,
+      "present": 0.623,
+      "table": 0.703
+     },
+     "convert_failed": 0
+    },
+    "ci95": [
+     0.725,
+     0.781
+    ],
+    "timing": {
+     "pages": 105,
+     "completed": 105,
+     "failed": 0,
+     "duration_s": 360.3902812410379,
+     "pages_per_min": 17.48104854078017,
+     "request_throughput": 0.2913508090130028,
+     "output_throughput": 370.4067699614739,
+     "mean_output_len": 1271.3428571428572,
+     "e2el_ms_p50": 19752.06618802622,
+     "e2el_ms_p90": 52546.180219971575,
+     "ttft_ms_p50": 464.11545400042087,
+     "truncated": 2
+    },
+    "concurrency": 8
+   },
+   {
+    "suite": "docparse",
+    "task": "omnidocbench",
+    "tier": "quick",
+    "samples": 95,
+    "errors": 0,
+    "scores": {
+     "acc": 0.9044057100325547,
+     "overall_nocdm": 90.44057100325547,
+     "text_edit": 0.07026918510756312,
+     "table_teds": 87.25165184859675,
+     "formula_edit": 0.08903020328074028,
+     "reading_order_edit": 0.2022495375703371,
+     "convert_failed": 0
+    },
+    "ci95": [],
+    "timing": {
+     "pages": 95,
+     "completed": 95,
+     "failed": 0,
+     "duration_s": 382.43357905803714,
+     "pages_per_min": 14.904548952107008,
+     "request_throughput": 0.24840914920178347,
+     "output_throughput": 352.9789416831363,
+     "mean_output_len": 1420.957894736842,
+     "e2el_ms_p50": 20024.95779999299,
+     "e2el_ms_p90": 62199.55119700171,
+     "ttft_ms_p50": 494.2934839637019,
+     "truncated": 2
+    },
+    "concurrency": 8
+   },
+   {
+    "suite": "docparse",
+    "task": "opb_fr",
+    "tier": "quick",
+    "samples": 103,
+    "errors": 0,
+    "scores": {
+     "acc": 0.36538461538461536,
+     "fra_pass_rate": 0.36538461538461536,
+     "tests": 208,
+     "passed": 76,
+     "all_html_pass_rate": 0.3524590163934426,
+     "convert_failed": 0
+    },
+    "ci95": [
+     0.3029341846027797,
+     0.43271735881456613
+    ],
+    "timing": {
+     "pages": 103,
+     "completed": 103,
+     "failed": 0,
+     "duration_s": 626.1125399029697,
+     "pages_per_min": 9.870430004416987,
+     "request_throughput": 0.1645071667402831,
+     "output_throughput": 330.9037701626415,
+     "mean_output_len": 2011.485436893204,
+     "e2el_ms_p50": 26879.455393005628,
+     "e2el_ms_p90": 154266.87243499327,
+     "ttft_ms_p50": 469.9977340060286,
+     "truncated": 14
+    },
+    "concurrency": 8
+   },
+   {
+    "suite": "docparse",
+    "task": "opb_hw",
+    "tier": "quick",
+    "samples": 86,
+    "errors": 0,
+    "scores": {
+     "acc": 0.3324175824175824,
+     "handwriting_pass_rate": 0.3324175824175824,
+     "tests": 364,
+     "passed": 121,
+     "all_html_pass_rate": 0.34108527131782945,
+     "convert_failed": 0
+    },
+    "ci95": [
+     0.28599439549693384,
+     0.38234110543607647
+    ],
+    "timing": {
+     "pages": 86,
+     "completed": 86,
+     "failed": 0,
+     "duration_s": 332.33732375199907,
+     "pages_per_min": 15.526393309499477,
+     "request_throughput": 0.2587732218249913,
+     "output_throughput": 314.99621775289785,
+     "mean_output_len": 1217.2674418604652,
+     "e2el_ms_p50": 7913.658569974359,
+     "e2el_ms_p90": 80118.14368702471,
+     "ttft_ms_p50": 613.8663820456713,
+     "truncated": 9
+    },
+    "concurrency": 8
+   }
+  ],
+  "acc.docparse.olmocr": 0.753,
+  "acc.docparse.olmocr.ci95": [
+   0.725,
+   0.781
+  ],
+  "acc.docparse.omnidocbench": 0.9044057100325547,
+  "acc.docparse.opb_fr": 0.36538461538461536,
+  "acc.docparse.opb_fr.ci95": [
+   0.3029341846027797,
+   0.43271735881456613
+  ],
+  "acc.docparse.opb_hw": 0.3324175824175824,
+  "acc.docparse.opb_hw.ci95": [
+   0.28599439549693384,
+   0.38234110543607647
+  ],
+  "mem_peak_gib": 35.84,
+  "mem_total_gib": 119.6,
+  "power_mean_w": 19.5,
+  "power_peak_w": 42.4,
+  "temp_peak_c": 76.0,
+  "energy_j": 42442.2,
+  "energy_source": "nvml-counter",
+  "energy_window": "server busy",
+  "energy_process_j": 52870.0,
+  "work_s": 1748.2,
+  "node_mem_peak_gib": 35.76,
+  "vllm.weights_gib": 6.33,
+  "vllm.kv_cache_gib": 11.25,
+  "vllm.kv_cache_tokens": 196608.0,
+  "vllm.max_concurrency_x": 24.0,
+  "vllm.cuda_graph_gib": 0.2
  },
  {
   "bench": "homelab-docparse-docling.c1",
@@ -2114,7 +2429,7 @@
   "duration_s": 515.8787741661072,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 19.67,
+  "disk_gb": 19.7,
   "what": {
    "engine": "vLLM",
    "precision": "NVFP4"
@@ -2183,7 +2498,7 @@
   "duration_s": 646.3665988445282,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 19.67,
+  "disk_gb": 19.7,
   "what": {
    "engine": "vLLM",
    "precision": "NVFP4"
@@ -2252,7 +2567,7 @@
   "duration_s": 3388.563997030258,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 19.67,
+  "disk_gb": 19.7,
   "what": {
    "engine": "vLLM",
    "precision": "NVFP4"
@@ -2461,7 +2776,7 @@
   "duration_s": 1241.1809992790222,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 24.24,
+  "disk_gb": 24.3,
   "what": {
    "engine": "vLLM",
    "precision": "NVFP4"
@@ -2530,7 +2845,7 @@
   "duration_s": 1420.3310995101929,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 24.24,
+  "disk_gb": 24.3,
   "what": {
    "engine": "vLLM",
    "precision": "NVFP4"
@@ -2599,7 +2914,7 @@
   "duration_s": 6919.45841550827,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 24.24,
+  "disk_gb": 24.3,
   "what": {
    "engine": "vLLM",
    "precision": "NVFP4"
@@ -11092,11 +11407,38 @@
    "metric": "training tokens/s"
   },
   "rate_metric": "training tokens/s",
-  "energy_j": 118600.0,
+  "ft.model": "google/gemma-4-E4B-it",
+  "ft.qlora": false,
+  "ft.seq_length": 2048,
+  "ft.tokens_per_step": 8192,
+  "ft.lora_r": 16,
+  "ft.trainable_params_m": 36.7,
+  "ft.steps": 300,
+  "ft.tokens": 2445985,
+  "ft.seconds": 2340.453,
+  "ft.train_tokens_per_s": 1045.1,
+  "ft.step_time_s_p50": 7.8125,
+  "ft.step_time_s_p90": 7.9516,
+  "ft.weights_gib": 15.07,
+  "ft.torch_peak_allocated_gib": 16.44,
+  "ft.torch_peak_reserved_gib": 16.74,
+  "ft.system_mem_peak_gib": 27.404,
+  "ft.loss_start": 1.6539,
+  "ft.loss_end": 1.1341,
+  "ft.loss_drop": 0.3143,
+  "ft.loss_ok": true,
+  "ft.energy_j": 113347.767,
+  "ft.kwh_per_1m_tokens": 0.0129,
+  "ft.tokens_per_joule": 21.579,
+  "ft.joules_per_token": 0.04634,
+  "window": [
+   1796544817.881,
+   1796547159.323
+  ],
+  "energy_j": 113330.0,
   "energy_source": "nvml-counter",
-  "energy_window": "process",
-  "energy_process_j": 118600.0,
-  "node_mem_peak_gib": 36.62
+  "energy_window": "requests",
+  "node_mem_peak_gib": 27.4
  },
  {
   "bench": "homelab-ft-gemma4-e4b-qlora",
@@ -11129,11 +11471,38 @@
    "metric": "training tokens/s"
   },
   "rate_metric": "training tokens/s",
-  "energy_j": 125240.0,
+  "ft.model": "google/gemma-4-E4B-it",
+  "ft.qlora": true,
+  "ft.seq_length": 2048,
+  "ft.tokens_per_step": 8192,
+  "ft.lora_r": 16,
+  "ft.trainable_params_m": 36.7,
+  "ft.steps": 300,
+  "ft.tokens": 2445985,
+  "ft.seconds": 2476.925,
+  "ft.train_tokens_per_s": 987.5,
+  "ft.step_time_s_p50": 8.2635,
+  "ft.step_time_s_p90": 8.4027,
+  "ft.weights_gib": 10.37,
+  "ft.torch_peak_allocated_gib": 11.75,
+  "ft.torch_peak_reserved_gib": 12.04,
+  "ft.system_mem_peak_gib": 21.829,
+  "ft.loss_start": 1.6384,
+  "ft.loss_end": 1.1472,
+  "ft.loss_drop": 0.2998,
+  "ft.loss_ok": true,
+  "ft.energy_j": 118536.455,
+  "ft.kwh_per_1m_tokens": 0.0135,
+  "ft.tokens_per_joule": 20.635,
+  "ft.joules_per_token": 0.04846,
+  "window": [
+   1796547523.173,
+   1796550001.113
+  ],
+  "energy_j": 118490.0,
   "energy_source": "nvml-counter",
-  "energy_window": "process",
-  "energy_process_j": 125240.0,
-  "node_mem_peak_gib": 26.98
+  "energy_window": "requests",
+  "node_mem_peak_gib": 21.82
  },
  {
   "bench": "homelab-ft-llama32-1b-lora",
@@ -11165,10 +11534,37 @@
    "metric": "training tokens/s"
   },
   "rate_metric": "training tokens/s",
-  "energy_j": 74000.0,
+  "ft.model": "unsloth/Llama-3.2-1B",
+  "ft.qlora": false,
+  "ft.seq_length": 2048,
+  "ft.tokens_per_step": 8192,
+  "ft.lora_r": 16,
+  "ft.trainable_params_m": 11.27,
+  "ft.steps": 300,
+  "ft.tokens": 2450208,
+  "ft.seconds": 2177.21,
+  "ft.train_tokens_per_s": 1125.4,
+  "ft.step_time_s_p50": 7.2815,
+  "ft.step_time_s_p90": 7.2895,
+  "ft.weights_gib": 2.39,
+  "ft.torch_peak_allocated_gib": 4.61,
+  "ft.torch_peak_reserved_gib": 5.18,
+  "ft.system_mem_peak_gib": 14.046,
+  "ft.loss_start": 1.693,
+  "ft.loss_end": 1.188,
+  "ft.loss_drop": 0.2983,
+  "ft.loss_ok": true,
+  "ft.energy_j": 71295.653,
+  "ft.kwh_per_1m_tokens": 0.0081,
+  "ft.tokens_per_joule": 34.367,
+  "ft.joules_per_token": 0.0291,
+  "window": [
+   1796540042.747,
+   1796542220.877
+  ],
+  "energy_j": 71260.0,
   "energy_source": "nvml-counter",
-  "energy_window": "process",
-  "energy_process_j": 74000.0,
+  "energy_window": "requests",
   "node_mem_peak_gib": 14.04
  },
  {
@@ -11201,10 +11597,37 @@
    "metric": "training tokens/s"
   },
   "rate_metric": "training tokens/s",
-  "energy_j": 75750.0,
+  "ft.model": "unsloth/Llama-3.2-1B",
+  "ft.qlora": true,
+  "ft.seq_length": 2048,
+  "ft.tokens_per_step": 8192,
+  "ft.lora_r": 16,
+  "ft.trainable_params_m": 11.27,
+  "ft.steps": 300,
+  "ft.tokens": 2450208,
+  "ft.seconds": 2234.303,
+  "ft.train_tokens_per_s": 1096.6,
+  "ft.step_time_s_p50": 7.4739,
+  "ft.step_time_s_p90": 7.482,
+  "ft.weights_gib": 1.12,
+  "ft.torch_peak_allocated_gib": 3.37,
+  "ft.torch_peak_reserved_gib": 3.94,
+  "ft.system_mem_peak_gib": 12.468,
+  "ft.loss_start": 1.761,
+  "ft.loss_end": 1.2251,
+  "ft.loss_drop": 0.3043,
+  "ft.loss_ok": true,
+  "ft.energy_j": 72789.417,
+  "ft.kwh_per_1m_tokens": 0.0083,
+  "ft.tokens_per_joule": 33.662,
+  "ft.joules_per_token": 0.02971,
+  "window": [
+   1796542351.471,
+   1796544586.684
+  ],
+  "energy_j": 72760.0,
   "energy_source": "nvml-counter",
-  "energy_window": "process",
-  "energy_process_j": 75750.0,
+  "energy_window": "requests",
   "node_mem_peak_gib": 12.47
  },
  {
@@ -11226,17 +11649,49 @@
   ],
   "gpu": "NVIDIA GB10",
   "start": 1796670614.387355,
-  "end": null,
-  "duration_s": null,
-  "return_code": null,
-  "status": "running",
+  "end": 1796677569.6123736,
+  "duration_s": 6955.225018501282,
+  "return_code": 0,
+  "status": "ok",
   "disk_gb": 16.4,
   "what": {
    "engine": "unsloth + TRL (LoRA)",
    "workload": "sequences of 2048 tokens, LoRA rank 16",
    "metric": "training tokens/s"
   },
-  "rate_metric": "training tokens/s"
+  "rate_metric": "training tokens/s",
+  "ft.model": "Qwen/Qwen3-8B",
+  "ft.qlora": false,
+  "ft.seq_length": 2048,
+  "ft.tokens_per_step": 8192,
+  "ft.lora_r": 16,
+  "ft.trainable_params_m": 43.65,
+  "ft.steps": 300,
+  "ft.tokens": 2450216,
+  "ft.seconds": 6616.467,
+  "ft.train_tokens_per_s": 370.3,
+  "ft.step_time_s_p50": 22.1212,
+  "ft.step_time_s_p90": 22.1638,
+  "ft.weights_gib": 15.48,
+  "ft.torch_peak_allocated_gib": 17.98,
+  "ft.torch_peak_reserved_gib": 18.58,
+  "ft.system_mem_peak_gib": 30.401,
+  "ft.loss_start": 1.3478,
+  "ft.loss_end": 0.9239,
+  "ft.loss_drop": 0.3145,
+  "ft.loss_ok": true,
+  "ft.energy_j": 285081.341,
+  "ft.kwh_per_1m_tokens": 0.0323,
+  "ft.tokens_per_joule": 8.595,
+  "ft.joules_per_token": 0.11635,
+  "window": [
+   1796670949.589,
+   1796677567.365
+  ],
+  "energy_j": 285050.0,
+  "energy_source": "nvml-counter",
+  "energy_window": "requests",
+  "node_mem_peak_gib": 30.39
  },
  {
   "bench": "homelab-ft-qwen3-8b-qlora",
@@ -11256,11 +11711,11 @@
    "Qwen/Qwen3-8B"
   ],
   "gpu": "NVIDIA GB10",
-  "start": 1796555407.4624677,
-  "end": 1796560808.4539855,
-  "duration_s": 5400.991517782211,
-  "return_code": -15,
-  "status": "failed",
+  "start": 1796677570.9989629,
+  "end": 1796684667.478827,
+  "duration_s": 7096.479864120483,
+  "return_code": 0,
+  "status": "ok",
   "disk_gb": 16.4,
   "what": {
    "engine": "unsloth + TRL (QLoRA, 4-bit base)",
@@ -11268,11 +11723,38 @@
    "metric": "training tokens/s"
   },
   "rate_metric": "training tokens/s",
-  "energy_j": 223460.0,
+  "ft.model": "Qwen/Qwen3-8B",
+  "ft.qlora": true,
+  "ft.seq_length": 2048,
+  "ft.tokens_per_step": 8192,
+  "ft.lora_r": 16,
+  "ft.trainable_params_m": 43.65,
+  "ft.steps": 300,
+  "ft.tokens": 2450216,
+  "ft.seconds": 6813.931,
+  "ft.train_tokens_per_s": 359.6,
+  "ft.step_time_s_p50": 22.7917,
+  "ft.step_time_s_p90": 22.811,
+  "ft.weights_gib": 7.19,
+  "ft.torch_peak_allocated_gib": 9.78,
+  "ft.torch_peak_reserved_gib": 10.39,
+  "ft.system_mem_peak_gib": 19.771,
+  "ft.loss_start": 1.3671,
+  "ft.loss_end": 0.9377,
+  "ft.loss_drop": 0.3141,
+  "ft.loss_ok": true,
+  "ft.energy_j": 302542.731,
+  "ft.kwh_per_1m_tokens": 0.0343,
+  "ft.tokens_per_joule": 8.099,
+  "ft.joules_per_token": 0.12348,
+  "window": [
+   1796677850.121,
+   1796684665.358
+  ],
+  "energy_j": 302490.0,
   "energy_source": "nvml-counter",
-  "energy_window": "process",
-  "energy_process_j": 223460.0,
-  "node_mem_peak_gib": 20.7
+  "energy_window": "requests",
+  "node_mem_peak_gib": 19.77
  },
  {
   "bench": "homelab-llamacpp-deepseek-v4-flash-q2-bfcl",
@@ -18615,7 +19097,7 @@
   "duration_s": 139.76011085510254,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 19.67,
+  "disk_gb": 19.7,
   "what": {
    "engine": "vLLM",
    "precision": "NVFP4",
@@ -18684,7 +19166,7 @@
   "duration_s": 87.51468133926392,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 19.67,
+  "disk_gb": 19.7,
   "what": {
    "engine": "vLLM",
    "precision": "NVFP4",
@@ -18752,7 +19234,7 @@
   "duration_s": 86.47385311126709,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 19.67,
+  "disk_gb": 19.7,
   "what": {
    "engine": "vLLM",
    "precision": "NVFP4",
@@ -18821,7 +19303,7 @@
   "duration_s": 282.3858096599579,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 19.67,
+  "disk_gb": 19.7,
   "what": {
    "engine": "vLLM",
    "precision": "NVFP4",
@@ -18890,7 +19372,7 @@
   "duration_s": 691.6944346427917,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 19.67,
+  "disk_gb": 19.7,
   "what": {
    "engine": "vLLM",
    "precision": "NVFP4",
@@ -18959,7 +19441,7 @@
   "duration_s": 74.02659893035889,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 19.67,
+  "disk_gb": 19.7,
   "what": {
    "engine": "vLLM",
    "precision": "NVFP4",
@@ -19028,7 +19510,7 @@
   "duration_s": 103.27447700500488,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 19.67,
+  "disk_gb": 19.7,
   "what": {
    "engine": "vLLM",
    "precision": "NVFP4",
@@ -19097,7 +19579,7 @@
   "duration_s": 40.79305362701416,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 19.67,
+  "disk_gb": 19.7,
   "what": {
    "engine": "vLLM",
    "precision": "NVFP4",
@@ -19166,7 +19648,7 @@
   "duration_s": 51.96938347816467,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 19.67,
+  "disk_gb": 19.7,
   "what": {
    "engine": "vLLM",
    "precision": "NVFP4"
@@ -19233,7 +19715,7 @@
   "duration_s": 71.35536408424377,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 19.67,
+  "disk_gb": 19.7,
   "what": {
    "engine": "vLLM",
    "precision": "NVFP4"
@@ -19299,7 +19781,7 @@
   "duration_s": 81.10270380973816,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 19.67,
+  "disk_gb": 19.7,
   "what": {
    "engine": "vLLM",
    "precision": "NVFP4",
@@ -19368,7 +19850,7 @@
   "duration_s": 36.881338357925415,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 19.67,
+  "disk_gb": 19.7,
   "what": {
    "engine": "vLLM",
    "precision": "NVFP4"
@@ -19435,7 +19917,7 @@
   "duration_s": 55.0985050201416,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 19.67,
+  "disk_gb": 19.7,
   "what": {
    "engine": "vLLM",
    "precision": "NVFP4"
@@ -19501,7 +19983,7 @@
   "duration_s": 11194.651092529297,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 19.67,
+  "disk_gb": 19.7,
   "what": {
    "engine": "vLLM",
    "precision": "NVFP4",
@@ -19541,14 +20023,14 @@
   ],
   "mem_peak_gib": 71.49,
   "mem_total_gib": 119.6,
-  "power_mean_w": 29.9,
+  "power_mean_w": 30.0,
   "power_peak_w": 77.1,
   "temp_peak_c": 86.0,
-  "energy_j": 334503.3,
+  "energy_j": 335946.69999999995,
   "energy_source": "nvml-counter",
   "energy_window": "server busy",
   "energy_process_j": 337059.0,
-  "work_s": 11003.6,
+  "work_s": 11124.8,
   "node_mem_peak_gib": 71.48,
   "vllm.weights_gib": 18.91,
   "vllm.kv_cache_gib": 16.88,
@@ -19666,7 +20148,7 @@
     "end": 1794879783.9470425,
     "status": "ok",
     "duration_s": 2841.3696711063385,
-    "energy_j": 78628.5,
+    "energy_j": 79147.9,
     "modes": [
      "off"
     ],
@@ -19681,7 +20163,7 @@
     "end": 1794766789.4044895,
     "status": "ok",
     "duration_s": 7060.579646348953,
-    "energy_j": 189961.8,
+    "energy_j": 190885.8,
     "modes": [
      "on"
     ],
@@ -19723,7 +20205,7 @@
   "duration_s": 3110.858476161957,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 19.67,
+  "disk_gb": 19.7,
   "what": {
    "engine": "vLLM",
    "precision": "NVFP4",
@@ -19786,11 +20268,11 @@
   "power_mean_w": 58.9,
   "power_peak_w": 66.9,
   "temp_peak_c": 86.0,
-  "energy_j": 181214.2,
+  "energy_j": 182388.6,
   "energy_source": "nvml-counter",
   "energy_window": "server busy",
   "energy_process_j": 182380.0,
-  "work_s": 3018.4,
+  "work_s": 3110.9,
   "node_mem_peak_gib": 92.81,
   "vllm.weights_gib": 18.91,
   "vllm.kv_cache_gib": 12.19,
@@ -19823,7 +20305,7 @@
   "duration_s": 78.14410376548767,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 19.67,
+  "disk_gb": 19.7,
   "what": {
    "engine": "vLLM",
    "precision": "NVFP4",
@@ -19867,6 +20349,72 @@
   "vllm.cuda_graph_gib": 1.03
  },
  {
+  "bench": "homelab-vllm-gemma4-26b-a4b-nvfp4-mtp.swebench",
+  "file": "homelab-vllm-gemma4-26b-a4b-nvfp4-mtp.swebench.0.nolog.data",
+  "tags": [
+   "agent",
+   "homelab",
+   "inference",
+   "longctx",
+   "moe",
+   "monogpu",
+   "mtp",
+   "nvfp4",
+   "text",
+   "vllm"
+  ],
+  "group": "serving",
+  "engine": "vllm",
+  "models": [
+   "nvidia/Gemma-4-26B-A4B-NVFP4",
+   "google/gemma-4-26B-A4B-it-assistant"
+  ],
+  "gpu": "NVIDIA GB10",
+  "start": 1796790596.4717689,
+  "end": 1796817299.475786,
+  "duration_s": 26703.00401711464,
+  "return_code": 0,
+  "status": "ok",
+  "disk_gb": 19.7,
+  "what": {
+   "engine": "vLLM",
+   "precision": "NVFP4"
+  },
+  "swebench.samples": 50,
+  "swebench.solved": 12,
+  "swebench.submitted": 23,
+  "swebench.step_limit": 16,
+  "swebench.time_limit": 7,
+  "swebench.looped": 28,
+  "swebench.errors": 4,
+  "swebench.agent_hours": 7.377965834207005,
+  "swebench.solved_per_hour": 1.6264645662038062,
+  "swebench.mean_steps": 107.0,
+  "swebench.partial": false,
+  "swebench.attempts": 1,
+  "swebench.resolved": 0.24,
+  "swebench.ci95": [
+   0.14297252401872207,
+   0.3741294937519236
+  ],
+  "mem_peak_gib": 70.92,
+  "mem_total_gib": 119.6,
+  "power_mean_w": 27.5,
+  "power_peak_w": 69.2,
+  "temp_peak_c": 85.0,
+  "energy_j": 728500.0,
+  "energy_source": "nvml-counter",
+  "energy_window": "server busy",
+  "energy_process_j": 732000.0,
+  "work_s": 26389.5,
+  "node_mem_peak_gib": 70.9,
+  "vllm.weights_gib": 18.91,
+  "vllm.kv_cache_gib": 12.19,
+  "vllm.kv_cache_tokens": 272970.0,
+  "vllm.max_concurrency_x": 16.66,
+  "vllm.cuda_graph_gib": 0.22
+ },
+ {
   "bench": "homelab-vllm-gemma4-26b-a4b-nvfp4-mtp.terminalbench",
   "file": "homelab-vllm-gemma4-26b-a4b-nvfp4-mtp.terminalbench.0.nolog.data",
   "tags": [
@@ -19894,7 +20442,7 @@
   "duration_s": 23974.28639101982,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 19.67,
+  "disk_gb": 19.7,
   "what": {
    "engine": "vLLM",
    "precision": "NVFP4",
@@ -19906,6 +20454,7 @@
   "swebench.solved": 19,
   "swebench.submitted": null,
   "swebench.step_limit": null,
+  "swebench.time_limit": null,
   "swebench.looped": null,
   "swebench.errors": {
    "AgentTimeoutError": 32
@@ -19913,6 +20462,8 @@
   "swebench.agent_hours": 6.65923141154978,
   "swebench.solved_per_hour": null,
   "swebench.mean_steps": null,
+  "swebench.partial": false,
+  "swebench.attempts": null,
   "swebench.resolved": 0.21348314606741572,
   "swebench.ci95": [
    0.14114687024752387,
@@ -19923,11 +20474,11 @@
   "power_mean_w": 26.4,
   "power_peak_w": 71.6,
   "temp_peak_c": 85.0,
-  "energy_j": 632500.0,
+  "energy_j": 632800.0,
   "energy_source": "nvml-counter",
   "energy_window": "server busy",
   "energy_process_j": 632800.0,
-  "work_s": 23944.0,
+  "work_s": 23974.3,
   "node_mem_peak_gib": 60.07,
   "vllm.weights_gib": 18.91,
   "vllm.kv_cache_gib": 8.44,
@@ -19961,7 +20512,7 @@
   "duration_s": 142.20442056655884,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 19.67,
+  "disk_gb": 19.7,
   "what": {
    "engine": "vLLM",
    "precision": "NVFP4"
@@ -20143,7 +20694,7 @@
   "duration_s": 389.39301919937134,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 34.23,
+  "disk_gb": 34.27,
   "what": {
    "engine": "vLLM",
    "precision": "FP8",
@@ -20211,7 +20762,7 @@
   "duration_s": 226.80828619003296,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 34.23,
+  "disk_gb": 34.27,
   "what": {
    "engine": "vLLM",
    "precision": "FP8",
@@ -20281,7 +20832,7 @@
   "duration_s": 174.4635615348816,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 34.23,
+  "disk_gb": 34.27,
   "what": {
    "engine": "vLLM",
    "precision": "FP8"
@@ -20349,7 +20900,7 @@
   "duration_s": 150.76313543319702,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 34.23,
+  "disk_gb": 34.27,
   "what": {
    "engine": "vLLM",
    "precision": "FP8"
@@ -20415,7 +20966,7 @@
   "duration_s": 288.0018615722656,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 34.23,
+  "disk_gb": 34.27,
   "what": {
    "engine": "vLLM",
    "precision": "FP8",
@@ -20485,7 +21036,7 @@
   "duration_s": 88.02659201622009,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 34.23,
+  "disk_gb": 34.27,
   "what": {
    "engine": "vLLM",
    "precision": "FP8"
@@ -20553,7 +21104,7 @@
   "duration_s": 84.3325035572052,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 34.23,
+  "disk_gb": 34.27,
   "what": {
    "engine": "vLLM",
    "precision": "FP8"
@@ -20619,7 +21170,7 @@
   "duration_s": 3750.8703560829163,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 34.23,
+  "disk_gb": 34.27,
   "what": {
    "engine": "vLLM",
    "precision": "FP8",
@@ -20741,7 +21292,7 @@
   "duration_s": 265.84577918052673,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 34.23,
+  "disk_gb": 34.27,
   "what": {
    "engine": "vLLM",
    "precision": "FP8",
@@ -20811,7 +21362,7 @@
   "duration_s": 238.58951234817505,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 34.23,
+  "disk_gb": 34.27,
   "what": {
    "engine": "vLLM",
    "precision": "FP8"
@@ -20996,7 +21547,7 @@
   "duration_s": 747.5585744380951,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 24.24,
+  "disk_gb": 24.3,
   "what": {
    "engine": "vLLM",
    "precision": "NVFP4",
@@ -21255,7 +21806,7 @@
   "duration_s": 429.3629801273346,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 24.24,
+  "disk_gb": 24.3,
   "what": {
    "engine": "vLLM",
    "precision": "NVFP4",
@@ -21383,7 +21934,7 @@
   "duration_s": 261.03745436668396,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 24.24,
+  "disk_gb": 24.3,
   "what": {
    "engine": "vLLM",
    "precision": "NVFP4",
@@ -21452,7 +22003,7 @@
   "duration_s": 243.87772059440613,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 24.24,
+  "disk_gb": 24.3,
   "what": {
    "engine": "vLLM",
    "precision": "NVFP4",
@@ -21520,7 +22071,7 @@
   "duration_s": 152.91291403770447,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 24.24,
+  "disk_gb": 24.3,
   "what": {
    "engine": "vLLM",
    "precision": "NVFP4",
@@ -21589,7 +22140,7 @@
   "duration_s": 922.6748752593994,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 24.24,
+  "disk_gb": 24.3,
   "what": {
    "engine": "vLLM",
    "precision": "NVFP4",
@@ -21658,7 +22209,7 @@
   "duration_s": 2377.731935739517,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 24.24,
+  "disk_gb": 24.3,
   "what": {
    "engine": "vLLM",
    "precision": "NVFP4",
@@ -21727,7 +22278,7 @@
   "duration_s": 192.17025661468506,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 24.24,
+  "disk_gb": 24.3,
   "what": {
    "engine": "vLLM",
    "precision": "NVFP4",
@@ -21796,7 +22347,7 @@
   "duration_s": 314.840069770813,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 24.24,
+  "disk_gb": 24.3,
   "what": {
    "engine": "vLLM",
    "precision": "NVFP4",
@@ -21865,7 +22416,7 @@
   "duration_s": 77.56623768806458,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 24.24,
+  "disk_gb": 24.3,
   "what": {
    "engine": "vLLM",
    "precision": "NVFP4",
@@ -21935,7 +22486,7 @@
   "duration_s": 101.5715184211731,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 24.24,
+  "disk_gb": 24.3,
   "what": {
    "engine": "vLLM",
    "precision": "NVFP4"
@@ -22003,7 +22554,7 @@
   "duration_s": 111.61933922767639,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 24.24,
+  "disk_gb": 24.3,
   "what": {
    "engine": "vLLM",
    "precision": "NVFP4"
@@ -22069,7 +22620,7 @@
   "duration_s": 177.29352355003357,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 24.24,
+  "disk_gb": 24.3,
   "what": {
    "engine": "vLLM",
    "precision": "NVFP4",
@@ -22139,7 +22690,7 @@
   "duration_s": 61.93448734283447,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 24.24,
+  "disk_gb": 24.3,
   "what": {
    "engine": "vLLM",
    "precision": "NVFP4"
@@ -22207,7 +22758,7 @@
   "duration_s": 71.74551510810852,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 24.24,
+  "disk_gb": 24.3,
   "what": {
    "engine": "vLLM",
    "precision": "NVFP4"
@@ -22273,7 +22824,7 @@
   "duration_s": 16836.02313375473,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 24.24,
+  "disk_gb": 24.3,
   "what": {
    "engine": "vLLM",
    "precision": "NVFP4",
@@ -22529,7 +23080,7 @@
   "duration_s": 10241.630430459976,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 24.24,
+  "disk_gb": 24.3,
   "what": {
    "engine": "vLLM",
    "precision": "NVFP4",
@@ -22629,7 +23180,7 @@
   "duration_s": 154.0975296497345,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 24.24,
+  "disk_gb": 24.3,
   "what": {
    "engine": "vLLM",
    "precision": "NVFP4",
@@ -22673,6 +23224,72 @@
   "vllm.cuda_graph_gib": 1.13
  },
  {
+  "bench": "homelab-vllm-gemma4-31b-nvfp4-mtp.swebench",
+  "file": "homelab-vllm-gemma4-31b-nvfp4-mtp.swebench.0.nolog.data",
+  "tags": [
+   "agent",
+   "dense",
+   "homelab",
+   "inference",
+   "longctx",
+   "monogpu",
+   "mtp",
+   "nvfp4",
+   "text",
+   "vllm"
+  ],
+  "group": "serving",
+  "engine": "vllm",
+  "models": [
+   "RedHatAI/gemma-4-31B-it-NVFP4",
+   "google/gemma-4-31B-it-assistant"
+  ],
+  "gpu": "NVIDIA GB10",
+  "start": 1796784653.925343,
+  "end": 1796790248.9374435,
+  "duration_s": 5595.012100458145,
+  "return_code": 0,
+  "status": "ok",
+  "disk_gb": 24.3,
+  "what": {
+   "engine": "vLLM",
+   "precision": "NVFP4"
+  },
+  "swebench.samples": 50,
+  "swebench.solved": 26,
+  "swebench.submitted": 48,
+  "swebench.step_limit": 1,
+  "swebench.time_limit": 0,
+  "swebench.looped": 3,
+  "swebench.errors": 1,
+  "swebench.agent_hours": 1.478139690293206,
+  "swebench.solved_per_hour": 17.58967719406993,
+  "swebench.mean_steps": 33.64,
+  "swebench.partial": false,
+  "swebench.attempts": 1,
+  "swebench.resolved": 0.52,
+  "swebench.ci95": [
+   0.3851151225880844,
+   0.6520308760449429
+  ],
+  "mem_peak_gib": 85.17,
+  "mem_total_gib": 119.6,
+  "power_mean_w": 32.9,
+  "power_peak_w": 69.5,
+  "temp_peak_c": 84.0,
+  "energy_j": 180500.0,
+  "energy_source": "nvml-counter",
+  "energy_window": "server busy",
+  "energy_process_j": 183400.0,
+  "work_s": 5328.1,
+  "node_mem_peak_gib": 85.17,
+  "vllm.weights_gib": 20.65,
+  "vllm.kv_cache_gib": 44.09,
+  "vllm.kv_cache_tokens": 246887.0,
+  "vllm.max_concurrency_x": 15.07,
+  "vllm.cuda_graph_gib": 0.47
+ },
+ {
   "bench": "homelab-vllm-gemma4-31b-nvfp4-mtp.terminalbench",
   "file": "homelab-vllm-gemma4-31b-nvfp4-mtp.terminalbench.0.nolog.data",
   "tags": [
@@ -22700,7 +23317,7 @@
   "duration_s": 21763.264116048813,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 24.24,
+  "disk_gb": 24.3,
   "what": {
    "engine": "vLLM",
    "precision": "NVFP4",
@@ -22712,6 +23329,7 @@
   "swebench.solved": 25,
   "swebench.submitted": null,
   "swebench.step_limit": null,
+  "swebench.time_limit": null,
   "swebench.looped": null,
   "swebench.errors": {
    "AgentTimeoutError": 21,
@@ -22721,6 +23339,8 @@
   "swebench.agent_hours": 6.045038157304128,
   "swebench.solved_per_hour": null,
   "swebench.mean_steps": null,
+  "swebench.partial": false,
+  "swebench.attempts": null,
   "swebench.resolved": 0.2808988764044944,
   "swebench.ci95": [
    0.19809358040575942,
@@ -22770,7 +23390,7 @@
   "duration_s": 172.75966453552246,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 24.24,
+  "disk_gb": 24.3,
   "what": {
    "engine": "vLLM",
    "precision": "NVFP4"
@@ -22953,7 +23573,7 @@
   "duration_s": 565.0943796634674,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 0.94,
+  "disk_gb": 0.97,
   "what": {
    "engine": "vLLM",
    "precision": "BF16",
@@ -23022,7 +23642,7 @@
   "duration_s": 253.52268600463867,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 0.94,
+  "disk_gb": 0.97,
   "what": {
    "engine": "vLLM",
    "precision": "BF16",
@@ -23091,7 +23711,7 @@
   "duration_s": 263.2728831768036,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 0.94,
+  "disk_gb": 0.97,
   "what": {
    "engine": "vLLM",
    "precision": "BF16",
@@ -23160,7 +23780,7 @@
   "duration_s": 5626.33970785141,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 0.94,
+  "disk_gb": 0.97,
   "what": {
    "engine": "vLLM",
    "precision": "BF16",
@@ -23283,7 +23903,7 @@
   "duration_s": 203.22924184799194,
   "return_code": 0,
   "status": "ok",
-  "disk_gb": 0.94,
+  "disk_gb": 0.97,
   "what": {
    "engine": "vLLM",
    "precision": "BF16",
@@ -28403,6 +29023,7 @@
   "swebench.solved": 34,
   "swebench.submitted": null,
   "swebench.step_limit": null,
+  "swebench.time_limit": null,
   "swebench.looped": null,
   "swebench.errors": {
    "AgentTimeoutError": 47
@@ -28410,6 +29031,8 @@
   "swebench.agent_hours": 8.20187649263276,
   "swebench.solved_per_hour": null,
   "swebench.mean_steps": null,
+  "swebench.partial": false,
+  "swebench.attempts": null,
   "swebench.resolved": 0.38202247191011235,
   "swebench.ci95": [
    0.2879475721243411,
@@ -31481,6 +32104,7 @@
   "swebench.solved": 30,
   "swebench.submitted": null,
   "swebench.step_limit": null,
+  "swebench.time_limit": null,
   "swebench.looped": null,
   "swebench.errors": {
    "AgentTimeoutError": 39,
@@ -31489,6 +32113,8 @@
   "swebench.agent_hours": 7.210347142881817,
   "swebench.solved_per_hour": null,
   "swebench.mean_steps": null,
+  "swebench.partial": false,
+  "swebench.attempts": null,
   "swebench.resolved": 0.33707865168539325,
   "swebench.ci95": [
    0.24742688328112894,
@@ -32957,6 +33583,7 @@
   "swebench.solved": 19,
   "swebench.submitted": null,
   "swebench.step_limit": null,
+  "swebench.time_limit": null,
   "swebench.looped": null,
   "swebench.errors": {
    "AgentTimeoutError": 61
@@ -32964,6 +33591,8 @@
   "swebench.agent_hours": 8.641499942209986,
   "swebench.solved_per_hour": null,
   "swebench.mean_steps": null,
+  "swebench.partial": false,
+  "swebench.attempts": null,
   "swebench.resolved": 0.21348314606741572,
   "swebench.ci95": [
    0.14114687024752387,
@@ -37655,6 +38284,7 @@
   "swebench.solved": 27,
   "swebench.submitted": null,
   "swebench.step_limit": null,
+  "swebench.time_limit": null,
   "swebench.looped": null,
   "swebench.errors": {
    "AgentTimeoutError": 32
@@ -37662,6 +38292,8 @@
   "swebench.agent_hours": 7.695706613593631,
   "swebench.solved_per_hour": null,
   "swebench.mean_steps": null,
+  "swebench.partial": false,
+  "swebench.attempts": null,
   "swebench.resolved": 0.30337078651685395,
   "swebench.ci95": [
    0.21764052928150573,
@@ -38870,11 +39502,14 @@
   "swebench.solved": 3,
   "swebench.submitted": null,
   "swebench.step_limit": null,
+  "swebench.time_limit": null,
   "swebench.looped": null,
   "swebench.errors": {},
   "swebench.agent_hours": 0.182492339875963,
   "swebench.solved_per_hour": null,
   "swebench.mean_steps": null,
+  "swebench.partial": false,
+  "swebench.attempts": null,
   "swebench.resolved": 1.0,
   "swebench.ci95": [
    0.43849391955098227,
@@ -40587,6 +41222,7 @@
   "swebench.solved": 31,
   "swebench.submitted": null,
   "swebench.step_limit": null,
+  "swebench.time_limit": null,
   "swebench.looped": null,
   "swebench.errors": {
    "AgentTimeoutError": 34
@@ -40594,6 +41230,8 @@
   "swebench.agent_hours": 6.092939420276218,
   "swebench.solved_per_hour": null,
   "swebench.mean_steps": null,
+  "swebench.partial": false,
+  "swebench.attempts": null,
   "swebench.resolved": 0.34831460674157305,
   "swebench.ci95": [
    0.2574733314684021,
@@ -43954,6 +44592,44 @@
   "vllm.cuda_graph_gib": 1.99
  },
  {
+  "bench": "homelab-vllm-qwen38-27b-nvfp4-dflash2.swebench",
+  "file": "homelab-vllm-qwen38-27b-nvfp4-dflash2.swebench.0.nolog.data",
+  "tags": [
+   "agent",
+   "dense",
+   "dflash",
+   "homelab",
+   "inference",
+   "longctx",
+   "monogpu",
+   "nvfp4",
+   "text",
+   "vllm"
+  ],
+  "group": "serving",
+  "engine": "vllm",
+  "models": [
+   "nvidia/Qwen3.8-27B-NVFP4",
+   "z-lab/Qwen3.8-27B-DFlash2"
+  ],
+  "gpu": "NVIDIA GB10",
+  "start": 1796817711.1193874,
+  "end": null,
+  "duration_s": null,
+  "return_code": null,
+  "status": "running",
+  "disk_gb": 25.79,
+  "what": {
+   "engine": "vLLM",
+   "precision": "NVFP4"
+  },
+  "vllm.weights_gib": 23.59,
+  "vllm.kv_cache_gib": 24.0,
+  "vllm.kv_cache_tokens": 115292.0,
+  "vllm.max_concurrency_x": 7.04,
+  "vllm.cuda_graph_gib": 1.02
+ },
+ {
   "bench": "homelab-vllm-qwen38-27b-nvfp4-dflash2.terminalbench",
   "file": "homelab-vllm-qwen38-27b-nvfp4-dflash2.terminalbench.0.nolog.data",
   "tags": [
@@ -43993,6 +44669,7 @@
   "swebench.solved": 28,
   "swebench.submitted": null,
   "swebench.step_limit": null,
+  "swebench.time_limit": null,
   "swebench.looped": null,
   "swebench.errors": {
    "AgentTimeoutError": 56
@@ -44000,6 +44677,8 @@
   "swebench.agent_hours": 8.744560907880466,
   "swebench.solved_per_hour": null,
   "swebench.mean_steps": null,
+  "swebench.partial": false,
+  "swebench.attempts": null,
   "swebench.resolved": 0.3146067415730337,
   "swebench.ci95": [
    0.22750896837627055,
@@ -46008,11 +46687,14 @@
   "swebench.solved": 42,
   "swebench.submitted": 49,
   "swebench.step_limit": 0,
+  "swebench.time_limit": null,
   "swebench.looped": 0,
   "swebench.errors": 1,
   "swebench.agent_hours": 3.8044732425610226,
   "swebench.solved_per_hour": 11.039636060556768,
   "swebench.mean_steps": 33.88,
+  "swebench.partial": false,
+  "swebench.attempts": null,
   "swebench.resolved": 0.84,
   "swebench.ci95": [
    0.7148551903823401,
@@ -46070,6 +46752,7 @@
   "swebench.solved": 26,
   "swebench.submitted": null,
   "swebench.step_limit": null,
+  "swebench.time_limit": null,
   "swebench.looped": null,
   "swebench.errors": {
    "AgentTimeoutError": 74
@@ -46077,6 +46760,8 @@
   "swebench.agent_hours": 10.018353181017769,
   "swebench.solved_per_hour": null,
   "swebench.mean_steps": null,
+  "swebench.partial": false,
+  "swebench.attempts": null,
   "swebench.resolved": 0.29213483146067415,
   "swebench.ci95": [
    0.2078347417163135,
@@ -46280,6 +46965,2112 @@
   "vllm.kv_cache_tokens": 761294.0,
   "vllm.max_concurrency_x": 2.9,
   "vllm.cuda_graph_gib": 0.32
+ },
+ {
+  "bench": "homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.bfcl-ext",
+  "file": "homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.bfcl-ext.0.nolog.data",
+  "tags": [
+   "agent",
+   "container",
+   "fp8",
+   "homelab",
+   "inference",
+   "longctx",
+   "moe",
+   "monogpu",
+   "mtp",
+   "nvfp4",
+   "text",
+   "vllm"
+  ],
+  "group": "serving",
+  "engine": "vllm",
+  "models": [
+   "RadixArk/Qwen4-35B-A3B-NVFP4"
+  ],
+  "gpu": "NVIDIA GB10",
+  "start": 1796715892.0945764,
+  "end": 1796717046.8169937,
+  "duration_s": 1154.7224173545837,
+  "return_code": 0,
+  "status": "ok",
+  "disk_gb": 46.92,
+  "what": {
+   "engine": "vLLM",
+   "precision": "FP8, NVFP4"
+  },
+  "evals": [
+   {
+    "suite": "bfcl",
+    "task": "bfcl:simple_python",
+    "thinking": "off",
+    "samples": 200,
+    "correct": 175,
+    "scores": {
+     "acc": 0.875
+    },
+    "ci95": [
+     0.822,
+     0.9139
+    ],
+    "latency": {
+     "requests": 200,
+     "p50_s": 2.86,
+     "p90_s": 5.989,
+     "mean_s": 3.5183,
+     "output_tokens_mean": 70.8
+    }
+   },
+   {
+    "suite": "bfcl",
+    "task": "bfcl:multiple",
+    "thinking": "off",
+    "samples": 100,
+    "correct": 88,
+    "scores": {
+     "acc": 0.88
+    },
+    "ci95": [
+     0.8019,
+     0.93
+    ],
+    "latency": {
+     "requests": 100,
+     "p50_s": 3.3077,
+     "p90_s": 4.8856,
+     "mean_s": 3.7547,
+     "output_tokens_mean": 65.7
+    }
+   },
+   {
+    "suite": "bfcl",
+    "task": "bfcl:parallel",
+    "thinking": "off",
+    "samples": 100,
+    "correct": 70,
+    "scores": {
+     "acc": 0.7
+    },
+    "ci95": [
+     0.6041,
+     0.7811
+    ],
+    "latency": {
+     "requests": 100,
+     "p50_s": 5.4782,
+     "p90_s": 9.5288,
+     "mean_s": 6.6452,
+     "output_tokens_mean": 162.9
+    }
+   },
+   {
+    "suite": "bfcl",
+    "task": "bfcl:parallel_multiple",
+    "thinking": "off",
+    "samples": 100,
+    "correct": 78,
+    "scores": {
+     "acc": 0.78
+    },
+    "ci95": [
+     0.6893,
+     0.85
+    ],
+    "latency": {
+     "requests": 100,
+     "p50_s": 7.4223,
+     "p90_s": 10.4398,
+     "mean_s": 7.3821,
+     "output_tokens_mean": 173.8
+    }
+   },
+   {
+    "suite": "bfcl",
+    "task": "bfcl:irrelevance",
+    "thinking": "off",
+    "samples": 120,
+    "correct": 91,
+    "scores": {
+     "acc": 0.7583333333333333
+    },
+    "ci95": [
+     0.6745,
+     0.8261
+    ],
+    "latency": {
+     "requests": 120,
+     "p50_s": 7.0393,
+     "p90_s": 27.892,
+     "mean_s": 10.7377,
+     "output_tokens_mean": 211.2
+    }
+   },
+   {
+    "suite": "bfcl",
+    "task": "bfcl:live_simple",
+    "thinking": "off",
+    "samples": 129,
+    "correct": 85,
+    "scores": {
+     "acc": 0.6589147286821705
+    },
+    "ci95": [
+     0.5736,
+     0.7351
+    ],
+    "latency": {
+     "requests": 129,
+     "p50_s": 2.848,
+     "p90_s": 7.7102,
+     "mean_s": 4.1212,
+     "output_tokens_mean": 78.7
+    }
+   },
+   {
+    "suite": "bfcl",
+    "task": "bfcl:live_multiple",
+    "thinking": "off",
+    "samples": 527,
+    "correct": 399,
+    "scores": {
+     "acc": 0.7571157495256167
+    },
+    "ci95": [
+     0.7187,
+     0.7918
+    ],
+    "latency": {
+     "requests": 527,
+     "p50_s": 4.3084,
+     "p90_s": 7.8613,
+     "mean_s": 5.0356,
+     "output_tokens_mean": 70.1
+    }
+   },
+   {
+    "suite": "bfcl",
+    "task": "bfcl:live_irrelevance",
+    "thinking": "off",
+    "samples": 442,
+    "correct": 340,
+    "scores": {
+     "acc": 0.7692307692307693
+    },
+    "ci95": [
+     0.7277,
+     0.8061
+    ],
+    "latency": {
+     "requests": 442,
+     "p50_s": 5.7801,
+     "p90_s": 16.6637,
+     "mean_s": 9.0249,
+     "output_tokens_mean": 148.6
+    }
+   },
+   {
+    "suite": "bfcl",
+    "task": "bfcl:multi_turn_base",
+    "thinking": "off",
+    "samples": 100,
+    "correct": 62,
+    "scores": {
+     "acc": 0.62
+    },
+    "ci95": [
+     0.5221,
+     0.709
+    ],
+    "latency": {
+     "requests": 1118,
+     "p50_s": 5.4881,
+     "p90_s": 10.558,
+     "mean_s": 6.267,
+     "output_tokens_mean": 80.1,
+     "turns": 368,
+     "turn_p50_s": 16.5093,
+     "turn_p90_s": 33.2775
+    }
+   },
+   {
+    "suite": "bfcl",
+    "task": "bfcl:overall",
+    "thinking": "off",
+    "scores": {
+     "non_live": 0.8087,
+     "live": 0.7378,
+     "multi_turn": 0.62,
+     "irrelevance": 0.7638,
+     "overall": 0.7326
+    }
+   }
+  ],
+  "mem_peak_gib": 92.17,
+  "mem_total_gib": 119.6,
+  "power_mean_w": 35.5,
+  "power_peak_w": 45.0,
+  "temp_peak_c": 79.0,
+  "energy_j": 40770.0,
+  "energy_source": "nvml-counter",
+  "energy_window": "process",
+  "energy_process_j": 40770.0,
+  "node_mem_peak_gib": 92.16,
+  "vllm.weights_gib": 24.81,
+  "vllm.kv_cache_gib": 10.0,
+  "vllm.kv_cache_tokens": 761294.0,
+  "vllm.max_concurrency_x": 2.9,
+  "vllm.cuda_graph_gib": 0.77
+ },
+ {
+  "bench": "homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.bfcl-lat",
+  "file": "homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.bfcl-lat.0.nolog.data",
+  "tags": [
+   "agent",
+   "container",
+   "fp8",
+   "homelab",
+   "inference",
+   "longctx",
+   "moe",
+   "monogpu",
+   "mtp",
+   "nvfp4",
+   "text",
+   "vllm"
+  ],
+  "group": "serving",
+  "engine": "vllm",
+  "models": [
+   "RadixArk/Qwen4-35B-A3B-NVFP4"
+  ],
+  "gpu": "NVIDIA GB10",
+  "start": 1796717048.118457,
+  "end": 1796717527.8414884,
+  "duration_s": 479.7230312824249,
+  "return_code": 0,
+  "status": "ok",
+  "disk_gb": 46.92,
+  "what": {
+   "engine": "vLLM",
+   "precision": "FP8, NVFP4"
+  },
+  "evals": [
+   {
+    "suite": "bfcl",
+    "task": "bfcl:simple_python",
+    "thinking": "off",
+    "samples": 40,
+    "correct": 33,
+    "scores": {
+     "acc": 0.825
+    },
+    "ci95": [
+     0.6805,
+     0.9125
+    ],
+    "latency": {
+     "requests": 40,
+     "p50_s": 1.0262,
+     "p90_s": 1.6786,
+     "mean_s": 1.247,
+     "output_tokens_mean": 77.5
+    }
+   },
+   {
+    "suite": "bfcl",
+    "task": "bfcl:parallel_multiple",
+    "thinking": "off",
+    "samples": 20,
+    "correct": 16,
+    "scores": {
+     "acc": 0.8
+    },
+    "ci95": [
+     0.584,
+     0.9193
+    ],
+    "latency": {
+     "requests": 20,
+     "p50_s": 2.3886,
+     "p90_s": 3.3225,
+     "mean_s": 2.3459,
+     "output_tokens_mean": 158.2
+    }
+   },
+   {
+    "suite": "bfcl",
+    "task": "bfcl:multi_turn_base",
+    "thinking": "off",
+    "samples": 20,
+    "correct": 11,
+    "scores": {
+     "acc": 0.55
+    },
+    "ci95": [
+     0.3421,
+     0.7418
+    ],
+    "latency": {
+     "requests": 236,
+     "p50_s": 1.3137,
+     "p90_s": 2.813,
+     "mean_s": 1.5961,
+     "output_tokens_mean": 81.1,
+     "turns": 73,
+     "turn_p50_s": 4.9622,
+     "turn_p90_s": 7.6274
+    }
+   },
+   {
+    "suite": "bfcl",
+    "task": "bfcl:overall",
+    "thinking": "off",
+    "scores": {
+     "non_live": 0.8125,
+     "multi_turn": 0.55,
+     "overall": 0.6813
+    }
+   }
+  ],
+  "mem_peak_gib": 92.13,
+  "mem_total_gib": 119.6,
+  "power_mean_w": 26.7,
+  "power_peak_w": 40.0,
+  "temp_peak_c": 76.0,
+  "energy_j": 12730.0,
+  "energy_source": "nvml-counter",
+  "energy_window": "process",
+  "energy_process_j": 12730.0,
+  "node_mem_peak_gib": 92.12,
+  "vllm.weights_gib": 24.81,
+  "vllm.kv_cache_gib": 10.0,
+  "vllm.kv_cache_tokens": 761294.0,
+  "vllm.max_concurrency_x": 2.9,
+  "vllm.cuda_graph_gib": 0.77
+ },
+ {
+  "bench": "homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.conc32",
+  "file": "homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.conc32.0.data",
+  "tags": [
+   "agent",
+   "container",
+   "fp8",
+   "homelab",
+   "inference",
+   "longctx",
+   "moe",
+   "monogpu",
+   "mtp",
+   "nvfp4",
+   "text",
+   "vllm"
+  ],
+  "group": "serving",
+  "engine": "vllm",
+  "models": [
+   "RadixArk/Qwen4-35B-A3B-NVFP4"
+  ],
+  "gpu": "NVIDIA GB10",
+  "start": 1796779198.2526991,
+  "end": 1796779513.584071,
+  "duration_s": 315.3313717842102,
+  "return_code": 0,
+  "status": "ok",
+  "disk_gb": 46.92,
+  "what": {
+   "engine": "vLLM",
+   "precision": "FP8, NVFP4"
+  },
+  "output_throughput": 329.76344860902526,
+  "total_throughput": 989.2903458270757,
+  "request_throughput": 0.6440692355645025,
+  "ttft_ms_p50": 13376.03962852154,
+  "ttft_ms_p99": 32119.84112690377,
+  "tpot_ms_p50": 64.73270876614701,
+  "tpot_ms_p99": 95.70929375215938,
+  "itl_ms_p50": 152.42058702278882,
+  "e2el_ms_p50": 46707.88447247469,
+  "completed": 160,
+  "failed": 0,
+  "mean_input_len": 1024.0,
+  "mean_output_len": 512.0,
+  "e2el_ms_p90": 55338.50024510175,
+  "e2el_ms_p99": 68640.61026551353,
+  "pass_duration_s": 248.42049761896487,
+  "window": [
+   1796779264.9376953,
+   1796779513.358193
+  ],
+  "mem_peak_gib": 93.69,
+  "mem_total_gib": 119.6,
+  "power_mean_w": 32.5,
+  "power_peak_w": 42.0,
+  "temp_peak_c": 75.0,
+  "energy_j": 8100.0,
+  "energy_source": "nvml-counter",
+  "energy_window": "requests",
+  "node_mem_peak_gib": 93.69,
+  "output_tokens_per_joule": 10.114,
+  "vllm.weights_gib": 24.81,
+  "vllm.kv_cache_gib": 10.0,
+  "vllm.kv_cache_tokens": 761294.0,
+  "vllm.max_concurrency_x": 2.9,
+  "vllm.cuda_graph_gib": 0.77
+ },
+ {
+  "bench": "homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.conc4-32k",
+  "file": "homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.conc4-32k.0.data",
+  "tags": [
+   "agent",
+   "container",
+   "fp8",
+   "homelab",
+   "inference",
+   "longctx",
+   "moe",
+   "monogpu",
+   "mtp",
+   "nvfp4",
+   "text",
+   "vllm"
+  ],
+  "group": "serving",
+  "engine": "vllm",
+  "models": [
+   "RadixArk/Qwen4-35B-A3B-NVFP4"
+  ],
+  "gpu": "NVIDIA GB10",
+  "start": 1796691685.510028,
+  "end": 1796691775.296149,
+  "duration_s": 89.78612112998962,
+  "return_code": 0,
+  "status": "ok",
+  "disk_gb": 46.92,
+  "what": {
+   "engine": "vLLM",
+   "precision": "FP8, NVFP4"
+  },
+  "output_throughput": 30.09992773289628,
+  "total_throughput": 3882.8906775436203,
+  "request_throughput": 0.11757784270662609,
+  "ttft_ms_p50": 17007.13737649494,
+  "ttft_ms_p99": 26971.0302873404,
+  "tpot_ms_p50": 56.46284614705627,
+  "tpot_ms_p99": 97.04545191600096,
+  "itl_ms_p50": 74.34673799434677,
+  "e2el_ms_p50": 32721.139044995653,
+  "completed": 8,
+  "failed": 0,
+  "mean_input_len": 32768.0,
+  "mean_output_len": 256.0,
+  "e2el_ms_p90": 39423.279738094425,
+  "e2el_ms_p99": 44181.24012661108,
+  "pass_duration_s": 68.04003046697471,
+  "window": [
+   1796691707.0268795,
+   1796691775.06691
+  ],
+  "mem_peak_gib": 92.32,
+  "mem_total_gib": 119.6,
+  "power_mean_w": 40.7,
+  "power_peak_w": 46.4,
+  "temp_peak_c": 78.0,
+  "energy_j": 2710.0,
+  "energy_source": "nvml-counter",
+  "energy_window": "requests",
+  "node_mem_peak_gib": 92.31,
+  "output_tokens_per_joule": 0.756,
+  "vllm.weights_gib": 24.81,
+  "vllm.kv_cache_gib": 10.0,
+  "vllm.kv_cache_tokens": 761294.0,
+  "vllm.max_concurrency_x": 2.9,
+  "vllm.cuda_graph_gib": 0.77
+ },
+ {
+  "bench": "homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.conc8",
+  "file": "homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.conc8.0.data",
+  "tags": [
+   "agent",
+   "container",
+   "fp8",
+   "homelab",
+   "inference",
+   "longctx",
+   "moe",
+   "monogpu",
+   "mtp",
+   "nvfp4",
+   "text",
+   "vllm"
+  ],
+  "group": "serving",
+  "engine": "vllm",
+  "models": [
+   "RadixArk/Qwen4-35B-A3B-NVFP4"
+  ],
+  "gpu": "NVIDIA GB10",
+  "start": 1796690954.1787658,
+  "end": 1796691099.7540743,
+  "duration_s": 145.57530856132507,
+  "return_code": 0,
+  "status": "ok",
+  "disk_gb": 46.92,
+  "what": {
+   "engine": "vLLM",
+   "precision": "FP8, NVFP4"
+  },
+  "output_throughput": 187.72513392938177,
+  "total_throughput": 563.1754017881452,
+  "request_throughput": 0.36665065220582377,
+  "ttft_ms_p50": 438.7291474849917,
+  "ttft_ms_p99": 1692.3434175766306,
+  "tpot_ms_p50": 38.60500600490147,
+  "tpot_ms_p99": 55.41439782177556,
+  "itl_ms_p50": 95.13252100441605,
+  "e2el_ms_p50": 20537.62816049857,
+  "completed": 40,
+  "failed": 0,
+  "mean_input_len": 1024.0,
+  "mean_output_len": 512.0,
+  "e2el_ms_p90": 25544.96581509011,
+  "e2el_ms_p99": 28978.467648293004,
+  "pass_duration_s": 109.0956739319954,
+  "window": [
+   1796690990.452064,
+   1796691099.547738
+  ],
+  "mem_peak_gib": 92.24,
+  "mem_total_gib": 119.6,
+  "power_mean_w": 28.5,
+  "power_peak_w": 41.9,
+  "temp_peak_c": 73.0,
+  "energy_j": 3070.0,
+  "energy_source": "nvml-counter",
+  "energy_window": "requests",
+  "node_mem_peak_gib": 92.23,
+  "output_tokens_per_joule": 6.671,
+  "vllm.weights_gib": 24.81,
+  "vllm.kv_cache_gib": 10.0,
+  "vllm.kv_cache_tokens": 761294.0,
+  "vllm.max_concurrency_x": 2.9,
+  "vllm.cuda_graph_gib": 0.77
+ },
+ {
+  "bench": "homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.ctx128k",
+  "file": "homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.ctx128k.0.data",
+  "tags": [
+   "agent",
+   "container",
+   "fp8",
+   "homelab",
+   "inference",
+   "longctx",
+   "moe",
+   "monogpu",
+   "mtp",
+   "nvfp4",
+   "text",
+   "vllm"
+  ],
+  "group": "serving",
+  "engine": "vllm",
+  "models": [
+   "RadixArk/Qwen4-35B-A3B-NVFP4"
+  ],
+  "gpu": "NVIDIA GB10",
+  "start": 1796691326.544926,
+  "end": 1796691474.8741243,
+  "duration_s": 148.32919836044312,
+  "return_code": 0,
+  "status": "ok",
+  "disk_gb": 46.92,
+  "what": {
+   "engine": "vLLM",
+   "precision": "FP8, NVFP4"
+  },
+  "output_throughput": 7.28259996461178,
+  "total_throughput": 3706.8433819873962,
+  "request_throughput": 0.028447656111764766,
+  "ttft_ms_p50": 29552.057299995795,
+  "ttft_ms_p99": 29649.06552044209,
+  "tpot_ms_p50": 22.1967999490124,
+  "tpot_ms_p99": 23.200681050225874,
+  "itl_ms_p50": 51.06401798548177,
+  "e2el_ms_p50": 35212.24128699396,
+  "completed": 3,
+  "failed": 0,
+  "mean_input_len": 130048.0,
+  "mean_output_len": 256.0,
+  "e2el_ms_p90": 35280.472525418736,
+  "e2el_ms_p99": 35295.82455406431,
+  "pass_duration_s": 105.45684284897288,
+  "window": [
+   1796691369.172552,
+   1796691474.629395
+  ],
+  "mem_peak_gib": 92.31,
+  "mem_total_gib": 119.6,
+  "power_mean_w": 40.7,
+  "power_peak_w": 44.6,
+  "temp_peak_c": 79.0,
+  "energy_j": 4230.0,
+  "energy_source": "nvml-counter",
+  "energy_window": "requests",
+  "node_mem_peak_gib": 92.31,
+  "output_tokens_per_joule": 0.182,
+  "vllm.weights_gib": 24.81,
+  "vllm.kv_cache_gib": 10.0,
+  "vllm.kv_cache_tokens": 761294.0,
+  "vllm.max_concurrency_x": 2.9,
+  "vllm.cuda_graph_gib": 0.77
+ },
+ {
+  "bench": "homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.ctx256k",
+  "file": "homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.ctx256k.0.data",
+  "tags": [
+   "agent",
+   "container",
+   "fp8",
+   "homelab",
+   "inference",
+   "longctx",
+   "moe",
+   "monogpu",
+   "mtp",
+   "nvfp4",
+   "text",
+   "vllm"
+  ],
+  "group": "serving",
+  "engine": "vllm",
+  "models": [
+   "RadixArk/Qwen4-35B-A3B-NVFP4"
+  ],
+  "gpu": "NVIDIA GB10",
+  "start": 1796691476.1201835,
+  "end": 1796691684.1474164,
+  "duration_s": 208.02723288536072,
+  "return_code": 0,
+  "status": "ok",
+  "disk_gb": 46.92,
+  "what": {
+   "engine": "vLLM",
+   "precision": "FP8, NVFP4"
+  },
+  "output_throughput": 3.870175379669011,
+  "total_throughput": 3935.968361123384,
+  "request_throughput": 0.015117872576832074,
+  "ttft_ms_p50": 62168.74205603381,
+  "ttft_ms_p99": 62241.235750869964,
+  "tpot_ms_p50": 15.598499921479208,
+  "tpot_ms_p99": 15.973051221420368,
+  "itl_ms_p50": 52.58116603363305,
+  "e2el_ms_p50": 66146.359536011,
+  "completed": 2,
+  "failed": 0,
+  "mean_input_len": 260096.0,
+  "mean_output_len": 256.0,
+  "e2el_ms_p90": 66165.14883123455,
+  "e2el_ms_p99": 66169.37642265984,
+  "pass_duration_s": 132.29374634794658,
+  "window": [
+   1796691551.628464,
+   1796691683.9222102
+  ],
+  "mem_peak_gib": 92.32,
+  "mem_total_gib": 119.6,
+  "power_mean_w": 42.6,
+  "power_peak_w": 45.2,
+  "temp_peak_c": 79.0,
+  "energy_j": 5550.0,
+  "energy_source": "nvml-counter",
+  "energy_window": "requests",
+  "node_mem_peak_gib": 92.32,
+  "output_tokens_per_joule": 0.092,
+  "vllm.weights_gib": 24.81,
+  "vllm.kv_cache_gib": 10.0,
+  "vllm.kv_cache_tokens": 761294.0,
+  "vllm.max_concurrency_x": 2.9,
+  "vllm.cuda_graph_gib": 0.77
+ },
+ {
+  "bench": "homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.ctx32k-1",
+  "file": "homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.ctx32k-1.0.data",
+  "tags": [
+   "agent",
+   "container",
+   "fp8",
+   "homelab",
+   "inference",
+   "longctx",
+   "moe",
+   "monogpu",
+   "mtp",
+   "nvfp4",
+   "text",
+   "vllm"
+  ],
+  "group": "serving",
+  "engine": "vllm",
+  "models": [
+   "RadixArk/Qwen4-35B-A3B-NVFP4"
+  ],
+  "gpu": "NVIDIA GB10",
+  "start": 1796691776.5829334,
+  "end": 1796691905.1122146,
+  "duration_s": 128.52928113937378,
+  "return_code": 0,
+  "status": "ok",
+  "disk_gb": 46.92,
+  "what": {
+   "engine": "vLLM",
+   "precision": "FP8, NVFP4"
+  },
+  "output_throughput": 43.318436562144505,
+  "total_throughput": 2835.3270431066144,
+  "request_throughput": 0.08460632141043849,
+  "ttft_ms_p50": 644.1898439952638,
+  "ttft_ms_p99": 6878.13968734117,
+  "tpot_ms_p50": 20.48778696091155,
+  "tpot_ms_p99": 23.041109909416708,
+  "itl_ms_p50": 51.40402098186314,
+  "e2el_ms_p50": 11096.462752000662,
+  "completed": 8,
+  "failed": 0,
+  "mean_input_len": 33000.0,
+  "mean_output_len": 512.0,
+  "e2el_ms_p90": 14075.074240111278,
+  "e2el_ms_p99": 18621.22346261283,
+  "pass_duration_s": 94.55558245099382,
+  "window": [
+   1796691810.3211336,
+   1796691904.8767161
+  ],
+  "mem_peak_gib": 92.35,
+  "mem_total_gib": 119.6,
+  "power_mean_w": 26.7,
+  "power_peak_w": 44.0,
+  "temp_peak_c": 77.0,
+  "energy_j": 2480.0,
+  "energy_source": "nvml-counter",
+  "energy_window": "requests",
+  "node_mem_peak_gib": 92.35,
+  "output_tokens_per_joule": 1.652,
+  "vllm.weights_gib": 24.81,
+  "vllm.kv_cache_gib": 10.0,
+  "vllm.kv_cache_tokens": 761294.0,
+  "vllm.max_concurrency_x": 2.9,
+  "vllm.cuda_graph_gib": 0.77
+ },
+ {
+  "bench": "homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.ctx32k-4",
+  "file": "homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.ctx32k-4.0.data",
+  "tags": [
+   "agent",
+   "container",
+   "fp8",
+   "homelab",
+   "inference",
+   "longctx",
+   "moe",
+   "monogpu",
+   "mtp",
+   "nvfp4",
+   "text",
+   "vllm"
+  ],
+  "group": "serving",
+  "engine": "vllm",
+  "models": [
+   "RadixArk/Qwen4-35B-A3B-NVFP4"
+  ],
+  "gpu": "NVIDIA GB10",
+  "start": 1796691906.5002663,
+  "end": 1796692140.5471842,
+  "duration_s": 234.04691791534424,
+  "return_code": 0,
+  "status": "ok",
+  "disk_gb": 46.92,
+  "what": {
+   "engine": "vLLM",
+   "precision": "FP8, NVFP4"
+  },
+  "output_throughput": 84.71434221493735,
+  "total_throughput": 5544.818430287071,
+  "request_throughput": 0.1654576996385495,
+  "ttft_ms_p50": 845.7804104837123,
+  "ttft_ms_p99": 19660.515626772543,
+  "tpot_ms_p50": 33.80019182093039,
+  "tpot_ms_p99": 63.94997675651631,
+  "itl_ms_p50": 72.82346198917367,
+  "e2el_ms_p50": 19090.98325049854,
+  "completed": 32,
+  "failed": 0,
+  "mean_input_len": 33000.0,
+  "mean_output_len": 512.0,
+  "e2el_ms_p90": 38647.40726399468,
+  "e2el_ms_p99": 44420.82956871367,
+  "pass_duration_s": 193.40290642203763,
+  "window": [
+   1796691946.9166079,
+   1796692140.3195143
+  ],
+  "mem_peak_gib": 92.33,
+  "mem_total_gib": 119.6,
+  "power_mean_w": 33.5,
+  "power_peak_w": 47.3,
+  "temp_peak_c": 79.0,
+  "energy_j": 6440.0,
+  "energy_source": "nvml-counter",
+  "energy_window": "requests",
+  "node_mem_peak_gib": 92.33,
+  "output_tokens_per_joule": 2.544,
+  "vllm.weights_gib": 24.81,
+  "vllm.kv_cache_gib": 10.0,
+  "vllm.kv_cache_tokens": 761294.0,
+  "vllm.max_concurrency_x": 2.9,
+  "vllm.cuda_graph_gib": 0.77
+ },
+ {
+  "bench": "homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.ctx32k",
+  "file": "homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.ctx32k.0.data",
+  "tags": [
+   "agent",
+   "container",
+   "fp8",
+   "homelab",
+   "inference",
+   "longctx",
+   "moe",
+   "monogpu",
+   "mtp",
+   "nvfp4",
+   "text",
+   "vllm"
+  ],
+  "group": "serving",
+  "engine": "vllm",
+  "models": [
+   "RadixArk/Qwen4-35B-A3B-NVFP4"
+  ],
+  "gpu": "NVIDIA GB10",
+  "start": 1796691154.4771125,
+  "end": 1796691235.569422,
+  "duration_s": 81.09230947494507,
+  "return_code": 0,
+  "status": "ok",
+  "disk_gb": 46.92,
+  "what": {
+   "engine": "vLLM",
+   "precision": "FP8, NVFP4"
+  },
+  "output_throughput": 20.701751928278494,
+  "total_throughput": 2670.5259987479258,
+  "request_throughput": 0.08086621846983787,
+  "ttft_ms_p50": 7335.576139972545,
+  "ttft_ms_p99": 7362.151912583504,
+  "tpot_ms_p50": 20.278037743136174,
+  "tpot_ms_p99": 20.986888095905417,
+  "itl_ms_p50": 51.48812400875613,
+  "e2el_ms_p50": 12489.327051967848,
+  "completed": 4,
+  "failed": 0,
+  "mean_input_len": 32768.0,
+  "mean_output_len": 256.0,
+  "e2el_ms_p90": 12676.214594673365,
+  "e2el_ms_p99": 12713.808377039386,
+  "pass_duration_s": 49.46441265201429,
+  "window": [
+   1796691185.870497,
+   1796691235.3349097
+  ],
+  "mem_peak_gib": 92.26,
+  "mem_total_gib": 119.6,
+  "power_mean_w": 35.6,
+  "power_peak_w": 44.4,
+  "temp_peak_c": 78.0,
+  "energy_j": 1750.0,
+  "energy_source": "nvml-counter",
+  "energy_window": "requests",
+  "node_mem_peak_gib": 92.26,
+  "output_tokens_per_joule": 0.585,
+  "vllm.weights_gib": 24.81,
+  "vllm.kv_cache_gib": 10.0,
+  "vllm.kv_cache_tokens": 761294.0,
+  "vllm.max_concurrency_x": 2.9,
+  "vllm.cuda_graph_gib": 0.77
+ },
+ {
+  "bench": "homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.ctx60k-4",
+  "file": "homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.ctx60k-4.0.data",
+  "tags": [
+   "agent",
+   "container",
+   "fp8",
+   "homelab",
+   "inference",
+   "longctx",
+   "moe",
+   "monogpu",
+   "mtp",
+   "nvfp4",
+   "text",
+   "vllm"
+  ],
+  "group": "serving",
+  "engine": "vllm",
+  "models": [
+   "RadixArk/Qwen4-35B-A3B-NVFP4"
+  ],
+  "gpu": "NVIDIA GB10",
+  "start": 1796692141.8990836,
+  "end": 1796692439.2152643,
+  "duration_s": 297.31618070602417,
+  "return_code": 0,
+  "status": "ok",
+  "disk_gb": 46.92,
+  "what": {
+   "engine": "vLLM",
+   "precision": "FP8, NVFP4"
+  },
+  "output_throughput": 67.70965296085113,
+  "total_throughput": 8134.680025249756,
+  "request_throughput": 0.13224541593916236,
+  "ttft_ms_p50": 850.8995760057587,
+  "ttft_ms_p99": 36831.01726506081,
+  "tpot_ms_p50": 34.587961762260505,
+  "tpot_ms_p99": 109.99638004996453,
+  "itl_ms_p50": 72.6514965062961,
+  "e2el_ms_p50": 19175.04799400922,
+  "completed": 32,
+  "failed": 0,
+  "mean_input_len": 61000.0,
+  "mean_output_len": 512.0,
+  "e2el_ms_p90": 59911.34854005652,
+  "e2el_ms_p99": 73065.41954389367,
+  "pass_duration_s": 241.97436087101232,
+  "window": [
+   1796692197.0003543,
+   1796692438.9747152
+  ],
+  "mem_peak_gib": 92.36,
+  "mem_total_gib": 119.6,
+  "power_mean_w": 35.5,
+  "power_peak_w": 47.0,
+  "temp_peak_c": 78.0,
+  "energy_j": 8510.0,
+  "energy_source": "nvml-counter",
+  "energy_window": "requests",
+  "node_mem_peak_gib": 92.35,
+  "output_tokens_per_joule": 1.925,
+  "vllm.weights_gib": 24.81,
+  "vllm.kv_cache_gib": 10.0,
+  "vllm.kv_cache_tokens": 761294.0,
+  "vllm.max_concurrency_x": 2.9,
+  "vllm.cuda_graph_gib": 0.77
+ },
+ {
+  "bench": "homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.ctx64k",
+  "file": "homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.ctx64k.0.data",
+  "tags": [
+   "agent",
+   "container",
+   "fp8",
+   "homelab",
+   "inference",
+   "longctx",
+   "moe",
+   "monogpu",
+   "mtp",
+   "nvfp4",
+   "text",
+   "vllm"
+  ],
+  "group": "serving",
+  "engine": "vllm",
+  "models": [
+   "RadixArk/Qwen4-35B-A3B-NVFP4"
+  ],
+  "gpu": "NVIDIA GB10",
+  "start": 1796691236.7911675,
+  "end": 1796691325.2575948,
+  "duration_s": 88.46642732620239,
+  "return_code": 0,
+  "status": "ok",
+  "disk_gb": 46.92,
+  "what": {
+   "engine": "vLLM",
+   "precision": "FP8, NVFP4"
+  },
+  "output_throughput": 12.723113902701602,
+  "total_throughput": 3269.8402729943114,
+  "request_throughput": 0.04969966368242813,
+  "ttft_ms_p50": 14579.196663980838,
+  "ttft_ms_p99": 14745.473168920726,
+  "tpot_ms_p50": 21.416195388198556,
+  "tpot_ms_p99": 25.029002151858315,
+  "itl_ms_p50": 51.46369698923081,
+  "e2el_ms_p50": 20032.639916986227,
+  "completed": 3,
+  "failed": 0,
+  "mean_input_len": 65536.0,
+  "mean_output_len": 256.0,
+  "e2el_ms_p90": 20926.57874901779,
+  "e2el_ms_p99": 21127.71498622489,
+  "pass_duration_s": 60.36258150899084,
+  "window": [
+   1796691264.6744728,
+   1796691325.0370543
+  ],
+  "mem_peak_gib": 92.26,
+  "mem_total_gib": 119.6,
+  "power_mean_w": 38.5,
+  "power_peak_w": 44.3,
+  "temp_peak_c": 78.0,
+  "energy_j": 2300.0,
+  "energy_source": "nvml-counter",
+  "energy_window": "requests",
+  "node_mem_peak_gib": 92.25,
+  "output_tokens_per_joule": 0.334,
+  "vllm.weights_gib": 24.81,
+  "vllm.kv_cache_gib": 10.0,
+  "vllm.kv_cache_tokens": 761294.0,
+  "vllm.max_concurrency_x": 2.9,
+  "vllm.cuda_graph_gib": 0.77
+ },
+ {
+  "bench": "homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.ctx8k",
+  "file": "homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.ctx8k.0.data",
+  "tags": [
+   "agent",
+   "container",
+   "fp8",
+   "homelab",
+   "inference",
+   "longctx",
+   "moe",
+   "monogpu",
+   "mtp",
+   "nvfp4",
+   "text",
+   "vllm"
+  ],
+  "group": "serving",
+  "engine": "vllm",
+  "models": [
+   "RadixArk/Qwen4-35B-A3B-NVFP4"
+  ],
+  "gpu": "NVIDIA GB10",
+  "start": 1796691100.9925678,
+  "end": 1796691153.2772233,
+  "duration_s": 52.28465557098389,
+  "return_code": 0,
+  "status": "ok",
+  "disk_gb": 46.92,
+  "what": {
+   "engine": "vLLM",
+   "precision": "FP8, NVFP4"
+  },
+  "output_throughput": 33.6313102586321,
+  "total_throughput": 1109.8332385348592,
+  "request_throughput": 0.13137230569778163,
+  "ttft_ms_p50": 1761.4021504996344,
+  "ttft_ms_p99": 1792.512697475613,
+  "tpot_ms_p50": 24.900694280365187,
+  "tpot_ms_p99": 25.13627684826497,
+  "itl_ms_p50": 50.91740802163258,
+  "e2el_ms_p50": 8111.079191992758,
+  "completed": 4,
+  "failed": 0,
+  "mean_input_len": 8192.0,
+  "mean_output_len": 256.0,
+  "e2el_ms_p90": 8198.667404893786,
+  "e2el_ms_p99": 8202.26329378318,
+  "pass_duration_s": 30.447817587992176,
+  "window": [
+   1796691122.592545,
+   1796691153.0403626
+  ],
+  "mem_peak_gib": 92.27,
+  "mem_total_gib": 119.6,
+  "power_mean_w": 28.3,
+  "power_peak_w": 43.1,
+  "temp_peak_c": 74.0,
+  "energy_j": 840.0,
+  "energy_source": "nvml-counter",
+  "energy_window": "requests",
+  "node_mem_peak_gib": 92.27,
+  "output_tokens_per_joule": 1.219,
+  "vllm.weights_gib": 24.81,
+  "vllm.kv_cache_gib": 10.0,
+  "vllm.kv_cache_tokens": 761294.0,
+  "vllm.max_concurrency_x": 2.9,
+  "vllm.cuda_graph_gib": 0.77
+ },
+ {
+  "bench": "homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.desc1",
+  "file": "homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.desc1.0.data",
+  "tags": [
+   "agent",
+   "container",
+   "fp8",
+   "homelab",
+   "inference",
+   "longctx",
+   "moe",
+   "monogpu",
+   "mtp",
+   "nvfp4",
+   "text",
+   "vllm"
+  ],
+  "group": "serving",
+  "engine": "vllm",
+  "models": [
+   "RadixArk/Qwen4-35B-A3B-NVFP4"
+  ],
+  "gpu": "NVIDIA GB10",
+  "start": 1796719342.5797925,
+  "end": 1796719400.1501427,
+  "duration_s": 57.5703501701355,
+  "return_code": 0,
+  "status": "ok",
+  "disk_gb": 46.92,
+  "what": {
+   "engine": "vLLM",
+   "precision": "FP8, NVFP4"
+  },
+  "output_throughput": 52.45517981435178,
+  "total_throughput": 53.68459809125065,
+  "request_throughput": 0.20490304614981164,
+  "ttft_ms_p50": 171.13058347604237,
+  "ttft_ms_p99": 269.0006949129747,
+  "tpot_ms_p50": 18.599266754965498,
+  "tpot_ms_p99": 21.299919955742855,
+  "itl_ms_p50": 51.19731498416513,
+  "e2el_ms_p50": 4914.324466488324,
+  "completed": 8,
+  "failed": 0,
+  "mean_input_len": 6.0,
+  "mean_output_len": 256.0,
+  "e2el_ms_p90": 5400.605538970558,
+  "e2el_ms_p99": 5595.683741196408,
+  "pass_duration_s": 39.042855390987825,
+  "window": [
+   1796719360.8801768,
+   1796719399.9230323
+  ],
+  "mem_peak_gib": 95.92,
+  "mem_total_gib": 119.6,
+  "power_mean_w": 24.3,
+  "power_peak_w": 27.9,
+  "temp_peak_c": 70.0,
+  "energy_j": 920.0,
+  "energy_source": "nvml-counter",
+  "energy_window": "requests",
+  "node_mem_peak_gib": 95.91,
+  "output_tokens_per_joule": 2.226,
+  "vllm.weights_gib": 24.81,
+  "vllm.kv_cache_gib": 10.0,
+  "vllm.kv_cache_tokens": 761294.0,
+  "vllm.max_concurrency_x": 2.9,
+  "vllm.cuda_graph_gib": 0.77
+ },
+ {
+  "bench": "homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.desc8",
+  "file": "homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.desc8.0.data",
+  "tags": [
+   "agent",
+   "container",
+   "fp8",
+   "homelab",
+   "inference",
+   "longctx",
+   "moe",
+   "monogpu",
+   "mtp",
+   "nvfp4",
+   "text",
+   "vllm"
+  ],
+  "group": "serving",
+  "engine": "vllm",
+  "models": [
+   "RadixArk/Qwen4-35B-A3B-NVFP4"
+  ],
+  "gpu": "NVIDIA GB10",
+  "start": 1796719401.4058368,
+  "end": 1796719503.7546315,
+  "duration_s": 102.34879469871521,
+  "return_code": 0,
+  "status": "ok",
+  "disk_gb": 46.92,
+  "what": {
+   "engine": "vLLM",
+   "precision": "FP8, NVFP4"
+  },
+  "output_throughput": 157.59466411740237,
+  "total_throughput": 161.288289057654,
+  "request_throughput": 0.615604156708603,
+  "ttft_ms_p50": 419.67040800955147,
+  "ttft_ms_p99": 11907.403363478392,
+  "tpot_ms_p50": 35.12145373137102,
+  "tpot_ms_p99": 115.0268202328566,
+  "itl_ms_p50": 91.94333897903562,
+  "e2el_ms_p50": 9542.546091019176,
+  "completed": 48,
+  "failed": 0,
+  "mean_input_len": 6.0,
+  "mean_output_len": 256.0,
+  "e2el_ms_p90": 28319.022353086624,
+  "e2el_ms_p99": 29718.176326252287,
+  "pass_duration_s": 77.97218306100694,
+  "window": [
+   1796719425.542492,
+   1796719503.514675
+  ],
+  "mem_peak_gib": 97.98,
+  "mem_total_gib": 119.6,
+  "power_mean_w": 33.7,
+  "power_peak_w": 65.1,
+  "temp_peak_c": 82.0,
+  "energy_j": 2590.0,
+  "energy_source": "nvml-counter",
+  "energy_window": "requests",
+  "node_mem_peak_gib": 97.97,
+  "output_tokens_per_joule": 4.744,
+  "vllm.weights_gib": 24.81,
+  "vllm.kv_cache_gib": 10.0,
+  "vllm.kv_cache_tokens": 761294.0,
+  "vllm.max_concurrency_x": 2.9,
+  "vllm.cuda_graph_gib": 0.77
+ },
+ {
+  "bench": "homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.fill4k",
+  "file": "homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.fill4k.0.data",
+  "tags": [
+   "agent",
+   "container",
+   "fp8",
+   "homelab",
+   "inference",
+   "longctx",
+   "moe",
+   "monogpu",
+   "mtp",
+   "nvfp4",
+   "text",
+   "vllm"
+  ],
+  "group": "serving",
+  "engine": "vllm",
+  "models": [
+   "RadixArk/Qwen4-35B-A3B-NVFP4"
+  ],
+  "gpu": "NVIDIA GB10",
+  "start": 1796690838.2045922,
+  "end": 1796690952.9658253,
+  "duration_s": 114.76123309135437,
+  "return_code": 0,
+  "status": "ok",
+  "disk_gb": 46.92,
+  "what": {
+   "engine": "vLLM",
+   "precision": "FP8, NVFP4"
+  },
+  "output_throughput": 47.14753177894056,
+  "total_throughput": 424.32778601046505,
+  "request_throughput": 0.09208502300574328,
+  "ttft_ms_p50": 837.9159365140367,
+  "ttft_ms_p99": 880.1267351023853,
+  "tpot_ms_p50": 19.38028145498786,
+  "tpot_ms_p99": 24.109389940818954,
+  "itl_ms_p50": 51.36207799660042,
+  "e2el_ms_p50": 10775.416002987185,
+  "completed": 8,
+  "failed": 0,
+  "mean_input_len": 4096.0,
+  "mean_output_len": 512.0,
+  "e2el_ms_p90": 12652.288886113092,
+  "e2el_ms_p99": 13159.788231799612,
+  "pass_duration_s": 86.8762339289533,
+  "window": [
+   1796690865.8629007,
+   1796690952.7391346
+  ],
+  "mem_peak_gib": 92.2,
+  "mem_total_gib": 119.6,
+  "power_mean_w": 24.9,
+  "power_peak_w": 39.6,
+  "temp_peak_c": 72.0,
+  "energy_j": 2130.0,
+  "energy_source": "nvml-counter",
+  "energy_window": "requests",
+  "node_mem_peak_gib": 92.2,
+  "output_tokens_per_joule": 1.923,
+  "vllm.weights_gib": 24.81,
+  "vllm.kv_cache_gib": 10.0,
+  "vllm.kv_cache_tokens": 761294.0,
+  "vllm.max_concurrency_x": 2.9,
+  "vllm.cuda_graph_gib": 0.77
+ },
+ {
+  "bench": "homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.img1",
+  "file": "homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.img1.0.data",
+  "tags": [
+   "agent",
+   "container",
+   "fp8",
+   "homelab",
+   "inference",
+   "longctx",
+   "moe",
+   "monogpu",
+   "mtp",
+   "nvfp4",
+   "text",
+   "vllm"
+  ],
+  "group": "serving",
+  "engine": "vllm",
+  "models": [
+   "RadixArk/Qwen4-35B-A3B-NVFP4"
+  ],
+  "gpu": "NVIDIA GB10",
+  "start": 1796719083.035937,
+  "end": 1796719161.6297314,
+  "duration_s": 78.59379434585571,
+  "return_code": 0,
+  "status": "ok",
+  "disk_gb": 46.92,
+  "what": {
+   "engine": "vLLM",
+   "precision": "FP8, NVFP4"
+  },
+  "output_throughput": 16.354915990088717,
+  "total_throughput": 22.3123219122597,
+  "request_throughput": 0.2555455623451362,
+  "ttft_ms_p50": 1657.3662559967488,
+  "ttft_ms_p99": 19452.754810932667,
+  "tpot_ms_p50": 15.919494325302482,
+  "tpot_ms_p99": 21.492136240657786,
+  "itl_ms_p50": 51.4873510110192,
+  "e2el_ms_p50": 2682.8442425176036,
+  "completed": 16,
+  "failed": 0,
+  "mean_input_len": 23.3125,
+  "mean_output_len": 64.0,
+  "e2el_ms_p90": 3789.0946275147144,
+  "e2el_ms_p99": 20766.610566296724,
+  "pass_duration_s": 62.61114399001235,
+  "window": [
+   1796719098.782368,
+   1796719161.393512
+  ],
+  "mem_peak_gib": 96.57,
+  "mem_total_gib": 119.6,
+  "power_mean_w": 40.7,
+  "power_peak_w": 64.5,
+  "temp_peak_c": 82.0,
+  "energy_j": 2510.0,
+  "energy_source": "nvml-counter",
+  "energy_window": "requests",
+  "node_mem_peak_gib": 96.56,
+  "output_tokens_per_joule": 0.408,
+  "vllm.weights_gib": 24.81,
+  "vllm.kv_cache_gib": 10.0,
+  "vllm.kv_cache_tokens": 761294.0,
+  "vllm.max_concurrency_x": 2.9,
+  "vllm.cuda_graph_gib": 0.77
+ },
+ {
+  "bench": "homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.img8",
+  "file": "homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.img8.0.data",
+  "tags": [
+   "agent",
+   "container",
+   "fp8",
+   "homelab",
+   "inference",
+   "longctx",
+   "moe",
+   "monogpu",
+   "mtp",
+   "nvfp4",
+   "text",
+   "vllm"
+  ],
+  "group": "serving",
+  "engine": "vllm",
+  "models": [
+   "RadixArk/Qwen4-35B-A3B-NVFP4"
+  ],
+  "gpu": "NVIDIA GB10",
+  "start": 1796719162.9347577,
+  "end": 1796719341.342884,
+  "duration_s": 178.40812635421753,
+  "return_code": 0,
+  "status": "ok",
+  "disk_gb": 46.92,
+  "what": {
+   "engine": "vLLM",
+   "precision": "FP8, NVFP4"
+  },
+  "output_throughput": 28.475626827510833,
+  "total_throughput": 38.59087024402164,
+  "request_throughput": 0.44493166917985677,
+  "ttft_ms_p50": 6119.891956506763,
+  "ttft_ms_p99": 28784.57812822772,
+  "tpot_ms_p50": 138.4488448730692,
+  "tpot_ms_p99": 401.8860005944253,
+  "itl_ms_p50": 194.32492298074067,
+  "e2el_ms_p50": 14670.284819498193,
+  "completed": 64,
+  "failed": 0,
+  "mean_input_len": 22.734375,
+  "mean_output_len": 64.0,
+  "e2el_ms_p90": 30551.25113860704,
+  "e2el_ms_p99": 38732.136575496384,
+  "pass_duration_s": 143.84231205203105,
+  "window": [
+   1796719197.2584157,
+   1796719341.1007278
+  ],
+  "mem_peak_gib": 97.84,
+  "mem_total_gib": 119.6,
+  "power_mean_w": 48.0,
+  "power_peak_w": 67.1,
+  "temp_peak_c": 84.0,
+  "energy_j": 6800.0,
+  "energy_source": "nvml-counter",
+  "energy_window": "requests",
+  "node_mem_peak_gib": 97.83,
+  "output_tokens_per_joule": 0.602,
+  "vllm.weights_gib": 24.81,
+  "vllm.kv_cache_gib": 10.0,
+  "vllm.kv_cache_tokens": 761294.0,
+  "vllm.max_concurrency_x": 2.9,
+  "vllm.cuda_graph_gib": 0.77
+ },
+ {
+  "bench": "homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.quality",
+  "file": "homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.quality.0.nolog.data",
+  "tags": [
+   "agent",
+   "container",
+   "fp8",
+   "homelab",
+   "inference",
+   "longctx",
+   "moe",
+   "monogpu",
+   "mtp",
+   "nvfp4",
+   "text",
+   "vllm"
+  ],
+  "group": "serving",
+  "engine": "vllm",
+  "models": [
+   "RadixArk/Qwen4-35B-A3B-NVFP4"
+  ],
+  "gpu": "NVIDIA GB10",
+  "start": 1796692440.4957767,
+  "end": 1796715890.7615695,
+  "duration_s": 23450.26579284668,
+  "return_code": 0,
+  "status": "ok",
+  "disk_gb": 46.92,
+  "what": {
+   "engine": "vLLM",
+   "precision": "FP8, NVFP4"
+  },
+  "acc.qualitybench.gsm8k.think-off": 0.9454131918119788,
+  "acc.qualitybench.gsm8k.think-off.ci95": [
+   0.9318094173926184,
+   0.9564299606251276
+  ],
+  "acc.qualitybench.ifeval.think-off": 0.8077634011090573,
+  "acc.qualitybench.ifeval.think-off.ci95": [
+   0.7724335230365,
+   0.8387532879559058
+  ],
+  "acc.qualitybench.mmlu_pro.think-off": 0.743,
+  "acc.qualitybench.mmlu_pro.think-off.ci95": [
+   0.7150216830339958,
+   0.7691184442530183
+  ],
+  "acc.qualitybench.humaneval.think-off": 0.8841463414634148,
+  "acc.qualitybench.humaneval.think-off.ci95": [
+   0.8261422557480823,
+   0.9245655544729833
+  ],
+  "acc.qualitybench.mbpp.think-off": 0.7804232804232804,
+  "acc.qualitybench.mbpp.think-off.ci95": [
+   0.735984815175502,
+   0.819219227547973
+  ],
+  "acc.qualitybench.bfcl.think-off": 0.79,
+  "acc.qualitybench.bfcl.think-off.ci95": [
+   0.7474197657946617,
+   0.8270629026575237
+  ],
+  "acc.qualitybench.lcb_full.think-off": 0.37142857142857144,
+  "acc.qualitybench.lcb_full.think-off.ci95": [
+   0.3033196355588292,
+   0.44506105439250204
+  ],
+  "acc.qualitybench.gsm8k.think-on": 0.9423805913570886,
+  "acc.qualitybench.gsm8k.think-on.ci95": [
+   0.9284729508636522,
+   0.9537188398995048
+  ],
+  "acc.qualitybench.ifeval.think-on": 0.8170055452865064,
+  "acc.qualitybench.ifeval.think-on.ci95": [
+   0.7822257725266266,
+   0.8473149967538396
+  ],
+  "acc.qualitybench.mmlu_pro.think-on": 0.83,
+  "acc.qualitybench.mmlu_pro.think-on.ci95": [
+   0.8054654615645428,
+   0.8520087853684395
+  ],
+  "acc.qualitybench.humaneval.think-on": 0.9207317073170732,
+  "acc.qualitybench.humaneval.think-on.ci95": [
+   0.8691110864554287,
+   0.9530927056914527
+  ],
+  "acc.qualitybench.mbpp.think-on": 0.7142857142857143,
+  "acc.qualitybench.mbpp.think-on.ci95": [
+   0.6667662579291812,
+   0.7574934350953609
+  ],
+  "acc.qualitybench.bfcl.think-on": 0.9175,
+  "acc.qualitybench.bfcl.think-on.ci95": [
+   0.8864024616066086,
+   0.9406544834926579
+  ],
+  "acc.qualitybench.lcb_full.think-on": 0.5485714285714285,
+  "acc.qualitybench.lcb_full.think-on.ci95": [
+   0.47458614628947166,
+   0.6204700375066923
+  ],
+  "mem_peak_gib": 97.41,
+  "mem_total_gib": 119.6,
+  "power_mean_w": 29.8,
+  "power_peak_w": 43.5,
+  "temp_peak_c": 77.0,
+  "energy_j": 695500.0,
+  "energy_source": "nvml-counter",
+  "energy_window": "tasks",
+  "energy_process_j": 695770.0,
+  "work_s": 23428.0,
+  "node_mem_peak_gib": 96.9,
+  "vllm.weights_gib": 24.81,
+  "vllm.kv_cache_gib": 10.0,
+  "vllm.kv_cache_tokens": 761294.0,
+  "vllm.max_concurrency_x": 2.9,
+  "vllm.cuda_graph_gib": 0.77,
+  "lcb_cost": {
+   "full.off": {
+    "replies": 175,
+    "s": 1147.9,
+    "j": 33475.81893091835,
+    "tokens": 368544
+   },
+   "full.on": {
+    "replies": 175,
+    "s": 6241.6,
+    "j": 187722.24756717682,
+    "tokens": 2248282
+   }
+  }
+ },
+ {
+  "bench": "homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.ruler",
+  "file": "homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.ruler.0.nolog.data",
+  "tags": [
+   "agent",
+   "container",
+   "fp8",
+   "homelab",
+   "inference",
+   "longctx",
+   "moe",
+   "monogpu",
+   "mtp",
+   "nvfp4",
+   "text",
+   "vllm"
+  ],
+  "group": "serving",
+  "engine": "vllm",
+  "models": [
+   "RadixArk/Qwen4-35B-A3B-NVFP4"
+  ],
+  "gpu": "NVIDIA GB10",
+  "start": 1796717529.144216,
+  "end": 1796719081.7718554,
+  "duration_s": 1552.6276392936707,
+  "return_code": 0,
+  "status": "ok",
+  "disk_gb": 46.92,
+  "what": {
+   "engine": "vLLM",
+   "precision": "FP8, NVFP4"
+  },
+  "evals": [
+   {
+    "task": "longctx_ruler_niah_multikey",
+    "samples": 32,
+    "scores": {
+     "8192,none": 1.0,
+     "16384,none": -1.0,
+     "32768,none": 1.0,
+     "65536,none": 1.0,
+     "131072,none": 1.0,
+     "262144,none": -1.0
+    }
+   },
+   {
+    "task": "longctx_ruler_niah_multivalue",
+    "samples": 32,
+    "scores": {
+     "8192,none": 1.0,
+     "16384,none": -1.0,
+     "32768,none": 0.8125,
+     "65536,none": 0.84375,
+     "131072,none": 0.875,
+     "262144,none": -1.0
+    }
+   },
+   {
+    "task": "longctx_ruler_vt",
+    "samples": 32,
+    "scores": {
+     "8192,none": 1.0,
+     "16384,none": -1.0,
+     "32768,none": 1.0,
+     "65536,none": 1.0,
+     "131072,none": 1.0,
+     "262144,none": -1.0
+    }
+   },
+   {
+    "task": "longctx_ruler_qa_hotpot",
+    "samples": 32,
+    "scores": {
+     "8192,none": 0.75,
+     "16384,none": -1.0,
+     "32768,none": 0.875,
+     "65536,none": 0.875,
+     "131072,none": 0.75,
+     "262144,none": -1.0
+    }
+   }
+  ],
+  "mem_peak_gib": 93.47,
+  "mem_total_gib": 119.6,
+  "power_mean_w": 43.0,
+  "power_peak_w": 49.9,
+  "temp_peak_c": 82.0,
+  "energy_j": 66360.0,
+  "energy_source": "nvml-counter",
+  "energy_window": "process",
+  "energy_process_j": 66360.0,
+  "node_mem_peak_gib": 93.46,
+  "vllm.weights_gib": 24.81,
+  "vllm.kv_cache_gib": 10.0,
+  "vllm.kv_cache_tokens": 761294.0,
+  "vllm.max_concurrency_x": 2.9,
+  "vllm.cuda_graph_gib": 0.77
+ },
+ {
+  "bench": "homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.single",
+  "file": "homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.single.0.data",
+  "tags": [
+   "agent",
+   "container",
+   "fp8",
+   "homelab",
+   "inference",
+   "longctx",
+   "moe",
+   "monogpu",
+   "mtp",
+   "nvfp4",
+   "text",
+   "vllm"
+  ],
+  "group": "serving",
+  "engine": "vllm",
+  "models": [
+   "RadixArk/Qwen4-35B-A3B-NVFP4"
+  ],
+  "gpu": "NVIDIA GB10",
+  "start": 1796690728.0382483,
+  "end": 1796690836.9221597,
+  "duration_s": 108.88391137123108,
+  "return_code": 0,
+  "status": "ok",
+  "disk_gb": 46.92,
+  "what": {
+   "engine": "vLLM",
+   "precision": "FP8, NVFP4"
+  },
+  "output_throughput": 50.510434418301955,
+  "total_throughput": 151.53130325490588,
+  "request_throughput": 0.098653192223246,
+  "ttft_ms_p50": 266.9175105402246,
+  "ttft_ms_p99": 282.4401568877511,
+  "tpot_ms_p50": 18.69601527991688,
+  "tpot_ms_p99": 24.016099705563814,
+  "itl_ms_p50": 50.945368013344705,
+  "e2el_ms_p50": 9804.862134536961,
+  "completed": 8,
+  "failed": 0,
+  "mean_input_len": 1024.0,
+  "mean_output_len": 512.0,
+  "e2el_ms_p90": 11738.857902865857,
+  "e2el_ms_p99": 12554.555444738362,
+  "pass_duration_s": 81.0921554560191,
+  "window": [
+   1796690755.6256244,
+   1796690836.7177799
+  ],
+  "mem_peak_gib": 92.2,
+  "mem_total_gib": 119.6,
+  "power_mean_w": 23.0,
+  "power_peak_w": 26.3,
+  "temp_peak_c": 66.0,
+  "energy_j": 1830.0,
+  "energy_source": "nvml-counter",
+  "energy_window": "requests",
+  "node_mem_peak_gib": 92.2,
+  "output_tokens_per_joule": 2.238,
+  "vllm.weights_gib": 24.81,
+  "vllm.kv_cache_gib": 10.0,
+  "vllm.kv_cache_tokens": 761294.0,
+  "vllm.max_concurrency_x": 2.9,
+  "vllm.cuda_graph_gib": 0.77
+ },
+ {
+  "bench": "homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.swebench",
+  "file": "homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.swebench.0.nolog.data",
+  "tags": [
+   "agent",
+   "container",
+   "fp8",
+   "homelab",
+   "inference",
+   "longctx",
+   "moe",
+   "monogpu",
+   "mtp",
+   "nvfp4",
+   "text",
+   "vllm"
+  ],
+  "group": "serving",
+  "engine": "vllm",
+  "models": [
+   "RadixArk/Qwen4-35B-A3B-NVFP4"
+  ],
+  "gpu": "NVIDIA GB10",
+  "start": 1796780062.6874452,
+  "end": 1796784248.8331368,
+  "duration_s": 4186.1456916332245,
+  "return_code": 0,
+  "status": "ok",
+  "disk_gb": 46.92,
+  "what": {
+   "engine": "vLLM",
+   "precision": "FP8, NVFP4"
+  },
+  "swebench.samples": 50,
+  "swebench.solved": 42,
+  "swebench.submitted": 49,
+  "swebench.step_limit": 0,
+  "swebench.time_limit": 1,
+  "swebench.looped": 0,
+  "swebench.errors": 0,
+  "swebench.agent_hours": 2.8190031888749862,
+  "swebench.solved_per_hour": 14.898883465527916,
+  "swebench.mean_steps": 32.5,
+  "swebench.partial": false,
+  "swebench.attempts": 2,
+  "swebench.resolved": 0.84,
+  "swebench.ci95": [
+   0.7148551903823401,
+   0.9166267863791231
+  ],
+  "mem_peak_gib": 92.32,
+  "mem_total_gib": 119.6,
+  "power_mean_w": 23.3,
+  "power_peak_w": 33.6,
+  "temp_peak_c": 76.0,
+  "energy_j": 97500.0,
+  "energy_source": "nvml-counter",
+  "energy_window": "process",
+  "energy_process_j": 97500.0,
+  "node_mem_peak_gib": 92.3,
+  "vllm.weights_gib": 24.81,
+  "vllm.kv_cache_gib": 10.0,
+  "vllm.kv_cache_tokens": 761294.0,
+  "vllm.max_concurrency_x": 2.9,
+  "vllm.cuda_graph_gib": 0.84
+ },
+ {
+  "bench": "homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.terminalbench",
+  "file": "homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.terminalbench.0.nolog.data",
+  "tags": [
+   "agent",
+   "container",
+   "fp8",
+   "homelab",
+   "inference",
+   "longctx",
+   "moe",
+   "monogpu",
+   "mtp",
+   "nvfp4",
+   "text",
+   "vllm"
+  ],
+  "group": "serving",
+  "engine": "vllm",
+  "models": [
+   "RadixArk/Qwen4-35B-A3B-NVFP4"
+  ],
+  "gpu": "NVIDIA GB10",
+  "start": 1796746531.3177621,
+  "end": 1796779196.9180164,
+  "duration_s": 32665.600254297256,
+  "return_code": 0,
+  "status": "ok",
+  "disk_gb": 46.92,
+  "what": {
+   "engine": "vLLM",
+   "precision": "FP8, NVFP4"
+  },
+  "swebench.samples": 89,
+  "swebench.solved": 34,
+  "swebench.submitted": null,
+  "swebench.step_limit": null,
+  "swebench.time_limit": null,
+  "swebench.looped": null,
+  "swebench.errors": {
+   "AgentTimeoutError": 62
+  },
+  "swebench.agent_hours": 9.073455109000205,
+  "swebench.solved_per_hour": null,
+  "swebench.mean_steps": null,
+  "swebench.partial": false,
+  "swebench.attempts": null,
+  "swebench.resolved": 0.38202247191011235,
+  "swebench.ci95": [
+   0.2879475721243411,
+   0.4858607207099056
+  ],
+  "mem_peak_gib": 102.01,
+  "mem_total_gib": 119.6,
+  "power_mean_w": 25.3,
+  "power_peak_w": 43.9,
+  "temp_peak_c": 77.0,
+  "energy_j": 824600.0,
+  "energy_source": "nvml-counter",
+  "energy_window": "process",
+  "energy_process_j": 824600.0,
+  "node_mem_peak_gib": 101.99,
+  "vllm.weights_gib": 24.81,
+  "vllm.kv_cache_gib": 10.0,
+  "vllm.kv_cache_tokens": 761294.0,
+  "vllm.max_concurrency_x": 2.9,
+  "vllm.cuda_graph_gib": 0.77
+ },
+ {
+  "bench": "homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.vqa",
+  "file": "homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.vqa.0.nolog.data",
+  "tags": [
+   "agent",
+   "container",
+   "fp8",
+   "homelab",
+   "inference",
+   "longctx",
+   "moe",
+   "monogpu",
+   "mtp",
+   "nvfp4",
+   "text",
+   "vllm"
+  ],
+  "group": "serving",
+  "engine": "vllm",
+  "models": [
+   "RadixArk/Qwen4-35B-A3B-NVFP4"
+  ],
+  "gpu": "NVIDIA GB10",
+  "start": 1796719505.020584,
+  "end": 1796719867.4780989,
+  "duration_s": 362.4575147628784,
+  "return_code": 0,
+  "status": "ok",
+  "disk_gb": 46.92,
+  "what": {
+   "engine": "vLLM",
+   "precision": "FP8, NVFP4"
+  },
+  "evals": [
+   {
+    "suite": "vqa",
+    "task": "docvqa",
+    "tier": "quick",
+    "samples": 100,
+    "correct": 99,
+    "errors": 0,
+    "scores": {
+     "acc": 0.9686454393559657,
+     "anls": 0.9686454393559657
+    },
+    "ci95": [
+     0.9443457684277633,
+     0.9929451102841681
+    ],
+    "timing": {
+     "wall_s": 198.51337562699337,
+     "images_per_s": 0.503744393465456,
+     "ttft_ms_p50": 9266.236071009189,
+     "ttft_ms_p90": 18051.6119680251,
+     "e2el_ms_p50": 11248.07122797938,
+     "prompt_tokens_mean": 4071.61,
+     "prefill_tok_per_s_p50": 410.37761417969296,
+     "completion_tokens_mean": 8.49,
+     "reasoning_replies": 0
+    },
+    "concurrency": 8
+   },
+   {
+    "suite": "vqa",
+    "task": "chartqa",
+    "tier": "quick",
+    "samples": 100,
+    "correct": 82,
+    "errors": 0,
+    "scores": {
+     "acc": 0.82,
+     "relaxed_acc": 0.82
+    },
+    "ci95": [
+     0.7333246397578691,
+     0.8829986834574896
+    ],
+    "timing": {
+     "wall_s": 19.079505511967,
+     "images_per_s": 5.241225981316877,
+     "ttft_ms_p50": 915.3602250153199,
+     "ttft_ms_p90": 1085.5273500201292,
+     "e2el_ms_p50": 1258.3925109938718,
+     "prompt_tokens_mean": 511.13,
+     "prefill_tok_per_s_p50": 548.1705323897842,
+     "completion_tokens_mean": 6.5,
+     "reasoning_replies": 0
+    },
+    "concurrency": 8
+   },
+   {
+    "suite": "vqa",
+    "task": "ocrbench",
+    "tier": "quick",
+    "samples": 100,
+    "correct": 84,
+    "errors": 0,
+    "scores": {
+     "acc": 0.84,
+     "ocrbench_score": 0.84,
+     "ocrbench_points": null
+    },
+    "ci95": [
+     0.7557955544110557,
+     0.8990479765052628
+    ],
+    "timing": {
+     "wall_s": 67.3786643089843,
+     "images_per_s": 1.4841493375621273,
+     "ttft_ms_p50": 370.94868801068515,
+     "ttft_ms_p90": 2295.383306045551,
+     "e2el_ms_p50": 3063.0236199940555,
+     "prompt_tokens_mean": 829.99,
+     "prefill_tok_per_s_p50": 493.5268715856173,
+     "completion_tokens_mean": 64.84,
+     "reasoning_replies": 0
+    },
+    "concurrency": 8
+   },
+   {
+    "suite": "vqa",
+    "task": "mmmu",
+    "tier": "quick",
+    "samples": 90,
+    "correct": 40,
+    "errors": 0,
+    "scores": {
+     "acc": 0.4444444444444444,
+     "acc_mc_open": 0.4444444444444444
+    },
+    "ci95": [
+     0.3461548633017185,
+     0.5472825887451348
+    ],
+    "timing": {
+     "wall_s": 76.20375339401653,
+     "images_per_s": 1.1810441873466397,
+     "ttft_ms_p50": 426.03765899548307,
+     "ttft_ms_p90": 1396.0821090149693,
+     "e2el_ms_p50": 7759.147426986601,
+     "prompt_tokens_mean": 572.0777777777778,
+     "prefill_tok_per_s_p50": 782.1789221345455,
+     "completion_tokens_mean": 162.43333333333334,
+     "reasoning_replies": 0
+    },
+    "concurrency": 8
+   }
+  ],
+  "acc.vqa.docvqa": 0.9686454393559657,
+  "acc.vqa.docvqa.ci95": [
+   0.9443457684277633,
+   0.9929451102841681
+  ],
+  "acc.vqa.chartqa": 0.82,
+  "acc.vqa.chartqa.ci95": [
+   0.7333246397578691,
+   0.8829986834574896
+  ],
+  "acc.vqa.ocrbench": 0.84,
+  "acc.vqa.ocrbench.ci95": [
+   0.7557955544110557,
+   0.8990479765052628
+  ],
+  "acc.vqa.mmmu": 0.4444444444444444,
+  "acc.vqa.mmmu.ci95": [
+   0.3461548633017185,
+   0.5472825887451348
+  ],
+  "mem_peak_gib": 98.86,
+  "mem_total_gib": 119.6,
+  "power_mean_w": 44.8,
+  "power_peak_w": 61.4,
+  "temp_peak_c": 84.0,
+  "energy_j": 16090.0,
+  "energy_source": "nvml-counter",
+  "energy_window": "process",
+  "energy_process_j": 16090.0,
+  "node_mem_peak_gib": 98.85,
+  "vllm.weights_gib": 24.81,
+  "vllm.kv_cache_gib": 10.0,
+  "vllm.kv_cache_tokens": 761294.0,
+  "vllm.max_concurrency_x": 2.9,
+  "vllm.cuda_graph_gib": 0.77
  },
  {
   "bench": "homelab-embed-embeddinggemma2",

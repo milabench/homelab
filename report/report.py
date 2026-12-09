@@ -22,6 +22,7 @@ Stdlib only.
 
 from __future__ import annotations
 
+import ast
 import argparse
 import csv
 import glob
@@ -425,6 +426,14 @@ def read_bench(path: str, gpu_rows, mem_rows, energy: Energy | None = None) -> d
             start = data.get("time")
         elif kind == "end":
             end, rc = data.get("time"), data.get("return_code")
+        elif kind == "line" and isinstance(data, str) and data.startswith("finetune_summary: {"):
+            # the summary as the bench printed it (a Python dict): used when its give() event is missing
+            if finetune is None:
+                try:
+                    got = ast.literal_eval(data[len("finetune_summary: "):].strip())
+                    finetune = got if isinstance(got, dict) else None
+                except (ValueError, SyntaxError):
+                    pass
         elif kind == "line" and isinstance(data, str) and re.search(r"(Error|error:|FAILED|Traceback)", data):
             errors.append(data.strip())
         elif kind == "data" and isinstance(data, dict):
@@ -550,8 +559,11 @@ def read_bench(path: str, gpu_rows, mem_rows, energy: Energy | None = None) -> d
             if ev.get("ci95"):
                 row[key + ".ci95"] = ev["ci95"]
     for ag in agents:
-        row.update({f"swebench.{k}": ag.get(k) for k in ("samples", "solved", "submitted", "step_limit", "looped",
+        row.update({f"swebench.{k}": ag.get(k) for k in ("samples", "solved", "submitted", "step_limit", "time_limit", "looped",
                                                         "errors", "agent_hours", "solved_per_hour", "mean_steps")})
+        # a resumable pass whose agent died grades what it finished: partial, until its rerun completes the tasks
+        row["swebench.partial"] = bool(ag.get("partial"))
+        row["swebench.attempts"] = ag.get("attempts")  # a resumed pass: its row's time and energy are the last attempt's
         row["swebench.resolved"] = (ag.get("scores") or {}).get("resolved")
         row["swebench.ci95"] = ag.get("ci95")
 

@@ -124,7 +124,7 @@ _rerank:
 # BGE-M3 (568M, XLM-R encoder, MIT): the classic multilingual baseline every RAG stack knows. No safetensors in the
 # repo: the full download is 4.6 GB (pytorch .bin + onnx copy).
 homelab-embed-bge-m3:
-  release_date: 2024-01-27  # BAAI/bge-m3: first published on Hugging Face
+  release_date: "2024-01-27"  # BAAI/bge-m3: first published on Hugging Face
   inherits: _embed
   enabled: true
   weight: 1
@@ -140,7 +140,7 @@ homelab-embed-bge-m3:
 # EmbeddingGemma 2 (744M, Apache-2.0, Sep 2026): Google's small on-device embedder (text/image/audio/video),
 # native vLLM arch (EmbeddingGemma2Model), mean pooling, 8k context. Prompts from its model card.
 homelab-embed-embeddinggemma2:
-  release_date: 2026-09-14  # google/embeddinggemma-2: first published on Hugging Face
+  release_date: "2026-09-14"  # google/embeddinggemma-2: first published on Hugging Face
   inherits: _embed
   enabled: true
   weight: 1
@@ -162,7 +162,7 @@ _h_embed_qwen3:
 
 # 0.6B: the small/fast point of the family (1.2 GB)
 homelab-embed-qwen3-0.6b:
-  release_date: 2025-06-03  # Qwen/Qwen3-Embedding-0.6B: first published on Hugging Face
+  release_date: "2025-06-03"  # Qwen/Qwen3-Embedding-0.6B: first published on Hugging Face
   inherits: _h_embed_qwen3
   enabled: true
   weight: 1
@@ -188,14 +188,14 @@ _h_embed_qwen3_8b:
       --model: Qwen/Qwen3-Embedding-8B
 
 homelab-embed-qwen3-8b-bf16:
-  release_date: 2025-06-03  # Qwen/Qwen3-Embedding-8B: first published on Hugging Face
+  release_date: "2025-06-03"  # Qwen/Qwen3-Embedding-8B: first published on Hugging Face
   inherits: _h_embed_qwen3_8b
   enabled: true
   weight: 1
   tags: [bf16, quant-compare]
 
 homelab-embed-qwen3-8b-fp8-runtime:
-  release_date: 2025-06-03  # Qwen/Qwen3-Embedding-8B: first published on Hugging Face
+  release_date: "2025-06-03"  # Qwen/Qwen3-Embedding-8B: first published on Hugging Face
   inherits: _h_embed_qwen3_8b
   enabled: true
   weight: 1
@@ -213,7 +213,7 @@ _h_embed_harrier:
 
 # 0.6B (Qwen3 backbone, 1.2 GB): same size as Qwen3-Embedding-0.6B, +4.7 MTEB v2 points
 homelab-embed-harrier-0.6b:
-  release_date: 2026-03-30  # microsoft/harrier-oss-v1-0.6b: first published on Hugging Face
+  release_date: "2026-03-30"  # microsoft/harrier-oss-v1-0.6b: first published on Hugging Face
   inherits: _h_embed_harrier
   enabled: true
   weight: 1
@@ -266,7 +266,7 @@ _h_embed_nemotron35:
 
 # 1B: NVIDIA's own NVFP4 checkpoint (compressed-tensors, Blackwell FP4 kernels) vs its BF16 original
 homelab-embed-nemotron35-1b-bf16:
-  release_date: 2026-10-07  # nvidia/Nemotron-3.5-Embed-1B-BF16: first published on Hugging Face
+  release_date: "2026-10-07"  # nvidia/Nemotron-3.5-Embed-1B-BF16: first published on Hugging Face
   inherits: _h_embed_nemotron35
   enabled: true
   weight: 1
@@ -280,7 +280,7 @@ homelab-embed-nemotron35-1b-bf16:
       --model: nvidia/Nemotron-3.5-Embed-1B-BF16
 
 homelab-embed-nemotron35-1b-nvfp4:
-  release_date: 2026-10-07  # nvidia/Nemotron-3.5-Embed-1B-BF16: first published on Hugging Face
+  release_date: "2026-10-07"  # nvidia/Nemotron-3.5-Embed-1B-BF16: first published on Hugging Face
   inherits: _h_embed_nemotron35
   enabled: true
   weight: 1
@@ -295,7 +295,7 @@ homelab-embed-nemotron35-1b-nvfp4:
 
 # 8B (16.8 GB): same size as Qwen3-Embedding-8B, a different backbone (bidirectional Ministral-3)
 homelab-embed-nemotron35-8b:
-  release_date: 2026-10-07  # nvidia/Nemotron-3.5-Embed-8B-BF16: first published on Hugging Face
+  release_date: "2026-10-07"  # nvidia/Nemotron-3.5-Embed-8B-BF16: first published on Hugging Face
   inherits: _h_embed_nemotron35
   enabled: false  # 16.8 GB: tag embed-large, after the 1B pair validates the arch on vLLM 0.33
   weight: 1
@@ -315,7 +315,7 @@ homelab-embed-nemotron35-8b:
 
 # bge-reranker-v2-m3 (568M cross-encoder, Apache-2.0): the classic baseline, native XLMRobertaForSequenceClassification
 homelab-rerank-bge-v2-m3:
-  release_date: 2024-03-15  # BAAI/bge-reranker-v2-m3: first published on Hugging Face
+  release_date: "2024-03-15"  # BAAI/bge-reranker-v2-m3: first published on Hugging Face
   inherits: _rerank
   enabled: true
   weight: 1
@@ -340,7 +340,7 @@ _h_rerank_qwen3:
 
 # 0.6B (1.2 GB): the small/fast point
 homelab-rerank-qwen3-0.6b:
-  release_date: 2025-05-29  # Qwen/Qwen3-Reranker-0.6B: first published on Hugging Face
+  release_date: "2025-05-29"  # Qwen/Qwen3-Reranker-0.6B: first published on Hugging Face
   inherits: _h_rerank_qwen3
   enabled: true
   weight: 1
@@ -354,7 +354,7 @@ homelab-rerank-qwen3-0.6b:
 
 # 8B (16.4 GB): the strongest open text reranker of the family
 homelab-rerank-qwen3-8b:
-  release_date: 2025-05-29  # Qwen/Qwen3-Reranker-8B: first published on Hugging Face
+  release_date: "2025-05-29"  # Qwen/Qwen3-Reranker-8B: first published on Hugging Face
   inherits: _h_rerank_qwen3
   enabled: true
   weight: 1
@@ -371,7 +371,7 @@ homelab-rerank-qwen3-8b:
 # classifier. Its card serves it with the tokenizer's own chat template written to a file and a pooler config:
 # prepare.py writes a missing --chat-template file from the model's tokenizer.
 homelab-rerank-nemotron35-8b:
-  release_date: 2026-10-15  # nvidia/Nemotron-3.5-Rerank-8B-BF16: first published on Hugging Face
+  release_date: "2026-10-15"  # nvidia/Nemotron-3.5-Rerank-8B-BF16: first published on Hugging Face
   inherits: _rerank
   enabled: false  # 16.8 GB, untested on vLLM 0.33: tag embed-large
   weight: 1

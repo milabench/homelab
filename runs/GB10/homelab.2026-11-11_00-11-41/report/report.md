@@ -1,6 +1,6 @@
 # Homelab run `homelab.2026-11-11_00-11-41`
 
-596 results: failed 20, killed-oom 7, missing-end 3, ok 565, running 1
+625 results: failed 19, killed-oom 7, missing-end 2, ok 596, running 1
 
 ## Serving (per pass)
 
@@ -20,14 +20,16 @@
 | homelab-batch-qwen36-35b-a3b-nvfp4.summarize | 23.5 | 374.0 | 4.6 | 120887 | 218.4 | 68.0 | 20.3 | 8.4 | 36.9 | 25.8 | 10.16 |
 | homelab-docparse-chandra-ocr2.c1 | 10.6 | 20.3 |  | 2188 |  | 37.6 | 8.6 | 13.2 | 26.3 | 38.8 | 0.78 |
 | homelab-docparse-chandra-ocr2.c8 | 10.6 | 127.8 |  | 2325 |  | 47.7 | 8.6 | 13.2 | 30.1 | 20.4 | 4.28 |
+| homelab-docparse-deepseek-ocr2.c1 | 6.8 | 134.7 |  | 385 |  | 29.9 | 6.3 | 11.2 | 22.2 | 2.9 | 6.13 |
+| homelab-docparse-deepseek-ocr2.c8 | 6.8 | 321.1 |  | 455 |  | 33.8 | 6.3 | 11.2 | 24.3 | 4.8 | 13.35 |
 | homelab-docparse-docling.c1 |  | 0.0 |  |  |  | 13.4 |  |  | 16.6 | 0.2 |  |
 | homelab-docparse-docling.c8 |  | 0.0 |  |  |  | 60.8 |  |  | 27.2 | 0.4 |  |
 | homelab-docparse-dots-mocr.c1 | 6.1 | 47.7 |  | 3226 |  | 55.2 | 5.9 | 27.1 | 31.7 | 16.9 | 1.52 |
 | homelab-docparse-dots-mocr.c8 | 6.1 | 107.3 |  | 3328 |  | 61.7 | 5.9 | 27.1 | 37.0 | 35.1 | 2.92 |
 | homelab-docparse-gemma4-26b-a4b-nvfp4-mtp.c1 | 19.7 | 82.4 |  | 367 |  | 58.6 | 18.9 | 12.2 | 24.3 | 10.8 | 3.40 |
 | homelab-docparse-gemma4-26b-a4b-nvfp4-mtp.c8 | 19.7 | 311.1 |  | 515 |  | 60.5 | 18.9 | 12.2 | 26.9 | 7.9 | 11.64 |
-| homelab-docparse-gemma4-31b-nvfp4-mtp.c1 | 24.2 | 33.4 |  | 490 |  | 81.9 | 20.6 | 44.1 | 24.6 | 28.5 | 1.37 |
-| homelab-docparse-gemma4-31b-nvfp4-mtp.c8 | 24.2 | 144.9 |  | 747 |  | 83.7 | 20.6 | 44.1 | 28.7 | 24.4 | 5.07 |
+| homelab-docparse-gemma4-31b-nvfp4-mtp.c1 | 24.3 | 33.4 |  | 490 |  | 81.9 | 20.6 | 44.1 | 24.6 | 28.5 | 1.37 |
+| homelab-docparse-gemma4-31b-nvfp4-mtp.c8 | 24.3 | 144.9 |  | 747 |  | 83.7 | 20.6 | 44.1 | 28.7 | 24.4 | 5.07 |
 | homelab-docparse-gemma4-e4b.c1 | 16.0 | 19.5 |  | 220 |  | 52.1 | 15.1 | 23.7 | 25.3 | 26.9 | 0.78 |
 | homelab-docparse-gemma4-e4b.c8 | 16.0 | 113.7 |  | 317 |  | 53.4 | 15.1 | 23.7 | 23.9 | 12.0 | 4.78 |
 | homelab-docparse-glm-ocr.c1 | 2.7 | 121.7 |  | 1075 |  | 39.0 | 2.3 | 24.3 | 28.4 | 3.0 | 4.35 |
@@ -156,32 +158,32 @@
 | homelab-vllm-gemma4-26b-a4b-nvfp4-mtp.img1 | 19.7 | 44.4 | 62.3 | 372 | 16.1 | 59.1 | 18.9 | 12.2 | 24.8 | 0.6 | 1.86 |
 | homelab-vllm-gemma4-26b-a4b-nvfp4-mtp.img8 | 19.7 | 137.2 | 25.6 | 876 | 39.1 | 60.0 | 18.9 | 12.2 | 33.7 | 1.0 | 4.22 |
 | homelab-vllm-gemma4-26b-a4b-nvfp4-mtp.single | 19.7 | 73.4 | 80.2 | 201 | 12.5 | 55.3 | 18.9 | 16.9 | 43.5 | 2.4 | 1.72 |
-| homelab-vllm-gemma4-31b-fp8-mtp.conc32 | 34.2 | 273.2 | 10.0 | 2399 | 100.4 | 73.0 | 32.8 | 24.4 | 42.8 | 12.8 | 6.40 |
-| homelab-vllm-gemma4-31b-fp8-mtp.conc8 | 34.2 | 126.5 | 17.3 | 1651 | 57.8 | 73.0 | 32.8 | 24.4 | 31.8 | 5.1 | 4.00 |
-| homelab-vllm-gemma4-31b-fp8-mtp.desc1 | 34.2 | 15.7 | 16.8 | 464 | 59.6 | 83.9 | 32.8 | 34.8 | 23.1 | 3.0 | 0.68 |
-| homelab-vllm-gemma4-31b-fp8-mtp.desc8 | 34.2 | 116.0 | 16.2 | 1015 | 61.6 | 84.7 | 32.8 | 34.8 | 33.0 | 3.5 | 3.55 |
-| homelab-vllm-gemma4-31b-fp8-mtp.fill4k | 34.2 | 18.6 | 20.5 | 2731 | 48.9 | 73.0 | 32.8 | 24.4 | 25.1 | 5.5 | 0.75 |
-| homelab-vllm-gemma4-31b-fp8-mtp.img1 | 34.2 | 15.0 | 18.1 | 620 | 55.3 | 82.9 | 32.8 | 34.8 | 24.2 | 1.6 | 0.63 |
-| homelab-vllm-gemma4-31b-fp8-mtp.img8 | 34.2 | 75.1 | 12.3 | 1273 | 81.4 | 84.3 | 32.8 | 34.8 | 38.9 | 2.1 | 1.96 |
-| homelab-vllm-gemma4-31b-fp8-mtp.single | 34.2 | 19.8 | 21.1 | 743 | 47.5 | 72.5 | 32.8 | 24.4 | 21.4 | 4.4 | 0.93 |
-| homelab-vllm-gemma4-31b-nvfp4-mtp.conc32 | 24.2 | 412.1 | 14.4 | 1696 | 69.3 | 89.2 | 20.6 | 52.1 | 69.0 | 13.6 | 6.04 |
-| homelab-vllm-gemma4-31b-nvfp4-mtp.conc4-32k | 24.2 | 10.0 | 3.7 | 31993 | 271.7 | 85.8 | 20.6 | 44.1 | 59.5 | 12.2 | 0.17 |
-| homelab-vllm-gemma4-31b-nvfp4-mtp.conc8 | 24.2 | 186.9 | 25.7 | 867 | 39.0 | 89.1 | 20.6 | 52.1 | 58.5 | 6.3 | 3.25 |
-| homelab-vllm-gemma4-31b-nvfp4-mtp.ctx128k | 24.2 | 1.1 | 25.8 | 219330 | 38.7 | 85.9 | 20.6 | 44.1 | 60.5 | 41.4 | 0.02 |
-| homelab-vllm-gemma4-31b-nvfp4-mtp.ctx256k | 24.2 | 0.3 | 17.8 | 777503 | 56.3 | 85.8 | 20.6 | 44.1 | 60.4 | 95.1 | 0.01 |
-| homelab-vllm-gemma4-31b-nvfp4-mtp.ctx32k | 24.2 | 8.3 | 30.7 | 22714 | 32.5 | 85.7 | 20.6 | 44.1 | 55.6 | 6.8 | 0.15 |
-| homelab-vllm-gemma4-31b-nvfp4-mtp.ctx64k | 24.2 | 3.3 | 24.5 | 67171 | 40.8 | 83.8 | 20.6 | 44.1 | 59.4 | 13.6 | 0.06 |
-| homelab-vllm-gemma4-31b-nvfp4-mtp.ctx8k | 24.2 | 22.4 | 32.6 | 3672 | 30.7 | 83.7 | 20.6 | 44.1 | 37.1 | 1.7 | 0.60 |
-| homelab-vllm-gemma4-31b-nvfp4-mtp.desc1 | 24.2 | 27.2 | 28.7 | 376 | 34.9 | 83.1 | 20.6 | 44.1 | 24.8 | 1.8 | 1.12 |
-| homelab-vllm-gemma4-31b-nvfp4-mtp.desc8 | 24.2 | 153.4 | 21.5 | 619 | 46.6 | 83.4 | 20.6 | 44.1 | 33.3 | 2.6 | 4.68 |
-| homelab-vllm-gemma4-31b-nvfp4-mtp.fill4k | 24.2 | 30.1 | 35.0 | 1776 | 28.6 | 89.2 | 20.6 | 52.1 | 48.3 | 6.4 | 0.64 |
-| homelab-vllm-gemma4-31b-nvfp4-mtp.img1 | 24.2 | 22.7 | 28.1 | 457 | 35.6 | 82.2 | 20.6 | 44.1 | 25.9 | 1.1 | 0.90 |
-| homelab-vllm-gemma4-31b-nvfp4-mtp.img8 | 24.2 | 94.2 | 14.8 | 853 | 67.7 | 83.2 | 20.6 | 44.1 | 37.9 | 1.6 | 2.52 |
-| homelab-vllm-gemma4-31b-nvfp4-mtp.single | 24.2 | 35.1 | 37.0 | 440 | 27.1 | 88.8 | 20.6 | 52.1 | 44.5 | 5.1 | 0.80 |
-| homelab-vllm-gemma4-31b-qat-w4a16-mtp.conc32 | 0.9 | 187.7 | 7.3 | 2894 | 136.5 | 63.0 | 20.7 | 24.4 | 45.4 | 19.7 | 4.16 |
-| homelab-vllm-gemma4-31b-qat-w4a16-mtp.conc8 | 0.9 | 112.5 | 18.4 | 1582 | 54.2 | 63.0 | 20.7 | 24.4 | 35.4 | 6.4 | 3.22 |
-| homelab-vllm-gemma4-31b-qat-w4a16-mtp.fill4k | 0.9 | 20.2 | 26.3 | 5193 | 38.0 | 63.0 | 20.7 | 24.4 | 29.1 | 5.9 | 0.70 |
-| homelab-vllm-gemma4-31b-qat-w4a16-mtp.single | 0.9 | 25.1 | 26.9 | 1312 | 37.1 | 62.5 | 20.7 | 24.4 | 25.0 | 4.0 | 1.01 |
+| homelab-vllm-gemma4-31b-fp8-mtp.conc32 | 34.3 | 273.2 | 10.0 | 2399 | 100.4 | 73.0 | 32.8 | 24.4 | 42.8 | 12.8 | 6.40 |
+| homelab-vllm-gemma4-31b-fp8-mtp.conc8 | 34.3 | 126.5 | 17.3 | 1651 | 57.8 | 73.0 | 32.8 | 24.4 | 31.8 | 5.1 | 4.00 |
+| homelab-vllm-gemma4-31b-fp8-mtp.desc1 | 34.3 | 15.7 | 16.8 | 464 | 59.6 | 83.9 | 32.8 | 34.8 | 23.1 | 3.0 | 0.68 |
+| homelab-vllm-gemma4-31b-fp8-mtp.desc8 | 34.3 | 116.0 | 16.2 | 1015 | 61.6 | 84.7 | 32.8 | 34.8 | 33.0 | 3.5 | 3.55 |
+| homelab-vllm-gemma4-31b-fp8-mtp.fill4k | 34.3 | 18.6 | 20.5 | 2731 | 48.9 | 73.0 | 32.8 | 24.4 | 25.1 | 5.5 | 0.75 |
+| homelab-vllm-gemma4-31b-fp8-mtp.img1 | 34.3 | 15.0 | 18.1 | 620 | 55.3 | 82.9 | 32.8 | 34.8 | 24.2 | 1.6 | 0.63 |
+| homelab-vllm-gemma4-31b-fp8-mtp.img8 | 34.3 | 75.1 | 12.3 | 1273 | 81.4 | 84.3 | 32.8 | 34.8 | 38.9 | 2.1 | 1.96 |
+| homelab-vllm-gemma4-31b-fp8-mtp.single | 34.3 | 19.8 | 21.1 | 743 | 47.5 | 72.5 | 32.8 | 24.4 | 21.4 | 4.4 | 0.93 |
+| homelab-vllm-gemma4-31b-nvfp4-mtp.conc32 | 24.3 | 412.1 | 14.4 | 1696 | 69.3 | 89.2 | 20.6 | 52.1 | 69.0 | 13.6 | 6.04 |
+| homelab-vllm-gemma4-31b-nvfp4-mtp.conc4-32k | 24.3 | 10.0 | 3.7 | 31993 | 271.7 | 85.8 | 20.6 | 44.1 | 59.5 | 12.2 | 0.17 |
+| homelab-vllm-gemma4-31b-nvfp4-mtp.conc8 | 24.3 | 186.9 | 25.7 | 867 | 39.0 | 89.1 | 20.6 | 52.1 | 58.5 | 6.3 | 3.25 |
+| homelab-vllm-gemma4-31b-nvfp4-mtp.ctx128k | 24.3 | 1.1 | 25.8 | 219330 | 38.7 | 85.9 | 20.6 | 44.1 | 60.5 | 41.4 | 0.02 |
+| homelab-vllm-gemma4-31b-nvfp4-mtp.ctx256k | 24.3 | 0.3 | 17.8 | 777503 | 56.3 | 85.8 | 20.6 | 44.1 | 60.4 | 95.1 | 0.01 |
+| homelab-vllm-gemma4-31b-nvfp4-mtp.ctx32k | 24.3 | 8.3 | 30.7 | 22714 | 32.5 | 85.7 | 20.6 | 44.1 | 55.6 | 6.8 | 0.15 |
+| homelab-vllm-gemma4-31b-nvfp4-mtp.ctx64k | 24.3 | 3.3 | 24.5 | 67171 | 40.8 | 83.8 | 20.6 | 44.1 | 59.4 | 13.6 | 0.06 |
+| homelab-vllm-gemma4-31b-nvfp4-mtp.ctx8k | 24.3 | 22.4 | 32.6 | 3672 | 30.7 | 83.7 | 20.6 | 44.1 | 37.1 | 1.7 | 0.60 |
+| homelab-vllm-gemma4-31b-nvfp4-mtp.desc1 | 24.3 | 27.2 | 28.7 | 376 | 34.9 | 83.1 | 20.6 | 44.1 | 24.8 | 1.8 | 1.12 |
+| homelab-vllm-gemma4-31b-nvfp4-mtp.desc8 | 24.3 | 153.4 | 21.5 | 619 | 46.6 | 83.4 | 20.6 | 44.1 | 33.3 | 2.6 | 4.68 |
+| homelab-vllm-gemma4-31b-nvfp4-mtp.fill4k | 24.3 | 30.1 | 35.0 | 1776 | 28.6 | 89.2 | 20.6 | 52.1 | 48.3 | 6.4 | 0.64 |
+| homelab-vllm-gemma4-31b-nvfp4-mtp.img1 | 24.3 | 22.7 | 28.1 | 457 | 35.6 | 82.2 | 20.6 | 44.1 | 25.9 | 1.1 | 0.90 |
+| homelab-vllm-gemma4-31b-nvfp4-mtp.img8 | 24.3 | 94.2 | 14.8 | 853 | 67.7 | 83.2 | 20.6 | 44.1 | 37.9 | 1.6 | 2.52 |
+| homelab-vllm-gemma4-31b-nvfp4-mtp.single | 24.3 | 35.1 | 37.0 | 440 | 27.1 | 88.8 | 20.6 | 52.1 | 44.5 | 5.1 | 0.80 |
+| homelab-vllm-gemma4-31b-qat-w4a16-mtp.conc32 | 1.0 | 187.7 | 7.3 | 2894 | 136.5 | 63.0 | 20.7 | 24.4 | 45.4 | 19.7 | 4.16 |
+| homelab-vllm-gemma4-31b-qat-w4a16-mtp.conc8 | 1.0 | 112.5 | 18.4 | 1582 | 54.2 | 63.0 | 20.7 | 24.4 | 35.4 | 6.4 | 3.22 |
+| homelab-vllm-gemma4-31b-qat-w4a16-mtp.fill4k | 1.0 | 20.2 | 26.3 | 5193 | 38.0 | 63.0 | 20.7 | 24.4 | 29.1 | 5.9 | 0.70 |
+| homelab-vllm-gemma4-31b-qat-w4a16-mtp.single | 1.0 | 25.1 | 26.9 | 1312 | 37.1 | 62.5 | 20.7 | 24.4 | 25.0 | 4.0 | 1.01 |
 | homelab-vllm-gemma4-e2b-bf16-mtp.conc32 |  | 1705.6 | 66.2 | 247 | 15.1 | 33.7 | 10.0 | 8.0 | 36.3 | 1.7 | 47.93 |
 | homelab-vllm-gemma4-e2b-bf16-mtp.conc8 |  | 667.5 | 105.7 | 147 | 9.5 | 33.1 | 10.0 | 8.0 | 27.9 | 0.8 | 25.35 |
 | homelab-vllm-gemma4-e2b-bf16-mtp.fill4k |  | 120.3 | 145.7 | 339 | 6.9 | 32.3 | 10.0 | 8.0 | 22.8 | 0.8 | 5.40 |
@@ -385,11 +387,29 @@
 | homelab-vllm-qwen4-35b-a3b-fp8-mtp.img1 | 60.2 | 9.3 | 47.7 | 1980 | 21.0 | 100.2 | 37.4 | 10.0 | 30.4 | 3.3 | 0.31 |
 | homelab-vllm-qwen4-35b-a3b-fp8-mtp.img8 | 60.2 | 13.0 | 3.0 | 11759 | 336.0 | 101.1 | 37.4 | 10.0 | 29.7 | 9.3 | 0.44 |
 | homelab-vllm-qwen4-35b-a3b-fp8-mtp.single | 60.2 | 36.5 | 37.4 | 355 | 26.7 | 95.7 | 37.4 | 10.0 | 24.6 | 2.7 | 1.50 |
+| homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.conc32 | 46.9 | 329.8 | 15.4 | 13376 | 64.7 | 93.7 | 24.8 | 10.0 | 32.5 | 8.1 | 10.11 |
+| homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.conc4-32k | 46.9 | 30.1 | 17.7 | 17007 | 56.5 | 92.3 | 24.8 | 10.0 | 40.7 | 2.7 | 0.76 |
+| homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.conc8 | 46.9 | 187.7 | 25.9 | 439 | 38.6 | 92.2 | 24.8 | 10.0 | 28.5 | 3.1 | 6.67 |
+| homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.ctx128k | 46.9 | 7.3 | 45.1 | 29552 | 22.2 | 92.3 | 24.8 | 10.0 | 40.7 | 4.2 | 0.18 |
+| homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.ctx256k | 46.9 | 3.9 | 64.1 | 62169 | 15.6 | 92.3 | 24.8 | 10.0 | 42.6 | 5.5 | 0.09 |
+| homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.ctx32k-1 | 46.9 | 43.3 | 48.8 | 644 | 20.5 | 92.3 | 24.8 | 10.0 | 26.7 | 2.5 | 1.65 |
+| homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.ctx32k-4 | 46.9 | 84.7 | 29.6 | 846 | 33.8 | 92.3 | 24.8 | 10.0 | 33.5 | 6.4 | 2.54 |
+| homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.ctx32k | 46.9 | 20.7 | 49.3 | 7336 | 20.3 | 92.3 | 24.8 | 10.0 | 35.6 | 1.8 | 0.58 |
+| homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.ctx60k-4 | 46.9 | 67.7 | 28.9 | 851 | 34.6 | 92.4 | 24.8 | 10.0 | 35.5 | 8.5 | 1.93 |
+| homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.ctx64k | 46.9 | 12.7 | 46.7 | 14579 | 21.4 | 92.3 | 24.8 | 10.0 | 38.5 | 2.3 | 0.33 |
+| homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.ctx8k | 46.9 | 33.6 | 40.2 | 1761 | 24.9 | 92.3 | 24.8 | 10.0 | 28.3 | 0.8 | 1.22 |
+| homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.desc1 | 46.9 | 52.5 | 53.8 | 171 | 18.6 | 95.9 | 24.8 | 10.0 | 24.3 | 0.9 | 2.23 |
+| homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.desc8 | 46.9 | 157.6 | 28.5 | 420 | 35.1 | 98.0 | 24.8 | 10.0 | 33.7 | 2.6 | 4.74 |
+| homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.fill4k | 46.9 | 47.1 | 51.6 | 838 | 19.4 | 92.2 | 24.8 | 10.0 | 24.9 | 2.1 | 1.92 |
+| homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.img1 | 46.9 | 16.4 | 62.8 | 1657 | 15.9 | 96.6 | 24.8 | 10.0 | 40.7 | 2.5 | 0.41 |
+| homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.img8 | 46.9 | 28.5 | 7.2 | 6120 | 138.4 | 97.8 | 24.8 | 10.0 | 48.0 | 6.8 | 0.60 |
+| homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.single | 46.9 | 50.5 | 53.5 | 267 | 18.7 | 92.2 | 24.8 | 10.0 | 23.0 | 1.8 | 2.24 |
 
 ## Accuracy
 
 | bench | docparse.olmocr | docparse.omnidocbench | docparse.opb_fr | docparse.opb_hw | qualitybench-needle.needle_by_length.think-off | qualitybench.bfcl.think-off | qualitybench.bfcl.think-on | qualitybench.gsm8k.think-off | qualitybench.gsm8k.think-on | qualitybench.humaneval.think-off | qualitybench.humaneval.think-on | qualitybench.ifeval.think-off | qualitybench.ifeval.think-on | qualitybench.lcb.think-off | qualitybench.lcb.think-on | qualitybench.lcb_full.think-off | qualitybench.lcb_full.think-on | qualitybench.mbpp.think-off | qualitybench.mbpp.think-on | qualitybench.mmlu_pro.think-off | qualitybench.mmlu_pro.think-on | vqa.chartqa | vqa.docvqa | vqa.mmmu | vqa.ocrbench | SWE-bench solved | looped | step limit | solved/h |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| homelab-docparse-deepseek-ocr2.quality | 75.3 | 90.4 | 36.5 | 33.2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | homelab-docparse-docling.quality | 53.4 | 47.2 | 41.8 | 21.7 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | homelab-docparse-dots-mocr.quality | 80.6 |  | 54.3 | 57.1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | homelab-docparse-gemma4-26b-a4b-nvfp4-mtp.quality | 54.5 |  | 35.6 | 55.2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
@@ -425,11 +445,13 @@
 | homelab-vllm-exaone45-33b-awq-mtp.vqa |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 38.0 | 46.0 | 42.2 | 65.0 |  |  |  |  |
 | homelab-vllm-exaone45-33b-fp8-mtp.quality |  |  |  |  |  |  |  | 97.7 |  | 76.5 |  | 83.6 |  | 44.4 |  |  |  | 84.2 |  | 62.0 |  |  |  |  |  |  |  |  |  |
 | homelab-vllm-gemma4-26b-a4b-nvfp4-mtp.quality |  |  |  |  | 100.0 | 87.5 |  | 98.5 | 90.9 | 94.1 | 94.1 | 90.9 | 67.3 | 44.4 | 16.7 | 69.1 |  | 78.9 | 78.9 | 75.0 | 31.0 |  |  |  |  |  |  |  |  |
+| homelab-vllm-gemma4-26b-a4b-nvfp4-mtp.swebench |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 12/50 | 28 | 16 | 1.63 |
 | homelab-vllm-gemma4-26b-a4b-nvfp4-mtp.terminalbench |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 19/89 |  |  |  |
 | homelab-vllm-gemma4-26b-a4b-nvfp4-mtp.vqa |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 60.0 | 86.8 | 48.9 | 80.0 |  |  |  |  |
 | homelab-vllm-gemma4-31b-fp8-mtp.quality |  |  |  |  |  |  |  | 97.0 |  | 94.1 |  | 90.9 |  | 66.7 |  | 74.3 |  | 78.9 |  | 75.0 |  |  |  |  |  |  |  |  |  |
 | homelab-vllm-gemma4-31b-fp8-mtp.vqa |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 59.0 | 90.2 | 48.9 | 80.0 |  |  |  |  |
 | homelab-vllm-gemma4-31b-nvfp4-mtp.quality |  |  |  |  | 100.0 | 91.8 | 92.2 | 97.0 | 97.7 | 94.1 | 100.0 | 92.7 | 94.5 | 66.7 | 55.6 | 70.3 | 64.6 | 84.2 | 81.6 | 78.0 | 76.0 |  |  |  |  |  |  |  |  |
+| homelab-vllm-gemma4-31b-nvfp4-mtp.swebench |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 26/50 | 3 | 1 | 17.59 |
 | homelab-vllm-gemma4-31b-nvfp4-mtp.terminalbench |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 25/89 |  |  |  |
 | homelab-vllm-gemma4-31b-nvfp4-mtp.vqa |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 58.0 | 89.1 | 57.8 | 80.0 |  |  |  |  |
 | homelab-vllm-gemma4-31b-qat-w4a16-mtp.quality |  |  |  |  |  |  |  | 95.5 |  | 94.1 |  | 90.9 |  | 66.7 |  | 69.1 |  | 84.2 |  | 79.0 |  |  |  |  |  |  |  |  |  |
@@ -482,6 +504,10 @@
 | homelab-vllm-qwen4-35b-a3b-fp8-mtp.swebench |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 42/50 | 0 | 0 | 11.04 |
 | homelab-vllm-qwen4-35b-a3b-fp8-mtp.terminalbench |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 26/89 |  |  |  |
 | homelab-vllm-qwen4-35b-a3b-fp8-mtp.vqa |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 80.0 | 96.7 | 38.9 | 87.0 |  |  |  |  |
+| homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.quality |  |  |  |  |  | 79.0 | 91.8 | 94.5 | 94.2 | 88.4 | 92.1 | 80.8 | 81.7 |  |  | 37.1 | 54.9 | 78.0 | 71.4 | 74.3 | 83.0 |  |  |  |  |  |  |  |  |
+| homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.swebench |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 42/50 | 0 | 0 | 14.90 |
+| homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.terminalbench |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 34/89 |  |  |  |
+| homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.vqa |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 82.0 | 96.9 | 44.4 | 84.0 |  |  |  |  |
 
 ## Other benchmarks
 
@@ -507,9 +533,6 @@
 ## Failures
 
 - `homelab-docparse-chandra-ocr2.quality`: missing-end (return code None)
-- `homelab-docparse-deepseek-ocr2.c1`: missing-end (return code None)
-- `homelab-ft-qwen3-8b-lora`: running (return code None)
-- `homelab-ft-qwen3-8b-qlora`: failed (return code -15)
 - `homelab-llamacpp-gemma4-q4-vulkan-conc1`: failed (return code 1)
 - `homelab-llamacpp-gemma4-q4-vulkan-conc8`: failed (return code 1)
 - `homelab-llamacpp-glm53-flash-q2-bfcl`: failed (return code 1)
@@ -536,6 +559,7 @@
 - `homelab-vllm-nemotron35-bolt-74b-a9b-24gb-dflash.ruler`: failed (return code 1)
 - `homelab-vllm-nemotron35-bolt-74b-a9b-24gb-dflash.single`: failed (return code -15)
 - `homelab-vllm-nemotron35-bolt-74b-a9b-24gb-dflash.vqa`: failed (return code 1)
+- `homelab-vllm-qwen38-27b-nvfp4-dflash2.swebench`: running (return code None)
 - `homelab-embed-embeddinggemma2`: failed (return code 1)
 - memguard: MemAvailable 6.0 GiB < 6.0 GiB — killed /usr/local/cuda//bin/../nvvm/bin/cicc --c++17 --host-stub-li, /usr/local/cuda//bin/../nvvm/bin/cicc --c++17 --host-stub-li
 - memguard: MemAvailable 6.0 GiB < 6.0 GiB — killed /usr/local/cuda//bin/../nvvm/bin/cicc --c++17 --host-stub-li, /usr/local/cuda//bin/../nvvm/bin/cicc --c++17 --host-stub-li

@@ -36,13 +36,14 @@ ROOT = os.path.dirname(HERE)
 # the sidebar: (page stem, title, the parts it shows, children); a part is a report_html.page part, "gallery:<kind>"
 # (report_html.gallery's pieces) or "build:<name>" (built here)
 REPO = "https://github.com/milabench/homelab"
+SITE_NAME = "Homelab benchmarks"
 PAGES_URL = "https://milabench.github.io/homelab/"
 
 SITE = [
     ("index", "Updates", ["build:updates"], []),
     ("llm", "LLM", ["leaderboard"], [
         ("llm-serving", "Serving", ["charts", "release", "case:longctx", "case:batch", "thinking", "llm_tables_core", "llm_baselines"]),
-        ("llm-agents", "Agents", ["tb", "timing", "case:toolcall"]),
+        ("llm-agents", "Agents", ["agentq", "swe", "tb", "agent_timing", "timing", "case:toolcall"]),
         ("llm-embedding", "Embedding", ["case:embed"]),
         ("llm-vision", "Multi Modality (Image)", ["case:vision"]),
         ("llm-finetune", "Fine Tuning", ["case:finetune"]),
@@ -62,41 +63,50 @@ SITE = [
 EXTRA_CSS = """
 body{margin:0}
 main{width:100%;box-sizing:border-box;min-width:0}
-h1,h2,h3,h4{scroll-margin-top:16px}
+h1,h2,h3,h4{scroll-margin-top:64px}
 a.anchor{margin-left:.35em;color:var(--muted);text-decoration:none;font-weight:400;opacity:0;transition:opacity .15s}
 h1:hover>a.anchor,h2:hover>a.anchor,h3:hover>a.anchor,h4:hover>a.anchor,a.anchor:focus{opacity:1}
 :target{animation:hlflash 1.6s ease-out}@keyframes hlflash{from{background:color-mix(in srgb,var(--accent) 22%,transparent)}}  /* a grid item with auto margins shrinks to its content: every page takes the full column (up to 1500px) */
-.layout{display:grid;grid-template-columns:236px minmax(0,1fr) 230px;min-height:100vh}
-aside.pick{position:sticky;top:0;height:100vh;overflow-y:auto;box-sizing:border-box;padding:22px 14px;border-left:1px solid var(--line);background:var(--surface);font-size:12.5px}
-aside.pick .title{font:600 14px var(--font-display)}aside.pick .sub2{color:var(--muted);font-size:11.5px;margin:2px 0 10px}
-aside.pick input{width:100%;box-sizing:border-box;font:12.5px var(--font-body);padding:5px 8px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--fg)}
+header.top{position:sticky;top:0;z-index:5;height:48px;display:flex;align-items:center;gap:12px;padding:0 16px 0 20px;
+  background:var(--header);color:var(--header-fg);box-shadow:0 0 4px rgba(0,0,0,.1),0 4px 8px rgba(0,0,0,.2)}
+header.top a{color:inherit;text-decoration:none}
+header.top .site{font:500 18px/1 var(--font-body);white-space:nowrap}
+header.top .page{font:400 18px/1 var(--font-body);opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+header.top .grow{flex:1}
+header.top button.theme{background:none;border:0;color:inherit;cursor:pointer;padding:6px;border-radius:50%;display:flex}
+header.top button.theme:hover,header.top a.gh:hover{opacity:.75}
+header.top a.gh{display:flex;align-items:center;gap:8px;font-size:13px;white-space:nowrap}
+:root:not([data-theme="dark"]) header.top .moon,:root[data-theme="dark"] header.top .sun{display:none}
+@media (prefers-color-scheme: dark){:root:not([data-theme]) header.top .moon{display:inline}:root:not([data-theme]) header.top .sun{display:none}}
+@media (max-width:700px){header.top .page,header.top a.gh span{display:none}}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr) 230px;min-height:calc(100vh - 48px)}
+aside.pick{position:sticky;top:48px;height:calc(100vh - 48px);overflow-y:auto;box-sizing:border-box;padding:24px 14px;font-size:12.8px}
+aside.pick .title{font:700 12.8px var(--font-body)}aside.pick .sub2{color:var(--muted);font-size:11.5px;margin:2px 0 10px}
+aside.pick input{width:100%;box-sizing:border-box;font:12.8px var(--font-body);padding:5px 8px;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg);color:var(--fg)}
 aside.pick .row{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:8px 0 2px;overflow-wrap:anywhere}
 aside.pick .cur{color:var(--run)}aside.pick .count{color:var(--muted);font-size:11px;margin-bottom:6px}
 aside.pick ul{list-style:none;margin:0;padding:0}
-aside.pick button{font:12px var(--font-data);color:var(--fg);background:none;border:0;border-radius:4px;padding:3px 6px;cursor:pointer;text-align:left;width:100%;overflow-wrap:anywhere}
+aside.pick button{font:12.8px var(--font-body);color:var(--fg);background:none;border:0;border-radius:4px;padding:3px 6px;cursor:pointer;text-align:left;width:100%;overflow-wrap:anywhere}
 aside.pick button:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
 aside.pick button.on{background:color-mix(in srgb,var(--run) 22%,transparent);font-weight:600}
 aside.pick button.clear{width:auto;white-space:nowrap;flex:none;color:var(--muted);border:1px solid var(--line);padding:1px 8px}
-aside.side{position:sticky;top:0;height:100vh;overflow-y:auto;box-sizing:border-box;padding:22px 14px 24px 18px;
-  border-right:1px solid var(--line);background:var(--surface);font-size:13.5px}
-aside.side .brand{display:block;font:600 16px/1.25 var(--font-display);color:var(--fg);text-decoration:none}
-aside.side .repo{margin-top:22px;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:10px}aside.side .repo a.issue{display:block;text-align:center;padding:7px 10px;border-radius:6px;background:var(--accent);color:#fff;font-weight:600;font-size:12.5px;text-decoration:none}aside.side .repo a.issue:hover{filter:brightness(1.1)}aside.side .repo a.gh{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12.5px;text-decoration:none}aside.side .repo a.gh:hover{color:var(--fg)}
-aside.side .gpu{color:var(--muted);font-size:12px;margin:2px 0 16px}
+aside.side{position:sticky;top:48px;height:calc(100vh - 48px);overflow-y:auto;box-sizing:border-box;padding:24px 12px 24px 20px;font-size:14px}
+aside.side .repo{margin-top:22px;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:10px}aside.side .repo a.issue{display:block;text-align:center;padding:7px 10px;border-radius:2px;border:1px solid var(--accent);color:var(--accent);font-weight:500;font-size:12.8px;text-decoration:none}aside.side .repo a.issue:hover{background:var(--accent);color:#fff}
 aside.side ul{list-style:none;margin:0;padding:0}aside.side li{margin:0}
-aside.side a{display:block;color:var(--fg);text-decoration:none;padding:4px 8px;border-radius:5px}
-aside.side a:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
-aside.side a.here{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);font-weight:600}
-aside.side > nav > ul > li{margin-top:10px}aside.side > nav > ul > li > a{font-weight:600}
-aside.side ul ul{margin:2px 0 0 10px;padding-left:6px;border-left:1px solid var(--line)}
-aside.side ul ul a{color:var(--muted);padding:3px 8px}aside.side ul ul a.here{color:var(--accent)}
+aside.side a{display:block;color:var(--fg);text-decoration:none;padding:3px 0;transition:color .125s}
+aside.side a:hover{color:var(--accent)}
+aside.side a.here{color:var(--accent)}
+aside.side > nav > ul > li{margin-top:12px}aside.side > nav > ul > li > a{font-weight:700}
+aside.side ul ul{margin:2px 0 0;padding-left:12px}
+aside.side ul ul a{color:var(--muted)}aside.side ul ul a:hover,aside.side ul ul a.here{color:var(--accent)}
 aside.side a.empty{opacity:.55}
 @media (max-width:1250px){.layout{grid-template-columns:236px minmax(0,1fr)}aside.pick{display:none}}
-@media (max-width:900px){.layout{grid-template-columns:1fr}aside.side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}}
-a{color:var(--accent)}
+@media (max-width:900px){.layout{grid-template-columns:1fr}aside.side{position:static;height:auto;border-bottom:1px solid var(--line)}}
+a{color:var(--accent);text-decoration:none}main a:hover{text-decoration:underline}
 .tasks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px;margin:12px 0}
-.tasks a{display:block;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px;color:var(--fg);text-decoration:none}
-.tasks a:hover{border-color:var(--accent)}.tasks a b{font:600 14px var(--font-display)}.tasks a span{display:block;color:var(--muted);font-size:12px;margin-top:2px}
-.update-note{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:6px;padding:10px 14px;margin:12px 0;max-width:110ch}
+.tasks a{display:block;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;color:var(--fg);text-decoration:none}
+.tasks a:hover{border-color:var(--accent);text-decoration:none}.tasks a b{font:500 15px var(--font-display)}.tasks a span{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.update-note{background:color-mix(in srgb,#448aff 6%,var(--surface));border:1px solid #448aff;border-left-width:4px;border-radius:var(--radius);box-shadow:0 2px 4px rgba(0,0,0,.05);padding:10px 14px;margin:12px 0;max-width:110ch}
 .intro{max-width:100ch}
 tr.hl td{background:color-mix(in srgb,var(--run) 16%,transparent)!important}
 tr.hl td:first-child{box-shadow:inset 3px 0 var(--run)}
@@ -108,7 +118,7 @@ table.board td.left{white-space:nowrap}
 table.uc td.model,table.uc th.model{text-align:left}
 details.tables{margin-top:36px;border-top:1px solid var(--line);padding-top:4px}
 details.tables summary{margin:14px 0 8px}details.tables summary h2{display:inline;margin:0}
-h3.tblgroup{font:600 13px var(--font-display);color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:26px 0 4px}
+h3.tblgroup{font:500 15px var(--font-display);color:var(--muted);margin:26px 0 6px}
 footer{margin-top:40px;color:var(--muted);font-size:12px}
 """
 
@@ -260,7 +270,7 @@ def sidebar(here: str, ctx: dict, updates: list[dict], filled: set[str]) -> str:
         cls = " ".join(c for c in ("here" if stem == here else "", "" if stem in filled else "empty") if c)
         return f"<a href='{esc(stem)}.html'" + (f" class='{cls}'" if cls else "") + f">{esc(title)}</a>"
 
-    out = [f"<aside class=side><a class=brand href='index.html'>Homelab benchmarks</a><div class=gpu>AI on prosumer machines</div><nav><ul>"]
+    out = ["<aside class=side><nav><ul>"]
     for stem, title, _, children in SITE:
         subs = [(f"update-{u['slug']}", u["label"]) for u in updates] if stem == "index" else [(s, t) for s, t, _ in children]
         out.append("<li>" + link(stem, title))
@@ -271,14 +281,7 @@ def sidebar(here: str, ctx: dict, updates: list[dict], filled: set[str]) -> str:
         {"title": "", "body": f"Page: {PAGES_URL}{here}.html\n\nWhat I noticed / what I suggest:\n"})
     out.append("</ul></nav><div class=repo>"
                f"<a class=issue href='{esc(issue)}' target=_blank rel=noopener>Report an issue or suggest a model</a>"
-               f"<a class=gh href='{REPO}' target=_blank rel=noopener>"
-               "<svg viewBox='0 0 16 16' width=14 height=14 aria-hidden=true><path fill=currentColor d='M8 0C3.58 0 0 3.58 0 "
-               "8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48"
-               "-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78"
-               "-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27"
-               ".68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75"
-               "-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8"
-               "-8-8z'/></svg>milabench/homelab on GitHub</a></div>")
+               "</div>")
     return "".join(out) + "</aside>"
 
 
@@ -306,13 +309,38 @@ def permalinks(body: str) -> str:
     return "".join(x if i % 2 else HEADING_TAG.sub(one, x) for i, x in enumerate(pieces))
 
 
+GITHUB_ICON = ("<svg viewBox='0 0 16 16' width=20 height=20 aria-hidden=true><path fill=currentColor d='M8 0C3.58 0 0 3.58 0 "
+               "8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48"
+               "-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78"
+               "-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27"
+               ".68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75"
+               "-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8"
+               "-8-8z'/></svg>")
+# the theme follows the system until the header's button picks one (kept in localStorage); set before the first paint
+THEME_HEAD = ("<script>try{const t=localStorage.getItem('homelab-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}"
+              "</script>")
+THEME_BTN = ("<button type=button class=theme aria-label='Switch light/dark' title='Switch light/dark' onclick=\"(()=>{"
+             "const d=document.documentElement,dark=d.dataset.theme?d.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches,"
+             "t=dark?'light':'dark';d.dataset.theme=t;try{localStorage.setItem('homelab-theme',t)}catch(e){}})()\">"
+             "<svg class=sun viewBox='0 0 24 24' width=22 height=22><path fill=currentColor d='M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z'/></svg>"
+             "<svg class=moon viewBox='0 0 24 24' width=22 height=22><path fill=currentColor d='M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z'/></svg>"
+             "</button>")
+
+
+def header(title: str) -> str:
+    name = title.removesuffix(f" — {SITE_NAME}")
+    page = "" if name == SITE_NAME else f"<span class=page>{esc(name)}</span>"
+    return (f"<header class=top><a class=site href='index.html'>{SITE_NAME}</a>{page}<span class=grow></span>{THEME_BTN}"
+            f"<a class=gh href='{REPO}' target=_blank rel=noopener>{GITHUB_ICON}<span>milabench/homelab</span></a></header>")
+
+
 def document(title: str, body: str, side: str, extra: str = "") -> str:
     body = permalinks(dedupe_vega(body))
     at = body.find(rh.VEGA)
     body = body[:at + len(rh.VEGA)] + PICK_JS + body[at + len(rh.VEGA):] if at >= 0 else body + PICK_JS
     return ("<!DOCTYPE html><html lang=en><head><meta charset=utf-8>"
             "<meta name=viewport content='width=device-width,initial-scale=1'>"
-            f"<title>{esc(title)}</title>{rh.FONTS}<style>{rh.CSS}{EXTRA_CSS}</style></head><body><div class=layout>"
+            f"<title>{esc(title)}</title>{THEME_HEAD}{rh.FONTS}<style>{rh.CSS}{EXTRA_CSS}</style></head><body>{header(title)}<div class=layout>"
             + side + "<main>" + extra + body
             + "<footer>Generated by <code>report/build_site.py</code> from the run data in this repository. "
               "How to reproduce: see the README.</footer></main>" + PICK_ASIDE + "</div></body></html>\n")
@@ -585,7 +613,9 @@ def main(argv=None):
         if stem in PLOTS_FIRST and shown:
             names = {"charts": "Quality, speed, memory and energy", "release": "Quality by release date",
                      "thinking": "Thinking on vs off", "llm_tables_core": "LLM serving", "llm_baselines": "Baselines",
-                     "timing": "Time to solution", "tb": "Terminal-Bench"}
+                     "timing": "Time to solution", "tb": "Terminal-Bench",
+                     "agentq": "Agent quality", "swe": "SWE-bench Verified",
+                     "agent_timing": "Fast and right"}
             titles = getattr(rh.page, "case_titles", {})
             shown = [plots_first([(names.get(k) or titles.get(k[5:], k), parts[k]) for k in keys if parts.get(k)])]
         body = "\n".join(shown) if shown else "<p class=sub>No results in this run yet.</p>"

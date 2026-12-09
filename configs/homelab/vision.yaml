@@ -72,7 +72,7 @@ _vision_settings_reasoning:
 
 # --- Gemma 4 E2B / E4B BF16 (Apache-2.0): the small end, per-layer embeddings (~2B / ~4B effective) ---
 homelab-vlm-gemma4-e2b-bf16:
-  release_date: 2026-03-02  # google/gemma-4-E2B-it: first published on Hugging Face
+  release_date: "2026-03-02"  # google/gemma-4-E2B-it: first published on Hugging Face
   inherits: homelab-vllm-gemma4-e2b-bf16
   definition: /opt/work/benchdevenv/milabench/benchmarks/vlm
   tags: [vision]
@@ -80,7 +80,7 @@ homelab-vlm-gemma4-e2b-bf16:
   client: {argv: {<<: *vision_client}, passes: *vision_passes}
 
 homelab-vlm-gemma4-e4b-bf16:
-  release_date: 2026-03-02  # google/gemma-4-E4B-it: first published on Hugging Face
+  release_date: "2026-03-02"  # google/gemma-4-E4B-it: first published on Hugging Face
   inherits: homelab-vllm-gemma4-e4b-bf16
   definition: /opt/work/benchdevenv/milabench/benchmarks/vlm
   tags: [vision]
@@ -102,7 +102,7 @@ _vlm_vllm:
 # --- MiniCPM-V 4.7 35B-A3B (OpenBMB, 2026-10; Apache-2.0): the newest dedicated open VLM of the class,
 # OpenBMB's own int4 (compressed-tensors W4A16, 22.6 GB) ---
 homelab-vlm-minicpmv47-35b-a3b-int4:
-  release_date: 2026-10-07  # openbmb/MiniCPM-V-4.7-35B-A3B: first published on Hugging Face
+  release_date: "2026-10-07"  # openbmb/MiniCPM-V-4.7-35B-A3B: first published on Hugging Face
   inherits: _vlm_vllm
   enabled: true
   weight: 1
@@ -119,7 +119,7 @@ homelab-vlm-minicpmv47-35b-a3b-int4:
 
 # --- The same, OpenBMB's FP8 (38 GB): off, the format comparison if disk allows ---
 homelab-vlm-minicpmv47-35b-a3b-fp8:
-  release_date: 2026-10-07  # openbmb/MiniCPM-V-4.7-35B-A3B: first published on Hugging Face
+  release_date: "2026-10-07"  # openbmb/MiniCPM-V-4.7-35B-A3B: first published on Hugging Face
   inherits: _vlm_vllm
   enabled: false
   weight: 1
@@ -137,7 +137,7 @@ homelab-vlm-minicpmv47-35b-a3b-fp8:
 # --- Nemotron 3.5 Super VL 120B-A12B NVFP4 (NVIDIA, 2026-10; OpenMDW-1.1): the largest open VLM that fits
 # (75 GB), with its LiLiCorr drafter (1.3 GB). Flags from the model card's DGX Spark recipe (minus video) ---
 homelab-vlm-nemotron35-super-vl-120b-a12b-nvfp4-dflash:
-  release_date: 2026-10-12  # nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16: first published on Hugging Face
+  release_date: "2026-10-12"  # nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16: first published on Hugging Face
   inherits: _vlm_vllm
   enabled: false  # 75 GB download: off until the new SSD (MiniCPM-V int4 and Qwen3.5-9B stay on)
   weight: 1
@@ -162,7 +162,7 @@ homelab-vlm-nemotron35-super-vl-120b-a12b-nvfp4-dflash:
 # --- Qwen3.5-9B FP8 dynamic (RedHatAI, 14 GB; Apache-2.0): the ~9B dense point between Gemma 4 E4B and the
 # 27-35B models, a native Qwen VLM ---
 homelab-vlm-qwen35-9b-fp8:
-  release_date: 2026-02-27  # Qwen/Qwen3.5-9B: first published on Hugging Face
+  release_date: "2026-02-27"  # Qwen/Qwen3.5-9B: first published on Hugging Face
   inherits: _vlm_vllm
   enabled: true
   weight: 1

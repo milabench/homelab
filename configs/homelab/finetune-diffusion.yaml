@@ -81,7 +81,7 @@ _ftd_simpletuner:
 # the classic baseline, the same job in the three tools (the tool comparison of config/sdiffusion.yaml) ---
 
 homelab-ftd-sdxl-lora-kohya:
-  release_date: 2023-07-25  # stabilityai/stable-diffusion-xl-base-1.0: first published on Hugging Face
+  release_date: "2023-07-25"  # stabilityai/stable-diffusion-xl-base-1.0: first published on Hugging Face
   inherits: _ftd_kohya
   enabled: true
   weight: 1
@@ -91,7 +91,7 @@ homelab-ftd-sdxl-lora-kohya:
     --model: stabilityai/stable-diffusion-xl-base-1.0
 
 homelab-ftd-sdxl-lora-aitoolkit:
-  release_date: 2023-07-25  # stabilityai/stable-diffusion-xl-base-1.0: first published on Hugging Face
+  release_date: "2023-07-25"  # stabilityai/stable-diffusion-xl-base-1.0: first published on Hugging Face
   inherits: _ftd_aitoolkit
   enabled: true
   weight: 1
@@ -101,7 +101,7 @@ homelab-ftd-sdxl-lora-aitoolkit:
     --model: stabilityai/stable-diffusion-xl-base-1.0
 
 homelab-ftd-sdxl-lora-simpletuner:
-  release_date: 2023-07-25  # stabilityai/stable-diffusion-xl-base-1.0: first published on Hugging Face
+  release_date: "2023-07-25"  # stabilityai/stable-diffusion-xl-base-1.0: first published on Hugging Face
   inherits: _ftd_simpletuner
   enabled: true
   weight: 1
@@ -114,7 +114,7 @@ homelab-ftd-sdxl-lora-simpletuner:
 # batch 32, 60 steps (the bench's early stop), the same images through a Hugging Face imagefolder ---
 
 homelab-ftd-sd2-full:
-  release_date: 2025-11-14  # Milabench/stable-diffusion-2: first published on Hugging Face
+  release_date: "2025-11-14"  # Milabench/stable-diffusion-2: first published on Hugging Face
   inherits: _ftd
   definition: /opt/work/benchdevenv/milabench/benchmarks/diffusion
   group: diffusion
@@ -143,7 +143,7 @@ homelab-ftd-sd2-full:
 
 # FLUX.1 [dev] (12B, cached: 33.7 GB diffusers; FLUX.1-dev non-commercial license, gated "auto"): bf16 base
 homelab-ftd-flux1-dev-lora-aitoolkit:
-  release_date: 2024-07-31  # black-forest-labs/FLUX.1-dev: first published on Hugging Face
+  release_date: "2024-07-31"  # black-forest-labs/FLUX.1-dev: first published on Hugging Face
   inherits: _ftd_aitoolkit
   enabled: false  # off: not run yet
   weight: 1
@@ -156,7 +156,7 @@ homelab-ftd-flux1-dev-lora-aitoolkit:
 
 # the same with an 8-bit float base (optimum-quanto qfloat8, ai-toolkit's "quantize: true" 24 GB recipe)
 homelab-ftd-flux1-dev-lora-fp8base-aitoolkit:
-  release_date: 2024-07-31  # black-forest-labs/FLUX.1-dev: first published on Hugging Face
+  release_date: "2024-07-31"  # black-forest-labs/FLUX.1-dev: first published on Hugging Face
   inherits: _ftd_aitoolkit
   enabled: false  # off: not run yet
   weight: 1
@@ -172,7 +172,7 @@ homelab-ftd-flux1-dev-lora-fp8base-aitoolkit:
 
 # and a 4-bit integer base (quanto uint4): the QLoRA-like point
 homelab-ftd-flux1-dev-lora-int4base-aitoolkit:
-  release_date: 2024-07-31  # black-forest-labs/FLUX.1-dev: first published on Hugging Face
+  release_date: "2024-07-31"  # black-forest-labs/FLUX.1-dev: first published on Hugging Face
   inherits: _ftd_aitoolkit
   enabled: false  # off: not run yet
   weight: 1
@@ -189,7 +189,7 @@ homelab-ftd-flux1-dev-lora-int4base-aitoolkit:
 # Z-Image Turbo (6B, cached: 32.8 GB, Apache-2.0): distilled, so ai-toolkit trains through its de-distill
 # training adapter (ostris/zimage_turbo_training_adapter, 0.5 GB)
 homelab-ftd-zimage-turbo-lora-aitoolkit:
-  release_date: 2025-11-25  # Tongyi-MAI/Z-Image-Turbo: first published on Hugging Face
+  release_date: "2025-11-25"  # Tongyi-MAI/Z-Image-Turbo: first published on Hugging Face
   inherits: _ftd_aitoolkit
   enabled: false  # off: not run yet
   weight: 1
@@ -204,7 +204,7 @@ homelab-ftd-zimage-turbo-lora-aitoolkit:
 # FLUX.2 [klein] base 4B (Jan 2026, Apache-2.0, 16 GB): the current BFL generation at a size that downloads;
 # FLUX.2 [dev] (32B + Mistral-Small-3.1 24B text encoder, 113 GB) is left out for disk
 homelab-ftd-flux2-klein-base-4b-lora-aitoolkit:
-  release_date: 2026-01-14  # black-forest-labs/FLUX.2-klein-base-4B: first published on Hugging Face
+  release_date: "2026-01-14"  # black-forest-labs/FLUX.2-klein-base-4B: first published on Hugging Face
   inherits: _ftd_aitoolkit
   enabled: false  # off: not run yet; 16 GB download
   weight: 1
@@ -217,7 +217,7 @@ homelab-ftd-flux2-klein-base-4b-lora-aitoolkit:
 
 # Qwen-Image 2.1 (Sep 2026, 33 GB, Qwen license): the largest open image model here; fp8 base
 homelab-ftd-qwen-image-21-lora-aitoolkit:
-  release_date: 2026-09-14  # Qwen/Qwen-Image-2.1: first published on Hugging Face
+  release_date: "2026-09-14"  # Qwen/Qwen-Image-2.1: first published on Hugging Face
   inherits: _ftd_aitoolkit
   enabled: false  # off: not run yet; 33 GB download
   weight: 1
@@ -233,7 +233,7 @@ homelab-ftd-qwen-image-21-lora-aitoolkit:
 
 # Wan 2.2 TI2V 5B video LoRA (cached: 34.2 GB, Apache-2.0): the 4 suite clips, 1280x704 -> 480 px, 33 frames
 homelab-ftd-wan22-5b-video-lora-aitoolkit:
-  release_date: 2025-07-28  # Wan-AI/Wan2.2-TI2V-5B-Diffusers: first published on Hugging Face
+  release_date: "2025-07-28"  # Wan-AI/Wan2.2-TI2V-5B-Diffusers: first published on Hugging Face
   inherits: _ftd_aitoolkit
   enabled: false  # off: not run yet
   weight: 1
@@ -249,7 +249,7 @@ homelab-ftd-wan22-5b-video-lora-aitoolkit:
 
 # SDXL LoRA with an fp8 base in kohya (sd-scripts --fp8_base): quantized-base point for the classic model
 homelab-ftd-sdxl-lora-fp8base-kohya:
-  release_date: 2023-07-25  # stabilityai/stable-diffusion-xl-base-1.0: first published on Hugging Face
+  release_date: "2023-07-25"  # stabilityai/stable-diffusion-xl-base-1.0: first published on Hugging Face
   inherits: _ftd_kohya
   enabled: false  # off: not run yet
   weight: 1

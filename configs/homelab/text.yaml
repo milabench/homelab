@@ -48,7 +48,8 @@ include:
 #                                8k-128k, lengths beyond the context dropped
 #   img1 / img8 / desc1 / desc8 / vqa   VLMs only: DocVQA pages and image descriptions (1 / 8 users), accuracy on
 #                                DocVQA / ChartQA / OCRBench / MMMU slices (see vision.yaml)
-#   swebench                     mini-swe-agent on 50 SWE-bench Verified tasks, 4 at a time
+#   swebench                     mini-swe-agent on 50 SWE-bench Verified tasks, 4 at a time; a task stops at 250 steps
+#                                or 1 h of wall-clock (time_limit, counted unsolved: see README "SWE-bench time limit")
 #   terminalbench                Terminus-2 on the 89 Terminal-Bench 2.0 tasks, 4 at a time (4-10 h)
 #   conc32                       32 streams, last: the heaviest load, a crash there costs only it
 # A full run: 1-3 days per model (quality in two thinking modes and Terminal-Bench are most of it).
@@ -110,7 +111,7 @@ _llm_passes:
           # every task's own answer length (30-128 tokens) is below 128; templates without the switch ignore it
           gen_kwargs: {max_gen_toks: 128, temperature: 0, chat_template_kwargs: {enable_thinking: false}}
           log_samples: true
-      - &swebench {name: swebench, swebench: {tier: quick, workers: 4, step_limit: 250, temperature: 0.0, config: swebench.yaml}}
+      - &swebench {name: swebench, swebench: {tier: quick, workers: 4, step_limit: 250, time_limit: 3600, temperature: 0.0, config: swebench.yaml}}
       - &terminalbench {name: terminalbench, terminalbench: {tasks: full, harness: terminus-2, attempts: 1, workers: 4, timeout_multiplier: 1.0, thinking: null, temperature: 0.6, max_tokens: 16384, context: 65536}}
       - &conc32 {name: conc32, argv: {--max-concurrency: 32, --num-warmups: 32, --num-prompts: 160, --random-input-len: 1024, --random-output-len: 512}}
 
@@ -227,7 +228,7 @@ _llm_passes:
       - *conc32
 
 homelab-llm-chat:
-  release_date: 2024-07-18  # meta-llama/Llama-3.1-8B-Instruct: first published on Hugging Face
+  release_date: "2024-07-18"  # meta-llama/Llama-3.1-8B-Instruct: first published on Hugging Face
   inherits: _inference
   tags:
     - text
@@ -262,7 +263,7 @@ _h_vllm_qwen3_8b_fp8:
       Qwen/Qwen3-8B-FP8: true
 
 homelab-vllm-qwen3-8b-fp8:
-  release_date: 2025-04-27  # Qwen/Qwen3-8B: first published on Hugging Face
+  release_date: "2025-04-27"  # Qwen/Qwen3-8B: first published on Hugging Face
   inherits: _h_vllm_qwen3_8b_fp8
   enabled: true
   tags:
@@ -314,7 +315,7 @@ _h_vllm_gemma4_fp8:
       --enforce-eager: true
 
 homelab-vllm-gemma4-fp8:
-  release_date: 2026-03-11  # google/gemma-4-26B-A4B-it: first published on Hugging Face
+  release_date: "2026-03-11"  # google/gemma-4-26B-A4B-it: first published on Hugging Face
   inherits: _h_vllm_gemma4_fp8
   enabled: true
   weight: 1
@@ -364,7 +365,7 @@ _h_vllm_qwen3_8b:
       Qwen/Qwen3-8B: true
 
 homelab-vllm-qwen3-8b-bf16:
-  release_date: 2025-04-27  # Qwen/Qwen3-8B: first published on Hugging Face
+  release_date: "2025-04-27"  # Qwen/Qwen3-8B: first published on Hugging Face
   inherits: _h_vllm_qwen3_8b
   enabled: true
   weight: 1
@@ -372,7 +373,7 @@ homelab-vllm-qwen3-8b-bf16:
     - bf16
 
 homelab-vllm-qwen3-8b-fp8-runtime:
-  release_date: 2025-04-27  # Qwen/Qwen3-8B: first published on Hugging Face
+  release_date: "2025-04-27"  # Qwen/Qwen3-8B: first published on Hugging Face
   inherits: _h_vllm_qwen3_8b
   enabled: true
   weight: 1
@@ -398,7 +399,7 @@ _h_vllm_llama8b:
       meta-llama/Llama-3.1-8B-Instruct: true
 
 homelab-vllm-llama8b-bf16:
-  release_date: 2024-07-18  # meta-llama/Llama-3.1-8B-Instruct: first published on Hugging Face
+  release_date: "2024-07-18"  # meta-llama/Llama-3.1-8B-Instruct: first published on Hugging Face
   inherits: _h_vllm_llama8b
   enabled: true
   weight: 1
@@ -406,7 +407,7 @@ homelab-vllm-llama8b-bf16:
     - bf16
 
 homelab-vllm-llama8b-fp8-runtime:
-  release_date: 2024-07-18  # meta-llama/Llama-3.1-8B-Instruct: first published on Hugging Face
+  release_date: "2024-07-18"  # meta-llama/Llama-3.1-8B-Instruct: first published on Hugging Face
   inherits: _h_vllm_llama8b
   enabled: true
   weight: 1
@@ -417,7 +418,7 @@ homelab-vllm-llama8b-fp8-runtime:
       --quantization: fp8
 
 homelab-vllm-llama8b-fp8:
-  release_date: 2024-07-18  # meta-llama/Llama-3.1-8B-Instruct: first published on Hugging Face
+  release_date: "2024-07-18"  # meta-llama/Llama-3.1-8B-Instruct: first published on Hugging Face
   inherits: _serving_vllm_32gb
   enabled: true
   weight: 1
@@ -452,7 +453,7 @@ _h_vllm_gemma4_e4b:
       google/gemma-4-E4B-it: true
 
 homelab-vllm-gemma4-e4b-bf16:
-  release_date: 2026-03-02  # google/gemma-4-E4B-it: first published on Hugging Face
+  release_date: "2026-03-02"  # google/gemma-4-E4B-it: first published on Hugging Face
   inherits: _h_vllm_gemma4_e4b
   enabled: true
   weight: 1
@@ -460,7 +461,7 @@ homelab-vllm-gemma4-e4b-bf16:
     - bf16
 
 homelab-vllm-gemma4-e4b-fp8-runtime:
-  release_date: 2026-03-02  # google/gemma-4-E4B-it: first published on Hugging Face
+  release_date: "2026-03-02"  # google/gemma-4-E4B-it: first published on Hugging Face
   inherits: _h_vllm_gemma4_e4b
   enabled: true
   weight: 1
@@ -471,7 +472,7 @@ homelab-vllm-gemma4-e4b-fp8-runtime:
       --quantization: fp8
 
 homelab-vllm-gemma4-e4b-bf16-mtp:
-  release_date: 2026-03-02  # google/gemma-4-E4B-it: first published on Hugging Face
+  release_date: "2026-03-02"  # google/gemma-4-E4B-it: first published on Hugging Face
   inherits: _h_vllm_gemma4_e4b
   enabled: true
   weight: 1
@@ -498,7 +499,7 @@ _h_vllm_gemma4_e2b:
       google/gemma-4-E2B-it: true
 
 homelab-vllm-gemma4-e2b-bf16:
-  release_date: 2026-03-02  # google/gemma-4-E2B-it: first published on Hugging Face
+  release_date: "2026-03-02"  # google/gemma-4-E2B-it: first published on Hugging Face
   inherits: _h_vllm_gemma4_e2b
   enabled: true
   weight: 1
@@ -506,7 +507,7 @@ homelab-vllm-gemma4-e2b-bf16:
     - bf16
 
 homelab-vllm-gemma4-e2b-fp8-runtime:
-  release_date: 2026-03-02  # google/gemma-4-E2B-it: first published on Hugging Face
+  release_date: "2026-03-02"  # google/gemma-4-E2B-it: first published on Hugging Face
   inherits: _h_vllm_gemma4_e2b
   enabled: true
   weight: 1
@@ -517,7 +518,7 @@ homelab-vllm-gemma4-e2b-fp8-runtime:
       --quantization: fp8
 
 homelab-vllm-gemma4-e2b-bf16-mtp:
-  release_date: 2026-03-02  # google/gemma-4-E2B-it: first published on Hugging Face
+  release_date: "2026-03-02"  # google/gemma-4-E2B-it: first published on Hugging Face
   inherits: _h_vllm_gemma4_e2b
   enabled: true
   weight: 1
@@ -531,7 +532,7 @@ homelab-vllm-gemma4-e2b-bf16-mtp:
 # --- llama.cpp: native backend vs Vulkan, one bench per concurrency (slots are sized by it) ---
 
 homelab-llamacpp-qwen3-8b-q8:
-  release_date: 2025-04-27  # Qwen/Qwen3-8B: first published on Hugging Face
+  release_date: "2025-04-27"  # Qwen/Qwen3-8B: first published on Hugging Face
   matrix:
     backend: [native, vulkan]
     concurrency: [1, 8]
@@ -557,7 +558,7 @@ homelab-llamacpp-qwen3-8b-q8:
         --num-prompts: "expr({concurrency} * 5)"
 
 homelab-llamacpp-gptoss-q4xl:
-  release_date: 2025-08-04  # openai/gpt-oss-20b: first published on Hugging Face
+  release_date: "2025-08-04"  # openai/gpt-oss-20b: first published on Hugging Face
   matrix:
     backend: [native, vulkan]
     concurrency: [1, 8]
@@ -583,7 +584,7 @@ homelab-llamacpp-gptoss-q4xl:
         --num-prompts: "expr({concurrency} * 5)"
 
 homelab-llamacpp-qwen3-30b-q4km:
-  release_date: 2025-07-28  # Qwen/Qwen3-30B-A3B-Instruct-2507: first published on Hugging Face
+  release_date: "2025-07-28"  # Qwen/Qwen3-30B-A3B-Instruct-2507: first published on Hugging Face
   matrix:
     backend: [native, vulkan]
     concurrency: [1, 8]
@@ -609,7 +610,7 @@ homelab-llamacpp-qwen3-30b-q4km:
         --num-prompts: "expr({concurrency} * 5)"
 
 homelab-llamacpp-gemma4-q4:
-  release_date: 2026-03-11  # google/gemma-4-26B-A4B-it: first published on Hugging Face
+  release_date: "2026-03-11"  # google/gemma-4-26B-A4B-it: first published on Hugging Face
   matrix:
     backend: [native, vulkan]
     concurrency: [1, 8]
@@ -636,7 +637,7 @@ homelab-llamacpp-gemma4-q4:
 
 # --- llama.cpp accuracy: QualityBench, once per GGUF model (_llamacpp_quality) ---
 homelab-llamacpp-qwen3-8b-q8-quality:
-  release_date: 2025-04-27  # Qwen/Qwen3-8B: first published on Hugging Face
+  release_date: "2025-04-27"  # Qwen/Qwen3-8B: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -645,7 +646,7 @@ homelab-llamacpp-qwen3-8b-q8-quality:
     argv: {--repo: ggml-org/Qwen3-8B-GGUF, --file: Qwen3-8B-Q8_0.gguf, --model: Qwen/Qwen3-8B}
 
 homelab-llamacpp-gptoss-q4xl-quality:
-  release_date: 2025-08-04  # openai/gpt-oss-20b: first published on Hugging Face
+  release_date: "2025-08-04"  # openai/gpt-oss-20b: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   max_duration: 14400  # thinking on: longer answers (2 h was cut during LiveCodeBench)
@@ -660,7 +661,7 @@ homelab-llamacpp-gptoss-q4xl-quality:
            --quality-thinking: "on", --parallel: 4}
 
 homelab-llamacpp-qwen3-30b-q4km-quality:
-  release_date: 2025-07-28  # Qwen/Qwen3-30B-A3B-Instruct-2507: first published on Hugging Face
+  release_date: "2025-07-28"  # Qwen/Qwen3-30B-A3B-Instruct-2507: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -670,7 +671,7 @@ homelab-llamacpp-qwen3-30b-q4km-quality:
            --model: Qwen/Qwen3-30B-A3B-Instruct-2507}
 
 homelab-llamacpp-gemma4-q4-quality:
-  release_date: 2026-03-11  # google/gemma-4-26B-A4B-it: first published on Hugging Face
+  release_date: "2026-03-11"  # google/gemma-4-26B-A4B-it: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -687,7 +688,7 @@ homelab-llamacpp-gemma4-q4-quality:
 
 # --- OpenReasoning-Nemotron-32B (NVIDIA, Qwen2.5-32B reasoning distill; LiveCodeBench leaderboard 69.8) ---
 homelab-llamacpp-openreasoning-nemotron-32b-q8:
-  release_date: 2025-07-15  # nvidia/OpenReasoning-Nemotron-32B: first published on Hugging Face
+  release_date: "2025-07-15"  # nvidia/OpenReasoning-Nemotron-32B: first published on Hugging Face
   matrix:
     backend: [native]
     concurrency: [1, 8]
@@ -713,7 +714,7 @@ homelab-llamacpp-openreasoning-nemotron-32b-q8:
         --num-prompts: "expr({concurrency} * 5)"
 
 homelab-llamacpp-openreasoning-nemotron-32b-q8-quality:
-  release_date: 2025-07-15  # nvidia/OpenReasoning-Nemotron-32B: first published on Hugging Face
+  release_date: "2025-07-15"  # nvidia/OpenReasoning-Nemotron-32B: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   max_duration: 43200  # always reasoning, dense 32B: slow
@@ -725,7 +726,7 @@ homelab-llamacpp-openreasoning-nemotron-32b-q8-quality:
 
 # --- OpenCodeReasoning-Nemotron-1.1-32B (NVIDIA, code reasoning; leaderboard 66.8) ---
 homelab-llamacpp-opencodereasoning-nemotron-32b-q8:
-  release_date: 2025-06-12  # nvidia/OpenCodeReasoning-Nemotron-1.1-32B: first published on Hugging Face
+  release_date: "2025-06-12"  # nvidia/OpenCodeReasoning-Nemotron-1.1-32B: first published on Hugging Face
   matrix:
     backend: [native]
     concurrency: [1, 8]
@@ -751,7 +752,7 @@ homelab-llamacpp-opencodereasoning-nemotron-32b-q8:
         --num-prompts: "expr({concurrency} * 5)"
 
 homelab-llamacpp-opencodereasoning-nemotron-32b-q8-quality:
-  release_date: 2025-06-12  # nvidia/OpenCodeReasoning-Nemotron-1.1-32B: first published on Hugging Face
+  release_date: "2025-06-12"  # nvidia/OpenCodeReasoning-Nemotron-1.1-32B: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   max_duration: 43200  # always reasoning, dense 32B: slow
@@ -763,7 +764,7 @@ homelab-llamacpp-opencodereasoning-nemotron-32b-q8-quality:
 
 # --- XBai-o4 (MetaStone, 32B reasoning; leaderboard 65.0, medium effort) ---
 homelab-llamacpp-xbai-o4-q8:
-  release_date: 2025-08-01  # MetaStoneTec/XBai-o4: first published on Hugging Face
+  release_date: "2025-08-01"  # MetaStoneTec/XBai-o4: first published on Hugging Face
   matrix:
     backend: [native]
     concurrency: [1, 8]
@@ -789,7 +790,7 @@ homelab-llamacpp-xbai-o4-q8:
         --num-prompts: "expr({concurrency} * 5)"
 
 homelab-llamacpp-xbai-o4-q8-quality:
-  release_date: 2025-08-01  # MetaStoneTec/XBai-o4: first published on Hugging Face
+  release_date: "2025-08-01"  # MetaStoneTec/XBai-o4: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   max_duration: 43200  # always reasoning, dense 32B: slow
@@ -809,7 +810,7 @@ homelab-llamacpp-xbai-o4-q8-quality:
 
 # --- Qwen3.6-35B-A3B NVFP4, MTP 3-token draft (its built-in MTP head) ---
 homelab-vllm-qwen36-35b-a3b-nvfp4-mtp:
-  release_date: 2026-04-15  # Qwen/Qwen3.6-35B-A3B: first published on Hugging Face
+  release_date: "2026-04-15"  # Qwen/Qwen3.6-35B-A3B: first published on Hugging Face
   inherits: _llm_vllm
   definition: /opt/work/benchdevenv/milabench/benchmarks/vlm  # the serving client plus the image passes
   enabled: true
@@ -845,7 +846,7 @@ homelab-vllm-qwen36-35b-a3b-nvfp4-mtp:
 # --disable-flashinfer-autotune (faster startup, slower prefill). Thinking off: enable_thinking=false maps to
 # reasoning_effort "off" in its template, so the hybrid passes work unchanged. ---
 homelab-vllm-qwen4-35b-a3b-fp8-mtp:
-  release_date: 2026-12-03  # Qwen/Qwen4-35B-A3B: first published on Hugging Face
+  release_date: "2026-12-03"  # Qwen/Qwen4-35B-A3B: first published on Hugging Face
   inherits: _llm_vllm
   definition: /opt/work/benchdevenv/milabench/benchmarks/vlm  # the serving client plus the image passes
   enabled: true
@@ -886,7 +887,7 @@ homelab-vllm-qwen4-35b-a3b-fp8-mtp:
 
 # --- Qwen3-Coder-30B-A3B AWQ 4-bit ---
 homelab-vllm-qwen3-coder-30b-a3b-awq:
-  release_date: 2025-07-31  # Qwen/Qwen3-Coder-30B-A3B-Instruct: first published on Hugging Face
+  release_date: "2025-07-31"  # Qwen/Qwen3-Coder-30B-A3B-Instruct: first published on Hugging Face
   inherits: _llm_vllm
   enabled: true
   weight: 1
@@ -906,7 +907,7 @@ homelab-vllm-qwen3-coder-30b-a3b-awq:
 
 # --- Nemotron 3 Nano 30B-A3B NVFP4 (hybrid Mamba-MoE) ---
 homelab-vllm-nemotron3-nano-30b-a3b-nvfp4:
-  release_date: 2025-12-04  # nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16: first published on Hugging Face
+  release_date: "2025-12-04"  # nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16: first published on Hugging Face
   inherits: _llm_vllm
   enabled: true
   weight: 1
@@ -930,7 +931,7 @@ homelab-vllm-nemotron3-nano-30b-a3b-nvfp4:
 # --- Gemma 4 26B-A4B NVFP4, Gemma 4's MTP drafter (the "assistant" model; vLLM gemma4_mtp,
 # detected from the drafter's config) ---
 homelab-vllm-gemma4-26b-a4b-nvfp4-mtp:
-  release_date: 2026-03-11  # google/gemma-4-26B-A4B-it: first published on Hugging Face
+  release_date: "2026-03-11"  # google/gemma-4-26B-A4B-it: first published on Hugging Face
   inherits: _llm_vllm
   definition: /opt/work/benchdevenv/milabench/benchmarks/vlm  # the serving client plus the image passes
   enabled: true
@@ -956,7 +957,7 @@ homelab-vllm-gemma4-26b-a4b-nvfp4-mtp:
 
 # --- Qwen3.8-27B NVFP4, DFlash 2 block-diffusion drafter (8-token block = 7 draft tokens) ---
 homelab-vllm-qwen38-27b-nvfp4-dflash2:
-  release_date: 2026-08-05  # Qwen/Qwen3.8-27B: first published on Hugging Face
+  release_date: "2026-08-05"  # Qwen/Qwen3.8-27B: first published on Hugging Face
   inherits: _llm_vllm
   definition: /opt/work/benchdevenv/milabench/benchmarks/vlm  # the serving client plus the image passes
   enabled: true
@@ -983,7 +984,7 @@ homelab-vllm-qwen38-27b-nvfp4-dflash2:
 # imports vLLM, so it gets its own venv (install_group homelab-sglang), which milabench does not
 # provision yet: install sglang (with DFLASH) + vllm[bench] into it by hand. Off until then. ---
 homelab-sglang-qwen38-27b-nvfp4-dflash2:
-  release_date: 2026-08-05  # Qwen/Qwen3.8-27B: first published on Hugging Face
+  release_date: "2026-08-05"  # Qwen/Qwen3.8-27B: first published on Hugging Face
   inherits: _serving
   enabled: false
   weight: 1
@@ -1013,7 +1014,7 @@ homelab-sglang-qwen38-27b-nvfp4-dflash2:
 
 # --- Qwen3.6-27B NVFP4, no draft ---
 homelab-vllm-qwen36-27b-nvfp4:
-  release_date: 2026-04-21  # Qwen/Qwen3.6-27B: first published on Hugging Face
+  release_date: "2026-04-21"  # Qwen/Qwen3.6-27B: first published on Hugging Face
   inherits: _llm_vllm
   definition: /opt/work/benchdevenv/milabench/benchmarks/vlm  # the serving client plus the image passes
   enabled: true
@@ -1036,7 +1037,7 @@ homelab-vllm-qwen36-27b-nvfp4:
 
 # --- gpt-oss-120b MXFP4 (65 GB of weights), plus a 256-stream pass for the aggregate number ---
 homelab-vllm-gptoss-120b-mxfp4:
-  release_date: 2025-08-04  # openai/gpt-oss-120b: first published on Hugging Face
+  release_date: "2025-08-04"  # openai/gpt-oss-120b: first published on Hugging Face
   inherits: _llm_vllm
   enabled: true
   weight: 1
@@ -1084,7 +1085,7 @@ homelab-vllm-gptoss-120b-mxfp4:
 # --- Qwen3-Coder-Next 80B-A3B NVFP4 (Qwen3-Next hybrid: Gated DeltaNet + attention, 44 GB of weights),
 # the successor of Qwen3-Coder-30B-A3B; non-thinking ---
 homelab-vllm-qwen3-coder-next-nvfp4:
-  release_date: 2026-02-01  # Qwen/Qwen3-Coder-Next-FP8: first published on Hugging Face
+  release_date: "2026-02-01"  # Qwen/Qwen3-Coder-Next-FP8: first published on Hugging Face
   inherits: _llm_vllm
   enabled: true
   weight: 1
@@ -1106,7 +1107,7 @@ homelab-vllm-qwen3-coder-next-nvfp4:
 # of weights: fits a 32 GB card), NVIDIA's LiLiCorr DFlash drafter (7 draft tokens). Backends from the
 # model card (b12x: Blackwell kernels for its 2-bit experts) ---
 homelab-vllm-nemotron35-bolt-74b-a9b-24gb-dflash:
-  release_date: 2026-10-09  # nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16: first published on Hugging Face
+  release_date: "2026-10-09"  # nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16: first published on Hugging Face
   inherits: _llm_vllm
   definition: /opt/work/benchdevenv/milabench/benchmarks/vlm  # the serving client plus the image passes
   enabled: true
@@ -1138,7 +1139,7 @@ homelab-vllm-nemotron35-bolt-74b-a9b-24gb-dflash:
 # its built-in MTP head (3 draft tokens; NVIDIA's Spark recipe uses the separate MTPv2 head instead).
 # MoE on Marlin as in the card's DGX Spark recipe ---
 homelab-vllm-nemotron3-super-120b-a12b-nvfp4-mtp:
-  release_date: 2026-03-10  # nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-NVFP4: first published on Hugging Face
+  release_date: "2026-03-10"  # nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-NVFP4: first published on Hugging Face
   inherits: _llm_vllm
   enabled: true
   weight: 1
@@ -1167,7 +1168,7 @@ homelab-vllm-nemotron3-super-120b-a12b-nvfp4-mtp:
 # --- Gemma 4 31B dense NVFP4 (22 GB of weights: fits a 32 GB card), Gemma 4's MTP drafter, the dense
 # counterpart of the 26B-A4B entry ---
 homelab-vllm-gemma4-31b-nvfp4-mtp:
-  release_date: 2026-03-11  # google/gemma-4-31B-it: first published on Hugging Face
+  release_date: "2026-03-11"  # google/gemma-4-31B-it: first published on Hugging Face
   inherits: _llm_vllm
   definition: /opt/work/benchdevenv/milabench/benchmarks/vlm  # the serving client plus the image passes
   enabled: true
@@ -1194,7 +1195,7 @@ homelab-vllm-gemma4-31b-nvfp4-mtp:
 # --- Kimi-Linear 48B-A3B AWQ 4-bit (Kimi Delta Attention: linear attention in 3 of 4 layers, so its KV
 # cache barely grows with context; 28 GB of weights) ---
 homelab-vllm-kimi-linear-48b-a3b-awq:
-  release_date: 2025-10-30  # moonshotai/Kimi-Linear-48B-A3B-Instruct: first published on Hugging Face
+  release_date: "2025-10-30"  # moonshotai/Kimi-Linear-48B-A3B-Instruct: first published on Hugging Face
   inherits: _llm_vllm
   enabled: true
   weight: 1
@@ -1225,7 +1226,7 @@ homelab-vllm-kimi-linear-48b-a3b-awq:
 # --- Muse Glimmer 30B dense (Meta; hybrid attention, its own Mamba-style state), NVIDIA's NVFP4 (23 GB:
 # fits a 32 GB card), Meta's DFlash drafter (16-token blocks = 15 draft tokens) ---
 homelab-vllm-muse-glimmer-30b-nvfp4-dflash:
-  release_date: 2026-08-09  # meta-models/Muse-Glimmer-30B: first published on Hugging Face
+  release_date: "2026-08-09"  # meta-models/Muse-Glimmer-30B: first published on Hugging Face
   inherits: _llm_vllm
   definition: /opt/work/benchdevenv/milabench/benchmarks/vlm  # the serving client plus the image passes
   enabled: true
@@ -1265,7 +1266,7 @@ homelab-vllm-muse-glimmer-30b-nvfp4-dflash:
 # Always reasons (its template has reasoning_effort, default 0.9 "high", and no off switch; the lowest effort
 # still reasons): scored thinking on, as Muse Glimmer. ---
 homelab-vllm-inkling2-mini-dspark:
-  release_date: 2026-11-17  # thinkingmachines/Inkling-2-Mini: first published on Hugging Face
+  release_date: "2026-11-17"  # thinkingmachines/Inkling-2-Mini: first published on Hugging Face
   inherits: _llm_vllm
   definition: /opt/work/benchdevenv/milabench/benchmarks/vlm  # the serving client plus the image passes
   enabled: true
@@ -1302,7 +1303,7 @@ homelab-vllm-inkling2-mini-dspark:
 # model still reasons a little, so QualityBench runs it as "on"). The pair of the entry above (effort 0.9, the
 # template default). Quality only: the speed passes are the entry above's.
 homelab-vllm-inkling2-mini-dspark-effort-none:
-  release_date: 2026-11-17  # thinkingmachines/Inkling-2-Mini: first published on Hugging Face
+  release_date: "2026-11-17"  # thinkingmachines/Inkling-2-Mini: first published on Hugging Face
   inherits: homelab-vllm-inkling2-mini-dspark
   client:
     passes:
@@ -1315,7 +1316,7 @@ homelab-vllm-inkling2-mini-dspark-effort-none:
 # --- EXAONE 4.5 33B dense (LG AI Research; VLM), LG's own AWQ 4-bit (21 GB: fits a 32 GB card), its
 # built-in MTP head (3 draft tokens), as in LG's model card. EXAONE license (its own terms) ---
 homelab-vllm-exaone45-33b-awq-mtp:
-  release_date: 2026-04-04  # LGAI-EXAONE/EXAONE-4.5-33B: first published on Hugging Face
+  release_date: "2026-04-04"  # LGAI-EXAONE/EXAONE-4.5-33B: first published on Hugging Face
   inherits: _llm_vllm
   definition: /opt/work/benchdevenv/milabench/benchmarks/vlm  # the serving client plus the image passes
   enabled: true
@@ -1349,7 +1350,7 @@ homelab-vllm-exaone45-33b-awq-mtp:
 # --- Gemma 4 31B, Google's quantization-aware-trained 4-bit (W4A16, compressed-tensors, 22 GB): the
 # 4-bit quality reference against the post-training NVFP4 of homelab-vllm-gemma4-31b-nvfp4-mtp ---
 homelab-vllm-gemma4-31b-qat-w4a16-mtp:
-  release_date: 2026-03-11  # google/gemma-4-31B-it: first published on Hugging Face
+  release_date: "2026-03-11"  # google/gemma-4-31B-it: first published on Hugging Face
   inherits: _llm_vllm
   definition: /opt/work/benchdevenv/milabench/benchmarks/vlm  # the serving client plus the image passes
   enabled: true
@@ -1376,7 +1377,7 @@ homelab-vllm-gemma4-31b-qat-w4a16-mtp:
 
 # --- Gemma 4 31B FP8 block-scaled (31 GB): the 8-bit upper bound of the 4-bit entries ---
 homelab-vllm-gemma4-31b-fp8-mtp:
-  release_date: 2026-03-11  # google/gemma-4-31B-it: first published on Hugging Face
+  release_date: "2026-03-11"  # google/gemma-4-31B-it: first published on Hugging Face
   inherits: _llm_vllm
   definition: /opt/work/benchdevenv/milabench/benchmarks/vlm  # the serving client plus the image passes
   enabled: true
@@ -1402,7 +1403,7 @@ homelab-vllm-gemma4-31b-fp8-mtp:
 
 # --- Qwen3-Coder-Next FP8, Qwen's own release (75 GB: Spark-class memory), against the NVFP4 entry ---
 homelab-vllm-qwen3-coder-next-fp8:
-  release_date: 2026-02-01  # Qwen/Qwen3-Coder-Next-FP8: first published on Hugging Face
+  release_date: "2026-02-01"  # Qwen/Qwen3-Coder-Next-FP8: first published on Hugging Face
   inherits: _llm_vllm
   enabled: true
   weight: 1
@@ -1424,7 +1425,7 @@ homelab-vllm-qwen3-coder-next-fp8:
 # recipe, ModelOpt, 48 GB; vLLM runs it on Marlin), against NVIDIA's 2-bit QAT "24GB" build. No drafter:
 # LiLiCorr was trained against the 24GB build, so compare its speed with the 24GB entry's quality only ---
 homelab-vllm-nemotron35-bolt-74b-a9b-nvfp4-w4a16:
-  release_date: 2026-10-09  # nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16: first published on Hugging Face
+  release_date: "2026-10-09"  # nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16: first published on Hugging Face
   inherits: _llm_vllm
   definition: /opt/work/benchdevenv/milabench/benchmarks/vlm  # the serving client plus the image passes
   enabled: true
@@ -1451,7 +1452,7 @@ homelab-vllm-nemotron35-bolt-74b-a9b-nvfp4-w4a16:
 
 # --- Qwen3.8-27B FP8, Qwen's own release (29 GB), same DFlash 2 drafter as the NVFP4 entry ---
 homelab-vllm-qwen38-27b-fp8-dflash2:
-  release_date: 2026-08-05  # Qwen/Qwen3.8-27B: first published on Hugging Face
+  release_date: "2026-08-05"  # Qwen/Qwen3.8-27B: first published on Hugging Face
   inherits: _llm_vllm
   definition: /opt/work/benchdevenv/milabench/benchmarks/vlm  # the serving client plus the image passes
   enabled: true
@@ -1476,7 +1477,7 @@ homelab-vllm-qwen38-27b-fp8-dflash2:
 
 # --- Muse Glimmer 30B FP8 block-scaled (32 GB: Spark-class memory), same drafter as the NVFP4 entry ---
 homelab-vllm-muse-glimmer-30b-fp8-dflash:
-  release_date: 2026-08-09  # meta-models/Muse-Glimmer-30B: first published on Hugging Face
+  release_date: "2026-08-09"  # meta-models/Muse-Glimmer-30B: first published on Hugging Face
   inherits: _llm_vllm
   definition: /opt/work/benchdevenv/milabench/benchmarks/vlm  # the serving client plus the image passes
   enabled: true
@@ -1507,7 +1508,7 @@ homelab-vllm-muse-glimmer-30b-fp8-dflash:
 
 # --- EXAONE 4.5 33B FP8, LG's own release (38 GB: Spark-class memory), same MTP head as the AWQ entry ---
 homelab-vllm-exaone45-33b-fp8-mtp:
-  release_date: 2026-04-04  # LGAI-EXAONE/EXAONE-4.5-33B: first published on Hugging Face
+  release_date: "2026-04-04"  # LGAI-EXAONE/EXAONE-4.5-33B: first published on Hugging Face
   inherits: _llm_vllm
   definition: /opt/work/benchdevenv/milabench/benchmarks/vlm  # the serving client plus the image passes
   enabled: true
@@ -1536,7 +1537,7 @@ homelab-vllm-exaone45-33b-fp8-mtp:
 # --- Qwen3.8-27B BF16, the unquantized release (56 GB), same DFlash 2 drafter: the reference the FP8 and
 # NVFP4 entries lose against. Bandwidth-bound on a GB10 (273 GB/s): ~5 tok/s a stream before the drafter ---
 homelab-vllm-qwen38-27b-bf16-dflash2:
-  release_date: 2026-08-05  # Qwen/Qwen3.8-27B: first published on Hugging Face
+  release_date: "2026-08-05"  # Qwen/Qwen3.8-27B: first published on Hugging Face
   inherits: _llm_vllm
   definition: /opt/work/benchdevenv/milabench/benchmarks/vlm  # the serving client plus the image passes
   enabled: true
@@ -1562,7 +1563,7 @@ homelab-vllm-qwen38-27b-bf16-dflash2:
 # --- Muse Glimmer 30B BF16, the unquantized release (60 GB), same drafter: the reference for the FP8 and
 # NVFP4 entries (and no NVFP4 kernels: tells them apart from the drafter if the NVFP4 entry hangs again) ---
 homelab-vllm-muse-glimmer-30b-bf16-dflash:
-  release_date: 2026-08-09  # meta-models/Muse-Glimmer-30B: first published on Hugging Face
+  release_date: "2026-08-09"  # meta-models/Muse-Glimmer-30B: first published on Hugging Face
   inherits: _llm_vllm
   definition: /opt/work/benchdevenv/milabench/benchmarks/vlm  # the serving client plus the image passes
   enabled: true
@@ -1595,7 +1596,7 @@ homelab-vllm-muse-glimmer-30b-bf16-dflash:
       # its chat format (channels and special tokens): without the parser the replies are fragments (" to=self")
 
 homelab-llamacpp-glm53-flash-q2-quality:
-  release_date: 2026-08-25  # zai-org/GLM-5.3-Flash: first published on Hugging Face
+  release_date: "2026-08-25"  # zai-org/GLM-5.3-Flash: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -1618,7 +1619,7 @@ homelab-llamacpp-glm53-flash-q2-quality:
 # Build llama.cpp once in $MILABENCH_LLAMACPP_ROOT, e.g. for CUDA:
 #   cmake -B build-cuda -DGGML_CUDA=ON && cmake --build build-cuda -j --target llama-server llama-bench ---
 homelab-llamacpp-glm53-flash-q2:
-  release_date: 2026-08-25  # zai-org/GLM-5.3-Flash: first published on Hugging Face
+  release_date: "2026-08-25"  # zai-org/GLM-5.3-Flash: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -1653,7 +1654,7 @@ homelab-llamacpp-glm53-flash-q2:
 # --- DeepSeek-V4-Flash-0731 (284B-A13B class, 43 layers, 256 experts top-6), UD-Q2_K_XL (90 GB, 3 shards).
 # UD-Q3_K_XL is 119 GB: no room left for the KV cache ---
 homelab-llamacpp-deepseek-v4-flash-q2-quality:
-  release_date: 2026-07-31  # deepseek-ai/DeepSeek-V4-Flash-0731: first published on Hugging Face
+  release_date: "2026-07-31"  # deepseek-ai/DeepSeek-V4-Flash-0731: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -1672,7 +1673,7 @@ homelab-llamacpp-deepseek-v4-flash-q2-quality:
       --load-mode: dio
 
 homelab-llamacpp-deepseek-v4-flash-q2:
-  release_date: 2026-07-31  # deepseek-ai/DeepSeek-V4-Flash-0731: first published on Hugging Face
+  release_date: "2026-07-31"  # deepseek-ai/DeepSeek-V4-Flash-0731: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -1702,7 +1703,7 @@ homelab-llamacpp-deepseek-v4-flash-q2:
 
 # --- Qwen3.8-Flash-Next (48 layers, 512 experts top-10), UD-Q3_K_XL (83 GB, 4 shards) ---
 homelab-llamacpp-qwen38-flash-next-q3-quality:
-  release_date: 2026-08-24  # Qwen/Qwen3.8-Flash-Next: first published on Hugging Face
+  release_date: "2026-08-24"  # Qwen/Qwen3.8-Flash-Next: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -1717,7 +1718,7 @@ homelab-llamacpp-qwen38-flash-next-q3-quality:
       --ctx-size: 32768
 
 homelab-llamacpp-qwen38-flash-next-q3:
-  release_date: 2026-08-24  # Qwen/Qwen3.8-Flash-Next: first published on Hugging Face
+  release_date: "2026-08-24"  # Qwen/Qwen3.8-Flash-Next: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -1750,7 +1751,7 @@ homelab-llamacpp-qwen38-flash-next-q3:
 # (its template opens every reply with <think>): scored thinking on, 32k budget, 4 slots of 40k. Direct-I/O load
 # (--load-mode dio, see DeepSeek-V4-Flash below) ---
 homelab-llamacpp-step35-flash-q3-quality:
-  release_date: 2026-02-01  # stepfun-ai/Step-3.5-Flash: first published on Hugging Face
+  release_date: "2026-02-01"  # stepfun-ai/Step-3.5-Flash: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -1771,7 +1772,7 @@ homelab-llamacpp-step35-flash-q3-quality:
       --load-mode: dio
 
 homelab-llamacpp-step35-flash-q3:
-  release_date: 2026-02-01  # stepfun-ai/Step-3.5-Flash: first published on Hugging Face
+  release_date: "2026-02-01"  # stepfun-ai/Step-3.5-Flash: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -1815,7 +1816,7 @@ homelab-llamacpp-step35-flash-q3:
 # tokens as Qwen's recipe) and unsloth's dynamic quants from 1-bit to 8-bit. BF16 (113 GB) does not fit. ---
 
 homelab-llamacpp-qwen4-35b-a3b-q4km-quality:
-  release_date: 2026-12-03  # Qwen/Qwen4-35B-A3B: first published on Hugging Face
+  release_date: "2026-12-03"  # Qwen/Qwen4-35B-A3B: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -1827,7 +1828,7 @@ homelab-llamacpp-qwen4-35b-a3b-q4km-quality:
       --model: Qwen/Qwen4-35B-A3B-FP8
 
 homelab-llamacpp-qwen4-35b-a3b-q4km:
-  release_date: 2026-12-03  # Qwen/Qwen4-35B-A3B: first published on Hugging Face
+  release_date: "2026-12-03"  # Qwen/Qwen4-35B-A3B: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -1857,7 +1858,7 @@ homelab-llamacpp-qwen4-35b-a3b-q4km:
         --trust-remote-code: true  # the client loads its tokenizer (tokenization_qwen4.py)
 
 homelab-llamacpp-qwen4-35b-a3b-q8-quality:
-  release_date: 2026-12-03  # Qwen/Qwen4-35B-A3B: first published on Hugging Face
+  release_date: "2026-12-03"  # Qwen/Qwen4-35B-A3B: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -1871,7 +1872,7 @@ homelab-llamacpp-qwen4-35b-a3b-q8-quality:
       --load-mode: dio  # direct I/O: no page-cache copy next to the GPU one while it loads (see DeepSeek-V4-Flash)
 
 homelab-llamacpp-qwen4-35b-a3b-q8:
-  release_date: 2026-12-03  # Qwen/Qwen4-35B-A3B: first published on Hugging Face
+  release_date: "2026-12-03"  # Qwen/Qwen4-35B-A3B: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -1902,7 +1903,7 @@ homelab-llamacpp-qwen4-35b-a3b-q8:
         --trust-remote-code: true  # the client loads its tokenizer (tokenization_qwen4.py)
 
 homelab-llamacpp-qwen4-35b-a3b-ud-iq1s-quality:
-  release_date: 2026-12-03  # Qwen/Qwen4-35B-A3B: first published on Hugging Face
+  release_date: "2026-12-03"  # Qwen/Qwen4-35B-A3B: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -1914,7 +1915,7 @@ homelab-llamacpp-qwen4-35b-a3b-ud-iq1s-quality:
       --model: Qwen/Qwen4-35B-A3B-FP8
 
 homelab-llamacpp-qwen4-35b-a3b-ud-iq1s:
-  release_date: 2026-12-03  # Qwen/Qwen4-35B-A3B: first published on Hugging Face
+  release_date: "2026-12-03"  # Qwen/Qwen4-35B-A3B: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -1944,7 +1945,7 @@ homelab-llamacpp-qwen4-35b-a3b-ud-iq1s:
         --trust-remote-code: true  # the client loads its tokenizer (tokenization_qwen4.py)
 
 homelab-llamacpp-qwen4-35b-a3b-ud-q2kxl-quality:
-  release_date: 2026-12-03  # Qwen/Qwen4-35B-A3B: first published on Hugging Face
+  release_date: "2026-12-03"  # Qwen/Qwen4-35B-A3B: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -1956,7 +1957,7 @@ homelab-llamacpp-qwen4-35b-a3b-ud-q2kxl-quality:
       --model: Qwen/Qwen4-35B-A3B-FP8
 
 homelab-llamacpp-qwen4-35b-a3b-ud-q2kxl:
-  release_date: 2026-12-03  # Qwen/Qwen4-35B-A3B: first published on Hugging Face
+  release_date: "2026-12-03"  # Qwen/Qwen4-35B-A3B: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -1986,7 +1987,7 @@ homelab-llamacpp-qwen4-35b-a3b-ud-q2kxl:
         --trust-remote-code: true  # the client loads its tokenizer (tokenization_qwen4.py)
 
 homelab-llamacpp-qwen4-35b-a3b-ud-q3kxl-quality:
-  release_date: 2026-12-03  # Qwen/Qwen4-35B-A3B: first published on Hugging Face
+  release_date: "2026-12-03"  # Qwen/Qwen4-35B-A3B: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -1998,7 +1999,7 @@ homelab-llamacpp-qwen4-35b-a3b-ud-q3kxl-quality:
       --model: Qwen/Qwen4-35B-A3B-FP8
 
 homelab-llamacpp-qwen4-35b-a3b-ud-q3kxl:
-  release_date: 2026-12-03  # Qwen/Qwen4-35B-A3B: first published on Hugging Face
+  release_date: "2026-12-03"  # Qwen/Qwen4-35B-A3B: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -2028,7 +2029,7 @@ homelab-llamacpp-qwen4-35b-a3b-ud-q3kxl:
         --trust-remote-code: true  # the client loads its tokenizer (tokenization_qwen4.py)
 
 homelab-llamacpp-qwen4-35b-a3b-ud-iq4xs-quality:
-  release_date: 2026-12-03  # Qwen/Qwen4-35B-A3B: first published on Hugging Face
+  release_date: "2026-12-03"  # Qwen/Qwen4-35B-A3B: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -2040,7 +2041,7 @@ homelab-llamacpp-qwen4-35b-a3b-ud-iq4xs-quality:
       --model: Qwen/Qwen4-35B-A3B-FP8
 
 homelab-llamacpp-qwen4-35b-a3b-ud-iq4xs:
-  release_date: 2026-12-03  # Qwen/Qwen4-35B-A3B: first published on Hugging Face
+  release_date: "2026-12-03"  # Qwen/Qwen4-35B-A3B: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -2070,7 +2071,7 @@ homelab-llamacpp-qwen4-35b-a3b-ud-iq4xs:
         --trust-remote-code: true  # the client loads its tokenizer (tokenization_qwen4.py)
 
 homelab-llamacpp-qwen4-35b-a3b-ud-q4kxl-quality:
-  release_date: 2026-12-03  # Qwen/Qwen4-35B-A3B: first published on Hugging Face
+  release_date: "2026-12-03"  # Qwen/Qwen4-35B-A3B: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -2082,7 +2083,7 @@ homelab-llamacpp-qwen4-35b-a3b-ud-q4kxl-quality:
       --model: Qwen/Qwen4-35B-A3B-FP8
 
 homelab-llamacpp-qwen4-35b-a3b-ud-q4kxl:
-  release_date: 2026-12-03  # Qwen/Qwen4-35B-A3B: first published on Hugging Face
+  release_date: "2026-12-03"  # Qwen/Qwen4-35B-A3B: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -2112,7 +2113,7 @@ homelab-llamacpp-qwen4-35b-a3b-ud-q4kxl:
         --trust-remote-code: true  # the client loads its tokenizer (tokenization_qwen4.py)
 
 homelab-llamacpp-qwen4-35b-a3b-ud-q6kxl-quality:
-  release_date: 2026-12-03  # Qwen/Qwen4-35B-A3B: first published on Hugging Face
+  release_date: "2026-12-03"  # Qwen/Qwen4-35B-A3B: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -2126,7 +2127,7 @@ homelab-llamacpp-qwen4-35b-a3b-ud-q6kxl-quality:
       --load-mode: dio  # direct I/O: no page-cache copy next to the GPU one while it loads (see DeepSeek-V4-Flash)
 
 homelab-llamacpp-qwen4-35b-a3b-ud-q6kxl:
-  release_date: 2026-12-03  # Qwen/Qwen4-35B-A3B: first published on Hugging Face
+  release_date: "2026-12-03"  # Qwen/Qwen4-35B-A3B: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -2157,7 +2158,7 @@ homelab-llamacpp-qwen4-35b-a3b-ud-q6kxl:
         --trust-remote-code: true  # the client loads its tokenizer (tokenization_qwen4.py)
 
 homelab-llamacpp-qwen4-35b-a3b-ud-q8kxl-quality:
-  release_date: 2026-12-03  # Qwen/Qwen4-35B-A3B: first published on Hugging Face
+  release_date: "2026-12-03"  # Qwen/Qwen4-35B-A3B: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -2171,7 +2172,7 @@ homelab-llamacpp-qwen4-35b-a3b-ud-q8kxl-quality:
       --load-mode: dio  # direct I/O: no page-cache copy next to the GPU one while it loads (see DeepSeek-V4-Flash)
 
 homelab-llamacpp-qwen4-35b-a3b-ud-q8kxl:
-  release_date: 2026-12-03  # Qwen/Qwen4-35B-A3B: first published on Hugging Face
+  release_date: "2026-12-03"  # Qwen/Qwen4-35B-A3B: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -2203,7 +2204,7 @@ homelab-llamacpp-qwen4-35b-a3b-ud-q8kxl:
 
 # qwen4-35b-a3b-q4km with its MTP head (throughput only: speculative decoding does not change the output)
 homelab-llamacpp-qwen4-35b-a3b-q4km-mtp:
-  release_date: 2026-12-03  # Qwen/Qwen4-35B-A3B: first published on Hugging Face
+  release_date: "2026-12-03"  # Qwen/Qwen4-35B-A3B: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -2238,7 +2239,7 @@ homelab-llamacpp-qwen4-35b-a3b-q4km-mtp:
 
 # qwen4-35b-a3b-q8 with its MTP head (throughput only: speculative decoding does not change the output)
 homelab-llamacpp-qwen4-35b-a3b-q8-mtp:
-  release_date: 2026-12-03  # Qwen/Qwen4-35B-A3B: first published on Hugging Face
+  release_date: "2026-12-03"  # Qwen/Qwen4-35B-A3B: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -2286,7 +2287,7 @@ homelab-llamacpp-qwen4-35b-a3b-q4km-bfcl:
 # here yet. The DFlash drafter GGUF (0.7 GB) goes with --spec-type draft-dflash2. ---
 
 homelab-llamacpp-raon1-mini-iq4xs-quality:
-  release_date: 2026-11-24  # KRAFTON/Raon-1-mini: first published on Hugging Face
+  release_date: "2026-11-24"  # KRAFTON/Raon-1-mini: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -2298,7 +2299,7 @@ homelab-llamacpp-raon1-mini-iq4xs-quality:
       --model: KRAFTON/Raon-1-mini
 
 homelab-llamacpp-raon1-mini-iq4xs:
-  release_date: 2026-11-24  # KRAFTON/Raon-1-mini: first published on Hugging Face
+  release_date: "2026-11-24"  # KRAFTON/Raon-1-mini: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -2327,7 +2328,7 @@ homelab-llamacpp-raon1-mini-iq4xs:
         --num-prompts: "expr({concurrency} * 5)"
 
 homelab-llamacpp-raon1-mini-q4km-quality:
-  release_date: 2026-11-24  # KRAFTON/Raon-1-mini: first published on Hugging Face
+  release_date: "2026-11-24"  # KRAFTON/Raon-1-mini: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -2339,7 +2340,7 @@ homelab-llamacpp-raon1-mini-q4km-quality:
       --model: KRAFTON/Raon-1-mini
 
 homelab-llamacpp-raon1-mini-q4km:
-  release_date: 2026-11-24  # KRAFTON/Raon-1-mini: first published on Hugging Face
+  release_date: "2026-11-24"  # KRAFTON/Raon-1-mini: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -2368,7 +2369,7 @@ homelab-llamacpp-raon1-mini-q4km:
         --num-prompts: "expr({concurrency} * 5)"
 
 homelab-llamacpp-raon1-mini-q6k-quality:
-  release_date: 2026-11-24  # KRAFTON/Raon-1-mini: first published on Hugging Face
+  release_date: "2026-11-24"  # KRAFTON/Raon-1-mini: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -2380,7 +2381,7 @@ homelab-llamacpp-raon1-mini-q6k-quality:
       --model: KRAFTON/Raon-1-mini
 
 homelab-llamacpp-raon1-mini-q6k:
-  release_date: 2026-11-24  # KRAFTON/Raon-1-mini: first published on Hugging Face
+  release_date: "2026-11-24"  # KRAFTON/Raon-1-mini: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -2409,7 +2410,7 @@ homelab-llamacpp-raon1-mini-q6k:
         --num-prompts: "expr({concurrency} * 5)"
 
 homelab-llamacpp-raon1-mini-q8-quality:
-  release_date: 2026-11-24  # KRAFTON/Raon-1-mini: first published on Hugging Face
+  release_date: "2026-11-24"  # KRAFTON/Raon-1-mini: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -2421,7 +2422,7 @@ homelab-llamacpp-raon1-mini-q8-quality:
       --model: KRAFTON/Raon-1-mini
 
 homelab-llamacpp-raon1-mini-q8:
-  release_date: 2026-11-24  # KRAFTON/Raon-1-mini: first published on Hugging Face
+  release_date: "2026-11-24"  # KRAFTON/Raon-1-mini: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -2451,7 +2452,7 @@ homelab-llamacpp-raon1-mini-q8:
 
 # raon1-mini-q8 with KRAFTON's DFlash drafter (throughput only)
 homelab-llamacpp-raon1-mini-q8-dflash:
-  release_date: 2026-11-24  # KRAFTON/Raon-1-mini: first published on Hugging Face
+  release_date: "2026-11-24"  # KRAFTON/Raon-1-mini: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -2497,7 +2498,7 @@ homelab-llamacpp-raon1-mini-q8-bfcl:
 # Aleph-Alpha/Bienenelfe-1.1 (the official repo's new name). ---
 
 homelab-llamacpp-kolibri11-q2k-quality:
-  release_date: 2026-11-20  # Aleph-Alpha/Kolibri-1.1: first published on Hugging Face
+  release_date: "2026-11-20"  # Aleph-Alpha/Kolibri-1.1: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -2510,7 +2511,7 @@ homelab-llamacpp-kolibri11-q2k-quality:
       --model: Aleph-Alpha/Bienenelfe-1.1
 
 homelab-llamacpp-kolibri11-q2k:
-  release_date: 2026-11-20  # Aleph-Alpha/Kolibri-1.1: first published on Hugging Face
+  release_date: "2026-11-20"  # Aleph-Alpha/Kolibri-1.1: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -2539,7 +2540,7 @@ homelab-llamacpp-kolibri11-q2k:
         --num-prompts: "expr({concurrency} * 5)"
 
 homelab-llamacpp-kolibri11-iq4xs-quality:
-  release_date: 2026-11-20  # Aleph-Alpha/Kolibri-1.1: first published on Hugging Face
+  release_date: "2026-11-20"  # Aleph-Alpha/Kolibri-1.1: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -2552,7 +2553,7 @@ homelab-llamacpp-kolibri11-iq4xs-quality:
       --model: Aleph-Alpha/Bienenelfe-1.1
 
 homelab-llamacpp-kolibri11-iq4xs:
-  release_date: 2026-11-20  # Aleph-Alpha/Kolibri-1.1: first published on Hugging Face
+  release_date: "2026-11-20"  # Aleph-Alpha/Kolibri-1.1: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -2581,7 +2582,7 @@ homelab-llamacpp-kolibri11-iq4xs:
         --num-prompts: "expr({concurrency} * 5)"
 
 homelab-llamacpp-kolibri11-q4km-quality:
-  release_date: 2026-11-20  # Aleph-Alpha/Kolibri-1.1: first published on Hugging Face
+  release_date: "2026-11-20"  # Aleph-Alpha/Kolibri-1.1: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -2595,7 +2596,7 @@ homelab-llamacpp-kolibri11-q4km-quality:
       --load-mode: dio  # direct I/O: no page-cache copy next to the GPU one while it loads (see DeepSeek-V4-Flash)
 
 homelab-llamacpp-kolibri11-q4km:
-  release_date: 2026-11-20  # Aleph-Alpha/Kolibri-1.1: first published on Hugging Face
+  release_date: "2026-11-20"  # Aleph-Alpha/Kolibri-1.1: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -2625,7 +2626,7 @@ homelab-llamacpp-kolibri11-q4km:
         --num-prompts: "expr({concurrency} * 5)"
 
 homelab-llamacpp-kolibri11-q6k-quality:
-  release_date: 2026-11-20  # Aleph-Alpha/Kolibri-1.1: first published on Hugging Face
+  release_date: "2026-11-20"  # Aleph-Alpha/Kolibri-1.1: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -2639,7 +2640,7 @@ homelab-llamacpp-kolibri11-q6k-quality:
       --load-mode: dio  # direct I/O: no page-cache copy next to the GPU one while it loads (see DeepSeek-V4-Flash)
 
 homelab-llamacpp-kolibri11-q6k:
-  release_date: 2026-11-20  # Aleph-Alpha/Kolibri-1.1: first published on Hugging Face
+  release_date: "2026-11-20"  # Aleph-Alpha/Kolibri-1.1: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -2669,7 +2670,7 @@ homelab-llamacpp-kolibri11-q6k:
         --num-prompts: "expr({concurrency} * 5)"
 
 homelab-llamacpp-kolibri11-q8-quality:
-  release_date: 2026-11-20  # Aleph-Alpha/Kolibri-1.1: first published on Hugging Face
+  release_date: "2026-11-20"  # Aleph-Alpha/Kolibri-1.1: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -2683,7 +2684,7 @@ homelab-llamacpp-kolibri11-q8-quality:
       --load-mode: dio  # direct I/O: no page-cache copy next to the GPU one while it loads (see DeepSeek-V4-Flash)
 
 homelab-llamacpp-kolibri11-q8:
-  release_date: 2026-11-20  # Aleph-Alpha/Kolibri-1.1: first published on Hugging Face
+  release_date: "2026-11-20"  # Aleph-Alpha/Kolibri-1.1: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -2727,7 +2728,7 @@ homelab-llamacpp-kolibri11-q4km-bfcl:
 # FP4 experts on Blackwell. The MTP head (mtp-*.gguf) with --spec-type draft-mtp. ---
 
 homelab-llamacpp-mellum21-instruct-mxfp4-quality:
-  release_date: 2026-11-13  # JetBrains/Mellum2.1-12B-A2.5B-Instruct: first published on Hugging Face
+  release_date: "2026-11-13"  # JetBrains/Mellum2.1-12B-A2.5B-Instruct: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -2739,7 +2740,7 @@ homelab-llamacpp-mellum21-instruct-mxfp4-quality:
       --model: JetBrains/Mellum2.1-12B-A2.5B-Instruct
 
 homelab-llamacpp-mellum21-instruct-mxfp4:
-  release_date: 2026-11-13  # JetBrains/Mellum2.1-12B-A2.5B-Instruct: first published on Hugging Face
+  release_date: "2026-11-13"  # JetBrains/Mellum2.1-12B-A2.5B-Instruct: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -2769,7 +2770,7 @@ homelab-llamacpp-mellum21-instruct-mxfp4:
         --num-prompts: "expr({concurrency} * 5)"
 
 homelab-llamacpp-mellum21-instruct-q4km-quality:
-  release_date: 2026-11-13  # JetBrains/Mellum2.1-12B-A2.5B-Instruct: first published on Hugging Face
+  release_date: "2026-11-13"  # JetBrains/Mellum2.1-12B-A2.5B-Instruct: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -2781,7 +2782,7 @@ homelab-llamacpp-mellum21-instruct-q4km-quality:
       --model: JetBrains/Mellum2.1-12B-A2.5B-Instruct
 
 homelab-llamacpp-mellum21-instruct-q4km:
-  release_date: 2026-11-13  # JetBrains/Mellum2.1-12B-A2.5B-Instruct: first published on Hugging Face
+  release_date: "2026-11-13"  # JetBrains/Mellum2.1-12B-A2.5B-Instruct: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -2811,7 +2812,7 @@ homelab-llamacpp-mellum21-instruct-q4km:
         --num-prompts: "expr({concurrency} * 5)"
 
 homelab-llamacpp-mellum21-instruct-q8-quality:
-  release_date: 2026-11-13  # JetBrains/Mellum2.1-12B-A2.5B-Instruct: first published on Hugging Face
+  release_date: "2026-11-13"  # JetBrains/Mellum2.1-12B-A2.5B-Instruct: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -2823,7 +2824,7 @@ homelab-llamacpp-mellum21-instruct-q8-quality:
       --model: JetBrains/Mellum2.1-12B-A2.5B-Instruct
 
 homelab-llamacpp-mellum21-instruct-q8:
-  release_date: 2026-11-13  # JetBrains/Mellum2.1-12B-A2.5B-Instruct: first published on Hugging Face
+  release_date: "2026-11-13"  # JetBrains/Mellum2.1-12B-A2.5B-Instruct: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -2853,7 +2854,7 @@ homelab-llamacpp-mellum21-instruct-q8:
         --num-prompts: "expr({concurrency} * 5)"
 
 homelab-llamacpp-mellum21-instruct-bf16-quality:
-  release_date: 2026-11-13  # JetBrains/Mellum2.1-12B-A2.5B-Instruct: first published on Hugging Face
+  release_date: "2026-11-13"  # JetBrains/Mellum2.1-12B-A2.5B-Instruct: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -2865,7 +2866,7 @@ homelab-llamacpp-mellum21-instruct-bf16-quality:
       --model: JetBrains/Mellum2.1-12B-A2.5B-Instruct
 
 homelab-llamacpp-mellum21-instruct-bf16:
-  release_date: 2026-11-13  # JetBrains/Mellum2.1-12B-A2.5B-Instruct: first published on Hugging Face
+  release_date: "2026-11-13"  # JetBrains/Mellum2.1-12B-A2.5B-Instruct: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -2896,7 +2897,7 @@ homelab-llamacpp-mellum21-instruct-bf16:
 
 # mellum21-instruct-q8 with its MTP head (throughput only)
 homelab-llamacpp-mellum21-instruct-q8-mtp:
-  release_date: 2026-11-13  # JetBrains/Mellum2.1-12B-A2.5B-Instruct: first published on Hugging Face
+  release_date: "2026-11-13"  # JetBrains/Mellum2.1-12B-A2.5B-Instruct: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -2930,7 +2931,7 @@ homelab-llamacpp-mellum21-instruct-q8-mtp:
         --num-prompts: "expr({concurrency} * 5)"
 
 homelab-llamacpp-mellum21-thinking-q4km-quality:
-  release_date: 2026-09-20  # JetBrains/Mellum2.1-12B-A2.5B-Thinking: first published on Hugging Face
+  release_date: "2026-09-20"  # JetBrains/Mellum2.1-12B-A2.5B-Thinking: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -2947,7 +2948,7 @@ homelab-llamacpp-mellum21-thinking-q4km-quality:
       --ctx-size: 163840
 
 homelab-llamacpp-mellum21-thinking-q4km:
-  release_date: 2026-09-20  # JetBrains/Mellum2.1-12B-A2.5B-Thinking: first published on Hugging Face
+  release_date: "2026-09-20"  # JetBrains/Mellum2.1-12B-A2.5B-Thinking: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -2977,7 +2978,7 @@ homelab-llamacpp-mellum21-thinking-q4km:
         --num-prompts: "expr({concurrency} * 5)"
 
 homelab-llamacpp-mellum21-thinking-q8-quality:
-  release_date: 2026-09-20  # JetBrains/Mellum2.1-12B-A2.5B-Thinking: first published on Hugging Face
+  release_date: "2026-09-20"  # JetBrains/Mellum2.1-12B-A2.5B-Thinking: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -2994,7 +2995,7 @@ homelab-llamacpp-mellum21-thinking-q8-quality:
       --ctx-size: 163840
 
 homelab-llamacpp-mellum21-thinking-q8:
-  release_date: 2026-09-20  # JetBrains/Mellum2.1-12B-A2.5B-Thinking: first published on Hugging Face
+  release_date: "2026-09-20"  # JetBrains/Mellum2.1-12B-A2.5B-Thinking: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -3045,7 +3046,7 @@ homelab-llamacpp-mellum21-thinking-q8-bfcl:
 # below, and its own quantization ladder (Q4_K_M / NVFP4 / Q8_0) next to the vLLM NVFP4 entry. ---
 
 homelab-llamacpp-qwen38-27b-q4km-quality:
-  release_date: 2026-08-05  # Qwen/Qwen3.8-27B: first published on Hugging Face
+  release_date: "2026-08-05"  # Qwen/Qwen3.8-27B: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -3058,7 +3059,7 @@ homelab-llamacpp-qwen38-27b-q4km-quality:
       --model: Qwen/Qwen3.8-27B
 
 homelab-llamacpp-qwen38-27b-q4km:
-  release_date: 2026-08-05  # Qwen/Qwen3.8-27B: first published on Hugging Face
+  release_date: "2026-08-05"  # Qwen/Qwen3.8-27B: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -3087,7 +3088,7 @@ homelab-llamacpp-qwen38-27b-q4km:
         --num-prompts: "expr({concurrency} * 5)"
 
 homelab-llamacpp-qwen38-27b-nvfp4-quality:
-  release_date: 2026-08-05  # Qwen/Qwen3.8-27B: first published on Hugging Face
+  release_date: "2026-08-05"  # Qwen/Qwen3.8-27B: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -3100,7 +3101,7 @@ homelab-llamacpp-qwen38-27b-nvfp4-quality:
       --model: Qwen/Qwen3.8-27B
 
 homelab-llamacpp-qwen38-27b-nvfp4:
-  release_date: 2026-08-05  # Qwen/Qwen3.8-27B: first published on Hugging Face
+  release_date: "2026-08-05"  # Qwen/Qwen3.8-27B: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -3129,7 +3130,7 @@ homelab-llamacpp-qwen38-27b-nvfp4:
         --num-prompts: "expr({concurrency} * 5)"
 
 homelab-llamacpp-qwen38-27b-q8-quality:
-  release_date: 2026-08-05  # Qwen/Qwen3.8-27B: first published on Hugging Face
+  release_date: "2026-08-05"  # Qwen/Qwen3.8-27B: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -3142,7 +3143,7 @@ homelab-llamacpp-qwen38-27b-q8-quality:
       --model: Qwen/Qwen3.8-27B
 
 homelab-llamacpp-qwen38-27b-q8:
-  release_date: 2026-08-05  # Qwen/Qwen3.8-27B: first published on Hugging Face
+  release_date: "2026-08-05"  # Qwen/Qwen3.8-27B: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -3172,7 +3173,7 @@ homelab-llamacpp-qwen38-27b-q8:
 
 # qwen38-27b-q8 with its MTP head (throughput only)
 homelab-llamacpp-qwen38-27b-q8-mtp:
-  release_date: 2026-08-05  # Qwen/Qwen3.8-27B: first published on Hugging Face
+  release_date: "2026-08-05"  # Qwen/Qwen3.8-27B: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -3206,7 +3207,7 @@ homelab-llamacpp-qwen38-27b-q8-mtp:
 
 # qwen38-27b-q8 with ggml-org's DFlash drafter (throughput only)
 homelab-llamacpp-qwen38-27b-q8-dflash:
-  release_date: 2026-08-05  # Qwen/Qwen3.8-27B: first published on Hugging Face
+  release_date: "2026-08-05"  # Qwen/Qwen3.8-27B: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -3242,7 +3243,7 @@ homelab-llamacpp-qwen38-27b-q8-dflash:
 # PQ2_0 need PrismML's fork (not here). The -mtp file carries Qwen3.8's MTP head (--spec-type draft-mtp). ---
 
 homelab-llamacpp-bonsai25-27b-q2-quality:
-  release_date: 2026-08-05  # Qwen/Qwen3.8-27B: first published on Hugging Face
+  release_date: "2026-08-05"  # Qwen/Qwen3.8-27B: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -3255,7 +3256,7 @@ homelab-llamacpp-bonsai25-27b-q2-quality:
       --model: Qwen/Qwen3.8-27B
 
 homelab-llamacpp-bonsai25-27b-q2:
-  release_date: 2026-08-05  # Qwen/Qwen3.8-27B: first published on Hugging Face
+  release_date: "2026-08-05"  # Qwen/Qwen3.8-27B: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -3286,7 +3287,7 @@ homelab-llamacpp-bonsai25-27b-q2:
 
 # bonsai25-27b-q2 with the MTP head in its -mtp file (throughput only)
 homelab-llamacpp-bonsai25-27b-q2-mtp:
-  release_date: 2026-08-05  # Qwen/Qwen3.8-27B: first published on Hugging Face
+  release_date: "2026-08-05"  # Qwen/Qwen3.8-27B: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -3333,7 +3334,7 @@ homelab-llamacpp-bonsai25-27b-q2-bfcl:
 # only (the -bfcl entries); the harnesses themselves are not what QualityBench runs. think-pi is scored thinking on. ---
 
 homelab-llamacpp-qwen38-27b-pi-q8-quality:
-  release_date: 2026-11-16  # harness-hub/Qwen3.8-27B-pi-adapted: first published on Hugging Face
+  release_date: "2026-11-16"  # harness-hub/Qwen3.8-27B-pi-adapted: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -3346,7 +3347,7 @@ homelab-llamacpp-qwen38-27b-pi-q8-quality:
       --model: Qwen/Qwen3.8-27B
 
 homelab-llamacpp-qwen38-27b-think-pi-q8-quality:
-  release_date: 2026-11-23  # harness-hub/Qwen3.8-27B-think-pi-adapted: first published on Hugging Face
+  release_date: "2026-11-23"  # harness-hub/Qwen3.8-27B-think-pi-adapted: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -3363,7 +3364,7 @@ homelab-llamacpp-qwen38-27b-think-pi-q8-quality:
       --ctx-size: 163840
 
 homelab-llamacpp-qwen38-27b-opencode-q8-quality:
-  release_date: 2026-08-05  # Qwen/Qwen3.8-27B: first published on Hugging Face
+  release_date: "2026-08-05"  # Qwen/Qwen3.8-27B: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -3378,7 +3379,7 @@ homelab-llamacpp-qwen38-27b-opencode-q8-quality:
       --lora-file: Qwen3.8-27B-opencode-lora-F16.gguf
 
 homelab-llamacpp-qwen38-27b-hermes-q8-quality:
-  release_date: 2026-08-05  # Qwen/Qwen3.8-27B: first published on Hugging Face
+  release_date: "2026-08-05"  # Qwen/Qwen3.8-27B: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -3393,7 +3394,7 @@ homelab-llamacpp-qwen38-27b-hermes-q8-quality:
       --lora-file: Qwen3.8-27B-hermes-lora-F16.gguf
 
 homelab-llamacpp-qwen38-27b-super-q8-quality:
-  release_date: 2026-08-05  # Qwen/Qwen3.8-27B: first published on Hugging Face
+  release_date: "2026-08-05"  # Qwen/Qwen3.8-27B: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -3457,7 +3458,7 @@ homelab-llamacpp-qwen38-27b-super-q8-bfcl:
 # (Baidu, 280B-A14B, ernie5_5: not upstream; IQ2_XXS 82.8 GB fits like DeepSeek-V4-Flash Q2). ---
 
 homelab-llamacpp-gigachat4-37b-q4km-quality:
-  release_date: 2026-11-20  # ai-sage/GigaChat4-37B-A4B-bf16: first published on Hugging Face
+  release_date: "2026-11-20"  # ai-sage/GigaChat4-37B-A4B-bf16: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: false  # llama.cpp has no gigachat4 yet
   weight: 1
@@ -3469,7 +3470,7 @@ homelab-llamacpp-gigachat4-37b-q4km-quality:
       --model: ai-sage/GigaChat4-37B-A4B
 
 homelab-llamacpp-gigachat4-37b-q4km:
-  release_date: 2026-11-20  # ai-sage/GigaChat4-37B-A4B-bf16: first published on Hugging Face
+  release_date: "2026-11-20"  # ai-sage/GigaChat4-37B-A4B-bf16: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -3498,7 +3499,7 @@ homelab-llamacpp-gigachat4-37b-q4km:
         --num-prompts: "expr({concurrency} * 5)"
 
 homelab-llamacpp-gigachat4-37b-q8-quality:
-  release_date: 2026-11-20  # ai-sage/GigaChat4-37B-A4B-bf16: first published on Hugging Face
+  release_date: "2026-11-20"  # ai-sage/GigaChat4-37B-A4B-bf16: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: false  # llama.cpp has no gigachat4 yet
   weight: 1
@@ -3510,7 +3511,7 @@ homelab-llamacpp-gigachat4-37b-q8-quality:
       --model: ai-sage/GigaChat4-37B-A4B
 
 homelab-llamacpp-gigachat4-37b-q8:
-  release_date: 2026-11-20  # ai-sage/GigaChat4-37B-A4B-bf16: first published on Hugging Face
+  release_date: "2026-11-20"  # ai-sage/GigaChat4-37B-A4B-bf16: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -3539,7 +3540,7 @@ homelab-llamacpp-gigachat4-37b-q8:
         --num-prompts: "expr({concurrency} * 5)"
 
 homelab-llamacpp-ernie55-flash-iq2xxs-quality:
-  release_date: 2026-11-23  # baidu/ERNIE-5.5-Flash-Preview: first published on Hugging Face
+  release_date: "2026-11-23"  # baidu/ERNIE-5.5-Flash-Preview: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: false  # llama.cpp has no ernie5_5 yet
   weight: 1
@@ -3555,7 +3556,7 @@ homelab-llamacpp-ernie55-flash-iq2xxs-quality:
       --load-mode: dio  # direct I/O: no page-cache copy next to the GPU one while it loads (see DeepSeek-V4-Flash)
 
 homelab-llamacpp-ernie55-flash-iq2xxs:
-  release_date: 2026-11-23  # baidu/ERNIE-5.5-Flash-Preview: first published on Hugging Face
+  release_date: "2026-11-23"  # baidu/ERNIE-5.5-Flash-Preview: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -3588,7 +3589,7 @@ homelab-llamacpp-ernie55-flash-iq2xxs:
 # higher; 46.9 GB): the vLLM 4-bit point next to Qwen's FP8, same container and flags. Its card targets SGLang:
 # untested on vLLM. ---
 homelab-vllm-qwen4-35b-a3b-nvfp4-mtp:
-  release_date: 2026-12-03  # Qwen/Qwen4-35B-A3B: first published on Hugging Face
+  release_date: "2026-12-03"  # Qwen/Qwen4-35B-A3B: first published on Hugging Face
   inherits: homelab-vllm-qwen4-35b-a3b-fp8-mtp
   tags: [nvfp4]
   url: https://huggingface.co/RadixArk/Qwen4-35B-A3B-NVFP4
@@ -3653,7 +3654,7 @@ homelab-vllm-drtulu2-4b-fp8-runtime:
 # the rest of the block. Hybrid: quality thinking off, as the other llama.cpp hybrids.
 
 homelab-llamacpp-drtulu2-4b-iq2m-quality:
-  release_date: 2026-11-30  # allenai/DR-Tulu2-4B: first published on Hugging Face
+  release_date: "2026-11-30"  # allenai/DR-Tulu2-4B: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -3665,7 +3666,7 @@ homelab-llamacpp-drtulu2-4b-iq2m-quality:
       --model: allenai/DR-Tulu2-4B
 
 homelab-llamacpp-drtulu2-4b-iq2m:
-  release_date: 2026-11-30  # allenai/DR-Tulu2-4B: first published on Hugging Face
+  release_date: "2026-11-30"  # allenai/DR-Tulu2-4B: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -3694,7 +3695,7 @@ homelab-llamacpp-drtulu2-4b-iq2m:
         --num-prompts: "expr({concurrency} * 5)"
 
 homelab-llamacpp-drtulu2-4b-q3km-quality:
-  release_date: 2026-11-30  # allenai/DR-Tulu2-4B: first published on Hugging Face
+  release_date: "2026-11-30"  # allenai/DR-Tulu2-4B: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -3706,7 +3707,7 @@ homelab-llamacpp-drtulu2-4b-q3km-quality:
       --model: allenai/DR-Tulu2-4B
 
 homelab-llamacpp-drtulu2-4b-q3km:
-  release_date: 2026-11-30  # allenai/DR-Tulu2-4B: first published on Hugging Face
+  release_date: "2026-11-30"  # allenai/DR-Tulu2-4B: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -3735,7 +3736,7 @@ homelab-llamacpp-drtulu2-4b-q3km:
         --num-prompts: "expr({concurrency} * 5)"
 
 homelab-llamacpp-drtulu2-4b-iq4xs-quality:
-  release_date: 2026-11-30  # allenai/DR-Tulu2-4B: first published on Hugging Face
+  release_date: "2026-11-30"  # allenai/DR-Tulu2-4B: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -3747,7 +3748,7 @@ homelab-llamacpp-drtulu2-4b-iq4xs-quality:
       --model: allenai/DR-Tulu2-4B
 
 homelab-llamacpp-drtulu2-4b-iq4xs:
-  release_date: 2026-11-30  # allenai/DR-Tulu2-4B: first published on Hugging Face
+  release_date: "2026-11-30"  # allenai/DR-Tulu2-4B: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -3776,7 +3777,7 @@ homelab-llamacpp-drtulu2-4b-iq4xs:
         --num-prompts: "expr({concurrency} * 5)"
 
 homelab-llamacpp-drtulu2-4b-q4km-quality:
-  release_date: 2026-11-30  # allenai/DR-Tulu2-4B: first published on Hugging Face
+  release_date: "2026-11-30"  # allenai/DR-Tulu2-4B: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -3788,7 +3789,7 @@ homelab-llamacpp-drtulu2-4b-q4km-quality:
       --model: allenai/DR-Tulu2-4B
 
 homelab-llamacpp-drtulu2-4b-q4km:
-  release_date: 2026-11-30  # allenai/DR-Tulu2-4B: first published on Hugging Face
+  release_date: "2026-11-30"  # allenai/DR-Tulu2-4B: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -3817,7 +3818,7 @@ homelab-llamacpp-drtulu2-4b-q4km:
         --num-prompts: "expr({concurrency} * 5)"
 
 homelab-llamacpp-drtulu2-4b-q5km-quality:
-  release_date: 2026-11-30  # allenai/DR-Tulu2-4B: first published on Hugging Face
+  release_date: "2026-11-30"  # allenai/DR-Tulu2-4B: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -3829,7 +3830,7 @@ homelab-llamacpp-drtulu2-4b-q5km-quality:
       --model: allenai/DR-Tulu2-4B
 
 homelab-llamacpp-drtulu2-4b-q5km:
-  release_date: 2026-11-30  # allenai/DR-Tulu2-4B: first published on Hugging Face
+  release_date: "2026-11-30"  # allenai/DR-Tulu2-4B: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -3858,7 +3859,7 @@ homelab-llamacpp-drtulu2-4b-q5km:
         --num-prompts: "expr({concurrency} * 5)"
 
 homelab-llamacpp-drtulu2-4b-q6k-quality:
-  release_date: 2026-11-30  # allenai/DR-Tulu2-4B: first published on Hugging Face
+  release_date: "2026-11-30"  # allenai/DR-Tulu2-4B: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -3870,7 +3871,7 @@ homelab-llamacpp-drtulu2-4b-q6k-quality:
       --model: allenai/DR-Tulu2-4B
 
 homelab-llamacpp-drtulu2-4b-q6k:
-  release_date: 2026-11-30  # allenai/DR-Tulu2-4B: first published on Hugging Face
+  release_date: "2026-11-30"  # allenai/DR-Tulu2-4B: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -3899,7 +3900,7 @@ homelab-llamacpp-drtulu2-4b-q6k:
         --num-prompts: "expr({concurrency} * 5)"
 
 homelab-llamacpp-drtulu2-4b-q8-quality:
-  release_date: 2026-11-30  # allenai/DR-Tulu2-4B: first published on Hugging Face
+  release_date: "2026-11-30"  # allenai/DR-Tulu2-4B: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -3911,7 +3912,7 @@ homelab-llamacpp-drtulu2-4b-q8-quality:
       --model: allenai/DR-Tulu2-4B
 
 homelab-llamacpp-drtulu2-4b-q8:
-  release_date: 2026-11-30  # allenai/DR-Tulu2-4B: first published on Hugging Face
+  release_date: "2026-11-30"  # allenai/DR-Tulu2-4B: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -3940,7 +3941,7 @@ homelab-llamacpp-drtulu2-4b-q8:
         --num-prompts: "expr({concurrency} * 5)"
 
 homelab-llamacpp-drtulu2-4b-bf16-quality:
-  release_date: 2026-11-30  # allenai/DR-Tulu2-4B: first published on Hugging Face
+  release_date: "2026-11-30"  # allenai/DR-Tulu2-4B: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -3952,7 +3953,7 @@ homelab-llamacpp-drtulu2-4b-bf16-quality:
       --model: allenai/DR-Tulu2-4B
 
 homelab-llamacpp-drtulu2-4b-bf16:
-  release_date: 2026-11-30  # allenai/DR-Tulu2-4B: first published on Hugging Face
+  release_date: "2026-11-30"  # allenai/DR-Tulu2-4B: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -4006,7 +4007,7 @@ homelab-llamacpp-drtulu2-4b-q8-bfcl:
 # Qwen reference (read the server's memory and decode speed at depth). Hybrid: quality thinking off. ---
 
 homelab-llamacpp-mallard10-9b-ud-q2kxl-quality:
-  release_date: 2026-02-27  # Qwen/Qwen3.5-9B: first published on Hugging Face
+  release_date: "2026-02-27"  # Qwen/Qwen3.5-9B: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -4019,7 +4020,7 @@ homelab-llamacpp-mallard10-9b-ud-q2kxl-quality:
       --flash-attn: "off"  # not implemented for Mallard in obit_llama.cpp
 
 homelab-llamacpp-mallard10-9b-ud-q2kxl:
-  release_date: 2026-02-27  # Qwen/Qwen3.5-9B: first published on Hugging Face
+  release_date: "2026-02-27"  # Qwen/Qwen3.5-9B: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -4050,7 +4051,7 @@ homelab-llamacpp-mallard10-9b-ud-q2kxl:
         --num-prompts: "expr({concurrency} * 5)"
 
 homelab-llamacpp-mallard10-9b-ud-q3kxl-quality:
-  release_date: 2026-02-27  # Qwen/Qwen3.5-9B: first published on Hugging Face
+  release_date: "2026-02-27"  # Qwen/Qwen3.5-9B: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -4063,7 +4064,7 @@ homelab-llamacpp-mallard10-9b-ud-q3kxl-quality:
       --flash-attn: "off"  # not implemented for Mallard in obit_llama.cpp
 
 homelab-llamacpp-mallard10-9b-ud-q3kxl:
-  release_date: 2026-02-27  # Qwen/Qwen3.5-9B: first published on Hugging Face
+  release_date: "2026-02-27"  # Qwen/Qwen3.5-9B: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -4094,7 +4095,7 @@ homelab-llamacpp-mallard10-9b-ud-q3kxl:
         --num-prompts: "expr({concurrency} * 5)"
 
 homelab-llamacpp-mallard10-9b-ud-q4kxl-quality:
-  release_date: 2026-02-27  # Qwen/Qwen3.5-9B: first published on Hugging Face
+  release_date: "2026-02-27"  # Qwen/Qwen3.5-9B: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -4107,7 +4108,7 @@ homelab-llamacpp-mallard10-9b-ud-q4kxl-quality:
       --flash-attn: "off"  # not implemented for Mallard in obit_llama.cpp
 
 homelab-llamacpp-mallard10-9b-ud-q4kxl:
-  release_date: 2026-02-27  # Qwen/Qwen3.5-9B: first published on Hugging Face
+  release_date: "2026-02-27"  # Qwen/Qwen3.5-9B: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -4138,7 +4139,7 @@ homelab-llamacpp-mallard10-9b-ud-q4kxl:
         --num-prompts: "expr({concurrency} * 5)"
 
 homelab-llamacpp-mallard10-9b-ud-q6kxl-quality:
-  release_date: 2026-02-27  # Qwen/Qwen3.5-9B: first published on Hugging Face
+  release_date: "2026-02-27"  # Qwen/Qwen3.5-9B: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -4151,7 +4152,7 @@ homelab-llamacpp-mallard10-9b-ud-q6kxl-quality:
       --flash-attn: "off"  # not implemented for Mallard in obit_llama.cpp
 
 homelab-llamacpp-mallard10-9b-ud-q6kxl:
-  release_date: 2026-02-27  # Qwen/Qwen3.5-9B: first published on Hugging Face
+  release_date: "2026-02-27"  # Qwen/Qwen3.5-9B: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -4182,7 +4183,7 @@ homelab-llamacpp-mallard10-9b-ud-q6kxl:
         --num-prompts: "expr({concurrency} * 5)"
 
 homelab-llamacpp-mallard10-9b-q8-quality:
-  release_date: 2026-02-27  # Qwen/Qwen3.5-9B: first published on Hugging Face
+  release_date: "2026-02-27"  # Qwen/Qwen3.5-9B: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -4195,7 +4196,7 @@ homelab-llamacpp-mallard10-9b-q8-quality:
       --flash-attn: "off"  # not implemented for Mallard in obit_llama.cpp
 
 homelab-llamacpp-mallard10-9b-q8:
-  release_date: 2026-02-27  # Qwen/Qwen3.5-9B: first published on Hugging Face
+  release_date: "2026-02-27"  # Qwen/Qwen3.5-9B: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -4226,7 +4227,7 @@ homelab-llamacpp-mallard10-9b-q8:
         --num-prompts: "expr({concurrency} * 5)"
 
 homelab-llamacpp-mallard10-9b-bf16-quality:
-  release_date: 2026-02-27  # Qwen/Qwen3.5-9B: first published on Hugging Face
+  release_date: "2026-02-27"  # Qwen/Qwen3.5-9B: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -4240,7 +4241,7 @@ homelab-llamacpp-mallard10-9b-bf16-quality:
       --flash-attn: "off"  # not implemented for Mallard in obit_llama.cpp
 
 homelab-llamacpp-mallard10-9b-bf16:
-  release_date: 2026-02-27  # Qwen/Qwen3.5-9B: first published on Hugging Face
+  release_date: "2026-02-27"  # Qwen/Qwen3.5-9B: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -4272,7 +4273,7 @@ homelab-llamacpp-mallard10-9b-bf16:
 
 # mallard10-9b-ud-q4kxl with Qwen3.5-9B's MTP head (in the repo; 2 draft tokens, the card's fastest): throughput only
 homelab-llamacpp-mallard10-9b-ud-q4kxl-mtp:
-  release_date: 2026-02-27  # Qwen/Qwen3.5-9B: first published on Hugging Face
+  release_date: "2026-02-27"  # Qwen/Qwen3.5-9B: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -4317,7 +4318,7 @@ homelab-llamacpp-mallard10-9b-q8-bfcl:
 
 # Qwen3.5-9B on llama.cpp (unsloth GGUFs, stock build): the same-engine reference for Mallard-9B, two rungs.
 homelab-llamacpp-qwen35-9b-ud-q4kxl-quality:
-  release_date: 2026-02-27  # Qwen/Qwen3.5-9B: first published on Hugging Face
+  release_date: "2026-02-27"  # Qwen/Qwen3.5-9B: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -4329,7 +4330,7 @@ homelab-llamacpp-qwen35-9b-ud-q4kxl-quality:
       --model: Qwen/Qwen3.5-9B
 
 homelab-llamacpp-qwen35-9b-ud-q4kxl:
-  release_date: 2026-02-27  # Qwen/Qwen3.5-9B: first published on Hugging Face
+  release_date: "2026-02-27"  # Qwen/Qwen3.5-9B: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -4358,7 +4359,7 @@ homelab-llamacpp-qwen35-9b-ud-q4kxl:
         --num-prompts: "expr({concurrency} * 5)"
 
 homelab-llamacpp-qwen35-9b-q8-quality:
-  release_date: 2026-02-27  # Qwen/Qwen3.5-9B: first published on Hugging Face
+  release_date: "2026-02-27"  # Qwen/Qwen3.5-9B: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -4370,7 +4371,7 @@ homelab-llamacpp-qwen35-9b-q8-quality:
       --model: Qwen/Qwen3.5-9B
 
 homelab-llamacpp-qwen35-9b-q8:
-  release_date: 2026-02-27  # Qwen/Qwen3.5-9B: first published on Hugging Face
+  release_date: "2026-02-27"  # Qwen/Qwen3.5-9B: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -4400,7 +4401,7 @@ homelab-llamacpp-qwen35-9b-q8:
 
 # Mallard-27B: 9.7 GB (UD-Q2_K_XL) to 54 GB (BF16, 2 parts). Dense 27B on 273 GB/s: Q8 / BF16 quality runs are slow.
 homelab-llamacpp-mallard10-27b-ud-q2kxl-quality:
-  release_date: 2026-08-05  # Qwen/Qwen3.8-27B: first published on Hugging Face
+  release_date: "2026-08-05"  # Qwen/Qwen3.8-27B: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -4414,7 +4415,7 @@ homelab-llamacpp-mallard10-27b-ud-q2kxl-quality:
       --flash-attn: "off"  # not implemented for Mallard in obit_llama.cpp
 
 homelab-llamacpp-mallard10-27b-ud-q2kxl:
-  release_date: 2026-08-05  # Qwen/Qwen3.8-27B: first published on Hugging Face
+  release_date: "2026-08-05"  # Qwen/Qwen3.8-27B: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -4445,7 +4446,7 @@ homelab-llamacpp-mallard10-27b-ud-q2kxl:
         --num-prompts: "expr({concurrency} * 5)"
 
 homelab-llamacpp-mallard10-27b-ud-q3kxl-quality:
-  release_date: 2026-08-05  # Qwen/Qwen3.8-27B: first published on Hugging Face
+  release_date: "2026-08-05"  # Qwen/Qwen3.8-27B: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -4459,7 +4460,7 @@ homelab-llamacpp-mallard10-27b-ud-q3kxl-quality:
       --flash-attn: "off"  # not implemented for Mallard in obit_llama.cpp
 
 homelab-llamacpp-mallard10-27b-ud-q3kxl:
-  release_date: 2026-08-05  # Qwen/Qwen3.8-27B: first published on Hugging Face
+  release_date: "2026-08-05"  # Qwen/Qwen3.8-27B: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -4490,7 +4491,7 @@ homelab-llamacpp-mallard10-27b-ud-q3kxl:
         --num-prompts: "expr({concurrency} * 5)"
 
 homelab-llamacpp-mallard10-27b-ud-q4kxl-quality:
-  release_date: 2026-08-05  # Qwen/Qwen3.8-27B: first published on Hugging Face
+  release_date: "2026-08-05"  # Qwen/Qwen3.8-27B: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -4504,7 +4505,7 @@ homelab-llamacpp-mallard10-27b-ud-q4kxl-quality:
       --flash-attn: "off"  # not implemented for Mallard in obit_llama.cpp
 
 homelab-llamacpp-mallard10-27b-ud-q4kxl:
-  release_date: 2026-08-05  # Qwen/Qwen3.8-27B: first published on Hugging Face
+  release_date: "2026-08-05"  # Qwen/Qwen3.8-27B: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -4535,7 +4536,7 @@ homelab-llamacpp-mallard10-27b-ud-q4kxl:
         --num-prompts: "expr({concurrency} * 5)"
 
 homelab-llamacpp-mallard10-27b-ud-q6kxl-quality:
-  release_date: 2026-08-05  # Qwen/Qwen3.8-27B: first published on Hugging Face
+  release_date: "2026-08-05"  # Qwen/Qwen3.8-27B: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -4549,7 +4550,7 @@ homelab-llamacpp-mallard10-27b-ud-q6kxl-quality:
       --flash-attn: "off"  # not implemented for Mallard in obit_llama.cpp
 
 homelab-llamacpp-mallard10-27b-ud-q6kxl:
-  release_date: 2026-08-05  # Qwen/Qwen3.8-27B: first published on Hugging Face
+  release_date: "2026-08-05"  # Qwen/Qwen3.8-27B: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -4580,7 +4581,7 @@ homelab-llamacpp-mallard10-27b-ud-q6kxl:
         --num-prompts: "expr({concurrency} * 5)"
 
 homelab-llamacpp-mallard10-27b-q8-quality:
-  release_date: 2026-08-05  # Qwen/Qwen3.8-27B: first published on Hugging Face
+  release_date: "2026-08-05"  # Qwen/Qwen3.8-27B: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -4594,7 +4595,7 @@ homelab-llamacpp-mallard10-27b-q8-quality:
       --flash-attn: "off"  # not implemented for Mallard in obit_llama.cpp
 
 homelab-llamacpp-mallard10-27b-q8:
-  release_date: 2026-08-05  # Qwen/Qwen3.8-27B: first published on Hugging Face
+  release_date: "2026-08-05"  # Qwen/Qwen3.8-27B: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -4625,7 +4626,7 @@ homelab-llamacpp-mallard10-27b-q8:
         --num-prompts: "expr({concurrency} * 5)"
 
 homelab-llamacpp-mallard10-27b-bf16-quality:
-  release_date: 2026-08-05  # Qwen/Qwen3.8-27B: first published on Hugging Face
+  release_date: "2026-08-05"  # Qwen/Qwen3.8-27B: first published on Hugging Face
   inherits: _llamacpp_quality
   enabled: true
   weight: 1
@@ -4639,7 +4640,7 @@ homelab-llamacpp-mallard10-27b-bf16-quality:
       --flash-attn: "off"  # not implemented for Mallard in obit_llama.cpp
 
 homelab-llamacpp-mallard10-27b-bf16:
-  release_date: 2026-08-05  # Qwen/Qwen3.8-27B: first published on Hugging Face
+  release_date: "2026-08-05"  # Qwen/Qwen3.8-27B: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -4671,7 +4672,7 @@ homelab-llamacpp-mallard10-27b-bf16:
 
 # mallard10-27b-ud-q4kxl with Qwen3.8-27B's MTP head (ggml-org; the 27B repo ships none, the 9B card says the unchanged trunk takes Qwen's head; untested on 27B): throughput only
 homelab-llamacpp-mallard10-27b-ud-q4kxl-mtp:
-  release_date: 2026-08-05  # Qwen/Qwen3.8-27B: first published on Hugging Face
+  release_date: "2026-08-05"  # Qwen/Qwen3.8-27B: first published on Hugging Face
   matrix:
     concurrency: [1, 4]
   job:
@@ -4717,7 +4718,7 @@ homelab-llamacpp-mallard10-27b-ud-q4kxl-bfcl:
 
 # The KV claim: Mallard-27B UD-Q4_K_XL vs Qwen3.8-27B Q4_K_M, same passes, a 262k pool
 homelab-llamacpp-mallard10-27b-ud-q4kxl-ctx128k:
-  release_date: 2026-08-05  # Qwen/Qwen3.8-27B: first published on Hugging Face
+  release_date: "2026-08-05"  # Qwen/Qwen3.8-27B: first published on Hugging Face
   inherits: _llamacpp_serving
   enabled: true
   weight: 1
@@ -4742,7 +4743,7 @@ homelab-llamacpp-mallard10-27b-ud-q4kxl-ctx128k:
       --random-output-len: 256
 
 homelab-llamacpp-mallard10-27b-ud-q4kxl-conc4-60k:
-  release_date: 2026-08-05  # Qwen/Qwen3.8-27B: first published on Hugging Face
+  release_date: "2026-08-05"  # Qwen/Qwen3.8-27B: first published on Hugging Face
   inherits: _llamacpp_serving
   enabled: true
   weight: 1
@@ -4767,7 +4768,7 @@ homelab-llamacpp-mallard10-27b-ud-q4kxl-conc4-60k:
       --random-output-len: 256
 
 homelab-llamacpp-qwen38-27b-q4km-ctx128k:
-  release_date: 2026-08-05  # Qwen/Qwen3.8-27B: first published on Hugging Face
+  release_date: "2026-08-05"  # Qwen/Qwen3.8-27B: first published on Hugging Face
   inherits: _llamacpp_serving
   enabled: true
   weight: 1
@@ -4791,7 +4792,7 @@ homelab-llamacpp-qwen38-27b-q4km-ctx128k:
       --random-output-len: 256
 
 homelab-llamacpp-qwen38-27b-q4km-conc4-60k:
-  release_date: 2026-08-05  # Qwen/Qwen3.8-27B: first published on Hugging Face
+  release_date: "2026-08-05"  # Qwen/Qwen3.8-27B: first published on Hugging Face
   inherits: _llamacpp_serving
   enabled: true
   weight: 1
@@ -4873,7 +4874,7 @@ homelab-vllm-gemma4-e4b-bf16-mtp-ctx40k:
 # The largest open models as GGUF on llama.cpp: tool calling (llama-server --jinja parses the calls itself; the
 # template's tool format must be one llama.cpp's chat parser knows, check the first items)
 homelab-llamacpp-qwen38-flash-next-q3-bfcl:
-  release_date: 2026-08-24  # Qwen/Qwen3.8-Flash-Next: first published on Hugging Face
+  release_date: "2026-08-24"  # Qwen/Qwen3.8-Flash-Next: first published on Hugging Face
   inherits: homelab-llamacpp-qwen38-flash-next-q3-quality
   max_duration: 14400
   tags: [text, moe, gguf, agent]
@@ -4883,7 +4884,7 @@ homelab-llamacpp-qwen38-flash-next-q3-bfcl:
       --quality-tasks: bfcl
 
 homelab-llamacpp-deepseek-v4-flash-q2-bfcl:
-  release_date: 2026-07-31  # deepseek-ai/DeepSeek-V4-Flash-0731: first published on Hugging Face
+  release_date: "2026-07-31"  # deepseek-ai/DeepSeek-V4-Flash-0731: first published on Hugging Face
   inherits: homelab-llamacpp-deepseek-v4-flash-q2-quality
   max_duration: 14400
   tags: [text, moe, gguf, agent]
@@ -4894,7 +4895,7 @@ homelab-llamacpp-deepseek-v4-flash-q2-bfcl:
 
 # GLM always reasons; one slot (102 GB of weights): the slowest entry
 homelab-llamacpp-glm53-flash-q2-bfcl:
-  release_date: 2026-08-25  # zai-org/GLM-5.3-Flash: first published on Hugging Face
+  release_date: "2026-08-25"  # zai-org/GLM-5.3-Flash: first published on Hugging Face
   inherits: homelab-llamacpp-glm53-flash-q2-quality
   max_duration: 28800
   tags: [text, moe, gguf, agent]
@@ -4911,3 +4912,562 @@ homelab-vllm-qwen36-35b-a3b-nvfp4-mtp-tbsmoke:
   client:
     passes:
       - {name: terminalbench, terminalbench: {tasks: smoke, harness: terminus-2, attempts: 1, workers: 3, max_tokens: 8192, context: 65536}}
+
+# --- The same 10 models on SGLang (user, 2026-12-08), performance only: single / conc8 / conc32. SGLang runs from its
+# own arm64 + CUDA 13 image (lmsysorg/sglang:v1.0.0-cu130-runtime; the qwen4 image for Qwen4) by podman, as the vLLM
+# container entries, so no homelab-sglang venv is needed; the client stays the homelab-serving one. Same checkpoint as
+# the model's vLLM entry (the stack is the only difference), no speculative decoding (SGLang's MTP/EAGLE/DFlash
+# support differs per model: a later step), no radix (prefix) cache, as the vLLM speed passes; fp8 KV as _llm_vllm. ---
+
+homelab-sglang-gemma4-31b-nvfp4:
+  release_date: "2026-03-11"
+  inherits: _serving
+  enabled: true
+  weight: 1
+  tags: [text, sglang, container, stacks-1208]
+  url: https://huggingface.co/RedHatAI/gemma-4-31B-it-NVFP4
+  client:
+    passes: [*single, *conc8, *conc32]
+    argv:
+      --model: RedHatAI/gemma-4-31B-it-NVFP4
+  server:
+    command: [podman, run, --rm, --replace, --name, milabench-sglang, --device, nvidia.com/gpu=all,
+              --ipc=host, --network=host, -v, /opt/milabench/data/hub:/opt/milabench/data/hub,
+              -e, HF_HUB_CACHE=/opt/milabench/data/hub, -e, HF_HUB_OFFLINE=1,
+              docker.io/lmsysorg/sglang:v1.0.0-cu130-runtime, python3, -m, sglang.launch_server]
+    argv:
+      --model-path: RedHatAI/gemma-4-31B-it-NVFP4
+      --served-model-name: model
+      --host: 127.0.0.1
+      --mem-fraction-static: 0.75
+      --context-length: 16384
+      --max-running-requests: 32
+      --kv-cache-dtype: fp8_e4m3
+      --disable-radix-cache: true
+
+homelab-sglang-gemma4-26b-a4b-nvfp4:
+  release_date: "2026-03-11"
+  inherits: _serving
+  enabled: true
+  weight: 1
+  tags: [text, sglang, container, stacks-1208]
+  url: https://huggingface.co/nvidia/Gemma-4-26B-A4B-NVFP4
+  client:
+    passes: [*single, *conc8, *conc32]
+    argv:
+      --model: nvidia/Gemma-4-26B-A4B-NVFP4
+  server:
+    command: [podman, run, --rm, --replace, --name, milabench-sglang, --device, nvidia.com/gpu=all,
+              --ipc=host, --network=host, -v, /opt/milabench/data/hub:/opt/milabench/data/hub,
+              -e, HF_HUB_CACHE=/opt/milabench/data/hub, -e, HF_HUB_OFFLINE=1,
+              docker.io/lmsysorg/sglang:v1.0.0-cu130-runtime, python3, -m, sglang.launch_server]
+    argv:
+      --model-path: nvidia/Gemma-4-26B-A4B-NVFP4
+      --served-model-name: model
+      --host: 127.0.0.1
+      --mem-fraction-static: 0.75
+      --context-length: 16384
+      --max-running-requests: 32
+      --kv-cache-dtype: fp8_e4m3
+      --disable-radix-cache: true
+
+homelab-sglang-qwen38-27b-nvfp4:
+  release_date: "2026-08-05"
+  inherits: _serving
+  enabled: true
+  weight: 1
+  tags: [text, sglang, container, stacks-1208]
+  url: https://huggingface.co/nvidia/Qwen3.8-27B-NVFP4
+  client:
+    passes: [*single, *conc8, *conc32]
+    argv:
+      --model: nvidia/Qwen3.8-27B-NVFP4
+  server:
+    command: [podman, run, --rm, --replace, --name, milabench-sglang, --device, nvidia.com/gpu=all,
+              --ipc=host, --network=host, -v, /opt/milabench/data/hub:/opt/milabench/data/hub,
+              -e, HF_HUB_CACHE=/opt/milabench/data/hub, -e, HF_HUB_OFFLINE=1,
+              docker.io/lmsysorg/sglang:v1.0.0-cu130-runtime, python3, -m, sglang.launch_server]
+    argv:
+      --model-path: nvidia/Qwen3.8-27B-NVFP4
+      --served-model-name: model
+      --host: 127.0.0.1
+      --mem-fraction-static: 0.75
+      --context-length: 16384
+      --max-running-requests: 32
+      --kv-cache-dtype: fp8_e4m3
+      --disable-radix-cache: true
+
+homelab-sglang-inkling2-mini:
+  release_date: "2026-11-17"
+  inherits: _serving
+  enabled: true
+  weight: 1
+  tags: [text, sglang, container, stacks-1208]
+  url: https://huggingface.co/thinkingmachines/Inkling-2-Mini
+  client:
+    passes: [*single, *conc8, *conc32]
+    argv:
+      --model: thinkingmachines/Inkling-2-Mini
+  server:
+    command: [podman, run, --rm, --replace, --name, milabench-sglang, --device, nvidia.com/gpu=all,
+              --ipc=host, --network=host, -v, /opt/milabench/data/hub:/opt/milabench/data/hub,
+              -e, HF_HUB_CACHE=/opt/milabench/data/hub, -e, HF_HUB_OFFLINE=1,
+              docker.io/lmsysorg/sglang:v1.0.0-cu130-runtime, python3, -m, sglang.launch_server]
+    argv:
+      --model-path: thinkingmachines/Inkling-2-Mini
+      --served-model-name: model
+      --host: 127.0.0.1
+      --mem-fraction-static: 0.75
+      --context-length: 16384
+      --max-running-requests: 32
+      --kv-cache-dtype: fp8_e4m3
+      --disable-radix-cache: true
+
+homelab-sglang-muse-glimmer-30b-bf16:
+  release_date: "2026-08-09"
+  inherits: _serving
+  enabled: true
+  weight: 1
+  tags: [text, sglang, container, stacks-1208]
+  url: https://huggingface.co/meta-models/Muse-Glimmer-30B
+  client:
+    passes: [*single, *conc8, *conc32]
+    argv:
+      --model: meta-models/Muse-Glimmer-30B
+      --trust-remote-code: true
+  server:
+    command: [podman, run, --rm, --replace, --name, milabench-sglang, --device, nvidia.com/gpu=all,
+              --ipc=host, --network=host, -v, /opt/milabench/data/hub:/opt/milabench/data/hub,
+              -e, HF_HUB_CACHE=/opt/milabench/data/hub, -e, HF_HUB_OFFLINE=1,
+              docker.io/lmsysorg/sglang:v1.0.0-cu130-runtime, python3, -m, sglang.launch_server]
+    argv:
+      --model-path: meta-models/Muse-Glimmer-30B
+      --served-model-name: model
+      --host: 127.0.0.1
+      --mem-fraction-static: 0.75
+      --context-length: 16384
+      --max-running-requests: 32
+      --kv-cache-dtype: fp8_e4m3
+      --disable-radix-cache: true
+      --trust-remote-code: true
+
+homelab-sglang-qwen4-35b-a3b-fp8:
+  release_date: "2026-12-03"
+  inherits: _serving
+  enabled: true
+  weight: 1
+  tags: [text, sglang, container, stacks-1208]
+  url: https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8
+  client:
+    passes: [*single, *conc8, *conc32]
+    argv:
+      --model: Qwen/Qwen4-35B-A3B-FP8
+      --trust-remote-code: true
+  server:
+    command: [podman, run, --rm, --replace, --name, milabench-sglang, --device, nvidia.com/gpu=all,
+              --ipc=host, --network=host, -v, /opt/milabench/data/hub:/opt/milabench/data/hub,
+              -e, HF_HUB_CACHE=/opt/milabench/data/hub, -e, HF_HUB_OFFLINE=1,
+              docker.io/lmsysorg/sglang:qwen4, python3, -m, sglang.launch_server]
+    argv:
+      --model-path: Qwen/Qwen4-35B-A3B-FP8
+      --served-model-name: model
+      --host: 127.0.0.1
+      --mem-fraction-static: 0.75
+      --context-length: 16384
+      --max-running-requests: 32
+      --kv-cache-dtype: fp8_e4m3
+      --disable-radix-cache: true
+      --trust-remote-code: true
+
+homelab-sglang-qwen36-35b-a3b-nvfp4:
+  release_date: "2026-04-15"
+  inherits: _serving
+  enabled: true
+  weight: 1
+  tags: [text, sglang, container, stacks-1208]
+  url: https://huggingface.co/nvidia/Qwen3.6-35B-A3B-NVFP4
+  client:
+    passes: [*single, *conc8, *conc32]
+    argv:
+      --model: nvidia/Qwen3.6-35B-A3B-NVFP4
+  server:
+    command: [podman, run, --rm, --replace, --name, milabench-sglang, --device, nvidia.com/gpu=all,
+              --ipc=host, --network=host, -v, /opt/milabench/data/hub:/opt/milabench/data/hub,
+              -e, HF_HUB_CACHE=/opt/milabench/data/hub, -e, HF_HUB_OFFLINE=1,
+              docker.io/lmsysorg/sglang:v1.0.0-cu130-runtime, python3, -m, sglang.launch_server]
+    argv:
+      --model-path: nvidia/Qwen3.6-35B-A3B-NVFP4
+      --served-model-name: model
+      --host: 127.0.0.1
+      --mem-fraction-static: 0.75
+      --context-length: 16384
+      --max-running-requests: 32
+      --kv-cache-dtype: fp8_e4m3
+      --disable-radix-cache: true
+
+homelab-sglang-exaone45-33b-awq:
+  release_date: "2026-04-04"
+  inherits: _serving
+  enabled: true
+  weight: 1
+  tags: [text, sglang, container, stacks-1208]
+  url: https://huggingface.co/LGAI-EXAONE/EXAONE-4.5-33B-AWQ
+  client:
+    passes: [*single, *conc8, *conc32]
+    argv:
+      --model: LGAI-EXAONE/EXAONE-4.5-33B-AWQ
+  server:
+    command: [podman, run, --rm, --replace, --name, milabench-sglang, --device, nvidia.com/gpu=all,
+              --ipc=host, --network=host, -v, /opt/milabench/data/hub:/opt/milabench/data/hub,
+              -e, HF_HUB_CACHE=/opt/milabench/data/hub, -e, HF_HUB_OFFLINE=1,
+              docker.io/lmsysorg/sglang:v1.0.0-cu130-runtime, python3, -m, sglang.launch_server]
+    argv:
+      --model-path: LGAI-EXAONE/EXAONE-4.5-33B-AWQ
+      --served-model-name: model
+      --host: 127.0.0.1
+      --mem-fraction-static: 0.75
+      --context-length: 16384
+      --max-running-requests: 32
+      --kv-cache-dtype: fp8_e4m3
+      --disable-radix-cache: true
+      --trust-remote-code: true
+
+homelab-sglang-qwen3-coder-next-nvfp4:
+  release_date: "2026-02-01"
+  inherits: _serving
+  enabled: true
+  weight: 1
+  tags: [text, sglang, container, stacks-1208]
+  url: https://huggingface.co/RedHatAI/Qwen3-Coder-Next-NVFP4
+  client:
+    passes: [*single, *conc8, *conc32]
+    argv:
+      --model: RedHatAI/Qwen3-Coder-Next-NVFP4
+  server:
+    command: [podman, run, --rm, --replace, --name, milabench-sglang, --device, nvidia.com/gpu=all,
+              --ipc=host, --network=host, -v, /opt/milabench/data/hub:/opt/milabench/data/hub,
+              -e, HF_HUB_CACHE=/opt/milabench/data/hub, -e, HF_HUB_OFFLINE=1,
+              docker.io/lmsysorg/sglang:v1.0.0-cu130-runtime, python3, -m, sglang.launch_server]
+    argv:
+      --model-path: RedHatAI/Qwen3-Coder-Next-NVFP4
+      --served-model-name: model
+      --host: 127.0.0.1
+      --mem-fraction-static: 0.75
+      --context-length: 16384
+      --max-running-requests: 32
+      --kv-cache-dtype: fp8_e4m3
+      --disable-radix-cache: true
+
+homelab-sglang-nemotron3-nano-30b-a3b-nvfp4:
+  release_date: "2025-12-04"
+  inherits: _serving
+  enabled: true
+  weight: 1
+  tags: [text, sglang, container, stacks-1208]
+  url: https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-NVFP4
+  client:
+    passes: [*single, *conc8, *conc32]
+    argv:
+      --model: nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-NVFP4
+      --trust-remote-code: true
+  server:
+    command: [podman, run, --rm, --replace, --name, milabench-sglang, --device, nvidia.com/gpu=all,
+              --ipc=host, --network=host, -v, /opt/milabench/data/hub:/opt/milabench/data/hub,
+              -e, HF_HUB_CACHE=/opt/milabench/data/hub, -e, HF_HUB_OFFLINE=1,
+              docker.io/lmsysorg/sglang:v1.0.0-cu130-runtime, python3, -m, sglang.launch_server]
+    argv:
+      --model-path: nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-NVFP4
+      --served-model-name: model
+      --host: 127.0.0.1
+      --mem-fraction-static: 0.75
+      --context-length: 16384
+      --max-running-requests: 32
+      --kv-cache-dtype: fp8_e4m3
+      --disable-radix-cache: true
+      --trust-remote-code: true
+
+# --- Serving stacks, the vLLM side (user, 2026-12-08): the drafting builds again with drafting off, performance only
+# (single / conc8 / conc32), so drafting off compares stack to stack; drafting on is the build itself. Same weights,
+# same server otherwise (each inherits its build and only drops --speculative-config). ---
+
+homelab-vllm-gemma4-31b-nvfp4-nospec:
+  release_date: "2026-03-11"
+  inherits: homelab-vllm-gemma4-31b-nvfp4-mtp
+  tags: [stacks-1208, nospec]
+  client:
+    passes: [*single, *conc8, *conc32]
+  server:
+    argv:
+      --speculative-config: null
+
+homelab-vllm-gemma4-26b-a4b-nvfp4-nospec:
+  release_date: "2026-03-11"
+  inherits: homelab-vllm-gemma4-26b-a4b-nvfp4-mtp
+  tags: [stacks-1208, nospec]
+  client:
+    passes: [*single, *conc8, *conc32]
+  server:
+    argv:
+      --speculative-config: null
+
+homelab-vllm-qwen38-27b-nvfp4-nospec:
+  release_date: "2026-08-05"
+  inherits: homelab-vllm-qwen38-27b-nvfp4-dflash2
+  tags: [stacks-1208, nospec]
+  client:
+    passes: [*single, *conc8, *conc32]
+  server:
+    argv:
+      --speculative-config: null
+
+homelab-vllm-inkling2-mini-nospec:
+  release_date: "2026-11-17"
+  inherits: homelab-vllm-inkling2-mini-dspark
+  tags: [stacks-1208, nospec]
+  client:
+    passes: [*single, *conc8, *conc32]
+  server:
+    argv:
+      --speculative-config: null
+
+homelab-vllm-muse-glimmer-30b-bf16-nospec:
+  release_date: "2026-08-09"
+  inherits: homelab-vllm-muse-glimmer-30b-bf16-dflash
+  tags: [stacks-1208, nospec]
+  client:
+    passes: [*single, *conc8, *conc32]
+  server:
+    argv:
+      --speculative-config: null
+
+homelab-vllm-qwen4-35b-a3b-fp8-nospec:
+  release_date: "2026-12-03"
+  inherits: homelab-vllm-qwen4-35b-a3b-fp8-mtp
+  tags: [stacks-1208, nospec]
+  client:
+    passes: [*single, *conc8, *conc32]
+  server:
+    argv:
+      --speculative-config: null
+
+homelab-vllm-qwen36-35b-a3b-nvfp4-nospec:
+  release_date: "2026-04-15"
+  inherits: homelab-vllm-qwen36-35b-a3b-nvfp4-mtp
+  tags: [stacks-1208, nospec]
+  client:
+    passes: [*single, *conc8, *conc32]
+  server:
+    argv:
+      --speculative-config: null
+
+# --- Serving stacks, the llama.cpp side (user, 2026-12-08): only where a GGUF holds the same weights in the same format
+# as the vLLM build (Qwen3.8-27B NVFP4, Inkling-2-Mini BF16, Muse-Glimmer-30B BF16; the other builds are FP8 / NVFP4 /
+# AWQ safetensors with no same-format GGUF). Drafting off, and on with ggml-org's DFlash drafters (BF16 GGUFs) as the
+# vLLM builds' DFlash (draft length as vLLM). llama.cpp b13007 (--llama-root), one unified 4k-per-slot KV pool.
+# Qwen3.8-27B NVFP4 drafting off at 1 user: homelab-llamacpp-qwen38-27b-nvfp4-conc1 (b13007 ladder). ---
+
+homelab-llamacpp-qwen38-27b-nvfp4-hiconc:
+  release_date: "2026-08-05"
+  matrix:
+    concurrency: [8, 32]
+  job:
+    name: 'homelab-llamacpp-qwen38-27b-nvfp4-conc{concurrency}'
+    tags: [text, gguf, stacks-1208]
+    inherits: _llamacpp_serving
+    enabled: true
+    weight: 1
+    url: https://huggingface.co/ggml-org/Qwen3.8-27B-GGUF
+    server:
+      argv:
+        --repo: ggml-org/Qwen3.8-27B-GGUF
+        --file: Qwen3.8-27B-NVFP4.gguf
+        --model: Qwen/Qwen3.8-27B
+        --backend: native
+        --llama-root: /opt/milabench/extra/llamacpp/llama.cpp-b13007
+        --parallel: "{concurrency}"
+        --ctx-size: "expr({concurrency} * 4096)"
+    client:
+      argv:
+        --max-concurrency: "{concurrency}"
+        --num-warmups: "{concurrency}"
+        --num-prompts: "expr({concurrency} * 5)"
+
+homelab-llamacpp-qwen38-27b-nvfp4-dflash:
+  release_date: "2026-08-05"
+  matrix:
+    concurrency: [1, 8, 32]
+  job:
+    name: 'homelab-llamacpp-qwen38-27b-nvfp4-dflash-conc{concurrency}'
+    tags: [text, gguf, stacks-1208, dflash]
+    inherits: _llamacpp_serving
+    enabled: true
+    weight: 1
+    url: https://huggingface.co/ggml-org/Qwen3.8-27B-GGUF
+    server:
+      argv:
+        --repo: ggml-org/Qwen3.8-27B-GGUF
+        --file: Qwen3.8-27B-NVFP4.gguf
+        --model: Qwen/Qwen3.8-27B
+        --backend: native
+        --llama-root: /opt/milabench/extra/llamacpp/llama.cpp-b13007
+        --parallel: "{concurrency}"
+        --ctx-size: "expr({concurrency} * 4096)"
+        --draft-file: dflash-Qwen3.8-27B-BF16.gguf
+        --spec-type: draft-dflash
+        --spec-draft-n-max: 7
+    client:
+      argv:
+        --max-concurrency: "{concurrency}"
+        --num-warmups: "{concurrency}"
+        --num-prompts: "expr({concurrency} * 5)"
+
+homelab-llamacpp-inkling2-mini-bf16:
+  release_date: "2026-11-17"
+  matrix:
+    concurrency: [1, 8, 32]
+  job:
+    name: 'homelab-llamacpp-inkling2-mini-bf16-conc{concurrency}'
+    tags: [text, gguf, stacks-1208]
+    inherits: _llamacpp_serving
+    enabled: true
+    weight: 1
+    url: https://huggingface.co/ggml-org/Inkling-2-Mini-GGUF
+    server:
+      argv:
+        --repo: ggml-org/Inkling-2-Mini-GGUF
+        --file: Inkling-2-Mini-BF16.gguf
+        --model: thinkingmachines/Inkling-2-Mini
+        --backend: native
+        --llama-root: /opt/milabench/extra/llamacpp/llama.cpp-b13007
+        --parallel: "{concurrency}"
+        --ctx-size: "expr({concurrency} * 4096)"
+    client:
+      argv:
+        --max-concurrency: "{concurrency}"
+        --num-warmups: "{concurrency}"
+        --num-prompts: "expr({concurrency} * 5)"
+
+homelab-llamacpp-muse-glimmer-30b-bf16:
+  release_date: "2026-08-09"
+  matrix:
+    concurrency: [1, 8, 32]
+  job:
+    name: 'homelab-llamacpp-muse-glimmer-30b-bf16-conc{concurrency}'
+    tags: [text, gguf, stacks-1208]
+    inherits: _llamacpp_serving
+    enabled: true
+    weight: 1
+    url: https://huggingface.co/ggml-org/Muse-Glimmer-30B-GGUF
+    server:
+      argv:
+        --repo: ggml-org/Muse-Glimmer-30B-GGUF
+        --file: Muse-Glimmer-30B-BF16.gguf
+        --model: meta-models/Muse-Glimmer-30B
+        --backend: native
+        --llama-root: /opt/milabench/extra/llamacpp/llama.cpp-b13007
+        --parallel: "{concurrency}"
+        --ctx-size: "expr({concurrency} * 4096)"
+    client:
+      argv:
+        --max-concurrency: "{concurrency}"
+        --num-warmups: "{concurrency}"
+        --num-prompts: "expr({concurrency} * 5)"
+
+homelab-llamacpp-muse-glimmer-30b-bf16-dflash:
+  release_date: "2026-08-09"
+  matrix:
+    concurrency: [1, 8, 32]
+  job:
+    name: 'homelab-llamacpp-muse-glimmer-30b-bf16-dflash-conc{concurrency}'
+    tags: [text, gguf, stacks-1208, dflash]
+    inherits: _llamacpp_serving
+    enabled: true
+    weight: 1
+    url: https://huggingface.co/ggml-org/Muse-Glimmer-30B-GGUF
+    server:
+      argv:
+        --repo: ggml-org/Muse-Glimmer-30B-GGUF
+        --file: Muse-Glimmer-30B-BF16.gguf
+        --model: meta-models/Muse-Glimmer-30B
+        --backend: native
+        --llama-root: /opt/milabench/extra/llamacpp/llama.cpp-b13007
+        --parallel: "{concurrency}"
+        --ctx-size: "expr({concurrency} * 4096)"
+        --draft-file: dflash-Muse-Glimmer-30B-BF16.gguf
+        --spec-type: draft-dflash
+        --spec-draft-n-max: 15
+    client:
+      argv:
+        --max-concurrency: "{concurrency}"
+        --num-warmups: "{concurrency}"
+        --num-prompts: "expr({concurrency} * 5)"
+
+# --- SGLang with drafting on, as the vLLM build where SGLang has the method: DFlash (Qwen3.8, Muse), the built-in MTP
+# heads (Qwen4, Qwen3.6: NEXTN), the Gemma assistant drafters (STANDALONE draft model); draft lengths as vLLM.
+# Inkling's DSpark has no SGLang counterpart. Untested on GB10: a failure is recorded as not measured. ---
+
+homelab-sglang-gemma4-31b-nvfp4-standalone:
+  release_date: "2026-03-11"
+  inherits: homelab-sglang-gemma4-31b-nvfp4
+  tags: [text, sglang, container, stacks-1208, spec]
+  server:
+    argv:
+      --speculative-algorithm: STANDALONE
+      --speculative-draft-model-path: google/gemma-4-31B-it-assistant
+      --speculative-num-steps: 3
+      --speculative-eagle-topk: 1
+      --speculative-num-draft-tokens: 4
+
+homelab-sglang-gemma4-26b-a4b-nvfp4-standalone:
+  release_date: "2026-03-11"
+  inherits: homelab-sglang-gemma4-26b-a4b-nvfp4
+  tags: [text, sglang, container, stacks-1208, spec]
+  server:
+    argv:
+      --speculative-algorithm: STANDALONE
+      --speculative-draft-model-path: google/gemma-4-26B-A4B-it-assistant
+      --speculative-num-steps: 3
+      --speculative-eagle-topk: 1
+      --speculative-num-draft-tokens: 4
+
+homelab-sglang-qwen38-27b-nvfp4-dflash2:
+  release_date: "2026-08-05"
+  inherits: homelab-sglang-qwen38-27b-nvfp4
+  tags: [text, sglang, container, stacks-1208, spec]
+  server:
+    argv:
+      --speculative-algorithm: DFLASH
+      --speculative-draft-model-path: z-lab/Qwen3.8-27B-DFlash2
+      --speculative-num-draft-tokens: 8
+
+homelab-sglang-muse-glimmer-30b-bf16-dflash:
+  release_date: "2026-08-09"
+  inherits: homelab-sglang-muse-glimmer-30b-bf16
+  tags: [text, sglang, container, stacks-1208, spec]
+  server:
+    argv:
+      --speculative-algorithm: DFLASH
+      --speculative-draft-model-path: meta-models/Muse-Glimmer-30B-assistant
+      --speculative-num-draft-tokens: 16
+
+homelab-sglang-qwen4-35b-a3b-fp8-mtp:
+  release_date: "2026-12-03"
+  inherits: homelab-sglang-qwen4-35b-a3b-fp8
+  tags: [text, sglang, container, stacks-1208, spec]
+  server:
+    argv:
+      --speculative-algorithm: NEXTN
+      --speculative-num-steps: 3
+      --speculative-eagle-topk: 1
+      --speculative-num-draft-tokens: 4
+
+homelab-sglang-qwen36-35b-a3b-nvfp4-mtp:
+  release_date: "2026-04-15"
+  inherits: homelab-sglang-qwen36-35b-a3b-nvfp4
+  tags: [text, sglang, container, stacks-1208, spec]
+  server:
+    argv:
+      --speculative-algorithm: NEXTN
+      --speculative-num-steps: 3
+      --speculative-eagle-topk: 1
+      --speculative-num-draft-tokens: 4

@@ -84,7 +84,7 @@ _di_full:
 # Vela 3.1 pico 150M (vLLM Semantic Router x KR Labs, UltraBERT encoder, fp32 0.6 GB, Apache-2.0): the smallest;
 # CPU-capable. Card: 47.17 on the Decision Index public part. Its repo's engine, one question per pass.
 homelab-decision-vela31-pico-150m:
-  release_date: 2026-11-02  # vllm-sr/vela3.1-pico-150m: first published on Hugging Face
+  release_date: "2026-11-02"  # vllm-sr/vela3.1-pico-150m: first published on Hugging Face
   inherits: _decision
   enabled: true
   max_duration: 3600
@@ -99,7 +99,7 @@ homelab-decision-vela31-pico-150m:
 
 # Vela 3.1 pico 380M (1.5 GB fp32). NEEDS: check its repo ships decision_index_engine.py like the 150M one.
 homelab-decision-vela31-pico-380m:
-  release_date: 2026-11-04  # vllm-sr/vela3.1-pico-380m: first published on Hugging Face
+  release_date: "2026-11-04"  # vllm-sr/vela3.1-pico-380m: first published on Hugging Face
   inherits: homelab-decision-vela31-pico-150m
   url: https://huggingface.co/vllm-sr/vela3.1-pico-380m
   server:
@@ -110,7 +110,7 @@ homelab-decision-vela31-pico-380m:
 # d3.1-nano (vLLM Semantic Router Decision 3.1, 2.2B incl. a 0.33B vision encoder, 4.4 GB, Apache-2.0). Card: 62.96
 # on the full public suite (all 140,178 answered). Its repo's engine: two option orders per choice, averaged.
 homelab-decision-d31-nano:
-  release_date: 2026-11-12  # vllm-sr/d3.1-nano: first published on Hugging Face
+  release_date: "2026-11-12"  # vllm-sr/d3.1-nano: first published on Hugging Face
   inherits: _decision
   enabled: true
   tags: [decision, d3]
@@ -125,7 +125,7 @@ homelab-decision-d31-nano:
 # Kanana-2-v-decide 3B (Kakao, 3.7B incl. vision, 7.3 GB, Kanana licence): AutoModel system_one. Card: 61.12 on the
 # DI 0.4.1 public part. Card pins transformers 5.5.3. NEEDS: a check that it loads with 5.17.0 (the pack's).
 homelab-decision-kanana2-v-decide-3b:
-  release_date: 2026-10-26  # kakaocorp/kanana-2-v-decide-3b-2611: first published on Hugging Face
+  release_date: "2026-10-26"  # kakaocorp/kanana-2-v-decide-3b-2611: first published on Hugging Face
   inherits: _decision
   enabled: true
   tags: [decision]
@@ -139,7 +139,7 @@ homelab-decision-kanana2-v-decide-3b:
 # (thinking needs a second, vLLM-served model), 4 option orders per choice (tta 4, its Decision Index setting).
 # Card: 63.83 direct on its own 6,018-request sample. NEEDS: check THX02.load's arguments (device).
 homelab-decision-thx02:
-  release_date: 2026-10-23  # HAL-X-AI/THX-02: first published on Hugging Face
+  release_date: "2026-10-23"  # HAL-X-AI/THX-02: first published on Hugging Face
   inherits: _decision
   enabled: true
   tags: [decision]
@@ -153,7 +153,7 @@ homelab-decision-thx02:
 
 # d3-mini (4.5B, 9.1 GB) and d3-flash (8.4B, 16.8 GB): the same engine as d3.1-nano
 homelab-decision-d3-mini:
-  release_date: 2026-10-10  # vllm-sr/d3-mini: first published on Hugging Face
+  release_date: "2026-10-10"  # vllm-sr/d3-mini: first published on Hugging Face
   inherits: homelab-decision-d31-nano
   url: https://huggingface.co/vllm-sr/d3-mini
   server:
@@ -162,7 +162,7 @@ homelab-decision-d3-mini:
       vllm-sr/d3-mini: true
 
 homelab-decision-d3-flash:
-  release_date: 2026-10-10  # vllm-sr/d3-flash: first published on Hugging Face
+  release_date: "2026-10-10"  # vllm-sr/d3-flash: first published on Hugging Face
   inherits: homelab-decision-d31-nano
   max_duration: 10800
   url: https://huggingface.co/vllm-sr/d3-flash
@@ -174,7 +174,7 @@ homelab-decision-d3-flash:
 # pplx-decider-flash v1.3 (Perplexity, Qwen3.5-4B base, 9.6 GB, Apache-2.0): its Decider package (non-causal
 # attention: no plain vLLM path), from the repo's source/src
 homelab-decision-pplx-decider-flash-v13:
-  release_date: 2026-11-09  # perplexity-ai/pplx-decider-flash-v1.3: first published on Hugging Face
+  release_date: "2026-11-09"  # perplexity-ai/pplx-decider-flash-v1.3: first published on Hugging Face
   inherits: _decision
   enabled: true
   tags: [decision]
@@ -189,7 +189,7 @@ homelab-decision-pplx-decider-flash-v13:
 # d3-ultra NVFP4 (26B, 17.2 GB): the board's best open d3 (full 70.18 in bf16), 4-bit on Blackwell. A finalist:
 # also the full suite. NEEDS: check its runtime loads the NVFP4 weights with the pack's transformers.
 homelab-decision-d3-ultra-nvfp4:
-  release_date: 2026-10-24  # vllm-sr/d3-ultra: first published on Hugging Face
+  release_date: "2026-10-24"  # vllm-sr/d3-ultra: first published on Hugging Face
   inherits: homelab-decision-d31-nano
   max_duration: 86400
   url: https://huggingface.co/vllm-sr/d3-ultra-NVFP4
@@ -202,7 +202,7 @@ homelab-decision-d3-ultra-nvfp4:
 
 # Off: CC BY-NC 4.0 and two processes (vLLM + its shim); 27B bf16 55 GB / FP8 29 GB
 homelab-decision-openjev:
-  release_date: 2026-09-20  # openjev/openjev: first published on Hugging Face
+  release_date: "2026-09-20"  # openjev/openjev: first published on Hugging Face
   inherits: _decision
   enabled: false
   url: https://huggingface.co/openjev/openjev
@@ -212,7 +212,7 @@ homelab-decision-openjev:
 # =============================================================================
 
 homelab-decision-lm-gemma4-e2b:
-  release_date: 2026-03-02  # google/gemma-4-E2B-it: first published on Hugging Face
+  release_date: "2026-03-02"  # google/gemma-4-E2B-it: first published on Hugging Face
   inherits: _decision
   enabled: true
   max_duration: 10800
@@ -224,7 +224,7 @@ homelab-decision-lm-gemma4-e2b:
       --adapter: transformers
 
 homelab-decision-lm-qwen3-8b:
-  release_date: 2025-04-27  # Qwen/Qwen3-8B: first published on Hugging Face
+  release_date: "2025-04-27"  # Qwen/Qwen3-8B: first published on Hugging Face
   inherits: homelab-decision-lm-gemma4-e2b
   url: https://huggingface.co/Qwen/Qwen3-8B
   server:
@@ -237,7 +237,7 @@ homelab-decision-lm-qwen3-8b:
 # =============================================================================
 
 homelab-zeroshot-deberta-v3-large-v2:
-  release_date: 2024-04-01  # MoritzLaurer/deberta-v3-large-zeroshot-v2.0: first published on Hugging Face
+  release_date: "2024-04-01"  # MoritzLaurer/deberta-v3-large-zeroshot-v2.0: first published on Hugging Face
   inherits: _decision
   enabled: true
   tags: [zeroshot, encoder]
@@ -248,7 +248,7 @@ homelab-zeroshot-deberta-v3-large-v2:
       --adapter: zeroshot
 
 homelab-zeroshot-bge-m3-v2:
-  release_date: 2024-04-02  # MoritzLaurer/bge-m3-zeroshot-v2.0: first published on Hugging Face
+  release_date: "2024-04-02"  # MoritzLaurer/bge-m3-zeroshot-v2.0: first published on Hugging Face
   inherits: homelab-zeroshot-deberta-v3-large-v2
   url: https://huggingface.co/MoritzLaurer/bge-m3-zeroshot-v2.0
   server:

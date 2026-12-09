@@ -8,7 +8,7 @@ include:
   - _base.yaml
 
 homelab-comfyui-wan22-5b-ti2v:
-  release_date: 2025-07-27  # Comfy-Org/Wan_2.2_ComfyUI_Repackaged: first published on Hugging Face
+  release_date: "2025-07-27"  # Comfy-Org/Wan_2.2_ComfyUI_Repackaged: first published on Hugging Face
   name: homelab-comfyui-wan22-5b-ti2v
   tags:
     - video
@@ -32,7 +32,7 @@ homelab-comfyui-wan22-5b-ti2v:
       - VAE=wan2.2_vae.safetensors
 
 homelab-comfyui-wan22-a14b-t2v:
-  release_date: 2025-07-27  # Comfy-Org/Wan_2.2_ComfyUI_Repackaged: first published on Hugging Face
+  release_date: "2025-07-27"  # Comfy-Org/Wan_2.2_ComfyUI_Repackaged: first published on Hugging Face
   name: homelab-comfyui-wan22-a14b-t2v
   tags:
     - video
@@ -64,7 +64,7 @@ homelab-comfyui-wan22-a14b-t2v:
 # -----------------------------------------------------------------------------
 
 homelab-omni-wan22-5b-ti2v:
-  release_date: 2025-07-28  # Wan-AI/Wan2.2-TI2V-5B-Diffusers: first published on Hugging Face
+  release_date: "2025-07-28"  # Wan-AI/Wan2.2-TI2V-5B-Diffusers: first published on Hugging Face
   inherits: _omni
   enabled: true
   weight: 1
@@ -125,7 +125,7 @@ homelab-comfyui-wan22-a14b-t2v-fp16:
 
 # vLLM-Omni, Intel's int4 (W4A16, group 128) AutoRound experts: quantization read from the checkpoint
 homelab-omni-wan22-a14b-t2v-int4:
-  release_date: 2025-07-28  # Wan-AI/Wan2.2-T2V-A14B-Diffusers: first published on Hugging Face
+  release_date: "2025-07-28"  # Wan-AI/Wan2.2-T2V-A14B-Diffusers: first published on Hugging Face
   inherits: _omni
   enabled: true
   weight: 1
@@ -155,7 +155,7 @@ homelab-omni-wan22-a14b-t2v-int4:
 # vLLM-Omni BF16 (loaded in bf16, ~70 GB in memory). The repo stores the experts in fp32: a 126 GB snapshot
 # (vLLM wants it complete).
 homelab-omni-wan22-a14b-t2v-bf16:
-  release_date: 2025-07-28  # Wan-AI/Wan2.2-T2V-A14B-Diffusers: first published on Hugging Face
+  release_date: "2025-07-28"  # Wan-AI/Wan2.2-T2V-A14B-Diffusers: first published on Hugging Face
   inherits: homelab-omni-wan22-a14b-t2v-int4
   url: https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B-Diffusers
   server:

@@ -57,7 +57,8 @@ import report_html as rh  # noqa: E402
 MILABENCH_SRC = os.environ.get("MILABENCH_SRC", "/opt/work/benchdevenv/milabench-inference")
 MILABENCH_BASE = os.environ.get("MILABENCH_BASE", "/opt/milabench")
 
-KEEP_LINE = re.compile(r"Error|error:|FAILED|Traceback|Segfault|generation throughput|QUALITY:|version \d+\.\d+")
+# finetune_summary: the fine-tuning bench prints its summary too, and its give() event does not always reach the file
+KEEP_LINE = re.compile(r"Error|error:|FAILED|Traceback|Segfault|generation throughput|QUALITY:|version \d+\.\d+|^finetune_summary: \{")
 FOLLOW = re.compile(r"Segfault encountered|ImportError")  # server_error reads the lines after these
 LINE_COPIES = 3
 SUMMARIES = ("pass_summary", "agent_summary", "finetune_summary")
@@ -384,6 +385,41 @@ def export_terminalbench(src: str, dest: str) -> int:
     return n
 
 
+def export_swebench(src: str, dest: str) -> int:
+    """Each finished SWE-bench pass's per-task results (<bench>.swebench.swebench/instances.jsonl), with each
+    task's agent time from its trajectory: the first and last model reply's timestamps (start, end, agent_s). The
+    trajectories themselves (the whole conversation, MBs) stay behind."""
+    n = 0
+    for folder in glob.glob(os.path.join(src, "homelab-*.swebench.swebench")):
+        listing = os.path.join(folder, "instances.jsonl")
+        if not os.path.exists(listing):  # still running: instances.jsonl is written at the end
+            continue
+        out = []
+        for line in open(listing):
+            try:
+                inst = json.loads(line)
+            except ValueError:
+                continue
+            iid = inst.get("instance_id")
+            stamps = []
+            for traj in glob.glob(os.path.join(folder, "trajectories", str(iid), "*.traj.json")):
+                try:
+                    msgs = json.load(open(traj)).get("messages") or []
+                except (OSError, ValueError):
+                    continue
+                stamps += [m["extra"]["timestamp"] for m in msgs
+                           if isinstance(m.get("extra"), dict) and isinstance(m["extra"].get("timestamp"), (int, float))]
+            if stamps:
+                inst.update(start=min(stamps), end=max(stamps), agent_s=round(max(stamps) - min(stamps), 1))
+            out.append(inst)
+        target = os.path.join(dest, os.path.relpath(folder, src), "instances.jsonl")
+        os.makedirs(os.path.dirname(target), exist_ok=True)
+        with open(target, "w") as f:
+            f.writelines(json.dumps(i, separators=(",", ":")) + "\n" for i in out)
+        n += 1
+    return n
+
+
 def publish_media(src_file: str, dest_dir: str) -> str:
     """The file as the report publishes it (report_html._publish_sample), into dest_dir: its new name."""
     tmp = os.path.join(dest_dir, ".publish")
@@ -552,6 +588,7 @@ def main(argv=None):
     print(f"nodemon: {export_nodemon(src, dest)} files")
     print(f"qualitybench: {export_qualitybench(src, dest)} runs")
     print(f"terminalbench: {export_terminalbench(src, dest)} result files")
+    print(f"swebench: {export_swebench(src, dest)} runs with per-task times")
     m = export_outputs(src, dest, rows)
     print(f"outputs: {m['media']} media files, {m['gallery']} gallery samples from ComfyUI's output folder")
     export_inputs(src, dest)

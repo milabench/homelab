@@ -537,8 +537,8 @@ THINK_ON, THINK_QUICK = "thinking on", "thinking on · LiveCode quick (18)"
 # speeds, efficiency, memory and cost on a log scale, since they span orders of magnitude; lower-is-better ones
 # flipped), and an overall score from weights the reader sets (kept in their browser and in the page's address)
 BOARD = [  # key, label, unit, higher is better, log scale, default weight, what it is
-    ("quality", "Quality", "%", True, False, 3, "the quality score: weighted accuracy across the QualityBench tasks, in the thinking mode the model scores best in (* thinking on; Coding and Cost per solve are that mode's too) (red −N: N tasks not run or cut by the deadline; grey −N: left out because the grader can't read the model's answers; either way the mean of the others)"),
-    ("lcb", "Coding", "%", True, False, 3, "LiveCodeBench pass rate: the full 175 problems where run (175*: run on another build of the same weights), else the quick 18; N⌛: replies of the full run past the 1 h time-to-solution window, scored as wrong"),
+    ("quality", "Quality", "%", True, False, 3, "the quality score: weighted accuracy across the QualityBench tasks, in the thinking mode the model scores best in (* thinking on; Cost per solve is that mode's too) (red −N: N tasks not run or cut by the deadline; grey −N: left out because the grader can't read the model's answers; either way the mean of the others)"),
+    ("agent", "Agent", "%", True, False, 3, "the agent score of the kind of agent picked under the header: the weighted mean of its agentic benchmarks' solve rates (Coding: Terminal-Bench 2.0, SWE-bench Verified; weights as on the Agents page). Only the models that ran them; −N: N agentic benchmarks not run, the score of the ones it ran, so not comparable with a full score"),
     ("speed", "1-user speed", "tok/s", True, True, 2, "output tokens per second one user sees, alone on the server"),
     ("tput", "32-user throughput", "tok/s", True, True, 1, "output tokens per second of all 32 users sharing the server"),
     ("eff", "Energy efficiency", "tok/J", True, True, 1, "output tokens per joule of GPU energy, at the model's most efficient load"),
@@ -547,10 +547,10 @@ BOARD = [  # key, label, unit, higher is better, log scale, default weight, what
 ]
 PRESETS = {
     "Balanced": {k: w for k, *_, w, _ in BOARD},
-    "Coding agent, 1 user": {"quality": 2, "lcb": 4, "speed": 3, "tput": 0, "eff": 0, "solve": 1, "mem": 0},
-    "Serving many users": {"quality": 2, "lcb": 1, "speed": 0, "tput": 4, "eff": 2, "solve": 0, "mem": 0},
-    "Most efficient": {"quality": 2, "lcb": 1, "speed": 0, "tput": 0, "eff": 3, "solve": 3, "mem": 1},
-    "Quality only": {"quality": 3, "lcb": 2, "speed": 0, "tput": 0, "eff": 0, "solve": 0, "mem": 0},
+    "Coding agent, 1 user": {"quality": 2, "agent": 4, "speed": 3, "tput": 0, "eff": 0, "solve": 1, "mem": 0},
+    "Serving many users": {"quality": 2, "agent": 0, "speed": 0, "tput": 4, "eff": 2, "solve": 0, "mem": 0},
+    "Most efficient": {"quality": 2, "agent": 0, "speed": 0, "tput": 0, "eff": 3, "solve": 3, "mem": 1},
+    "Quality only": {"quality": 3, "agent": 2, "speed": 0, "tput": 0, "eff": 0, "solve": 0, "mem": 0},
 }
 
 
@@ -572,6 +572,9 @@ def board_data(models: list[dict], weights: dict[str, float], run_dir: str, rows
     for e in lcb_solutions(rows, run_dir):
         if e.get("kJ/solve"):
             solves[e["head"]].append(e)
+    # the agent score (agent_weights / agent_score): over the agentic benchmarks the model ran, marked when one is missing
+    aruns = {kind: agent_runs(rows, kind) for kind, _ in AGENT_BENCHES}
+    acats = {cat: agent_weights({k: aruns[k] for k in kinds})[0] for cat, kinds in AGENT_CATEGORIES.items()}
     data = []
     for m in models:
         best = best_mode(m, weights)
@@ -582,21 +585,22 @@ def board_data(models: list[dict], weights: dict[str, float], run_dir: str, rows
         single = m["passes"].get("single") or m["passes"].get("conc1")
         conc32 = m["passes"].get("conc32")
         effs = [r.get("output_tokens_per_joule") for r in m["passes"].values() if r.get("output_tokens_per_joule")]
-        lcb_full, lcb = acc(m, "lcb_full", mode), acc(m, "lcb", mode)
+        lcb_full = acc(m, "lcb_full", mode)
         # the solves of the scored mode; the full run over the quick one
         mine = [x for x in solves.get(m["bench"], []) if x["mode"] == mode]
         e = max(mine, key=lambda x: x["tier"].startswith("full"), default=None)
         gib = weights_gib(m, run_dir)
         name = ("* " if think else "") + m["bench"].replace("homelab-", "").replace("vllm-", "").replace("llamacpp-", "llama.cpp ")
+        aname = re.sub(r"^homelab-(vllm-|llamacpp-)?", "", m["bench"])
         label = dict(TASKS)
         gone = [t for t in weights if acc(m, t, mode) is None and not (t == "lcb" and lcb_full is not None)]
         missing = [label.get(t, t) for t in gone if not invalid(m, t)]  # not run, or cut by the run deadline
         excluded = [f"{label.get(t, t)}: {invalid(m, t)}" for t in gone if invalid(m, t)]  # run, but the grader fails
         data.append({"model": name, "thinking": mode, "quality": round(score, 1), "missing": missing, "excluded": excluded,
-                     "lcb": None if (lcb_full if lcb_full is not None else lcb) is None else round(100 * (lcb_full if lcb_full is not None else lcb), 1),
-                     "lcb_full": lcb_full is not None, "lcb_shared": bool(m.get(f"lcb_full_from.{mode}")),
-                     "lcb_timeouts": lcb_full is not None and lcb_full_timeouts(run_dir, m.get(f"lcb_full_from.{mode}") or m["bench"], think) or 0,
-                     "lcb_queued": lcb_full is not None and queue_wait(run_dir, (m.get(f"lcb_full_from.{mode}") or m["bench"]) + "-quality") or None,
+                     # one agent score per kind of agent (AGENT_CATEGORIES): the Agent column shows the one picked
+                     "agents": {cat: {"score": (lambda v: v and round(v, 1))(agent_score(aname, aruns, aw, min_share=0)),
+                                      "missing": [lb for k, lb in AGENT_BENCHES if k in aw and aname not in aruns[k]]}
+                                for cat, aw in acats.items()},
                      "speed": per_user(single) and round(per_user(single), 1),
                      "tput": conc32 and conc32.get("output_throughput") and round(conc32["output_throughput"], 1),
                      "eff": max(effs) if effs else None,
@@ -611,15 +615,19 @@ def leaderboard(models: list[dict], weights: dict[str, float], run_dir: str, row
         return ""
     cols = [{"key": k, "label": l, "unit": u, "up": up, "log": lg, "w": w, "what": what} for k, l, u, up, lg, w, what in BOARD]
     head = "".join(
-        f"<th class=crit title='{esc(c['what'])}'><div>{esc(c['label'])}</div><div class=unit>{esc(c['unit'])}"
+        f"<th class=crit title='{esc(c['what'])}'><div>{esc(c['label'])}</div>"
+        + (f"<select class=agent-kind aria-label='kind of agent'>{''.join(f'<option>{esc(k)}</option>' for k in AGENT_CATEGORIES)}"
+           "</select>" if c["key"] == "agent" else "")
+        + f"<div class=unit>{esc(c['unit'])}"
         f"{'' if c['up'] else ', lower better'}</div>"
         f"<input type=range min=0 max=4 step=0.5 value={c['w']} data-key={c['key']} aria-label='weight of {esc(c['label'])}'>"
         f"<output>{c['w']:g}</output></th>" for c in cols)
     presets = "".join(f"<button type=button data-preset='{esc(n)}'>{esc(n)}</button>" for n in PRESETS)
     return ("<h2>Leaderboard</h2><div class=note>Every model with a quality score, one column per criterion. "
             "<b>* before a name: thinking mode on.</b> A model is ranked in the thinking mode it scores best in (on, "
-            "or off when thinking does no better; models that cannot turn it off are always on): its quality, coding score and energy per "
-            "solve are all that mode's. Speed, throughput and tokens per joule come from fixed serving workloads, the "
+            "or off when thinking does no better; models that cannot turn it off are always on): its quality and energy per "
+            "solve are that mode's. LiveCodeBench is part of the quality score; the Agent column scores the agentic "
+            "benchmarks of the kind of agent picked under its header (only coding agents so far). Speed, throughput and tokens per joule come from fixed serving workloads, the "
             "same in either mode. Each column "
             "is scored 0–100 across the models (speeds, efficiency, cost and memory on a log scale; lower-is-better columns "
             "flipped), the bar shows that score, the number is the measurement. Set a weight per column (0 leaves it out) "
@@ -635,8 +643,12 @@ def leaderboard(models: list[dict], weights: dict[str, float], run_dir: str, row
 
 BOARD_JS = r"""
 const tb=document.querySelector('#board tbody'),inputs=[...document.querySelectorAll('#board input[type=range]')];
-const range={};for(const c of COLS){const v=DATA.map(d=>d[c.key]).filter(x=>x!=null&&x>0).map(x=>c.log?Math.log(x):x);
- range[c.key]=[Math.min(...v),Math.max(...v)];}
+const kindSel=document.querySelector('#board select.agent-kind');
+function useKind(k){for(const d of DATA){const a=(d.agents||{})[k]||{};d.agent=a.score??null;d.agent_missing=a.missing||[];}}
+useKind(kindSel?kindSel.value:'');
+const range={};function ranges(){for(const c of COLS){const v=DATA.map(d=>d[c.key]).filter(x=>x!=null&&x>0).map(x=>c.log?Math.log(x):x);
+ range[c.key]=[Math.min(...v),Math.max(...v)];}}
+ranges();
 function norm(c,x){if(x==null||!(x>0))return null;const [lo,hi]=range[c.key];if(hi<=lo)return 100;
  let t=((c.log?Math.log(x):x)-lo)/(hi-lo);if(!c.up)t=1-t;return Math.round(100*t);}
 function fmtv(c,x){if(x==null)return '–';return c.key==='eff'?x.toFixed(2):c.key==='solve'?x.toFixed(2):x>=100?Math.round(x).toLocaleString():x.toFixed(1);}
@@ -654,8 +666,9 @@ function render(){const w=weights();const rows=DATA.map(d=>{let num=0,den=0;cons
   return {d,s,overall:den?num/den:null};}).sort((a,b)=>(b.overall??-1)-(a.overall??-1));
  tb.innerHTML=rows.map((r,i)=>`<tr><td>${r.overall==null?'':i+1}</td><td class=left>${r.d.model.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</td>`
   +cell(r.overall==null?null:Math.round(r.overall),r.overall==null?'–':`<b>${r.overall.toFixed(0)}</b>`,'').replace('class="bc','class="bc overall')
-  +COLS.map(c=>cell(r.s[c.key],fmtv(c,r.d[c.key]),c.key==='quality'?(r.d.missing&&r.d.missing.length?`<sup class=bad title='scored without ${esc(r.d.missing.join(', '))} (not run or cut by the run deadline): the mean of the other tasks, so not comparable with a full score'>−${r.d.missing.length}</sup>`:'')+(r.d.excluded&&r.d.excluded.length?`<sup class=na title='left out: ${esc(r.d.excluded.join('; '))}. The mean of the other tasks'>−${r.d.excluded.length}</sup>`:''):c.key==='lcb'&&r.d.lcb!=null?`<sup${r.d.lcb_shared?" title='the full run of another build of the same weights'":''}>${r.d.lcb_full?(r.d.lcb_shared?'175*':'175'):'18'}</sup>`+(r.d.lcb_timeouts?`<sup class=bad title='${r.d.lcb_timeouts} of 175 replies not back within the 1 h time-to-solution window (16 requests in flight), scored as wrong: the score is time-bounded${r.d.lcb_queued?`. Inflated: the server decodes ${r.d.lcb_queued} at a time, the other requests waited in its queue with their hour running (fixed for later runs)`:''}'>${r.d.lcb_timeouts}⌛</sup>`:''):'')).join('')+'</tr>').join('');
+  +COLS.map(c=>cell(r.s[c.key],fmtv(c,r.d[c.key]),c.key==='quality'?(r.d.missing&&r.d.missing.length?`<sup class=bad title='scored without ${esc(r.d.missing.join(', '))} (not run or cut by the run deadline): the mean of the other tasks, so not comparable with a full score'>−${r.d.missing.length}</sup>`:'')+(r.d.excluded&&r.d.excluded.length?`<sup class=na title='left out: ${esc(r.d.excluded.join('; '))}. The mean of the other tasks'>−${r.d.excluded.length}</sup>`:''):c.key==='agent'&&r.d.agent!=null&&r.d.agent_missing&&r.d.agent_missing.length?`<sup class=bad title='without ${esc(r.d.agent_missing.join(', '))} (not run): the score of the other agentic benchmarks, so not comparable with a full score'>−${r.d.agent_missing.length}</sup>`:'')).join('')+'</tr>').join('');
  save(w);}
+if(kindSel)kindSel.addEventListener('change',()=>{useKind(kindSel.value);ranges();render();});
 for(const i of inputs)i.addEventListener('input',()=>{i.nextElementSibling.textContent=(+i.value).toString();render();});
 for(const b of document.querySelectorAll('.presets button'))b.addEventListener('click',()=>{const p=PRESETS[b.dataset.preset];
  for(const i of inputs){i.value=p[i.dataset.key];i.nextElementSibling.textContent=(+i.value).toString();}render();});
@@ -1026,9 +1039,9 @@ function fill(o,t){if(typeof o==='string')return t[o]??o;if(Array.isArray(o))ret
 function render(){if(!window.vegaEmbed){if(document.readyState!=='complete')addEventListener('load',render,{once:true});return;}const t=theme();for(const v of views)v.finalize();views=[];current=null;
  for(const id in specs){const el=document.getElementById(id);if(!el)continue;
   const spec=Object.assign({$schema:'https://vega.github.io/schema/vega-lite/v5.json',width:'container',autosize:{type:'fit-x',contains:'padding'}},fill(specs[id],t));
-  spec.params=[{name:'hl',value:null}];spec.config={background:'transparent',font:'Inter, system-ui, sans-serif',view:{stroke:null},
+  spec.params=[{name:'hl',value:null}];spec.config={background:'transparent',font:'Roboto, system-ui, sans-serif',view:{stroke:null},
    axis:{labelColor:t.MUTED,titleColor:t.MUTED,gridColor:t.LINE,domainColor:t.LINE,tickColor:t.LINE,labelFontSize:10.5,titleFontSize:11,titleFontWeight:600},
-   axisX:{grid:false},legend:{labelColor:t.TEXT,titleColor:t.MUTED,titleFontSize:11,titleFontWeight:600,labelFontSize:11,symbolStrokeWidth:0},text:{font:'JetBrains Mono, ui-monospace, monospace'}};
+   axisX:{grid:false},legend:{labelColor:t.TEXT,titleColor:t.MUTED,titleFontSize:11,titleFontWeight:600,labelFontSize:11,symbolStrokeWidth:0},text:{font:'Roboto Mono, ui-monospace, monospace'}};
   vegaEmbed(el,spec,{actions:false,renderer:'svg'}).then(r=>{views.push(r.view);
    const pick=(e,item)=>{const d=item&&item.datum;let m=d&&(d.family??(item.mark&&item.mark.role==='axis-label'?families[d.value]:undefined));highlight(m??null);};
    r.view.addEventListener('pointermove',pick);r.view.addEventListener('pointerout',()=>highlight(null));})
@@ -1110,6 +1123,23 @@ TIMING_LEGEND = {"title": None, "orient": "bottom", "direction": "vertical", "co
                  "symbolType": "stroke", "symbolStrokeWidth": 4, "symbolSize": 300, "labelFontSize": 11.5}
 
 
+def lcb_fast_points(run_dir: str) -> list[dict]:
+    """LiveCodeBench's fast-and-right points (reply_timings): per model, its score with the full hour and the
+    minutes until 90% of that score is in."""
+    fast = []
+    for run in reply_timings(run_dir):
+        if not run["graded"]:
+            continue
+        at = lambda limit: 100 * sum(1 for r in run["replies"] if r["ok"] and r["min"] <= limit) / 175
+        final = at(60)
+        if final <= 0:
+            continue
+        t90 = next(limit for limit in range(0, 61) if at(limit) >= 0.9 * final)
+        fast.append({"name": run["name"], "t90": t90, "score": round(final, 1),
+                     "at10": round(at(10), 1), "at20": round(at(20), 1), "at30": round(at(30), 1)})
+    return fast
+
+
 def timing_section(run_dir: str) -> str:
     runs = reply_timings(run_dir)
     if not runs:
@@ -1154,9 +1184,8 @@ def timing_section(run_dir: str) -> str:
            "(from 2026-11-18): minutes from a request to its reply, with every other request of the run in flight "
            "(vLLM 16, llama.cpp as many as its slots). A reply cut at the token cap counts as back, a timed-out one "
            "never comes back. The second chart is the score the model would get with a shorter time-to-solution "
-           "window: problems solved by a reply back within that many minutes. The third puts both together, one point "
-           "per model: its score with the full hour, against the minutes it takes for 90% of that score to come back; "
-           "top left is fast and right, and the dashed line joins the models nothing beats on both.</div>",
+           "window: problems solved by a reply back within that many minutes. The Fast and right chart above sums it "
+           "up (pick LiveCodeBench there).</div>",
            figure("t-cdf", "Replies back within N minutes")]
     if curve:
         specs["t-acc"] = {"data": {"values": curve}, "height": 300, **TIMING_HOVER, "mark": {"type": "line", "interpolate": "step-after", "strokeWidth": 2.25},
@@ -1167,44 +1196,6 @@ def timing_section(run_dir: str) -> str:
                                        "tooltip": [{"field": "name"}, {"field": "limit", "title": "window, min"},
                                                    {"field": "acc", "title": "pass rate %", "format": ".1f"}]}}
         out.append(figure("t-acc", "Coding score with a shorter window"))
-        # fast and right: per model, the minutes until 90% of its final score is in (the curve above), and that score
-        fast = []
-        for run in runs:
-            if not run["graded"]:
-                continue
-            at = lambda limit: 100 * sum(1 for r in run["replies"] if r["ok"] and r["min"] <= limit) / 175
-            final = at(60)
-            if final <= 0:
-                continue
-            t90 = next(limit for limit in range(0, 61) if at(limit) >= 0.9 * final)
-            fast.append({"name": run["name"], "t90": t90, "score": round(final, 1),
-                         "at10": round(at(10), 1), "at20": round(at(20), 1), "at30": round(at(30), 1)})
-        front = pareto([(d["name"], -d["t90"], d["score"]) for d in fast])
-        for d in fast:
-            d["frontier"] = d["name"] in front
-        labels = []  # points at about the same spot share one label (names joined), so none overprints another
-        for d in sorted(fast, key=lambda d: -d["score"]):
-            near = next((g for g in labels if abs(g["t90"] - d["t90"]) <= 1.5 and abs(g["score"] - d["score"]) <= 1.5), None)
-            if near:
-                near["name"] += " · " + d["name"]
-            else:
-                labels.append({"name": d["name"], "t90": d["t90"], "score": d["score"]})
-        if fast:
-            fx = {"field": "t90", "type": "quantitative", "title": "minutes until 90% of its score is in (lower is better)",
-                  "scale": {"domain": [0, 62]}}
-            fy = {"field": "score", "type": "quantitative", "title": "LiveCodeBench pass rate, % (1 h window)",
-                  "scale": {"zero": False}}
-            specs["t-fast"] = {"data": {"values": fast}, "height": 320, "layer": [
-                {"transform": [{"filter": "datum.frontier"}], "mark": {"type": "line", "strokeDash": [6, 4], "strokeWidth": 2},
-                 "encoding": {"x": fx, "y": fy, "order": {"field": "t90", "type": "quantitative"}, "color": {"value": "MUTED"}}},
-                {"mark": {"type": "point", "filled": True, "size": 110, "stroke": "SURFACE", "strokeWidth": 2},
-                 "encoding": {"x": fx, "y": fy, "color": {"field": "name", "type": "nominal", "scale": color_scale, "legend": None},
-                              "tooltip": [{"field": "name", "title": "model"}, {"field": "score", "title": "score at 60 min"},
-                                          {"field": "t90", "title": "minutes to 90% of it"}, {"field": "at10", "title": "score at 10 min"},
-                                          {"field": "at20", "title": "score at 20 min"}, {"field": "at30", "title": "score at 30 min"}]}},
-                {"data": {"values": labels}, "mark": {"type": "text", "align": "left", "dx": 8, "dy": -6, "fontSize": 10},
-                 "encoding": {"x": fx, "y": fy, "text": {"field": "name"}, "color": {"value": "TEXT"}}}]}
-            out.append(figure("t-fast", "Fast and right: score against the wait for most of it"))
     out.append("<div class=wrap><table><tr><th>model</th><th>replies</th><th>min p50</th><th>min p90</th>"
                "<th>cut at cap</th><th>of which loops</th><th>timed out</th><th>score at 10 min</th><th>20 min</th>"
                "<th>30 min</th><th>60 min</th></tr>" + "".join(rows) + "</table></div>"
@@ -1216,8 +1207,8 @@ def timing_section(run_dir: str) -> str:
 
 
 TB_TOTAL = 89  # Terminal-Bench 2.0 tasks
-TB_PARTS = [("solved", "SERIES0"), ("failed", "MUTED"), ("agent timed out", "SERIES3"), ("error", "SERIES1"),
-            ("not run yet", "LINE")]
+TB_PARTS = [("solved", "SERIES0"), ("agent timed out", "SERIES3"), ("error", "SERIES1"), ("not run yet", "LINE"),
+            ("failed", "MUTED")]
 
 
 def tb_trials(job_dir: str) -> list[dict]:
@@ -1267,7 +1258,9 @@ def tb_section(run_dir: str, models: list[dict], weights: dict[str, float]) -> s
         if not trials:
             continue
         done = len(trials)
-        state = "running" if bench in live else "done" if os.path.exists(os.path.join(folder, "trials.jsonl")) else "stopped"
+        # trials.jsonl is written when the job ends: done, even while another pass of the same bench runs (the live
+        # --select names the bench, not the pass)
+        state = "done" if os.path.exists(os.path.join(folder, "trials.jsonl")) else "running" if bench in live else "stopped"
         if state != "done":  # finished runs only: a partial rate over a few tasks reads as a result
             continue
         seen.add(name)
@@ -1339,6 +1332,359 @@ def tb_section(run_dir: str, models: list[dict], weights: dict[str, float]) -> s
             "interval is in the tooltip), so close bars are not a difference. Hover for tokens, wall time and the "
             "model's LiveCodeBench and quality scores.</div>"
             + UC_JS.replace("__SPECS__", json.dumps({"q-tb": spec}).replace("</", "<\\/")))
+
+
+SWE_PARTS = [("solved", "SERIES0"), ("step limit", "SERIES3"), ("time limit", "LINE"), ("error", "SERIES1"), ("failed", "MUTED")]
+AGENT_BENCHES = [("terminalbench", "Terminal-Bench 2.0"), ("swebench", "SWE-bench Verified")]
+# the kinds of agent the leaderboard's Agent column can show (its dropdown), each with its benchmarks: only coding
+# agents are measured so far
+AGENT_CATEGORIES = {"Coding": ("terminalbench", "swebench")}
+
+
+def agent_runs(rows: list[dict], kind: str) -> dict[str, dict]:
+    """The finished agent passes of one kind (swebench or terminalbench), by model name: the counts of the row's
+    agent summary (report.py's swebench.* keys, which Terminal-Bench rows carry too) and its energy."""
+    out = {}
+    for r in rows:
+        bench = str(r.get("bench", ""))
+        if not bench.endswith("." + kind) or r.get("status") != "ok" or not r.get("swebench.samples"):
+            continue
+        if r.get("swebench.partial"):  # graded after the agent died: some tasks not run (counted in errors)
+            continue
+        name = re.sub(r"^homelab-(tb2-|vllm-|llamacpp-)?", "", bench.rsplit(".", 1)[0])
+        if name.startswith("smoke-") or name.endswith("-tbsmoke"):
+            continue
+        n, solved = r["swebench.samples"], r.get("swebench.solved") or 0
+        lo, hi = r.get("swebench.ci95") or _wilson(solved, n)
+        # a pass resumed after its agent died: the row's time and energy cover only its last attempt, not the tasks
+        # done before, so no wall time or energy per solve for it
+        resumed = (r.get("swebench.attempts") or 1) > 1
+        energy = None if resumed else r.get("energy_j")
+        out[name] = {"n": n, "solved": solved, "rate": 100 * solved / n, "lo": 100 * lo, "hi": 100 * hi,
+                     "submitted": r.get("swebench.submitted"), "step_limit": r.get("swebench.step_limit") or 0,
+                     "time_limit": r.get("swebench.time_limit") or 0,
+                     "looped": r.get("swebench.looped") or 0, "errors": r.get("swebench.errors") or 0,
+                     "mean_steps": r.get("swebench.mean_steps"), "per_hour": r.get("swebench.solved_per_hour"),
+                     "hours": None if resumed else (r.get("duration_s") or 0) / 3600 or None, "resumed": resumed,
+                     "kj_solve": energy / solved / 1000 if energy and solved else None}
+    return out
+
+
+AGENT_MIN_MODELS = 3  # models that ran every agentic benchmark before their difficulty weighs them
+
+
+def agent_weights(runs: dict[str, dict[str, dict]]) -> tuple[dict[str, float], bool]:
+    """Each agentic benchmark's weight in the agent score: its difficulty, 1 − its mean solve rate, over the models
+    that ran every benchmark (the same models for each, so a benchmark is not judged on easier or harder models
+    than another), normalized. The hard benchmark counts more. Until AGENT_MIN_MODELS models ran them all: equal
+    weights. Second value: weighted by difficulty."""
+    kinds = [k for k, _ in AGENT_BENCHES if runs.get(k)]
+    common = set.intersection(*(set(runs[k]) for k in kinds)) if kinds else set()
+    if len(kinds) > 1 and len(common) >= AGENT_MIN_MODELS:
+        hard = {k: 1 - sum(runs[k][n]["rate"] for n in common) / len(common) / 100 for k in kinds}
+        total = sum(hard.values())
+        if total > 0:
+            return {k: v / total for k, v in hard.items()}, True
+    return ({k: 1 / len(kinds) for k in kinds} if kinds else {}), False
+
+
+def agent_score(name: str, runs: dict[str, dict[str, dict]], weights: dict[str, float], min_share=0.75):
+    """Weighted mean solve rate (%) over the agentic benchmarks the model ran; None when they carry less than
+    min_share of the weight (as quality_score)."""
+    have = {k: runs[k][name]["rate"] for k in weights if name in runs.get(k, {})}
+    share = sum(weights[k] for k in have)
+    if not have or share < min_share:
+        return None
+    return sum(weights[k] * v for k, v in have.items()) / share
+
+
+def agent_quality_section(rows: list[dict], models: list[dict], weights: dict[str, float]) -> str:
+    """Agent quality: each model's solve rate on the agentic benchmarks (Terminal-Bench 2.0, SWE-bench Verified)
+    side by side with their 95% intervals, and the agent score: their weighted mean, built like the quality score
+    (agent_weights, agent_score)."""
+    runs = {kind: agent_runs(rows, kind) for kind, _ in AGENT_BENCHES}
+    names = sorted(set().union(*runs.values()))
+    if not names:
+        return ""
+    by_name = {re.sub(r"^homelab-(vllm-|llamacpp-)?", "", m["bench"]): m for m in models}
+    aw, cv_weighted = agent_weights(runs)
+
+    def score(name):
+        return agent_score(name, runs, aw)
+
+    order = sorted(names, key=lambda n: (score(n) is None, -(score(n) or 0),
+                                         -max(runs[k][n]["rate"] for k, _ in AGENT_BENCHES if n in runs[k])))
+    def cell(v, digits=0, suffix=""):
+        return "" if v is None else f"{v:.{digits}f}{suffix}"
+
+    body = []
+    for name in order:
+        tb, sw, m = runs["terminalbench"].get(name), runs["swebench"].get(name), by_name.get(name)
+        q = quality_score(m, weights) if m else None
+        body.append(f"<tr><td class=left>{esc(name)}</td><td>{cell(score(name), 1)}</td>"
+                    + "".join(f"<td>{cell(g['rate'], 1)}</td><td>{g['solved']}/{g['n']}</td><td>{cell(g['kj_solve'], 1)}</td>"
+                              if g else "<td></td><td></td><td></td>" for g in (tb, sw))
+                    + f"<td>{cell(q, 1)}</td></tr>")
+    table = ("<div class=wrap><table><tr><th class=left>model</th><th>agent score</th><th class=grp>Terminal-Bench %</th>"
+             "<th>solved</th><th>kJ/solve</th><th class=grp>SWE-bench %</th><th>solved</th><th>kJ/solve</th>"
+             "<th class=grp>quality score</th></tr>" + "".join(body) + "</table></div>")
+    both = sum(score(n) is not None for n in names)
+    wtxt = ", ".join(f"{label} {100 * aw[k]:.0f}%" for k, label in AGENT_BENCHES if k in aw)
+    # the score, one column per model, one stacked segment per benchmark: its weight × its solve rate, so a full
+    # column adds up to the agent score and a benchmark not run leaves its segment out (a grey "not run" cap)
+    sdata, totals = [], []
+    colors = ["SERIES0", "SERIES2", "SERIES1", "SERIES3"]
+    for name in order:
+        full = score(name)
+        top = 0.0
+        for i, (k, label) in enumerate(AGENT_BENCHES):
+            if k not in aw:
+                continue
+            got = runs[k].get(name)
+            part = {"model": name, "benchmark": label if got else "not run", "order": i if got else 99,
+                    "bench": label, "rate": round(got["rate"], 1) if got else None,
+                    "ci": f"{got['lo']:.0f}–{got['hi']:.0f}%" if got else None,
+                    "weight": f"{100 * aw[k]:.0f}%", "n": round(aw[k] * got["rate"], 1) if got else 1.5,
+                    "score": round(full, 1) if full is not None else None}
+            sdata.append(part)
+            top += part["n"]
+        missing = sum(1 for k in aw if name not in runs[k])
+        totals.append({"model": name, "top": round(top, 1),
+                       "label": f"{full:.1f}" if full is not None else f"−{missing}", "partial": full is None})
+    domain = [label for _, label in AGENT_BENCHES] + ["not run"]
+    sx = {"field": "model", "type": "nominal", "sort": order, "title": None,
+          "axis": {"labelAngle": -40, "labelLimit": 220}}
+    stip = [{"field": "model"}, {"field": "bench", "title": "benchmark"}, {"field": "rate", "title": "% solved"},
+            {"field": "ci", "title": "95% interval"}, {"field": "weight", "title": "weight"}, {"field": "n", "title": "points in the score"},
+            {"field": "score", "title": "agent score"}]
+    sspec = {"height": 300, "width": "container", "layer": [
+        {"data": {"values": sdata},
+         "mark": {"type": "bar", "stroke": "SURFACE", "strokeWidth": 1},
+         "encoding": {"x": sx, "y": {"field": "n", "type": "quantitative", "stack": "zero",
+                                     "title": "agent score", "scale": {"domain": [0, 100]}},
+                      "color": {"field": "benchmark", "type": "nominal", "title": None,
+                                "scale": {"domain": domain, "range": colors[:len(domain) - 1] + ["LINE"]},
+                                "legend": {"orient": "bottom", "direction": "horizontal"}},
+                      "order": {"field": "order", "type": "quantitative"}, "tooltip": stip}},
+        {"data": {"values": totals},
+         "mark": {"type": "text", "baseline": "bottom", "dy": -3, "fontSize": 10.5},
+         "encoding": {"x": sx, "y": {"field": "top", "type": "quantitative"}, "text": {"field": "label"},
+                      "color": {"condition": {"test": "datum.partial", "value": "MUTED"}, "value": "TEXT"}}}]}
+    return ("<h2>Agent quality</h2>"
+            + figure("q-agentscore", "Agent score per model: each benchmark's share (weight × % solved); −N: N "
+                     "benchmarks not run, no score yet")
+            + "<div class=note>The agentic benchmarks side by side: Terminal-Bench 2.0 (89 tasks in a shell) and "
+            "SWE-bench Verified (50 GitHub issues to fix in the project's repository). Both have the model drive an "
+            "agent over many steps, so they measure what the QualityBench score can't: whether a model gets a real job "
+            "done. The agent score is the weighted mean of the solve rates, the harder benchmark weighted more: each "
+            "benchmark's weight is its difficulty (1 − its mean solve rate over the models that ran both), normalized. "
+            + (f"Weights now: {wtxt}. " if cv_weighted else
+               f"Until {AGENT_MIN_MODELS} models or more have run both, the weights are equal ({wtxt}). ")
+            + "A model gets a score when the benchmarks it ran carry at least 75% of the weight "
+            f"({both} so far); models are sorted by it, then by their best rate. Each rate's 95% interval is in the tooltip: "
+            "with 50 or 89 tasks a rate moves by about ±10 points, so close scores are not a difference. "
+            "kJ/solve is the GPU energy of the whole pass divided by the tasks solved.</div>"
+            + table + UC_JS.replace("__SPECS__", json.dumps({"q-agentscore": sspec}).replace("</", "<\\/")))
+
+
+def swe_section(rows: list[dict]) -> str:
+    """SWE-bench Verified (the swebench pass: mini-swe-agent, quick tier of 50 tasks, 4 at a time): how each task
+    ended, per model. Finished passes only."""
+    runs = agent_runs(rows, "swebench")
+    if not runs:
+        return ""
+    data = []
+    order = sorted(runs, key=lambda n: -runs[n]["rate"])
+    for name in order:
+        g = runs[name]
+        submitted = (g["submitted"] if g["submitted"] is not None
+                     else g["n"] - g["step_limit"] - g["time_limit"] - g["errors"])
+        counts = {"solved": g["solved"], "failed": max(0, submitted - g["solved"]), "step limit": g["step_limit"],
+                  "time limit": g["time_limit"], "error": g["errors"]}
+        info = {"model": name, "rate": round(g["rate"], 1), "ci": f"{g['lo']:.0f}–{g['hi']:.0f}%",
+                "looped": g["looped"], "steps": round(g["mean_steps"], 1) if g["mean_steps"] else None,
+                "per_hour": round(g["per_hour"], 1) if g["per_hour"] else None,
+                "hours": round(g["hours"], 1) if g["hours"] else None,
+                "kj": round(g["kj_solve"], 1) if g["kj_solve"] else None}
+        for i, (part, _) in enumerate(SWE_PARTS):
+            data.append({**info, "part": part, "order": i, "n": counts[part]})
+    total = max(g["n"] for g in runs.values())
+    y = {"field": "model", "type": "nominal", "sort": order, "title": None, "axis": {"labelLimit": 360}}
+    tip = [{"field": "model"}, {"field": "part", "title": "tasks"}, {"field": "n", "title": "count"},
+           {"field": "rate", "title": "solved, %"}, {"field": "ci", "title": "95% interval"},
+           {"field": "looped", "title": "sessions that looped"}, {"field": "steps", "title": "mean agent steps"},
+           {"field": "per_hour", "title": "solved per agent hour"}, {"field": "hours", "title": "wall hours"},
+           {"field": "kj", "title": "kJ per solve"}]
+    spec = {"height": {"step": 26}, "data": {"values": data}, "layer": [
+        {"mark": {"type": "bar", "stroke": "SURFACE", "strokeWidth": 1.5},
+         "encoding": {"y": y, "x": {"field": "n", "type": "quantitative", "stack": "zero", "title": f"tasks (of {total})",
+                                    "scale": {"domain": [0, total], "nice": False}},
+                      "color": {"field": "part", "type": "nominal", "title": None,
+                                "scale": {"domain": [p for p, _ in SWE_PARTS], "range": [c for _, c in SWE_PARTS]},
+                                "legend": {"orient": "bottom", "direction": "horizontal"}},
+                      "order": {"field": "order", "type": "quantitative"},
+                      "opacity": {"condition": {"test": "datum.part == 'failed'", "value": 0.45}, "value": 1},
+                      "tooltip": tip}},
+        {"transform": [{"filter": "datum.part == 'solved' && datum.n >= 4"},
+                       {"calculate": "format(datum.rate, '.0f') + '%'", "as": "pct"}],
+         "mark": {"type": "text", "align": "right", "dx": -5, "fontSize": 10.5, "fontWeight": 600},
+         "encoding": {"y": y, "x": {"field": "n", "type": "quantitative"}, "color": {"value": "SURFACE"},
+                      "text": {"field": "pct"}}}]}
+    body = "".join(f"<tr><td class=left>{esc(n)}</td><td>{runs[n]['solved']}/{runs[n]['n']}</td><td>{runs[n]['rate']:.0f}%</td>"
+                   f"<td>{runs[n]['lo']:.0f}–{runs[n]['hi']:.0f}%</td><td>{fmt(runs[n]['submitted'], 0)}</td>"
+                   f"<td>{runs[n]['step_limit']}</td><td>{runs[n]['time_limit']}</td><td>{runs[n]['errors']}</td><td>{runs[n]['looped']}</td>"
+                   f"<td>{fmt(runs[n]['mean_steps'], 1)}</td><td>{fmt(runs[n]['per_hour'], 1)}</td>"
+                   f"<td>{fmt(runs[n]['hours'], 1)}</td><td>{fmt(runs[n]['kj_solve'], 1)}</td></tr>" for n in order)
+    table = ("<div class=wrap><table><tr><th class=left>model</th><th>solved</th><th>rate</th><th>95% interval</th>"
+             "<th>submitted</th><th>step limit</th><th>time limit</th><th>error</th><th>looped</th><th>mean steps</th><th>solved/agent h</th>"
+             "<th>wall h</th><th>kJ/solve</th></tr>" + body + "</table></div>")
+    return ("<h3>Agentic coding: SWE-bench Verified</h3>"
+            + figure("q-swe", "SWE-bench Verified: how each task ended, per model")
+            + f"<div class=note>{total} tasks of SWE-bench Verified (the quick tier, the same tasks for every model): a "
+            "real GitHub issue in a Python project, which mini-swe-agent fixes with the model, running shell commands "
+            "in the project's container, up to 250 steps, temperature 0, 4 tasks at a time. A task is solved when the "
+            "project's own tests pass with the agent's patch. Failed: the agent submitted a patch the tests reject; "
+            "step limit: the agent was still working at 250 steps; time limit: still working after 1 h on the task (from the agent batch of 2026-12 on; earlier runs had no time limit); error: the session ended any other way (the agent "
+            "or its container failed). A pass resumed after its agent died (attempts > 1) shows no wall time or energy per solve: they would cover its last attempt only. Looped (tooltip and table): sessions that repeated the same command 3 times or "
+            "more in a row, whatever their ending. With 50 tasks, a rate moves by about ±12 points. Finished runs "
+            "only.</div>" + table
+            + UC_JS.replace("__SPECS__", json.dumps({"q-swe": spec}).replace("</", "<\\/")))
+
+
+def _iso_s(value) -> float | None:
+    try:
+        return datetime.datetime.fromisoformat(str(value).replace("Z", "+00:00")).timestamp()
+    except ValueError:
+        return None
+
+
+def agent_task_times(run_dir: str) -> dict[str, dict[str, list[dict]]]:
+    """benchmark kind -> model name -> one {"min", "solved", "end"} per task of a finished run: Terminal-Bench from
+    each trial's agent_execution (the agent's own time, without the container setup and the verifier), SWE-bench
+    from export_run's instances.jsonl (first to last model reply of the task)."""
+    out = {"terminalbench": {}, "swebench": {}}
+    for folder in sorted(glob.glob(os.path.join(run_dir, "homelab-*.terminalbench.terminalbench"))):
+        bench = os.path.basename(folder).split(".")[0]
+        name = re.sub(r"^homelab-(tb2-|vllm-|llamacpp-)?", "", bench)
+        if name.startswith("smoke-") or name.endswith("-tbsmoke") or not os.path.exists(os.path.join(folder, "trials.jsonl")):
+            continue
+        tasks = []
+        for path in glob.glob(os.path.join(folder, bench + ".terminalbench", "*", "result.json")):
+            try:
+                t = json.load(open(path))
+            except (OSError, ValueError):
+                continue
+            ex = t.get("agent_execution") or {}
+            a, b = _iso_s(ex.get("started_at")), _iso_s(ex.get("finished_at"))
+            if a is None or b is None:
+                continue
+            reward = float(((t.get("verifier_result") or {}).get("rewards") or {}).get("reward", 0.0))
+            exc = (t.get("exception_info") or {}).get("exception_type")
+            tasks.append({"min": (b - a) / 60, "solved": reward >= 1.0,
+                          "end": "timeout" if exc == "AgentTimeoutError" else "error" if exc else "done"})
+        if tasks:
+            out["terminalbench"].setdefault(name, tasks)
+    for path in sorted(glob.glob(os.path.join(run_dir, "homelab-*.swebench.swebench", "instances.jsonl"))):
+        bench = os.path.basename(os.path.dirname(path)).split(".")[0]
+        name = re.sub(r"^homelab-(vllm-|llamacpp-)?", "", bench)
+        tasks, partial = [], False
+        for line in open(path):
+            try:
+                inst = json.loads(line)
+            except ValueError:
+                continue
+            partial |= inst.get("exit_status") == "missing"  # a partial pass (its agent died): the rerun completes it
+            if inst.get("agent_s") is None:
+                continue
+            status = inst.get("exit_status")
+            tasks.append({"min": inst["agent_s"] / 60, "solved": bool(inst.get("resolved")),
+                          "end": ("done" if status == "Submitted" else "step limit" if status == "LimitsExceeded"
+                                  else "timeout" if status == "TimeExceeded" else "error")})
+        if tasks and not partial:
+            out["swebench"][name] = tasks
+    return out
+
+
+FAST_BENCHES = [("terminalbench", "Terminal-Bench 2.0"), ("swebench", "SWE-bench Verified"), ("lcb", "LiveCodeBench")]
+
+
+def agent_timing_section(run_dir: str) -> str:
+    """Fast and right: per model, its solve rate against the minutes until 90% of it is in, one benchmark at a time
+    (a picker: Terminal-Bench, SWE-bench, LiveCodeBench), and a table of the agentic task times."""
+    times = agent_task_times(run_dir)
+    points, rows = [], []
+    for kind, label in FAST_BENCHES[:2]:
+        for name, tasks in sorted((times.get(kind) or {}).items()):
+            n = len(tasks)
+            solved_at = sorted(t["min"] for t in tasks if t["solved"])
+            at = lambda x: 100 * sum(m <= x for m in solved_at) / n
+            final = at(float("inf"))
+            ms = sorted(t["min"] for t in tasks)
+            q = lambda v, p: v[min(len(v) - 1, int(p * len(v)))] if v else None
+            t90 = next((x for x in range(0, int(max(ms)) + 2) if at(x) >= 0.9 * final), None) if final else None
+            if t90 is not None:
+                points.append({"benchmark": label, "name": name, "t90": t90, "score": round(final, 1),
+                               "at10": round(at(10), 1), "at20": round(at(20), 1), "at30": round(at(30), 1)})
+            rows.append(f"<tr><td class=left>{esc(name)}</td><td>{esc(label)}</td><td>{n}</td>"
+                        f"<td>{fmt(q(ms, 0.5), 1)}</td><td>{fmt(q(ms, 0.9), 1)}</td><td>{fmt(q(solved_at, 0.5), 1)}</td>"
+                        f"<td>{sum(t['end'] == 'timeout' for t in tasks)}</td>"
+                        + "".join(f"<td>{fmt(at(x), 1)}</td>" for x in (5, 10, 20)) + f"<td>{fmt(final, 1)}</td>"
+                        f"<td>{fmt(t90, 0)}</td></tr>")
+    points += [{"benchmark": "LiveCodeBench", **p} for p in lcb_fast_points(run_dir)]
+    if not points:
+        return ""
+    labels = []
+    for kind, label in FAST_BENCHES:
+        mine = [d for d in points if d["benchmark"] == label]
+        front = pareto([(d["name"], -d["t90"], d["score"]) for d in mine])
+        for d in mine:
+            d["frontier"] = d["name"] in front
+        groups = []  # points at about the same spot share one label (names joined), so none overprints another
+        for d in sorted(mine, key=lambda d: -d["score"]):
+            near = next((g for g in groups if abs(g["t90"] - d["t90"]) <= 1.5 and abs(g["score"] - d["score"]) <= 1.5), None)
+            if near:
+                near["name"] += " · " + d["name"]
+            else:
+                groups.append({"benchmark": label, "name": d["name"], "t90": d["t90"], "score": d["score"]})
+        labels += groups
+    have = [label for _, label in FAST_BENCHES if any(d["benchmark"] == label for d in points)]
+    pick = [{"filter": "datum.benchmark == bench"}]
+    fx = {"field": "t90", "type": "quantitative", "title": "minutes until 90% of its score is in (lower is better)",
+          "scale": {"zero": True}}
+    fy = {"field": "score", "type": "quantitative", "title": "% solved", "scale": {"zero": False}}
+    names = sorted({d["name"] for d in points})
+    spec = {"params": [{"name": "bench", "value": have[0],
+                        "bind": {"input": "select", "options": have, "name": "benchmark "}}],
+            "data": {"values": points}, "height": 340, "layer": [
+        {"transform": pick + [{"filter": "datum.frontier"}],
+         "mark": {"type": "line", "strokeDash": [6, 4], "strokeWidth": 2},
+         "encoding": {"x": fx, "y": fy, "order": {"field": "t90", "type": "quantitative"}, "color": {"value": "MUTED"}}},
+        {"transform": pick, "mark": {"type": "point", "filled": True, "size": 110, "stroke": "SURFACE", "strokeWidth": 2},
+         "encoding": {"x": fx, "y": fy, "color": {"field": "name", "type": "nominal",
+                                                  "scale": {"domain": names, "scheme": "tableau20"}, "legend": None},
+                      "tooltip": [{"field": "name", "title": "model"}, {"field": "benchmark"},
+                                  {"field": "score", "title": "% solved"}, {"field": "t90", "title": "minutes to 90% of it"},
+                                  {"field": "at10", "title": "% solved within 10 min"},
+                                  {"field": "at20", "title": "within 20 min"}, {"field": "at30", "title": "within 30 min"}]}},
+        {"data": {"values": labels}, "transform": pick,
+         "mark": {"type": "text", "align": "left", "dx": 8, "dy": -6, "fontSize": 10},
+         "encoding": {"x": fx, "y": fy, "text": {"field": "name"}, "color": {"value": "TEXT"}}}]}
+    note = ("<h2>Fast and right</h2><div class=note>One point per model: its solve rate, against the minutes it "
+            "takes for 90% of those solves to come in. Top left is fast and right; the dashed line joins the models "
+            "nothing beats on both. Pick the benchmark under the chart. Terminal-Bench: the agent's own time on each task "
+            "(without the container setup and the grading; each task has its own limit), 4 tasks at a time. SWE-bench: "
+            "from the model's first reply on a task to its last (250 steps; 1 h per task from the agent batch of 2026-12 on), 4 at a time. LiveCodeBench: "
+            "minutes from a request to its reply, 16 in flight, a 1 h window (thinking-mode builds marked). Only "
+            "finished runs.</div>")
+    out = [note, figure("t-fast", "Fast and right: score against the wait for most of it")]
+    if rows:
+        out.append("<div class=wrap><table><tr><th class=left>model</th><th>benchmark</th><th>tasks</th><th>min p50</th>"
+                   "<th>min p90</th><th>solved: min p50</th><th>timed out</th><th>solved within 5 min</th><th>10 min</th>"
+                   "<th>20 min</th><th>no limit</th><th>min to 90% of it</th></tr>" + "".join(rows) + "</table></div>"
+                   "<div class=note>The agentic benchmarks' task times. min p50 / p90: minutes per task, all tasks; "
+                   "solved: min p50, the solved tasks only. Solved within N min: % of the benchmark's tasks.</div>")
+    out.append(UC_JS.replace("__SPECS__", json.dumps({"t-fast": spec}).replace("</", "<\\/")))
+    return "".join(out)
 
 
 def release_date(m: dict, config: dict[str, dict], known: dict[str, dict]) -> dict | None:
@@ -1465,13 +1811,6 @@ draft over and over until the cap: Gemma 4 26B (see its note). Sampling avoids i
 </ol>
 Read a thinking-on drop with the cut replies next to it: when many replies were cut, the score measures the budget,
 not the model.</div>"""
-
-
-def lcb_full_timeouts(run_dir: str, bench: str, think: bool = False) -> int:
-    """Replies of the model's full LiveCodeBench run not back within the time-to-solution window: scored as wrong,
-    so a slow model's full score is time-bounded (qb_launch.py counts them in state.json)."""
-    full = [q for q in qb_runs(run_dir, bench) if q["full"] and q["mode"] == ("on" if think else "off") and "lcb" in q["caps"]]
-    return full[-1]["caps"]["lcb"].get("timeouts", 0) if full else 0
 
 
 def queue_wait(run_dir: str, bench: str) -> int | None:
@@ -2015,9 +2354,9 @@ let views=[];
 function render(){if(!window.vegaEmbed){if(document.readyState!=='complete')addEventListener('load',render,{once:true});return;}const t=theme();for(const v of views)v.finalize();views=[];
  for(const id in specs){const el=document.getElementById(id);if(!el)continue;
   const spec=Object.assign({$schema:'https://vega.github.io/schema/vega-lite/v5.json',width:'container',autosize:{type:'fit-x',contains:'padding'}},fill(specs[id],t));
-  spec.config={background:'transparent',font:'Inter, system-ui, sans-serif',view:{stroke:null},
+  spec.config={background:'transparent',font:'Roboto, system-ui, sans-serif',view:{stroke:null},
    axis:{labelColor:t.MUTED,titleColor:t.MUTED,gridColor:t.LINE,domainColor:t.LINE,tickColor:t.LINE,labelFontSize:10.5,titleFontSize:11,titleFontWeight:600},
-   axisX:{grid:false},legend:{labelColor:t.TEXT,titleColor:t.MUTED,titleFontSize:11,titleFontWeight:600,labelFontSize:11,symbolStrokeWidth:0},text:{font:'JetBrains Mono, ui-monospace, monospace'}};
+   axisX:{grid:false},legend:{labelColor:t.TEXT,titleColor:t.MUTED,titleFontSize:11,titleFontWeight:600,labelFontSize:11,symbolStrokeWidth:0},text:{font:'Roboto Mono, ui-monospace, monospace'}};
   vegaEmbed(el,spec,{actions:false,renderer:'svg'}).then(r=>views.push(r.view)).catch(e=>{el.textContent='chart failed to render: '+e.message;});}}
 render();matchMedia('(prefers-color-scheme: dark)').addEventListener('change',render);
 new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
@@ -2736,47 +3075,47 @@ def use_cases(run_dir: str, rows: list[dict], out_dir: str | None) -> tuple[str,
 CSS = """
 /* layout: a run dashboard: status strip, model table (summary before detail), charts, failures, per-pass log */
 :root{
-  --bg:#f6f7f6;--surface:#ffffff;--fg:#17201c;--muted:#5d6a64;--line:#dde3df;
-  --accent:#1f6f5c;--ok:#23794f;--bad:#b42318;--run:#a15c07;
+  --bg:#ffffff;--surface:#ffffff;--fg:#212121;--muted:#757575;--line:#e0e0e0;--hover:rgba(0,0,0,.035);
+  --accent:#4051b5;--header:#4051b5;--header-fg:#ffffff;--radius:4px;--ok:#23794f;--bad:#b42318;--run:#a15c07;
   --c0:#1f6f5c;--c1:#d07a2d;--c2:#4f6fb0;--c3:#a8507e;--c4:#7d8f2e;--c5:#6b5bb5;--c6:#2f8fa3;--c7:#8a8f8c;
-  --font-display:"Space Grotesk",system-ui,sans-serif;--font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --font-data:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --font-display:"Roboto",-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;--font-body:"Roboto",-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;
+  --font-data:"Roboto Mono",SFMono-Regular,Consolas,Menlo,monospace;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#111614;--surface:#18201d;--fg:#e6ece9;--muted:#93a29b;--line:#2a3531;
-  --accent:#5cc2a4;--ok:#6fd19c;--bad:#f2867a;--run:#e8b04a;
+  --bg:#1e2029;--surface:#1e2029;--fg:#d5d8e2;--muted:#8f93a3;--line:#353846;--hover:rgba(255,255,255,.04);
+  --accent:#5488e8;--header:#2e303e;--header-fg:#e2e4e9;--ok:#6fd19c;--bad:#f2867a;--run:#e8b04a;
   --c0:#5cc2a4;--c1:#eb9b55;--c2:#86a3e0;--c3:#d88ab2;--c4:#b3c55c;--c5:#a597e6;--c6:#6cc3d6;--c7:#a3aaa6;color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#111614;--surface:#18201d;--fg:#e6ece9;--muted:#93a29b;--line:#2a3531;
-  --accent:#5cc2a4;--ok:#6fd19c;--bad:#f2867a;--run:#e8b04a;
+  --bg:#1e2029;--surface:#1e2029;--fg:#d5d8e2;--muted:#8f93a3;--line:#353846;--hover:rgba(255,255,255,.04);
+  --accent:#5488e8;--header:#2e303e;--header-fg:#e2e4e9;--ok:#6fd19c;--bad:#f2867a;--run:#e8b04a;
   --c0:#5cc2a4;--c1:#eb9b55;--c2:#86a3e0;--c3:#d88ab2;--c4:#b3c55c;--c5:#a597e6;--c6:#6cc3d6;--c7:#a3aaa6;color-scheme:dark}
-body{background:var(--bg);color:var(--fg);font:14px/1.5 var(--font-body)}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 var(--font-body);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 main{max-width:1500px;margin:0 auto;padding-block:24px 48px;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-h1{font:600 24px/1.2 var(--font-display);margin:0 0 4px;text-wrap:balance}
-h2{font:600 17px/1.3 var(--font-display);margin:32px 0 8px;text-wrap:balance}
+h1{font:300 32px/1.3 var(--font-display);letter-spacing:-.01em;color:var(--muted);margin:0 0 6px;text-wrap:balance}
+h2{font:300 25px/1.4 var(--font-display);letter-spacing:-.01em;margin:40px 0 12px;text-wrap:balance}
+h3{font:400 20px/1.5 var(--font-display);letter-spacing:-.01em;margin:28px 0 10px}
 .sub{color:var(--muted)}
 .now{margin:.35rem 0 0;font-size:.95rem;overflow-wrap:anywhere}
 .cards{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 14px;min-width:110px;
-  font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
-.card b{display:block;font:600 22px/1.3 var(--font-data);color:var(--fg);letter-spacing:0;text-transform:none}
-.wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:6px;min-width:0}
-table{border-collapse:collapse;width:100%;font:12.5px/1.4 var(--font-data);font-variant-numeric:tabular-nums}
-th,td{padding:5px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
-th{position:sticky;top:0;background:var(--surface);font:600 11px/1.3 var(--font-body);color:var(--muted);
-  text-transform:uppercase;letter-spacing:.04em}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:8px 14px;min-width:110px;
+  font-size:12px;color:var(--muted)}
+.card b{display:block;font:400 22px/1.3 var(--font-display);color:var(--fg);letter-spacing:0;text-transform:none}
+.wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);min-width:0}
+table{border-collapse:collapse;width:100%;font:12.8px/1.5 var(--font-body);font-variant-numeric:tabular-nums}
+th,td{padding:7px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{position:sticky;top:0;background:var(--surface);font:700 12.8px/1.4 var(--font-body);color:var(--fg)}
 td:first-child,th:first-child{text-align:left;font-family:var(--font-body)}
-tr:hover td{background:color-mix(in srgb,var(--accent) 7%,transparent)}
+tr:hover td{background:var(--hover)}
 .na{color:var(--muted)}.ok{color:var(--ok)}.bad{color:var(--bad)}.run{color:var(--run)}
 /* Vega's tooltip box: the page's colors (its own theme is light whatever the page's) */
-#vg-tooltip-element.vg-tooltip{background:var(--surface)!important;color:var(--fg)!important;border:1px solid var(--line)!important;box-shadow:0 4px 14px rgba(0,0,0,.35)!important;border-radius:6px!important;font:12px Inter,system-ui,sans-serif!important}
+#vg-tooltip-element.vg-tooltip{background:var(--surface)!important;color:var(--fg)!important;border:1px solid var(--line)!important;box-shadow:0 4px 14px rgba(0,0,0,.35)!important;border-radius:var(--radius)!important;font:12px Roboto,system-ui,sans-serif!important}
 #vg-tooltip-element.vg-tooltip td.key{color:var(--muted)!important}#vg-tooltip-element.vg-tooltip td.value{color:var(--fg)!important}#vg-tooltip-element.vg-tooltip h2{color:var(--fg)!important}
 .grp{border-left:2px solid var(--line)}
-figure{margin:14px 0;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px;min-width:0}
-figcaption{font:600 14px/1.3 var(--font-display);margin-bottom:6px}
+figure{margin:14px 0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px;min-width:0}
+figcaption{font:500 15px/1.4 var(--font-display);margin-bottom:6px}
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:12px}
-.gen{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 12px;min-width:0}
+.gen{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:10px 12px;min-width:0}
 .gen-head{display:flex;justify-content:space-between;gap:8px;font-size:13px}.gen-head span{font:12px var(--font-data)}
 .gen-prompt{color:var(--muted);font-size:12px;margin:4px 0 8px}
 .gen-media{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
@@ -2785,10 +3124,10 @@ figcaption{font:600 14px/1.3 var(--font-display);margin-bottom:6px}
 table.same-prompt td{vertical-align:middle}table.same-prompt th.prompt{white-space:normal;min-width:120px;max-width:130px;font-weight:400;font-size:12px}table.same-prompt td.num,table.same-prompt th.num{text-align:right;font-size:12px;white-space:nowrap}table.same-prompt td.eng,table.same-prompt th.eng{text-align:left;font-size:12px;white-space:normal;min-width:12ch;max-width:18ch}table.same-prompt .model{position:sticky;left:0;z-index:1;background:var(--surface);font:12px var(--font-data);white-space:nowrap}table.same-prompt img{width:120px;height:120px;object-fit:cover;border-radius:4px;display:block}ol.prompts{margin:.25rem 0 .75rem;padding-left:1.5rem;font-size:13px;color:var(--muted)}ol.prompts li{margin:.1rem 0}table.same-prompt td.gprompt,table.same-prompt th.gprompt{text-align:left}table.same-prompt td.gprompt div{min-width:26ch;max-width:34ch;text-align:left;font-size:12px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:normal}table.same-prompt td.video video{width:200px;display:block;border-radius:4px}table.same-prompt td.audio audio{width:220px;display:block}
 .vega{width:100%;min-height:120px}.vega svg{max-width:100%}
 #vg-tooltip-element{font:12px var(--font-body)}
-ul{margin:6px 0;padding-left:20px}li{margin:3px 0}code{font:12px var(--font-data)}
+ul{margin:6px 0;padding-left:20px}li{margin:3px 0}code{font:.85em var(--font-data);background:color-mix(in srgb,var(--fg) 6%,transparent);border-radius:2px;padding:0 .3em}
 .note{color:var(--muted);font-size:12px;margin-top:6px;max-width:110ch}
-.progress{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin:6px 0 4px}
-.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--line);margin:8px 0 6px}
+.progress{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;margin:6px 0 4px}
+.bar{display:flex;height:12px;border-radius:var(--radius);overflow:hidden;background:var(--line);margin:8px 0 6px}
 .bar span{display:block;height:100%}.bar .s-ok{background:var(--ok)}.bar .s-bad{background:var(--bad)}.bar .s-run{background:var(--run)}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-start}
@@ -2823,8 +3162,8 @@ table.uc-upscale img{width:auto;height:120px;max-width:260px;object-fit:contain}
 """
 
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;600'
-         '&family=Space+Grotesk:wght@600&display=swap">')
+         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Mono:wght@400;500'
+         '&display=swap">')
 
 
 def progress(plan: list[dict], rows: list[dict]) -> dict:
@@ -3092,6 +3431,12 @@ def page(run_dir: str, rows: list[dict], out_dir: str | None = None) -> str:
         tb = f"<p class=sub>The Terminal-Bench chart could not be drawn ({esc(type(exc).__name__)}: {esc(str(exc)[:200])}).</p>"
     h.append(quality_html.replace("<h2>Throughput</h2>", tb + "<h2>Throughput</h2>", 1))
     page_parts["charts"], page_parts["tb"] = quality_html, tb
+    for key, make in (("agentq", lambda: agent_quality_section(rows, shown, weights)), ("swe", lambda: swe_section(rows)),
+                      ("agent_timing", lambda: agent_timing_section(run_dir))):
+        try:
+            page_parts[key] = make()
+        except Exception as exc:  # noqa: BLE001  new data: the rest of the page still renders
+            page_parts[key] = f"<p class=sub>The {key} section could not be drawn ({esc(type(exc).__name__)}: {esc(str(exc)[:200])}).</p>"
     try:
         h.append(release_section(shown, weights))
     except Exception as exc:  # noqa: BLE001  new data: the rest of the page still renders

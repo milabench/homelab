@@ -1,0 +1,69 @@
+# Week 50 (Dec 7 – 13): see README "Add the week's update". Filled from `make whatsnew`.
+
+title = "Qwen4 in NVFP4, an Agents score, and the fine-tuning results"
+summary = """
+Qwen4 35B-A3B now also runs in NVFP4, measured on all 24 passes. Two benchmarks that had failed earlier now have results:
+DeepSeek-OCR-2, and Qwen3-8B fine-tuning with LoRA and QLoRA.
+
+The site changed too. The Agents page has a new Agent quality section. It puts the two agentic benchmarks side by
+side: Terminal-Bench 2.0 (89 tasks in a shell) and SWE-bench Verified (50 GitHub issues fixed in the project's own
+repository). It also gives an agent score: a weighted mean of the
+solve rates, with the harder benchmark weighted more. Each benchmark's weight is 1 minus its mean solve rate over the
+models that ran both. With the four models that have, that is 64.5% Terminal-Bench (a mean of 29% solved) and 35.5%
+SWE-bench (61%). On it, Qwen4 NVFP4 leads with 54.5, ahead of Qwen4 FP8 (48.7), Gemma4 31B (36.6) and Gemma4 26B (22.3). A new SWE-bench
+Verified chart shows how each task ended: solved, a patch the tests reject, the step limit, or an error. Four models have a SWE-bench result so far. Both Qwen4 builds solved 42 of 50 (84%, 95% interval 71–92%),
+Gemma4 31B solved 26 (52%) and Gemma4 26B 12 (24%). Gemma4 26B's agent looped in 28 of its 50 sessions: 16 ran out of
+steps and 7 hit the new 1 h limit per task, so the pass took 7.4 h, at 61 kJ per solve against 7 for Gemma4 31B.
+
+The SWE-bench pass is now part of the standard vLLM suite, so other models get it as they are rerun. Qwen3.8 27B's is
+running.
+
+The Fine Tuning page was empty because of a report bug: the fine-tuning benchmark's summary never reached the
+report. That is fixed, and the page now shows all six LoRA/QLoRA runs.
+"""
+
+[[model]]
+title = "Qwen4 35B-A3B (NVFP4, MTP)"
+tagline = "vLLM, NVFP4 weights, FP8 KV cache, MTP speculative decoding"
+date = 2026-12-08
+benchmarks = ["homelab-vllm-qwen4-35b-a3b-nvfp4-mtp"]
+summary = """
+The NVFP4 build of last week's Qwen4, ranked with thinking on (its better mode) like the FP8 build. Its weights take
+24.8 GiB in memory, against 37.4 GiB for FP8. It is faster: 53.5 tok/s for one user against 37.4, 188 tok/s against
+108 with 8 users, and 330 tok/s against 148 with 32. It is also more efficient: 10.1 tok/J against 5.48, and 1.96 kJ
+per LiveCodeBench solve against 3.50. Its quality is close to FP8's: a quality score of 74.6 against 75.5, and 54.9%
+against 57.7% on the full LiveCodeBench, which is within that benchmark's ±7 points at 175 problems.
+On Terminal-Bench 2.0 it solved 34 of the 89 tasks (38.2%), level with Inkling 2 Mini for the best rate measured, and
+ahead of the FP8 build's 29.2% (26 tasks). That gap is about the size of the benchmark's ±10 points, so it is not a
+clear difference. 62 of its tasks hit their time limit, against 74 for FP8.
+On SWE-bench Verified it solved 42 of the 50 issues (84%), the same as the FP8 build, and faster: a median of 3.2 minutes
+per task against 5.2, with 90% of its solves in within 17 minutes against 30. Its agent score (both benchmarks) is 54.5,
+against 48.7 for FP8. Its first SWE-bench attempt was stopped after one task (django-16263) ran for hours. The pass
+was resumed with a 1 h limit per task, and that task hit the limit. The other 49 tasks were kept from the first attempt.
+Because the pass was resumed, the page shows no wall time or energy per solve for it: those numbers would only cover
+the last attempt.
+"""
+
+[[model]]
+title = "DeepSeek-OCR-2"
+tagline = "vLLM, BF16, dedicated OCR model"
+date = 2026-12-07
+benchmarks = ["homelab-docparse-deepseek-ocr2"]
+summary = """
+Its first runs failed with a Triton kernel compilation error. Setting TRITON_ALLOW_NON_CONSTEXPR_GLOBALS=1 fixed it,
+and all three passes now succeed. It scores 75.3% on olmOCR-bench, fourth of the 20 OCR setups with a score, and 90.4% on
+OmniDocBench. It is weaker on French pages (36.5%) and handwriting (33.2%). It reads 9.1 pages/min one at a time and
+16.9 pages/min eight at once, using 86 J per page and 35.8 GiB at peak.
+"""
+
+[[model]]
+title = "Qwen3-8B fine-tuning (LoRA and QLoRA)"
+tagline = "unsloth + TRL, sequences of 2048 tokens, LoRA rank 16"
+date = 2026-12-07
+benchmarks = ["homelab-ft-qwen3-8b-lora", "homelab-ft-qwen3-8b-qlora"]
+summary = """
+The first attempts on Dec 6 were stopped at the 5400 s limit, at 73% of the run. With the limit raised to 9000 s, both
+runs finished. LoRA trains at 370 tokens/s, with a 30.4 GiB peak. QLoRA (4-bit base) trains at 360 tokens/s, with a
+19.8 GiB peak. The loss falls from 1.35 to 0.92 with LoRA and from 1.37 to 0.94 with QLoRA. QLoRA saves about a third of
+the memory for 3% of the speed.
+"""

@@ -73,7 +73,7 @@ _finetune_large:
 # --- Llama-3.2-1B base (cached, 2.5 GB): continuity with homelab-llm-ft-unsloth, the fast smoke point ---
 
 homelab-ft-llama32-1b-lora:
-  release_date: 2024-09-25  # unsloth/Llama-3.2-1B: first published on Hugging Face
+  release_date: "2024-09-25"  # unsloth/Llama-3.2-1B: first published on Hugging Face
   inherits: _finetune
   enabled: true
   weight: 1
@@ -84,7 +84,7 @@ homelab-ft-llama32-1b-lora:
     --model_revision: 9535bd9b1d1dea6acafbdc4813b728796aeb28da
 
 homelab-ft-llama32-1b-qlora:
-  release_date: 2024-09-25  # unsloth/Llama-3.2-1B: first published on Hugging Face
+  release_date: "2024-09-25"  # unsloth/Llama-3.2-1B: first published on Hugging Face
   inherits: _finetune
   enabled: true
   weight: 1
@@ -98,7 +98,7 @@ homelab-ft-llama32-1b-qlora:
 # --- Gemma 4 E4B-it (cached, 15 GB incl. vision / audio towers): the small on-device model; text layers only ---
 
 homelab-ft-gemma4-e4b-lora:
-  release_date: 2026-03-02  # google/gemma-4-E4B-it: first published on Hugging Face
+  release_date: "2026-03-02"  # google/gemma-4-E4B-it: first published on Hugging Face
   inherits: _finetune
   enabled: true
   weight: 1
@@ -109,7 +109,7 @@ homelab-ft-gemma4-e4b-lora:
     --model_revision: 4ecc2ba63bcac23ba4a767fc87025b1450f84c9c
 
 homelab-ft-gemma4-e4b-qlora:
-  release_date: 2026-03-02  # google/gemma-4-E4B-it: first published on Hugging Face
+  release_date: "2026-03-02"  # google/gemma-4-E4B-it: first published on Hugging Face
   inherits: _finetune
   enabled: true
   weight: 1
@@ -123,7 +123,7 @@ homelab-ft-gemma4-e4b-qlora:
 # --- Qwen3-8B (download 16.4 GB): the canonical "fine-tune an 8B" point, unsloth's most optimized dense arch ---
 
 homelab-ft-qwen3-8b-lora:
-  release_date: 2025-04-27  # Qwen/Qwen3-8B: first published on Hugging Face
+  release_date: "2025-04-27"  # Qwen/Qwen3-8B: first published on Hugging Face
   inherits: _finetune
   max_duration: 9000  # ~22 s/step x 310 steps + load: 5400 killed it at 73% (2026-12-06)
   enabled: true
@@ -135,7 +135,7 @@ homelab-ft-qwen3-8b-lora:
     --model_revision: b968826d9c46dd6066d109eabc6255188de91218
 
 homelab-ft-qwen3-8b-qlora:
-  release_date: 2025-04-27  # Qwen/Qwen3-8B: first published on Hugging Face
+  release_date: "2025-04-27"  # Qwen/Qwen3-8B: first published on Hugging Face
   inherits: _finetune
   max_duration: 9000  # ~22 s/step x 310 steps + load: 5400 killed it at 73% (2026-12-06)
   enabled: true
@@ -151,7 +151,7 @@ homelab-ft-qwen3-8b-qlora:
 # Needs transformers >= 5.15 (muse_glimmer): the unsloth venv has 5.5 -> reinstall it on unsloth >= 2026.11 ---
 
 homelab-ft-muse-glimmer-30b-lora:
-  release_date: 2026-08-09  # meta-models/Muse-Glimmer-30B: first published on Hugging Face
+  release_date: "2026-08-09"  # meta-models/Muse-Glimmer-30B: first published on Hugging Face
   inherits: _finetune_large
   enabled: false  # unsloth venv: transformers 5.5 has no muse_glimmer (needs >= 5.15)
   weight: 1
@@ -162,7 +162,7 @@ homelab-ft-muse-glimmer-30b-lora:
     --model_revision: cec94fcfd6512f2cfe708138c32533b346ea4f69
 
 homelab-ft-muse-glimmer-30b-qlora:
-  release_date: 2026-08-09  # meta-models/Muse-Glimmer-30B: first published on Hugging Face
+  release_date: "2026-08-09"  # meta-models/Muse-Glimmer-30B: first published on Hugging Face
   inherits: _finetune_large
   enabled: false  # same venv requirement as the LoRA run
   weight: 1
@@ -179,7 +179,7 @@ homelab-ft-muse-glimmer-30b-qlora:
 # fallback is slow. Needs transformers >= 5.8 (qwen3_5 is in 5.5 but Qwen3.8 checkpoints were made with 5.8). ---
 
 homelab-ft-qwen38-27b-qlora:
-  release_date: 2026-08-05  # Qwen/Qwen3.8-27B: first published on Hugging Face
+  release_date: "2026-08-05"  # Qwen/Qwen3.8-27B: first published on Hugging Face
   inherits: _finetune_large
   enabled: false  # 22.4 GB download + fla / causal-conv1d kernels: user decision
   weight: 1
@@ -191,7 +191,7 @@ homelab-ft-qwen38-27b-qlora:
     --load_in_4bit: true
 
 homelab-ft-qwen38-27b-lora:
-  release_date: 2026-08-05  # Qwen/Qwen3.8-27B: first published on Hugging Face
+  release_date: "2026-08-05"  # Qwen/Qwen3.8-27B: first published on Hugging Face
   inherits: _finetune_large
   enabled: false  # 55.6 GB bf16 download
   weight: 1
@@ -205,7 +205,7 @@ homelab-ft-qwen38-27b-lora:
 # 62.1 GB download: unsloth does not train on the cached MXFP4 checkpoint directly) ---
 
 homelab-ft-gptoss-120b-qlora:
-  release_date: 2025-08-04  # openai/gpt-oss-120b: first published on Hugging Face
+  release_date: "2025-08-04"  # openai/gpt-oss-120b: first published on Hugging Face
   inherits: _finetune_large
   enabled: false  # 62.1 GB download: user decision
   weight: 1

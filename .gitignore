@@ -2,3 +2,6 @@ __pycache__/
 *.pyc
 *.tmp
 .publish/
+# agents' scratch space (agents/README.md): only its README is tracked
+/workspace/*
+!/workspace/README.md

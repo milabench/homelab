@@ -84,7 +84,7 @@ _tts:
 # --- Kokoro-82M (Apache-2.0, 0.36 GB): StyleTTS2-style, fp32, one forward per <=510-phoneme chunk.
 # Stock deploy: max_num_seqs 4, requests of a step run one after another (no batched forward yet). ---
 homelab-tts-kokoro-82m:
-  release_date: 2024-12-26  # hexgrad/Kokoro-82M: first published on Hugging Face
+  release_date: "2024-12-26"  # hexgrad/Kokoro-82M: first published on Hugging Face
   inherits: _tts
   enabled: true
   weight: 1
@@ -99,7 +99,7 @@ homelab-tts-kokoro-82m:
 # --- Qwen3-TTS 12 Hz (Apache-2.0): talker LM -> code2wav, async-chunk streaming (stock qwen3_tts.yaml,
 # Model Runner V2). CustomVoice checkpoints: nine preset speakers; "ryan" is a native English one. ---
 homelab-tts-qwen3-tts-0.6b:
-  release_date: 2026-01-21  # Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice: first published on Hugging Face
+  release_date: "2026-01-21"  # Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice: first published on Hugging Face
   inherits: _tts
   enabled: true
   weight: 1
@@ -114,7 +114,7 @@ homelab-tts-qwen3-tts-0.6b:
       --language: English
 
 homelab-tts-qwen3-tts-1.7b:
-  release_date: 2026-01-21  # Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice: first published on Hugging Face
+  release_date: "2026-01-21"  # Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice: first published on Hugging Face
   inherits: homelab-tts-qwen3-tts-0.6b
   url: https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice
   server:
@@ -125,7 +125,7 @@ homelab-tts-qwen3-tts-1.7b:
 # --- VoxCPM2 (Apache-2.0, 5 GB): tokenizer-free diffusion-autoregressive TTS, 48 kHz. No preset voice:
 # plain text gets the model's own default voice (fixed seed per request). ---
 homelab-tts-voxcpm2:
-  release_date: 2026-04-03  # openbmb/VoxCPM2: first published on Hugging Face
+  release_date: "2026-04-03"  # openbmb/VoxCPM2: first published on Hugging Face
   inherits: _tts
   enabled: true
   weight: 1
@@ -138,7 +138,7 @@ homelab-tts-voxcpm2:
 # --- Voxtral-4B-TTS-2603 (CC-BY-NC-4.0, 8 GB): Mistral, generator -> audio tokenizer, preset voice
 # embeddings (voice_embedding/*.pt). Mistral-format checkpoint (params.json, tekken.json). ---
 homelab-tts-voxtral-4b:
-  release_date: 2025-11-17  # mistralai/Voxtral-4B-TTS-2603: first published on Hugging Face
+  release_date: "2025-11-17"  # mistralai/Voxtral-4B-TTS-2603: first published on Hugging Face
   inherits: _tts
   enabled: true
   weight: 1
@@ -154,7 +154,7 @@ homelab-tts-voxtral-4b:
 # --- Breeze-TTS-2 (BreezeBlue research & non-commercial license, 7.7 GB): top open-weights model of the
 # Speech Arena in Aug 2026. Without a reference recording it runs VoiceDesign: the voice comes from a prompt. ---
 homelab-tts-breeze-tts2:
-  release_date: 2026-08-25  # BreezeBlue/Breeze-TTS-2: first published on Hugging Face
+  release_date: "2026-08-25"  # BreezeBlue/Breeze-TTS-2: first published on Hugging Face
   inherits: _tts
   enabled: true
   weight: 1
@@ -170,7 +170,7 @@ homelab-tts-breeze-tts2:
 # --- Higgs Audio v3 TTS 4B (Boson research & non-commercial license, 9.3 GB): Qwen3 backbone + audio codec
 # head. Stock deploy higgs_multimodal_qwen3.yaml (= its high-throughput profile); plain text, default voice. ---
 homelab-tts-higgs-audio-v3-4b:
-  release_date: 2026-06-04  # bosonai/higgs-audio-v3-tts-4b: first published on Hugging Face
+  release_date: "2026-06-04"  # bosonai/higgs-audio-v3-tts-4b: first published on Hugging Face
   inherits: _tts
   enabled: true
   weight: 1
@@ -185,7 +185,7 @@ homelab-tts-higgs-audio-v3-4b:
 # the open-weights Speech Arena leader since Oct 2026, and the largest TTS here. Stock fish_omni.yaml: both
 # stages share the GPU through a private CUDA MPS daemon (check it starts on the GB10). ---
 homelab-tts-fish-drama3:
-  release_date: 2026-10-01  # fishaudio/drama-3: first published on Hugging Face
+  release_date: "2026-10-01"  # fishaudio/drama-3: first published on Hugging Face
   inherits: _tts
   enabled: true
   weight: 1
@@ -202,7 +202,7 @@ homelab-tts-fish-drama3:
 # (32 unmasking steps, then DAC), 600+ languages. Its deploy names openai/whisper-large-v3-turbo as an ASR helper:
 # only loaded for a reference recording without its transcript, never here. ---
 homelab-tts-omnivoice:
-  release_date: 2026-03-30  # k2-fsa/OmniVoice: first published on Hugging Face
+  release_date: "2026-03-30"  # k2-fsa/OmniVoice: first published on Hugging Face
   inherits: _tts
   enabled: true
   weight: 1
@@ -242,7 +242,7 @@ _voice_omni:
 # fractions add up to 0.72 (under the Spark's 0.75 cap: MILABENCH_GPU_MEMORY_FRACTION_MAX clamps each stage
 # of the JSON, not their sum). DISABLED: 70 GB download, and the one-device layout is unverified. ---
 homelab-voice-qwen3-omni-30b:
-  release_date: 2025-09-20  # Qwen/Qwen3-Omni-30B-A3B-Instruct: first published on Hugging Face
+  release_date: "2025-09-20"  # Qwen/Qwen3-Omni-30B-A3B-Instruct: first published on Hugging Face
   inherits: _voice_omni
   enabled: false
   weight: 1
@@ -257,7 +257,7 @@ homelab-voice-qwen3-omni-30b:
 # 0.55 + 0.15 + 0.18 = 0.88: the overrides bring it to 0.72, under the Spark's 0.75 cap.
 # DISABLED: unverified; the smaller omni size point, with or instead of Qwen3-Omni. ---
 homelab-voice-minicpm-o-4.5:
-  release_date: 2026-02-03  # openbmb/MiniCPM-o-4_5: first published on Hugging Face
+  release_date: "2026-02-03"  # openbmb/MiniCPM-o-4_5: first published on Hugging Face
   inherits: _voice_omni
   enabled: false
   weight: 1

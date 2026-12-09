@@ -119,6 +119,45 @@ You need the hardware for this part. The steps below are what produced `runs/GB1
    python3 report/report.py runs/<machine>/<run> && python3 report/build_site.py --machine <machine> --out docs
    ```
 
+### SWE-bench time limit
+
+From 2026-12-08, each SWE-bench task also has 1 hour of wall-clock (`time_limit: 3600` in the `swebench` pass
+of `configs/homelab/text.yaml`), on top of the 250-step limit. A task over the limit stops before its next model
+call and counts as unsolved. The pass summary reports it as `time_limit`, next to `step_limit`. Earlier SWE-bench
+results ran without it.
+
+**Why:** mini-swe-agent starts each task's container as `sleep 2h`. One task (Qwen4 NVFP4, `django__django-16263`)
+was still running when its container expired. The agent then kept querying the model against a dead container until
+the step limit, for hours, and the pass waited for it. Killing the agent loses the pass, because the grading runs
+only after the agent exits.
+
+**The change** is in milabench's `benchmate/benchmate/benchserve/swebench.py` (uncommitted on `xpu` when this was
+written). If your checkout doesn't read `time_limit`, add two overrides to the `mini-swe-agent swebench` command it
+builds (mini-swe-agent 2.x):
+
+```python
+time_limit = int(spec.get("time_limit", 3600))
+agent += ["-c", f"agent.wall_time_limit_seconds={time_limit}",
+          # the container must outlive the agent: mini-swe-agent runs `sleep <container_timeout>`, default 2h
+          "-c", f"environment.container_timeout={time_limit + 1800 if time_limit else 6 * 3600}s"]
+```
+
+Then count `TimeExceeded` as its own status in the summary: `"time_limit": statuses.get("TimeExceeded", 0)`,
+and subtract it from `errors`. `time_limit: 0` turns the limit off.
+
+**Resuming a pass.** The same change makes the pass resumable. Before it, a killed or crashed agent lost every
+task, because `subprocess.run(agent, check=True)` raised before the grading.
+- Run the agent with `check=False`.
+- Grade whatever `trajectories/preds.json` holds. Tasks that didn't finish show as `missing` and count in `errors`.
+- Push that summary with `partial: true`, then fail the pass so the queue reruns it.
+
+A rerun (milabench `RESUME`) uses the same trajectories folder. mini-swe-agent skips every task already in
+`preds.json`, so only the unfinished tasks run again. Each attempt's wall time is appended to
+`trajectories/agent_attempts.jsonl`. `agent_hours` is the sum of those, or a line's `counted_seconds` if it has
+one. The first use of this was Qwen4 NVFP4 on 2026-12-08: its killed attempt counts until 10:35, when its other 49
+tasks were done. To check that a run had it: the pass's `AGENT (...)` line in
+the benchmark's output carries `agent.wall_time_limit_seconds=`, and its `agent_summary` has `time_limit_setting`.
+
 Rerunning won't reproduce the numbers exactly. Speeds depend on the driver, CUDA, vLLM and llama.cpp versions
 (the server command of each benchmark is in its `.data` file's config event), and on temperature: a small
 machine throttles under sustained load (the GB10 does).

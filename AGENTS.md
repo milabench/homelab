@@ -4,6 +4,14 @@ How to add results to the homelab report: run benchmarks, bring their results in
 weekly update, and rebuild the site. The README explains what the report is and how the data and energy are
 computed. This file covers the steps and the rules. `make help` lists every target.
 
+## Roles
+
+Four agents share the work, each in its own session: the **implementer** (configs, report code, benchmark code in
+its own milabench clone), the **scout** (the week's new models), the **queue manager** (runs the benchmarks, keeps
+`QUEUE.md` and `PREV.md`) and the **reporter** (new results into the repo, the site, the weekly update). Read this
+file, then your role's file in [agents/](agents/README.md): who owns which files, and how to send another role a
+request. Agents keep their working state in `workspace/`, which git ignores.
+
 ## Rules
 
 - **One benchmark run at a time per machine.** The GPU memory is shared with the rest of the machine, and two runs

@@ -23,7 +23,7 @@ include:
   - _base.yaml
 
 homelab-flux-image:
-  release_date: 2024-07-31  # black-forest-labs/FLUX.1-schnell: first published on Hugging Face
+  release_date: "2024-07-31"  # black-forest-labs/FLUX.1-schnell: first published on Hugging Face
   inherits: _inference
   tags:
     - image
@@ -48,7 +48,7 @@ homelab-flux-image:
     --batch_size: 1
 
 homelab-comfyui-flux-schnell:
-  release_date: 2024-08-04  # Comfy-Org/FLUX1-schnell: first published on Hugging Face
+  release_date: "2024-08-04"  # Comfy-Org/FLUX1-schnell: first published on Hugging Face
   name: homelab-comfyui-flux-schnell
   tags:
     - image
@@ -61,7 +61,7 @@ homelab-comfyui-flux-schnell:
     --set: CKPT=flux1-schnell-fp8.safetensors
 
 homelab-comfyui-flux-dev-fp8:
-  release_date: 2024-08-03  # Comfy-Org/flux1-dev: first published on Hugging Face
+  release_date: "2024-08-03"  # Comfy-Org/flux1-dev: first published on Hugging Face
   name: homelab-comfyui-flux-dev-fp8
   tags:
     - image
@@ -74,7 +74,7 @@ homelab-comfyui-flux-dev-fp8:
     --set: CKPT=flux1-dev-fp8.safetensors
 
 homelab-comfyui-z-image-turbo:
-  release_date: 2025-11-26  # Comfy-Org/z_image_turbo: first published on Hugging Face
+  release_date: "2025-11-26"  # Comfy-Org/z_image_turbo: first published on Hugging Face
   name: homelab-comfyui-z-image-turbo
   tags:
     - image
@@ -95,7 +95,7 @@ homelab-comfyui-z-image-turbo:
       - LORA=z_image_turbo_distill_patch_lora_bf16.safetensors
 
 homelab-comfyui-krea2-turbo:
-  release_date: 2026-06-16  # Comfy-Org/Krea-2: first published on Hugging Face
+  release_date: "2026-06-16"  # Comfy-Org/Krea-2: first published on Hugging Face
   name: homelab-comfyui-krea2-turbo
   tags:
     - image
@@ -133,7 +133,7 @@ homelab-comfyui-pony-v6:
 # -----------------------------------------------------------------------------
 
 homelab-omni-flux-dev-fp8:
-  release_date: 2024-07-31  # black-forest-labs/FLUX.1-dev: first published on Hugging Face
+  release_date: "2024-07-31"  # black-forest-labs/FLUX.1-dev: first published on Hugging Face
   inherits: _omni
   enabled: true
   weight: 1
@@ -155,7 +155,7 @@ homelab-omni-flux-dev-fp8:
 
 # Lossy step caching (cache-dit: reuses DiT block outputs across steps): faster, slightly different images
 homelab-omni-flux-dev-fp8-cachedit:
-  release_date: 2024-07-31  # black-forest-labs/FLUX.1-dev: first published on Hugging Face
+  release_date: "2024-07-31"  # black-forest-labs/FLUX.1-dev: first published on Hugging Face
   inherits: homelab-omni-flux-dev-fp8
   tags:
     - cachedit
@@ -164,7 +164,7 @@ homelab-omni-flux-dev-fp8-cachedit:
       --cache-backend: cache_dit
 
 homelab-omni-flux-schnell-fp8:
-  release_date: 2024-07-31  # black-forest-labs/FLUX.1-schnell: first published on Hugging Face
+  release_date: "2024-07-31"  # black-forest-labs/FLUX.1-schnell: first published on Hugging Face
   inherits: _omni
   enabled: true
   weight: 1
@@ -184,7 +184,7 @@ homelab-omni-flux-schnell-fp8:
       --guidance: 0.0
 
 homelab-omni-z-image-turbo:
-  release_date: 2025-11-25  # Tongyi-MAI/Z-Image-Turbo: first published on Hugging Face
+  release_date: "2025-11-25"  # Tongyi-MAI/Z-Image-Turbo: first published on Hugging Face
   inherits: _omni
   enabled: true
   weight: 1
@@ -440,7 +440,7 @@ homelab-comfyui-qwen-image-21-int8:
 
 # vLLM-Omni (QwenImage21Pipeline): one 33 GB snapshot for bf16 and online fp8
 homelab-omni-qwen-image-21-bf16:
-  release_date: 2026-09-14  # Qwen/Qwen-Image-2.1: first published on Hugging Face
+  release_date: "2026-09-14"  # Qwen/Qwen-Image-2.1: first published on Hugging Face
   inherits: _omni
   enabled: true
   weight: 1
@@ -473,7 +473,7 @@ homelab-omni-qwen-image-21-fp8:
 # -----------------------------------------------------------------------------
 
 homelab-omni-hunyuan-image3-mxfp4:
-  release_date: 2026-01-25  # tencent/HunyuanImage-3.0-Instruct-Distil: first published on Hugging Face
+  release_date: "2026-01-25"  # tencent/HunyuanImage-3.0-Instruct-Distil: first published on Hugging Face
   inherits: _omni
   enabled: false
   weight: 1
@@ -509,7 +509,7 @@ homelab-omni-hunyuan-image3-mxfp4-rec:
 # (not inherited from the mxfp4 entry: omni/prepare.py takes the first non-flag argv value with a "/"
 # as the model, so the model must come before --deploy-config's path)
 homelab-omni-hunyuan-image3-mxfp8:
-  release_date: 2026-01-25  # tencent/HunyuanImage-3.0-Instruct-Distil: first published on Hugging Face
+  release_date: "2026-01-25"  # tencent/HunyuanImage-3.0-Instruct-Distil: first published on Hugging Face
   inherits: _omni
   enabled: false
   weight: 1
