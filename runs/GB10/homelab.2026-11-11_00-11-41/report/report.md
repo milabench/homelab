@@ -1,6 +1,6 @@
 # Homelab run `homelab.2026-11-11_00-11-41`
 
-625 results: failed 19, killed-oom 7, missing-end 2, ok 596, running 1
+915 results: failed 45, killed-oom 9, missing-end 10, ok 851
 
 ## Serving (per pass)
 
@@ -102,13 +102,86 @@
 | homelab-embed-qwen3-8b-fp8-runtime.doc8k-b4 | 15.2 | 0.0 |  | 19234 |  | 74.5 | 7.7 | 51.7 | 44.4 | 6.8 |  |
 | homelab-embed-qwen3-8b-fp8-runtime.query-c1 | 15.2 | 0.0 |  | 41 |  | 70.2 | 7.7 | 51.7 | 24.3 | 0.2 |  |
 | homelab-embed-qwen3-8b-fp8-runtime.query-c32 | 15.2 | 0.0 |  | 193 |  | 70.1 | 7.7 | 51.7 | 52.2 | 0.6 |  |
+| homelab-llamacpp-bonsai25-27b-q2-conc1 | 0.0 | 25.6 | 27.0 | 1309 | 37.0 | 18.9 |  |  | 36.0 | 3.5 | 0.73 |
+| homelab-llamacpp-bonsai25-27b-q2-conc4 | 0.0 | 69.5 | 20.0 | 4079 | 49.9 | 28.1 |  |  | 47.1 | 6.8 | 1.50 |
+| homelab-llamacpp-bonsai25-27b-q2-mtp-conc1 | 0.0 | 49.1 | 51.3 | 1363 | 19.5 | 20.1 |  |  | 46.0 | 2.3 | 1.10 |
+| homelab-llamacpp-bonsai25-27b-q2-mtp-conc4 | 0.0 | 91.4 | 27.3 | 1578 | 36.6 | 29.2 |  |  | 41.5 | 4.6 | 2.24 |
 | homelab-llamacpp-deepseek-v4-flash-q2-conc1 | 0.0 | 17.6 | 18.7 | 2517 | 53.4 | 102.5 |  |  | 33.6 | 4.9 | 0.52 |
 | homelab-llamacpp-deepseek-v4-flash-q2-conc4 | 0.0 | 37.1 | 10.4 | 6668 | 95.8 | 105.0 |  |  | 39.9 | 10.9 | 0.94 |
+| homelab-llamacpp-drtulu2-4b-bf16-conc1 | 9.1 | 27.5 | 27.9 | 297 | 35.8 | 18.9 |  |  | 27.0 | 2.5 | 1.03 |
+| homelab-llamacpp-drtulu2-4b-bf16-conc4 | 9.1 | 88.9 | 23.3 | 1135 | 43.0 | 22.7 |  |  | 23.6 | 2.7 | 3.82 |
+| homelab-llamacpp-drtulu2-4b-iq2m-conc1 | 9.1 | 88.2 | 92.3 | 318 | 10.8 | 11.4 |  |  | 34.8 | 1.0 | 2.56 |
+| homelab-llamacpp-drtulu2-4b-iq2m-conc4 | 9.1 | 231.1 | 64.3 | 969 | 15.5 | 15.1 |  |  | 39.2 | 1.7 | 6.02 |
+| homelab-llamacpp-drtulu2-4b-iq4xs-conc1 | 9.1 | 71.6 | 73.5 | 259 | 13.6 | 12.6 |  |  | 30.3 | 1.1 | 2.42 |
+| homelab-llamacpp-drtulu2-4b-iq4xs-conc4 | 9.1 | 217.2 | 58.9 | 788 | 17.0 | 16.3 |  |  | 35.1 | 1.6 | 6.24 |
+| homelab-llamacpp-drtulu2-4b-q3km-conc1 | 9.1 | 73.4 | 76.4 | 308 | 13.1 | 11.9 |  |  | 33.7 | 1.1 | 2.33 |
+| homelab-llamacpp-drtulu2-4b-q3km-conc4 | 9.1 | 227.5 | 63.0 | 936 | 15.9 | 15.7 |  |  | 31.3 | 1.3 | 7.88 |
+| homelab-llamacpp-drtulu2-4b-q4km-conc1 | 9.1 | 63.7 | 65.3 | 285 | 15.3 | 12.8 |  |  | 33.7 | 1.3 | 1.95 |
+| homelab-llamacpp-drtulu2-4b-q4km-conc4 | 9.1 | 196.4 | 53.3 | 846 | 18.8 | 16.6 |  |  | 27.2 | 1.4 | 7.47 |
+| homelab-llamacpp-drtulu2-4b-q5km-conc1 | 9.1 | 56.7 | 58.1 | 286 | 17.2 | 13.4 |  |  | 32.5 | 1.4 | 1.80 |
+| homelab-llamacpp-drtulu2-4b-q5km-conc4 | 9.1 | 178.8 | 49.1 | 1099 | 20.4 | 17.2 |  |  | 27.1 | 1.5 | 6.65 |
+| homelab-llamacpp-drtulu2-4b-q6k-conc1 | 9.1 | 51.8 | 53.2 | 315 | 18.8 | 13.9 |  |  | 31.6 | 1.5 | 1.70 |
+| homelab-llamacpp-drtulu2-4b-q6k-conc4 | 9.1 | 164.1 | 44.1 | 943 | 22.7 | 17.6 |  |  | 29.1 | 1.8 | 5.79 |
+| homelab-llamacpp-drtulu2-4b-q8-conc1 | 9.1 | 46.2 | 47.2 | 289 | 21.2 | 14.5 |  |  | 27.3 | 1.5 | 1.74 |
+| homelab-llamacpp-drtulu2-4b-q8-conc4 | 9.1 | 150.3 | 40.8 | 1056 | 24.5 | 18.2 |  |  | 25.2 | 1.7 | 6.09 |
 | homelab-llamacpp-gemma4-q4-native-conc1 | 43.3 | 64.6 | 68.7 | 464 | 14.6 | 25.1 |  |  | 52.3 | 2.0 | 1.24 |
 | homelab-llamacpp-gemma4-q4-native-conc8 | 43.3 | 130.5 | 19.4 | 4141 | 51.5 | 36.0 |  |  | 52.4 | 7.9 | 2.50 |
 | homelab-llamacpp-glm53-flash-q2-conc1 |  | 16.1 | 17.2 | 2681 | 58.1 | 109.8 |  |  | 32.2 | 5.1 | 0.50 |
 | homelab-llamacpp-gptoss-q4xl-native-conc1 |  | 73.6 | 83.1 | 244 | 12.0 | 19.1 |  |  | 61.7 | 1.8 | 1.25 |
 | homelab-llamacpp-gptoss-q4xl-native-conc8 |  | 136.5 | 19.0 | 1582 | 52.5 | 22.5 |  |  | 64.0 | 8.8 | 2.17 |
+| homelab-llamacpp-inkling2-mini-bf16-conc1 | 20.2 | 19.8 | 20.6 | 1310 | 48.5 | 60.3 |  |  | 24.3 | 3.1 | 0.83 |
+| homelab-llamacpp-inkling2-mini-bf16-conc32 | 20.2 | 44.1 | 1.4 | 23450 | 697.4 | 87.3 |  |  | 38.1 | 70.5 | 1.16 |
+| homelab-llamacpp-inkling2-mini-bf16-conc8 | 20.2 | 37.1 | 5.0 | 8842 | 200.6 | 71.2 |  |  | 28.2 | 15.5 | 1.32 |
+| homelab-llamacpp-mallard10-27b-bf16-conc1 | 0.0 | 4.3 | 4.4 | 1620 | 229.3 | 62.4 |  |  | 25.0 | 14.7 | 0.17 |
+| homelab-llamacpp-mallard10-27b-bf16-conc4 | 0.0 | 13.7 | 3.5 | 5594 | 282.4 | 70.8 |  |  | 25.2 | 18.8 | 0.54 |
+| homelab-llamacpp-mallard10-27b-q8-conc1 | 0.0 | 7.2 | 7.3 | 1579 | 136.4 | 38.4 |  |  | 27.7 | 9.8 | 0.26 |
+| homelab-llamacpp-mallard10-27b-q8-conc4 | 0.0 | 22.3 | 5.9 | 5588 | 168.9 | 46.8 |  |  | 34.5 | 15.8 | 0.65 |
+| homelab-llamacpp-mallard10-27b-ud-q2kxl-conc1 | 0.0 | 16.1 | 16.8 | 1633 | 59.7 | 20.6 |  |  | 39.4 | 6.2 | 0.41 |
+| homelab-llamacpp-mallard10-27b-ud-q2kxl-conc4 | 0.0 | 44.6 | 12.6 | 5553 | 79.1 | 28.4 |  |  | 46.2 | 10.5 | 0.97 |
+| homelab-llamacpp-mallard10-27b-ud-q3kxl-conc1 | 0.0 | 12.9 | 13.3 | 1575 | 75.3 | 23.6 |  |  | 36.0 | 7.1 | 0.36 |
+| homelab-llamacpp-mallard10-27b-ud-q3kxl-conc4 | 0.0 | 38.6 | 10.7 | 5346 | 93.7 | 32.0 |  |  | 42.5 | 11.2 | 0.92 |
+| homelab-llamacpp-mallard10-27b-ud-q4kxl-conc1 | 0.0 | 10.4 | 10.7 | 1598 | 93.6 | 27.8 |  |  | 33.0 | 8.0 | 0.32 |
+| homelab-llamacpp-mallard10-27b-ud-q4kxl-conc4-60k | 0.0 | 2.1 | 0.7 | 150179 | 1342.2 | 40.0 |  |  | 48.6 | 46.3 | 0.04 |
+| homelab-llamacpp-mallard10-27b-ud-q4kxl-conc4 | 0.0 | 32.0 | 8.7 | 5424 | 114.8 | 36.2 |  |  | 44.9 | 14.3 | 0.72 |
+| homelab-llamacpp-mallard10-27b-ud-q4kxl-ctx128k | 0.0 | 1.5 | 11.1 | 221386 | 89.8 | 38.1 |  |  | 51.0 | 26.0 | 0.03 |
+| homelab-llamacpp-mallard10-27b-ud-q4kxl-mtp-conc1 | 0.0 | 17.9 | 19.5 | 1681 | 51.4 | 33.6 |  |  | 38.6 | 5.5 | 0.47 |
+| homelab-llamacpp-mallard10-27b-ud-q4kxl-mtp-conc4 | 0.0 | 40.3 | 11.2 | 3736 | 88.9 | 47.6 |  |  | 33.3 | 8.4 | 1.22 |
+| homelab-llamacpp-mallard10-27b-ud-q6kxl-conc1 | 0.0 | 7.8 | 7.9 | 1736 | 126.0 | 35.0 |  |  | 31.8 | 10.4 | 0.25 |
+| homelab-llamacpp-mallard10-27b-ud-q6kxl-conc4 | 0.0 | 23.7 | 6.3 | 5965 | 158.0 | 43.4 |  |  | 38.4 | 16.6 | 0.62 |
+| homelab-llamacpp-mallard10-9b-bf16-conc1 | 0.0 | 13.5 | 13.7 | 526 | 73.3 | 26.9 |  |  | 24.5 | 4.6 | 0.56 |
+| homelab-llamacpp-mallard10-9b-bf16-conc4 | 0.0 | 43.4 | 11.3 | 1920 | 88.8 | 30.3 |  |  | 25.1 | 5.9 | 1.74 |
+| homelab-llamacpp-mallard10-9b-q8-conc1 | 0.0 | 23.4 | 23.9 | 561 | 41.8 | 18.9 |  |  | 29.4 | 3.2 | 0.80 |
+| homelab-llamacpp-mallard10-9b-q8-conc4 | 0.0 | 73.5 | 19.6 | 1878 | 51.0 | 22.4 |  |  | 33.2 | 4.6 | 2.23 |
+| homelab-llamacpp-mallard10-9b-ud-q2kxl-conc1 | 0.0 | 47.9 | 49.8 | 517 | 20.1 | 13.1 |  |  | 40.3 | 2.1 | 1.23 |
+| homelab-llamacpp-mallard10-9b-ud-q2kxl-conc4 | 0.0 | 135.6 | 38.6 | 1861 | 25.9 | 16.6 |  |  | 47.1 | 3.5 | 2.91 |
+| homelab-llamacpp-mallard10-9b-ud-q3kxl-conc1 | 0.0 | 39.5 | 40.7 | 509 | 24.6 | 14.1 |  |  | 36.4 | 2.3 | 1.10 |
+| homelab-llamacpp-mallard10-9b-ud-q3kxl-conc4 | 0.0 | 117.3 | 34.4 | 2657 | 29.1 | 17.5 |  |  | 43.2 | 3.7 | 2.76 |
+| homelab-llamacpp-mallard10-9b-ud-q4kxl-conc1 | 0.0 | 32.3 | 33.2 | 533 | 30.1 | 15.4 |  |  | 34.7 | 2.7 | 0.95 |
+| homelab-llamacpp-mallard10-9b-ud-q4kxl-conc4 | 0.0 | 98.9 | 27.1 | 1844 | 37.0 | 18.9 |  |  | 44.1 | 4.5 | 2.26 |
+| homelab-llamacpp-mallard10-9b-ud-q4kxl-mtp-conc1 | 0.0 | 43.0 | 45.5 | 584 | 22.0 | 19.7 |  |  | 35.9 | 2.1 | 1.22 |
+| homelab-llamacpp-mallard10-9b-ud-q4kxl-mtp-conc4 | 0.0 | 89.4 | 26.9 | 2245 | 37.2 | 27.3 |  |  | 27.9 | 3.0 | 3.26 |
+| homelab-llamacpp-mallard10-9b-ud-q6kxl-conc1 | 0.0 | 25.1 | 25.7 | 582 | 39.0 | 17.8 |  |  | 32.8 | 3.3 | 0.78 |
+| homelab-llamacpp-mallard10-9b-ud-q6kxl-conc4 | 0.0 | 77.9 | 21.0 | 2003 | 47.7 | 21.3 |  |  | 38.4 | 5.0 | 2.04 |
+| homelab-llamacpp-mellum21-instruct-bf16-conc1 | 0.0 | 45.8 | 47.1 | 402 | 21.2 | 32.7 |  |  | 24.4 | 1.3 | 1.92 |
+| homelab-llamacpp-mellum21-instruct-bf16-conc4 | 0.0 | 81.7 | 21.2 | 1022 | 47.1 | 35.2 |  |  | 23.5 | 2.9 | 3.50 |
+| homelab-llamacpp-mellum21-instruct-mxfp4-conc1 | 0.0 | 100.2 | 108.3 | 220 | 9.2 | 15.1 |  |  | 29.8 | 0.8 | 3.20 |
+| homelab-llamacpp-mellum21-instruct-mxfp4-conc4 | 0.0 | 186.7 | 50.8 | 636 | 19.7 | 17.5 |  |  | 32.9 | 1.8 | 5.69 |
+| homelab-llamacpp-mellum21-instruct-q4km-conc1 | 0.0 | 99.8 | 108.0 | 245 | 9.3 | 16.1 |  |  | 29.7 | 0.7 | 3.66 |
+| homelab-llamacpp-mellum21-instruct-q4km-conc4 | 0.0 | 168.7 | 47.0 | 998 | 21.3 | 18.5 |  |  | 29.9 | 1.8 | 5.69 |
+| homelab-llamacpp-mellum21-instruct-q8-conc1 | 0.0 | 76.2 | 78.4 | 288 | 12.8 | 21.8 |  |  | 26.1 | 0.9 | 2.99 |
+| homelab-llamacpp-mellum21-instruct-q8-conc4 | 0.0 | 118.0 | 31.3 | 1005 | 32.0 | 24.2 |  |  | 26.9 | 2.3 | 4.53 |
+| homelab-llamacpp-mellum21-instruct-q8-mtp-conc1 | 0.0 | 63.5 | 62.8 | 310 | 15.9 | 24.2 |  |  | 27.3 | 1.1 | 2.44 |
+| homelab-llamacpp-mellum21-instruct-q8-mtp-conc4 | 0.0 | 139.3 | 39.2 | 444 | 25.5 | 26.8 |  |  | 25.7 | 1.9 | 5.53 |
+| homelab-llamacpp-mellum21-thinking-q4km-conc1 | 0.0 | 98.4 | 105.5 | 251 | 9.5 | 16.2 |  |  | 29.4 | 0.7 | 3.66 |
+| homelab-llamacpp-mellum21-thinking-q4km-conc4 | 0.0 | 174.1 | 46.2 | 713 | 21.7 | 18.6 |  |  | 30.3 | 1.8 | 5.69 |
+| homelab-llamacpp-mellum21-thinking-q8-conc1 | 0.0 | 77.0 | 79.8 | 286 | 12.5 | 21.8 |  |  | 26.3 | 0.9 | 2.98 |
+| homelab-llamacpp-mellum21-thinking-q8-conc4 | 0.0 | 118.2 | 30.9 | 781 | 32.4 | 24.1 |  |  | 26.8 | 2.3 | 4.49 |
+| homelab-llamacpp-muse-glimmer-30b-bf16-conc1 | 59.6 | 4.3 | 4.3 | 1226 | 230.8 | 62.3 |  |  | 23.4 | 13.9 | 0.18 |
+| homelab-llamacpp-muse-glimmer-30b-bf16-conc32 | 59.6 | 90.1 | 2.9 | 8016 | 339.1 | 77.2 |  |  | 32.9 | 29.8 | 2.75 |
+| homelab-llamacpp-muse-glimmer-30b-bf16-conc8 | 59.6 | 31.3 | 4.1 | 4928 | 246.5 | 68.4 |  |  | 26.0 | 17.0 | 1.20 |
+| homelab-llamacpp-muse-glimmer-30b-bf16-dflash-conc1 | 59.6 | 14.9 | 15.4 | 1215 | 64.9 | 71.4 |  |  | 27.9 | 4.8 | 0.53 |
+| homelab-llamacpp-muse-glimmer-30b-bf16-dflash-conc32 | 59.6 | 94.0 | 3.3 | 4534 | 303.1 | 90.0 |  |  | 53.4 | 46.1 | 1.78 |
+| homelab-llamacpp-muse-glimmer-30b-bf16-dflash-conc8 | 59.6 | 69.6 | 9.9 | 2021 | 101.4 | 80.2 |  |  | 35.5 | 10.4 | 1.97 |
 | homelab-llamacpp-opencodereasoning-nemotron-32b-q8-native-conc1 |  | 6.6 | 6.7 | 1365 | 150.0 | 44.6 |  |  | 27.9 | 10.8 | 0.24 |
 | homelab-llamacpp-opencodereasoning-nemotron-32b-q8-native-conc8 |  | 39.2 | 5.3 | 5666 | 190.2 | 65.7 |  |  | 53.0 | 27.6 | 0.74 |
 | homelab-llamacpp-openreasoning-nemotron-32b-q8-native-conc1 |  | 6.5 | 6.6 | 1343 | 152.6 | 46.1 |  |  | 28.5 | 11.2 | 0.23 |
@@ -117,8 +190,51 @@
 | homelab-llamacpp-qwen3-30b-q4km-native-conc8 |  | 128.9 | 17.0 | 1970 | 58.8 | 36.9 |  |  | 56.5 | 8.9 | 2.30 |
 | homelab-llamacpp-qwen3-8b-q8-native-conc1 | 25.1 | 27.9 | 28.4 | 424 | 35.3 | 17.4 |  |  | 50.3 | 4.5 | 0.57 |
 | homelab-llamacpp-qwen3-8b-q8-native-conc8 | 25.1 | 144.1 | 19.6 | 1887 | 51.0 | 32.7 |  |  | 77.3 | 10.8 | 1.89 |
+| homelab-llamacpp-qwen35-9b-q8-conc1 | 0.0 | 25.8 | 26.2 | 453 | 38.1 | 18.7 |  |  | 28.8 | 2.8 | 0.91 |
+| homelab-llamacpp-qwen35-9b-q8-conc4 | 0.0 | 89.2 | 23.5 | 1274 | 42.6 | 22.5 |  |  | 26.7 | 3.0 | 3.39 |
+| homelab-llamacpp-qwen35-9b-ud-q4kxl-conc1 | 0.0 | 36.1 | 36.9 | 425 | 27.1 | 15.6 |  |  | 33.4 | 2.3 | 1.10 |
+| homelab-llamacpp-qwen35-9b-ud-q4kxl-conc4 | 0.0 | 120.5 | 32.4 | 1265 | 30.9 | 19.4 |  |  | 30.4 | 2.5 | 4.05 |
+| homelab-llamacpp-qwen38-27b-nvfp4-conc1 | 0.0 | 11.9 | 12.3 | 816 | 81.4 | 29.1 |  |  | 31.7 | 6.7 | 0.37 |
+| homelab-llamacpp-qwen38-27b-nvfp4-conc32 | 0.0 | 131.5 | 4.3 | 5274 | 233.9 | 56.3 |  |  | 26.8 | 16.6 | 4.93 |
+| homelab-llamacpp-qwen38-27b-nvfp4-conc4 | 0.0 | 41.3 | 10.8 | 2505 | 92.5 | 38.1 |  |  | 34.6 | 8.5 | 1.21 |
+| homelab-llamacpp-qwen38-27b-nvfp4-conc8 | 0.0 | 68.5 | 9.1 | 3487 | 109.7 | 40.5 |  |  | 41.3 | 12.2 | 1.68 |
+| homelab-llamacpp-qwen38-27b-nvfp4-dflash-conc1 | 0.0 | 34.2 | 38.8 | 861 | 25.8 | 36.7 |  |  | 39.8 | 2.9 | 0.88 |
+| homelab-llamacpp-qwen38-27b-nvfp4-dflash-conc32 | 0.0 | 76.8 | 2.5 | 6802 | 399.4 | 67.6 |  |  | 40.8 | 43.3 | 1.89 |
+| homelab-llamacpp-qwen38-27b-nvfp4-dflash-conc8 | 0.0 | 92.7 | 14.1 | 1953 | 70.8 | 47.9 |  |  | 33.7 | 7.4 | 2.77 |
+| homelab-llamacpp-qwen38-27b-q4km-conc1 | 0.0 | 10.7 | 10.9 | 1243 | 92.0 | 29.7 |  |  | 30.8 | 7.3 | 0.35 |
+| homelab-llamacpp-qwen38-27b-q4km-conc4-60k | 0.0 | 3.1 | 0.9 | 93938 | 1092.0 | 51.7 |  |  | 53.6 | 35.7 | 0.06 |
+| homelab-llamacpp-qwen38-27b-q4km-conc4 | 0.0 | 39.1 | 10.5 | 3818 | 95.3 | 38.9 |  |  | 29.8 | 7.7 | 1.32 |
+| homelab-llamacpp-qwen38-27b-q4km-ctx128k | 0.0 | 1.4 | 7.9 | 224979 | 126.7 | 46.3 |  |  | 52.7 | 28.4 | 0.03 |
+| homelab-llamacpp-qwen38-27b-q8-conc1 | 0.0 | 7.9 | 8.0 | 1202 | 124.6 | 38.1 |  |  | 28.0 | 9.0 | 0.28 |
+| homelab-llamacpp-qwen38-27b-q8-conc4 | 0.0 | 29.2 | 7.7 | 3757 | 129.9 | 47.1 |  |  | 27.7 | 9.7 | 1.05 |
+| homelab-llamacpp-qwen38-27b-q8-dflash-conc1 | 0.0 | 18.4 | 20.6 | 1238 | 48.5 | 43.5 |  |  | 26.3 | 3.6 | 0.71 |
+| homelab-llamacpp-qwen38-27b-q8-dflash-conc4 | 0.0 | 59.2 | 16.3 | 1604 | 61.2 | 52.1 |  |  | 32.6 | 5.6 | 1.83 |
+| homelab-llamacpp-qwen38-27b-q8-mtp-conc1 | 0.0 | 18.9 | 19.1 | 1253 | 52.2 | 42.4 |  |  | 26.8 | 3.5 | 0.72 |
+| homelab-llamacpp-qwen38-27b-q8-mtp-conc4 | 0.0 | 55.8 | 16.4 | 1635 | 61.2 | 51.3 |  |  | 31.8 | 5.7 | 1.78 |
 | homelab-llamacpp-qwen38-flash-next-q3-conc1 | 0.0 | 23.8 | 30.0 | 1360 | 33.3 | 96.8 |  |  | 31.9 | 2.8 | 0.77 |
 | homelab-llamacpp-qwen38-flash-next-q3-conc4 | 0.0 | 48.9 | 15.3 | 4482 | 65.2 | 103.5 |  |  | 36.9 | 6.8 | 1.34 |
+| homelab-llamacpp-qwen4-35b-a3b-q4km-conc1 | 68.3 | 50.6 | 52.7 | 524 | 19.0 | 40.7 |  |  | 28.9 | 1.5 | 1.70 |
+| homelab-llamacpp-qwen4-35b-a3b-q4km-conc4 | 68.3 | 112.9 | 30.7 | 1582 | 32.6 | 44.8 |  |  | 26.4 | 2.3 | 4.45 |
+| homelab-llamacpp-qwen4-35b-a3b-q4km-mtp-conc1 | 68.3 | 67.0 | 69.3 | 554 | 14.4 | 43.5 |  |  | 25.9 | 1.0 | 2.56 |
+| homelab-llamacpp-qwen4-35b-a3b-q4km-mtp-conc4 | 68.3 | 132.1 | 37.4 | 755 | 26.8 | 48.0 |  |  | 26.6 | 2.0 | 5.12 |
+| homelab-llamacpp-qwen4-35b-a3b-q8-conc1 | 68.3 | 47.0 | 49.1 | 604 | 20.4 | 55.8 |  |  | 27.7 | 1.5 | 1.71 |
+| homelab-llamacpp-qwen4-35b-a3b-q8-conc4 | 68.3 | 89.4 | 24.2 | 1797 | 41.3 | 59.9 |  |  | 24.8 | 2.8 | 3.66 |
+| homelab-llamacpp-qwen4-35b-a3b-q8-mtp-conc1 | 68.3 | 58.8 | 59.2 | 640 | 16.9 | 60.2 |  |  | 25.0 | 1.1 | 2.33 |
+| homelab-llamacpp-qwen4-35b-a3b-q8-mtp-conc4 | 68.3 | 106.4 | 29.7 | 887 | 33.7 | 65.7 |  |  | 25.5 | 2.4 | 4.27 |
+| homelab-llamacpp-qwen4-35b-a3b-ud-iq1s-conc1 | 68.3 | 66.5 | 70.7 | 589 | 14.2 | 29.3 |  |  | 29.6 | 1.2 | 2.13 |
+| homelab-llamacpp-qwen4-35b-a3b-ud-iq1s-conc4 | 68.3 | 150.7 | 43.0 | 1760 | 23.2 | 33.4 |  |  | 30.9 | 2.1 | 4.88 |
+| homelab-llamacpp-qwen4-35b-a3b-ud-iq4xs-conc1 | 68.3 | 57.5 | 60.3 | 519 | 16.6 | 39.0 |  |  | 28.2 | 1.2 | 2.07 |
+| homelab-llamacpp-qwen4-35b-a3b-ud-iq4xs-conc4 | 68.3 | 123.6 | 33.9 | 1581 | 29.5 | 43.1 |  |  | 27.8 | 2.3 | 4.51 |
+| homelab-llamacpp-qwen4-35b-a3b-ud-q2kxl-conc1 | 68.3 | 60.1 | 63.3 | 523 | 15.8 | 34.9 |  |  | 30.9 | 1.2 | 2.05 |
+| homelab-llamacpp-qwen4-35b-a3b-ud-q2kxl-conc4 | 68.3 | 134.9 | 37.4 | 1602 | 26.7 | 39.0 |  |  | 30.8 | 2.3 | 4.49 |
+| homelab-llamacpp-qwen4-35b-a3b-ud-q3kxl-conc1 | 68.3 | 55.2 | 57.9 | 521 | 17.3 | 38.0 |  |  | 29.2 | 1.3 | 1.92 |
+| homelab-llamacpp-qwen4-35b-a3b-ud-q3kxl-conc4 | 68.3 | 121.6 | 34.2 | 2012 | 29.2 | 42.1 |  |  | 29.0 | 2.4 | 4.29 |
+| homelab-llamacpp-qwen4-35b-a3b-ud-q4kxl-conc1 | 68.3 | 51.9 | 54.8 | 533 | 18.2 | 43.0 |  |  | 28.4 | 1.3 | 1.90 |
+| homelab-llamacpp-qwen4-35b-a3b-ud-q4kxl-conc4 | 68.3 | 113.8 | 31.1 | 1624 | 32.2 | 47.0 |  |  | 27.4 | 2.4 | 4.25 |
+| homelab-llamacpp-qwen4-35b-a3b-ud-q6kxl-conc1 | 68.3 | 49.0 | 51.3 | 576 | 19.5 | 58.9 |  |  | 27.9 | 1.4 | 1.78 |
+| homelab-llamacpp-qwen4-35b-a3b-ud-q6kxl-conc4 | 68.3 | 102.4 | 27.8 | 1719 | 35.9 | 63.0 |  |  | 28.0 | 2.8 | 3.72 |
+| homelab-llamacpp-qwen4-35b-a3b-ud-q8kxl-conc1 | 68.3 | 37.6 | 39.0 | 600 | 25.7 | 67.6 |  |  | 28.0 | 1.9 | 1.38 |
+| homelab-llamacpp-qwen4-35b-a3b-ud-q8kxl-conc4 | 68.3 | 79.4 | 21.2 | 1804 | 47.1 | 71.7 |  |  | 24.2 | 3.0 | 3.37 |
 | homelab-llamacpp-step35-flash-q3-conc1 | 0.0 | 24.6 | 26.3 | 1698 | 38.0 | 96.8 |  |  | 38.2 | 3.9 | 0.66 |
 | homelab-llamacpp-step35-flash-q3-conc4 | 0.0 | 41.9 | 11.7 | 5136 | 85.5 | 101.6 |  |  | 40.5 | 9.9 | 1.03 |
 | homelab-llamacpp-xbai-o4-q8-native-conc1 | 0.0 | 6.4 | 6.5 | 1361 | 154.0 | 46.4 |  |  | 28.6 | 11.4 | 0.23 |
@@ -132,6 +248,56 @@
 | homelab-rerank-qwen3-8b.rr-d100-c1 | 16.4 | 0.0 |  | 7472 |  | 80.1 | 14.1 | 50.5 | 61.5 | 7.2 |  |
 | homelab-rerank-qwen3-8b.rr-d100-c4 | 16.4 | 0.0 |  | 27191 |  | 80.0 | 14.1 | 50.5 | 60.5 | 14.2 |  |
 | homelab-rerank-qwen3-8b.rr-d16-c1 | 16.4 | 0.0 |  | 1200 |  | 75.8 | 14.1 | 50.5 | 63.2 | 2.4 |  |
+| homelab-sglang-gemma4-31b-nvfp4.conc32 | 23.3 | 150.4 | 5.6 | 17453 | 180.0 | 87.0 | 20.7 |  | 30.2 | 16.3 | 5.03 |
+| homelab-sglang-gemma4-31b-nvfp4.conc8 | 23.3 | 65.3 | 9.0 | 5312 | 110.7 | 87.0 | 20.7 |  | 29.9 | 9.3 | 2.20 |
+| homelab-sglang-gemma4-31b-nvfp4.single | 23.3 | 10.0 | 10.1 | 516 | 98.9 | 84.7 | 20.7 |  | 28.8 | 11.7 | 0.35 |
+| homelab-sglang-muse-glimmer-30b-bf16-dflash.conc32 | 64.7 | 123.1 | 4.6 | 9358 | 215.8 | 92.5 | 52.6 |  | 55.2 | 36.4 | 2.25 |
+| homelab-sglang-muse-glimmer-30b-bf16-dflash.conc8 | 64.7 | 63.8 | 8.6 | 1455 | 116.4 | 91.8 | 52.6 |  | 35.5 | 11.3 | 1.81 |
+| homelab-sglang-muse-glimmer-30b-bf16-dflash.single | 64.7 | 8.4 | 8.8 | 1078 | 113.8 | 90.7 | 52.6 |  | 25.9 | 12.5 | 0.33 |
+| homelab-sglang-muse-glimmer-30b-bf16.conc32 | 59.6 | 104.0 | 3.6 | 16866 | 274.2 | 89.5 | 52.5 |  | 34.1 | 26.7 | 3.07 |
+| homelab-sglang-muse-glimmer-30b-bf16.conc8 | 59.6 | 31.5 | 4.1 | 5747 | 244.1 | 91.1 | 52.5 |  | 25.3 | 16.4 | 1.25 |
+| homelab-sglang-muse-glimmer-30b-bf16.single | 59.6 | 4.2 | 4.2 | 812 | 237.3 | 86.9 | 52.5 |  | 25.6 | 25.0 | 0.16 |
+| homelab-sglang-nemotron3-nano-30b-a3b-nvfp4.conc32 | 19.4 | 366.2 | 11.9 | 1598 | 83.9 | 87.9 | 20.8 |  | 30.9 | 6.9 | 11.87 |
+| homelab-sglang-nemotron3-nano-30b-a3b-nvfp4.conc8 | 19.4 | 199.4 | 25.9 | 789 | 38.7 | 87.3 | 20.8 |  | 27.4 | 2.7 | 7.58 |
+| homelab-sglang-nemotron3-nano-30b-a3b-nvfp4.single | 19.4 | 58.0 | 58.9 | 161 | 17.0 | 87.2 | 20.8 |  | 23.7 | 1.6 | 2.56 |
+| homelab-sglang-qwen3-coder-next-nvfp4.conc32 | 47.9 | 225.5 | 7.4 | 3877 | 134.8 | 88.6 | 46.2 |  | 30.6 | 11.1 | 7.38 |
+| homelab-sglang-qwen3-coder-next-nvfp4.conc8 | 47.9 | 132.5 | 17.3 | 1307 | 57.7 | 88.1 | 46.2 |  | 28.2 | 4.3 | 4.76 |
+| homelab-sglang-qwen3-coder-next-nvfp4.single | 47.9 | 33.4 | 33.9 | 291 | 29.5 | 87.6 | 46.2 |  | 24.1 | 2.9 | 1.41 |
+| homelab-sglang-qwen38-27b-nvfp4-dflash2.single | 25.8 | 27.1 | 27.3 | 514 | 36.6 | 90.4 | 21.7 |  | 23.7 | 3.5 | 1.17 |
+| homelab-sglang-qwen38-27b-nvfp4.conc32 | 21.9 | 189.8 | 6.6 | 8102 | 152.2 | 89.4 | 21.7 |  | 28.3 | 12.2 | 6.71 |
+| homelab-sglang-qwen38-27b-nvfp4.conc8 | 21.9 | 76.7 | 10.3 | 3577 | 97.5 | 89.4 | 21.7 |  | 24.5 | 6.5 | 3.15 |
+| homelab-sglang-qwen38-27b-nvfp4.single | 21.9 | 11.9 | 12.0 | 391 | 83.1 | 88.1 | 21.7 |  | 21.9 | 7.5 | 0.55 |
+| homelab-sglang-qwen4-35b-a3b-fp8-mtp.conc32 | 68.3 | 207.4 | 6.9 | 912 | 145.0 | 90.4 | 56.8 |  | 26.5 | 10.4 | 7.88 |
+| homelab-sglang-qwen4-35b-a3b-fp8-mtp.conc8 | 68.3 | 113.4 | 16.2 | 584 | 61.7 | 90.4 | 56.8 |  | 25.0 | 4.5 | 4.55 |
+| homelab-sglang-qwen4-35b-a3b-fp8-mtp.single | 68.3 | 36.6 | 36.3 | 390 | 27.6 | 90.2 | 56.8 |  | 22.1 | 2.4 | 1.71 |
+| homelab-sglang-qwen4-35b-a3b-fp8.conc32 | 68.3 | 211.0 | 7.1 | 5251 | 140.6 | 91.6 | 56.8 |  | 25.5 | 9.9 | 8.28 |
+| homelab-sglang-qwen4-35b-a3b-fp8.conc8 | 68.3 | 120.0 | 16.2 | 1832 | 61.7 | 90.4 | 56.8 |  | 24.3 | 4.1 | 5.00 |
+| homelab-sglang-qwen4-35b-a3b-fp8.single | 68.3 | 30.1 | 30.7 | 319 | 32.5 | 89.3 | 56.8 |  | 22.7 | 3.1 | 1.32 |
+| homelab-vllm-drtulu2-4b-bf16.conc4-32k | 9.1 | 28.7 | 9.7 | 7354 | 103.2 | 79.2 | 7.9 | 57.3 | 45.6 | 3.2 | 0.64 |
+| homelab-vllm-drtulu2-4b-bf16.conc8 | 9.1 | 176.0 | 22.4 | 433 | 44.6 | 79.0 | 7.9 | 57.3 | 25.2 | 2.9 | 7.06 |
+| homelab-vllm-drtulu2-4b-bf16.ctx128k | 9.1 | 4.5 | 16.9 | 42258 | 59.3 | 81.6 | 7.9 | 57.3 | 48.4 | 8.2 | 0.09 |
+| homelab-vllm-drtulu2-4b-bf16.ctx256k | 9.1 | 1.7 | 14.6 | 132148 | 68.6 | 79.3 | 7.9 | 57.3 | 52.7 | 15.8 | 0.03 |
+| homelab-vllm-drtulu2-4b-bf16.ctx32k-1 | 9.1 | 18.5 | 19.2 | 400 | 52.0 | 79.2 | 7.9 | 57.3 | 25.6 | 5.7 | 0.72 |
+| homelab-vllm-drtulu2-4b-bf16.ctx32k-4 | 9.1 | 64.8 | 19.0 | 551 | 52.6 | 79.2 | 7.9 | 57.3 | 30.3 | 7.6 | 2.16 |
+| homelab-vllm-drtulu2-4b-bf16.ctx32k | 9.1 | 13.2 | 19.2 | 6098 | 52.0 | 79.0 | 7.9 | 57.3 | 34.3 | 2.6 | 0.39 |
+| homelab-vllm-drtulu2-4b-bf16.ctx60k-4 | 9.1 | 49.9 | 17.0 | 735 | 58.8 | 79.3 | 7.9 | 57.3 | 34.7 | 11.3 | 1.45 |
+| homelab-vllm-drtulu2-4b-bf16.ctx64k | 9.1 | 8.8 | 18.5 | 15212 | 54.1 | 79.1 | 7.9 | 57.3 | 41.4 | 3.6 | 0.21 |
+| homelab-vllm-drtulu2-4b-bf16.ctx8k | 9.1 | 18.3 | 20.1 | 1237 | 49.7 | 79.0 | 7.9 | 57.3 | 27.2 | 1.4 | 0.73 |
+| homelab-vllm-drtulu2-4b-bf16.fill4k | 9.1 | 19.7 | 20.1 | 594 | 49.6 | 79.0 | 7.9 | 57.3 | 25.0 | 5.2 | 0.79 |
+| homelab-vllm-drtulu2-4b-bf16.single | 9.1 | 20.1 | 20.2 | 147 | 49.5 | 78.8 | 7.9 | 57.3 | 23.8 | 4.8 | 0.85 |
+| homelab-vllm-drtulu2-4b-fp8-runtime.conc32 | 9.1 | 689.4 | 22.0 | 339 | 45.4 | 77.6 | 4.9 | 57.3 | 29.0 | 3.4 | 24.38 |
+| homelab-vllm-drtulu2-4b-fp8-runtime.conc4-32k | 9.1 | 40.5 | 13.8 | 5838 | 72.2 | 76.6 | 4.9 | 57.3 | 46.8 | 2.3 | 0.88 |
+| homelab-vllm-drtulu2-4b-fp8-runtime.conc8 | 9.1 | 278.3 | 35.3 | 290 | 28.3 | 76.3 | 4.9 | 57.3 | 25.1 | 1.8 | 11.31 |
+| homelab-vllm-drtulu2-4b-fp8-runtime.ctx128k | 9.1 | 5.8 | 28.1 | 35490 | 35.6 | 76.5 | 4.9 | 57.3 | 50.7 | 6.7 | 0.12 |
+| homelab-vllm-drtulu2-4b-fp8-runtime.ctx256k | 9.1 | 2.0 | 22.8 | 118970 | 43.9 | 76.6 | 4.9 | 57.3 | 54.4 | 14.0 | 0.04 |
+| homelab-vllm-drtulu2-4b-fp8-runtime.ctx32k-1 | 9.1 | 33.6 | 35.7 | 351 | 28.0 | 76.5 | 4.9 | 57.3 | 24.8 | 3.0 | 1.37 |
+| homelab-vllm-drtulu2-4b-fp8-runtime.ctx32k-4 | 9.1 | 95.2 | 28.4 | 493 | 35.2 | 76.5 | 4.9 | 57.3 | 31.9 | 5.4 | 3.04 |
+| homelab-vllm-drtulu2-4b-fp8-runtime.ctx32k | 9.1 | 22.2 | 36.2 | 4453 | 27.7 | 76.3 | 4.9 | 57.3 | 36.7 | 1.6 | 0.62 |
+| homelab-vllm-drtulu2-4b-fp8-runtime.ctx60k-4 | 9.1 | 68.4 | 24.3 | 665 | 41.1 | 76.6 | 4.9 | 57.3 | 36.3 | 8.6 | 1.91 |
+| homelab-vllm-drtulu2-4b-fp8-runtime.ctx64k | 9.1 | 13.0 | 32.6 | 11918 | 30.7 | 76.4 | 4.9 | 57.3 | 44.1 | 2.5 | 0.30 |
+| homelab-vllm-drtulu2-4b-fp8-runtime.ctx8k | 9.1 | 34.5 | 38.8 | 843 | 25.8 | 76.4 | 4.9 | 57.3 | 26.9 | 0.8 | 1.35 |
+| homelab-vllm-drtulu2-4b-fp8-runtime.fill4k | 9.1 | 37.6 | 38.6 | 400 | 25.9 | 76.3 | 4.9 | 57.3 | 23.4 | 2.5 | 1.63 |
+| homelab-vllm-drtulu2-4b-fp8-runtime.single | 9.1 | 38.9 | 39.2 | 109 | 25.5 | 76.3 | 4.9 | 57.3 | 22.3 | 2.3 | 1.78 |
 | homelab-vllm-exaone45-33b-awq-mtp.conc32 | 22.8 | 177.9 | 6.1 | 7355 | 163.7 | 52.1 | 20.4 | 18.0 | 42.9 | 19.6 | 4.18 |
 | homelab-vllm-exaone45-33b-awq-mtp.conc8 | 22.8 | 77.4 | 10.7 | 4727 | 93.5 | 51.5 | 20.4 | 18.0 | 30.4 | 8.0 | 2.56 |
 | homelab-vllm-exaone45-33b-awq-mtp.desc1 | 22.8 | 11.7 | 12.0 | 614 | 83.2 | 78.6 | 20.4 | 42.0 | 27.1 | 4.7 | 0.43 |
@@ -158,6 +324,9 @@
 | homelab-vllm-gemma4-26b-a4b-nvfp4-mtp.img1 | 19.7 | 44.4 | 62.3 | 372 | 16.1 | 59.1 | 18.9 | 12.2 | 24.8 | 0.6 | 1.86 |
 | homelab-vllm-gemma4-26b-a4b-nvfp4-mtp.img8 | 19.7 | 137.2 | 25.6 | 876 | 39.1 | 60.0 | 18.9 | 12.2 | 33.7 | 1.0 | 4.22 |
 | homelab-vllm-gemma4-26b-a4b-nvfp4-mtp.single | 19.7 | 73.4 | 80.2 | 201 | 12.5 | 55.3 | 18.9 | 16.9 | 43.5 | 2.4 | 1.72 |
+| homelab-vllm-gemma4-26b-a4b-nvfp4-nospec.conc32 | 18.8 | 384.2 | 12.3 | 911 | 81.0 | 62.1 | 18.1 | 8.4 | 28.4 | 6.0 | 13.65 |
+| homelab-vllm-gemma4-26b-a4b-nvfp4-nospec.conc8 | 18.8 | 165.1 | 21.1 | 668 | 47.4 | 73.2 | 18.1 | 8.4 | 24.9 | 3.0 | 6.83 |
+| homelab-vllm-gemma4-26b-a4b-nvfp4-nospec.single | 18.8 | 28.1 | 28.3 | 168 | 35.3 | 65.1 | 18.1 | 8.4 | 23.1 | 3.3 | 1.24 |
 | homelab-vllm-gemma4-31b-fp8-mtp.conc32 | 34.3 | 273.2 | 10.0 | 2399 | 100.4 | 73.0 | 32.8 | 24.4 | 42.8 | 12.8 | 6.40 |
 | homelab-vllm-gemma4-31b-fp8-mtp.conc8 | 34.3 | 126.5 | 17.3 | 1651 | 57.8 | 73.0 | 32.8 | 24.4 | 31.8 | 5.1 | 4.00 |
 | homelab-vllm-gemma4-31b-fp8-mtp.desc1 | 34.3 | 15.7 | 16.8 | 464 | 59.6 | 83.9 | 32.8 | 34.8 | 23.1 | 3.0 | 0.68 |
@@ -180,6 +349,9 @@
 | homelab-vllm-gemma4-31b-nvfp4-mtp.img1 | 24.3 | 22.7 | 28.1 | 457 | 35.6 | 82.2 | 20.6 | 44.1 | 25.9 | 1.1 | 0.90 |
 | homelab-vllm-gemma4-31b-nvfp4-mtp.img8 | 24.3 | 94.2 | 14.8 | 853 | 67.7 | 83.2 | 20.6 | 44.1 | 37.9 | 1.6 | 2.52 |
 | homelab-vllm-gemma4-31b-nvfp4-mtp.single | 24.3 | 35.1 | 37.0 | 440 | 27.1 | 88.8 | 20.6 | 52.1 | 44.5 | 5.1 | 0.80 |
+| homelab-vllm-gemma4-31b-nvfp4-nospec.conc32 | 23.3 | 165.8 | 5.3 | 2643 | 187.5 | 72.1 | 19.8 | 33.8 | 31.9 | 15.7 | 5.22 |
+| homelab-vllm-gemma4-31b-nvfp4-nospec.conc8 | 23.3 | 69.3 | 8.9 | 1803 | 112.2 | 72.0 | 19.8 | 33.8 | 25.5 | 7.5 | 2.73 |
+| homelab-vllm-gemma4-31b-nvfp4-nospec.single | 23.3 | 10.1 | 10.2 | 364 | 98.4 | 71.6 | 19.8 | 33.8 | 23.8 | 9.6 | 0.43 |
 | homelab-vllm-gemma4-31b-qat-w4a16-mtp.conc32 | 1.0 | 187.7 | 7.3 | 2894 | 136.5 | 63.0 | 20.7 | 24.4 | 45.4 | 19.7 | 4.16 |
 | homelab-vllm-gemma4-31b-qat-w4a16-mtp.conc8 | 1.0 | 112.5 | 18.4 | 1582 | 54.2 | 63.0 | 20.7 | 24.4 | 35.4 | 6.4 | 3.22 |
 | homelab-vllm-gemma4-31b-qat-w4a16-mtp.fill4k | 1.0 | 20.2 | 26.3 | 5193 | 38.0 | 63.0 | 20.7 | 24.4 | 29.1 | 5.9 | 0.70 |
@@ -234,6 +406,9 @@
 | homelab-vllm-inkling2-mini-dspark.conc8 | 20.2 | 111.6 | 15.1 | 734 | 66.4 | 60.4 | 19.0 | 24.0 | 26.1 | 4.8 | 4.27 |
 | homelab-vllm-inkling2-mini-dspark.fill4k | 20.2 | 37.2 | 39.8 | 1538 | 25.1 | 60.3 | 19.0 | 24.0 | 24.1 | 2.6 | 1.57 |
 | homelab-vllm-inkling2-mini-dspark.single | 20.2 | 34.3 | 33.8 | 431 | 29.6 | 60.0 | 19.0 | 24.0 | 22.6 | 2.7 | 1.52 |
+| homelab-vllm-inkling2-mini-nospec.conc32 | 20.2 | 178.4 | 5.7 | 2996 | 174.4 | 56.7 | 18.2 | 24.0 | 24.9 | 11.3 | 7.25 |
+| homelab-vllm-inkling2-mini-nospec.conc8 | 20.2 | 96.3 | 12.6 | 1772 | 79.7 | 56.7 | 18.2 | 24.0 | 23.1 | 4.8 | 4.27 |
+| homelab-vllm-inkling2-mini-nospec.single | 20.2 | 33.8 | 34.7 | 403 | 28.9 | 56.4 | 18.2 | 24.0 | 20.7 | 2.5 | 1.64 |
 | homelab-vllm-kimi-linear-48b-a3b-awq.conc32 |  | 298.0 | 9.7 | 1344 | 103.6 | 56.6 | 28.5 | 8.0 | 53.7 | 14.6 | 5.63 |
 | homelab-vllm-kimi-linear-48b-a3b-awq.conc8 |  | 172.9 | 22.4 | 816 | 44.7 | 55.9 | 28.5 | 8.0 | 50.4 | 5.8 | 3.52 |
 | homelab-vllm-kimi-linear-48b-a3b-awq.fill4k |  | 41.0 | 43.8 | 731 | 22.9 | 55.9 | 28.5 | 8.0 | 47.5 | 4.6 | 0.88 |
@@ -258,6 +433,9 @@
 | homelab-vllm-muse-glimmer-30b-bf16-dflash.conc8 | 64.7 | 80.4 | 11.5 | 1490 | 86.6 | 83.8 | 60.7 | 8.0 | 37.4 | 9.5 | 2.15 |
 | homelab-vllm-muse-glimmer-30b-bf16-dflash.fill4k | 64.7 | 11.2 | 12.0 | 3556 | 83.3 | 86.8 | 60.7 | 8.0 | 28.2 | 10.2 | 0.40 |
 | homelab-vllm-muse-glimmer-30b-bf16-dflash.single | 64.7 | 14.2 | 13.9 | 1110 | 72.0 | 86.2 | 60.7 | 8.0 | 25.8 | 7.4 | 0.56 |
+| homelab-vllm-muse-glimmer-30b-bf16-nospec.conc32 | 59.6 | 105.9 | 3.4 | 4646 | 291.0 | 75.9 | 55.8 | 8.0 | 34.4 | 26.4 | 3.10 |
+| homelab-vllm-muse-glimmer-30b-bf16-nospec.conc8 | 59.6 | 31.9 | 4.1 | 2620 | 244.8 | 75.9 | 55.8 | 8.0 | 25.3 | 16.2 | 1.26 |
+| homelab-vllm-muse-glimmer-30b-bf16-nospec.single | 59.6 | 4.2 | 4.2 | 811 | 238.6 | 75.6 | 55.8 | 8.0 | 26.4 | 25.9 | 0.16 |
 | homelab-vllm-muse-glimmer-30b-fp8-dflash.conc32 | 5.1 | 201.4 | 7.2 | 1884 | 138.6 | 65.0 | 37.5 | 8.0 | 63.0 | 25.5 | 3.21 |
 | homelab-vllm-muse-glimmer-30b-fp8-dflash.conc8 | 5.1 | 101.5 | 14.4 | 1011 | 69.6 | 61.7 | 37.5 | 8.0 | 37.1 | 7.4 | 2.77 |
 | homelab-vllm-muse-glimmer-30b-fp8-dflash.fill4k | 5.1 | 15.2 | 16.5 | 2191 | 60.7 | 61.7 | 37.5 | 8.0 | 25.4 | 6.7 | 0.61 |
@@ -266,10 +444,10 @@
 | homelab-vllm-muse-glimmer-30b-nvfp4-dflash.conc8 | 29.8 | 104.8 | 14.5 | 1405 | 69.1 | 52.5 | 28.3 | 8.0 | 45.9 | 8.9 | 2.30 |
 | homelab-vllm-muse-glimmer-30b-nvfp4-dflash.fill4k | 29.8 | 21.0 | 24.1 | 3772 | 41.5 | 52.5 | 28.3 | 8.0 | 31.7 | 6.2 | 0.66 |
 | homelab-vllm-muse-glimmer-30b-nvfp4-dflash.single | 29.8 | 27.1 | 28.6 | 1064 | 35.0 | 52.2 | 28.3 | 8.0 | 28.9 | 4.3 | 0.94 |
-| homelab-vllm-nemotron3-nano-30b-a3b-nvfp4.conc32 |  | 383.7 | 12.2 | 803 | 81.9 | 44.2 | 18.7 | 8.0 | 57.9 | 12.3 | 6.67 |
-| homelab-vllm-nemotron3-nano-30b-a3b-nvfp4.conc8 |  | 211.4 | 27.1 | 520 | 37.0 | 44.6 | 18.7 | 8.0 | 53.1 | 5.0 | 4.07 |
-| homelab-vllm-nemotron3-nano-30b-a3b-nvfp4.fill4k |  | 60.0 | 63.4 | 463 | 15.8 | 44.0 | 18.7 | 8.0 | 47.5 | 3.2 | 1.29 |
-| homelab-vllm-nemotron3-nano-30b-a3b-nvfp4.single |  | 62.6 | 63.7 | 159 | 15.7 | 41.3 | 18.7 | 8.0 | 45.3 | 2.9 | 1.42 |
+| homelab-vllm-nemotron3-nano-30b-a3b-nvfp4.conc32 | 19.4 | 383.7 | 12.2 | 803 | 81.9 | 44.2 | 18.7 | 8.0 | 57.9 | 12.3 | 6.67 |
+| homelab-vllm-nemotron3-nano-30b-a3b-nvfp4.conc8 | 19.4 | 211.4 | 27.1 | 520 | 37.0 | 44.6 | 18.7 | 8.0 | 53.1 | 5.0 | 4.07 |
+| homelab-vllm-nemotron3-nano-30b-a3b-nvfp4.fill4k | 19.4 | 60.0 | 63.4 | 463 | 15.8 | 44.0 | 18.7 | 8.0 | 47.5 | 3.2 | 1.29 |
+| homelab-vllm-nemotron3-nano-30b-a3b-nvfp4.single | 19.4 | 62.6 | 63.7 | 159 | 15.7 | 41.3 | 18.7 | 8.0 | 45.3 | 2.9 | 1.42 |
 | homelab-vllm-nemotron3-super-120b-a12b-nvfp4-mtp.conc32 | 80.4 | 55.0 | 11.5 | 247242 | 86.6 | 102.5 | 75.1 | 2.0 | 53.4 | 79.1 | 1.04 |
 | homelab-vllm-nemotron3-super-120b-a12b-nvfp4-mtp.conc4-32k | 80.4 | 9.9 | 4.9 | 42762 | 203.3 | 105.4 | 75.1 | 2.0 | 45.0 | 9.2 | 0.22 |
 | homelab-vllm-nemotron3-super-120b-a12b-nvfp4-mtp.conc8 | 80.4 | 55.0 | 12.0 | 26533 | 83.5 | 102.5 | 75.1 | 2.0 | 50.4 | 18.6 | 1.10 |
@@ -342,6 +520,9 @@
 | homelab-vllm-qwen36-35b-a3b-nvfp4-mtp.img1 | 23.5 | 23.9 | 128.8 | 1421 | 7.8 | 66.8 | 21.9 | 8.0 | 50.2 | 2.1 | 0.49 |
 | homelab-vllm-qwen36-35b-a3b-nvfp4-mtp.img8 | 23.5 | 36.0 | 7.6 | 3256 | 131.1 | 68.5 | 21.9 | 8.0 | 55.5 | 6.2 | 0.66 |
 | homelab-vllm-qwen36-35b-a3b-nvfp4-mtp.single | 23.5 | 112.8 | 118.1 | 183 | 8.5 | 50.4 | 21.9 | 8.0 | 43.2 | 1.5 | 2.73 |
+| homelab-vllm-qwen36-35b-a3b-nvfp4-nospec.conc32 | 23.5 | 379.3 | 12.1 | 1014 | 82.4 | 60.7 | 20.3 | 8.0 | 28.9 | 6.2 | 13.21 |
+| homelab-vllm-qwen36-35b-a3b-nvfp4-nospec.conc8 | 23.5 | 226.6 | 29.3 | 640 | 34.1 | 60.7 | 20.3 | 8.0 | 25.8 | 2.4 | 8.53 |
+| homelab-vllm-qwen36-35b-a3b-nvfp4-nospec.single | 23.5 | 72.4 | 74.5 | 176 | 13.4 | 60.7 | 20.3 | 8.0 | 21.1 | 1.1 | 3.72 |
 | homelab-vllm-qwen38-27b-bf16-dflash2.conc32 | 3.9 | 42.3 | 11.4 | 324513 | 88.1 | 79.8 | 54.8 | 8.0 | 52.1 | 100.5 | 0.81 |
 | homelab-vllm-qwen38-27b-bf16-dflash2.conc8 | 3.9 | 41.1 | 10.6 | 46891 | 94.2 | 79.9 | 54.8 | 8.0 | 51.7 | 25.7 | 0.80 |
 | homelab-vllm-qwen38-27b-bf16-dflash2.fill4k | 3.9 | 12.4 | 13.7 | 3343 | 72.9 | 79.9 | 54.8 | 8.0 | 45.1 | 14.9 | 0.28 |
@@ -370,23 +551,29 @@
 | homelab-vllm-qwen38-27b-nvfp4-dflash2.img1 | 25.8 | 12.8 | 36.0 | 2333 | 27.8 | 67.7 | 23.6 | 24.0 | 45.8 | 3.6 | 0.28 |
 | homelab-vllm-qwen38-27b-nvfp4-dflash2.img8 | 25.8 | 22.5 | 4.5 | 6100 | 219.8 | 69.4 | 23.6 | 24.0 | 56.4 | 10.2 | 0.40 |
 | homelab-vllm-qwen38-27b-nvfp4-dflash2.single | 25.8 | 31.4 | 32.6 | 486 | 30.7 | 49.1 | 23.6 | 8.0 | 43.2 | 5.6 | 0.73 |
-| homelab-vllm-qwen4-35b-a3b-fp8-mtp.conc32 | 60.2 | 148.4 | 6.8 | 26697 | 147.1 | 96.6 | 37.4 | 10.0 | 27.2 | 14.9 | 5.48 |
-| homelab-vllm-qwen4-35b-a3b-fp8-mtp.conc4-32k | 60.2 | 21.2 | 9.3 | 20193 | 107.8 | 96.3 | 37.4 | 10.0 | 36.3 | 3.5 | 0.59 |
-| homelab-vllm-qwen4-35b-a3b-fp8-mtp.conc8 | 60.2 | 108.2 | 14.3 | 686 | 70.0 | 96.2 | 37.4 | 10.0 | 27.2 | 5.1 | 4.00 |
-| homelab-vllm-qwen4-35b-a3b-fp8-mtp.ctx128k | 60.2 | 5.2 | 37.4 | 41866 | 26.8 | 96.3 | 37.4 | 10.0 | 36.4 | 5.3 | 0.14 |
-| homelab-vllm-qwen4-35b-a3b-fp8-mtp.ctx256k | 60.2 | 2.8 | 44.0 | 86880 | 22.7 | 96.3 | 37.4 | 10.0 | 37.1 | 6.8 | 0.07 |
-| homelab-vllm-qwen4-35b-a3b-fp8-mtp.ctx32k-1 | 60.2 | 32.2 | 37.0 | 970 | 27.0 | 96.3 | 37.4 | 10.0 | 26.2 | 3.3 | 1.25 |
-| homelab-vllm-qwen4-35b-a3b-fp8-mtp.ctx32k-4 | 60.2 | 54.6 | 18.4 | 1238 | 54.2 | 96.4 | 37.4 | 10.0 | 30.6 | 9.1 | 1.80 |
-| homelab-vllm-qwen4-35b-a3b-fp8-mtp.ctx32k | 60.2 | 14.5 | 35.1 | 10507 | 28.5 | 96.2 | 37.4 | 10.0 | 33.2 | 2.3 | 0.45 |
-| homelab-vllm-qwen4-35b-a3b-fp8-mtp.ctx60k-4 | 60.2 | 46.6 | 18.4 | 1166 | 54.4 | 96.4 | 37.4 | 10.0 | 32.0 | 11.1 | 1.47 |
-| homelab-vllm-qwen4-35b-a3b-fp8-mtp.ctx64k | 60.2 | 9.3 | 39.2 | 21006 | 25.5 | 96.3 | 37.4 | 10.0 | 35.0 | 2.9 | 0.27 |
-| homelab-vllm-qwen4-35b-a3b-fp8-mtp.ctx8k | 60.2 | 26.2 | 36.0 | 2539 | 27.8 | 96.2 | 37.4 | 10.0 | 28.0 | 1.1 | 0.97 |
-| homelab-vllm-qwen4-35b-a3b-fp8-mtp.desc1 | 60.2 | 38.2 | 39.8 | 262 | 25.1 | 99.5 | 37.4 | 10.0 | 24.7 | 1.3 | 1.56 |
-| homelab-vllm-qwen4-35b-a3b-fp8-mtp.desc8 | 60.2 | 66.2 | 15.7 | 655 | 63.7 | 101.4 | 37.4 | 10.0 | 24.4 | 4.5 | 2.74 |
-| homelab-vllm-qwen4-35b-a3b-fp8-mtp.fill4k | 60.2 | 33.8 | 37.7 | 1206 | 26.5 | 96.2 | 37.4 | 10.0 | 25.9 | 3.1 | 1.33 |
-| homelab-vllm-qwen4-35b-a3b-fp8-mtp.img1 | 60.2 | 9.3 | 47.7 | 1980 | 21.0 | 100.2 | 37.4 | 10.0 | 30.4 | 3.3 | 0.31 |
-| homelab-vllm-qwen4-35b-a3b-fp8-mtp.img8 | 60.2 | 13.0 | 3.0 | 11759 | 336.0 | 101.1 | 37.4 | 10.0 | 29.7 | 9.3 | 0.44 |
-| homelab-vllm-qwen4-35b-a3b-fp8-mtp.single | 60.2 | 36.5 | 37.4 | 355 | 26.7 | 95.7 | 37.4 | 10.0 | 24.6 | 2.7 | 1.50 |
+| homelab-vllm-qwen38-27b-nvfp4-nospec.conc32 | 21.9 | 206.3 | 6.6 | 1216 | 151.7 | 48.7 | 19.8 | 12.0 | 32.4 | 12.8 | 6.40 |
+| homelab-vllm-qwen38-27b-nvfp4-nospec.conc8 | 21.9 | 79.9 | 10.2 | 1072 | 98.1 | 48.6 | 19.8 | 12.0 | 26.0 | 6.6 | 3.10 |
+| homelab-vllm-qwen38-27b-nvfp4-nospec.single | 21.9 | 11.8 | 11.9 | 328 | 84.4 | 48.7 | 19.8 | 12.0 | 23.3 | 8.0 | 0.51 |
+| homelab-vllm-qwen4-35b-a3b-fp8-mtp.conc32 | 68.3 | 148.4 | 6.8 | 26697 | 147.1 | 96.6 | 37.4 | 10.0 | 27.2 | 14.9 | 5.48 |
+| homelab-vllm-qwen4-35b-a3b-fp8-mtp.conc4-32k | 68.3 | 21.2 | 9.3 | 20193 | 107.8 | 96.3 | 37.4 | 10.0 | 36.3 | 3.5 | 0.59 |
+| homelab-vllm-qwen4-35b-a3b-fp8-mtp.conc8 | 68.3 | 108.2 | 14.3 | 686 | 70.0 | 96.2 | 37.4 | 10.0 | 27.2 | 5.1 | 4.00 |
+| homelab-vllm-qwen4-35b-a3b-fp8-mtp.ctx128k | 68.3 | 5.2 | 37.4 | 41866 | 26.8 | 96.3 | 37.4 | 10.0 | 36.4 | 5.3 | 0.14 |
+| homelab-vllm-qwen4-35b-a3b-fp8-mtp.ctx256k | 68.3 | 2.8 | 44.0 | 86880 | 22.7 | 96.3 | 37.4 | 10.0 | 37.1 | 6.8 | 0.07 |
+| homelab-vllm-qwen4-35b-a3b-fp8-mtp.ctx32k-1 | 68.3 | 32.2 | 37.0 | 970 | 27.0 | 96.3 | 37.4 | 10.0 | 26.2 | 3.3 | 1.25 |
+| homelab-vllm-qwen4-35b-a3b-fp8-mtp.ctx32k-4 | 68.3 | 54.6 | 18.4 | 1238 | 54.2 | 96.4 | 37.4 | 10.0 | 30.6 | 9.1 | 1.80 |
+| homelab-vllm-qwen4-35b-a3b-fp8-mtp.ctx32k | 68.3 | 14.5 | 35.1 | 10507 | 28.5 | 96.2 | 37.4 | 10.0 | 33.2 | 2.3 | 0.45 |
+| homelab-vllm-qwen4-35b-a3b-fp8-mtp.ctx60k-4 | 68.3 | 46.6 | 18.4 | 1166 | 54.4 | 96.4 | 37.4 | 10.0 | 32.0 | 11.1 | 1.47 |
+| homelab-vllm-qwen4-35b-a3b-fp8-mtp.ctx64k | 68.3 | 9.3 | 39.2 | 21006 | 25.5 | 96.3 | 37.4 | 10.0 | 35.0 | 2.9 | 0.27 |
+| homelab-vllm-qwen4-35b-a3b-fp8-mtp.ctx8k | 68.3 | 26.2 | 36.0 | 2539 | 27.8 | 96.2 | 37.4 | 10.0 | 28.0 | 1.1 | 0.97 |
+| homelab-vllm-qwen4-35b-a3b-fp8-mtp.desc1 | 68.3 | 38.2 | 39.8 | 262 | 25.1 | 99.5 | 37.4 | 10.0 | 24.7 | 1.3 | 1.56 |
+| homelab-vllm-qwen4-35b-a3b-fp8-mtp.desc8 | 68.3 | 66.2 | 15.7 | 655 | 63.7 | 101.4 | 37.4 | 10.0 | 24.4 | 4.5 | 2.74 |
+| homelab-vllm-qwen4-35b-a3b-fp8-mtp.fill4k | 68.3 | 33.8 | 37.7 | 1206 | 26.5 | 96.2 | 37.4 | 10.0 | 25.9 | 3.1 | 1.33 |
+| homelab-vllm-qwen4-35b-a3b-fp8-mtp.img1 | 68.3 | 9.3 | 47.7 | 1980 | 21.0 | 100.2 | 37.4 | 10.0 | 30.4 | 3.3 | 0.31 |
+| homelab-vllm-qwen4-35b-a3b-fp8-mtp.img8 | 68.3 | 13.0 | 3.0 | 11759 | 336.0 | 101.1 | 37.4 | 10.0 | 29.7 | 9.3 | 0.44 |
+| homelab-vllm-qwen4-35b-a3b-fp8-mtp.single | 68.3 | 36.5 | 37.4 | 355 | 26.7 | 95.7 | 37.4 | 10.0 | 24.6 | 2.7 | 1.50 |
+| homelab-vllm-qwen4-35b-a3b-fp8-nospec.conc32 | 68.3 | 172.2 | 5.5 | 1789 | 181.7 | 94.0 | 36.5 | 10.0 | 28.3 | 13.3 | 6.16 |
+| homelab-vllm-qwen4-35b-a3b-fp8-nospec.conc8 | 68.3 | 100.2 | 12.9 | 1219 | 77.7 | 94.0 | 36.5 | 10.0 | 27.4 | 5.6 | 3.66 |
+| homelab-vllm-qwen4-35b-a3b-fp8-nospec.single | 68.3 | 29.1 | 29.6 | 341 | 33.7 | 93.5 | 36.5 | 10.0 | 23.7 | 3.3 | 1.24 |
 | homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.conc32 | 46.9 | 329.8 | 15.4 | 13376 | 64.7 | 93.7 | 24.8 | 10.0 | 32.5 | 8.1 | 10.11 |
 | homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.conc4-32k | 46.9 | 30.1 | 17.7 | 17007 | 56.5 | 92.3 | 24.8 | 10.0 | 40.7 | 2.7 | 0.76 |
 | homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.conc8 | 46.9 | 187.7 | 25.9 | 439 | 38.6 | 92.2 | 24.8 | 10.0 | 28.5 | 3.1 | 6.67 |
@@ -407,107 +594,174 @@
 
 ## Accuracy
 
-| bench | docparse.olmocr | docparse.omnidocbench | docparse.opb_fr | docparse.opb_hw | qualitybench-needle.needle_by_length.think-off | qualitybench.bfcl.think-off | qualitybench.bfcl.think-on | qualitybench.gsm8k.think-off | qualitybench.gsm8k.think-on | qualitybench.humaneval.think-off | qualitybench.humaneval.think-on | qualitybench.ifeval.think-off | qualitybench.ifeval.think-on | qualitybench.lcb.think-off | qualitybench.lcb.think-on | qualitybench.lcb_full.think-off | qualitybench.lcb_full.think-on | qualitybench.mbpp.think-off | qualitybench.mbpp.think-on | qualitybench.mmlu_pro.think-off | qualitybench.mmlu_pro.think-on | vqa.chartqa | vqa.docvqa | vqa.mmmu | vqa.ocrbench | SWE-bench solved | looped | step limit | solved/h |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| homelab-docparse-deepseek-ocr2.quality | 75.3 | 90.4 | 36.5 | 33.2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| homelab-docparse-docling.quality | 53.4 | 47.2 | 41.8 | 21.7 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| homelab-docparse-dots-mocr.quality | 80.6 |  | 54.3 | 57.1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| homelab-docparse-gemma4-26b-a4b-nvfp4-mtp.quality | 54.5 |  | 35.6 | 55.2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| homelab-docparse-gemma4-31b-nvfp4-mtp.quality | 54.9 |  | 38.5 | 56.9 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| homelab-docparse-gemma4-e4b.quality | 47.1 |  | 32.2 | 45.6 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| homelab-docparse-glm-ocr.quality | 72.2 |  | 47.1 | 47.0 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| homelab-docparse-granite-docling-258m.quality | 47.9 |  | 24.5 | 18.4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| homelab-docparse-lightonocr3-0p8b.quality | 72.1 | 88.6 | 53.8 | 61.0 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| homelab-docparse-lightonocr3-4b.quality | 69.8 | 86.6 | 61.1 | 65.9 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| homelab-docparse-mineru25-pro.quality | 69.3 | 92.8 | 49.5 | 41.5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| homelab-docparse-nanonets-ocr2-3b.quality | 66.7 |  | 55.3 | 59.3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| homelab-docparse-nemotron35-parse.quality | 33.9 | 28.8 | 19.2 | 30.5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| homelab-docparse-olmocr2-7b-fp8.quality | 81.4 |  | 47.1 | 65.7 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| homelab-docparse-paddleocr-vl16.quality | 76.8 | 94.0 | 35.1 | 47.5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| homelab-docparse-ppocrv6.quality | 23.0 | 19.0 | 27.4 | 26.1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| homelab-docparse-qwen35-2b.quality | 74.0 | 76.6 | 49.0 | 54.1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| homelab-docparse-qwen36-35b-a3b-nvfp4-mtp.quality | 74.6 |  | 63.5 | 66.8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| homelab-docparse-qwen3vl-8b-fp8.quality | 73.9 | 81.0 | 52.9 | 59.6 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| homelab-docparse-tesseract.quality | 35.9 | 17.7 | 25.0 | 3.8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| homelab-llamacpp-deepseek-v4-flash-q2-bfcl |  |  |  |  |  | 92.5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| homelab-llamacpp-deepseek-v4-flash-q2-quality |  |  |  |  |  |  |  | 97.7 |  | 94.1 |  | 74.5 |  | 27.8 |  |  |  | 76.3 |  | 75.0 |  |  |  |  |  |  |  |  |  |
-| homelab-llamacpp-gemma4-q4-quality |  |  |  |  |  |  |  | 97.7 |  | 94.1 |  | 89.1 |  | 50.0 |  | 60.6 |  | 78.9 |  | 72.0 |  |  |  |  |  |  |  |  |  |
-| homelab-llamacpp-gptoss-q4xl-quality |  |  |  |  |  |  |  |  | 93.9 |  | 88.2 |  | 63.6 |  | 55.6 |  | 57.7 |  | 78.9 |  | 44.0 |  |  |  |  |  |  |  |  |
-| homelab-llamacpp-opencodereasoning-nemotron-32b-q8-quality |  |  |  |  |  |  |  |  | 84.1 |  |  |  | 29.1 |  | 44.4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| homelab-llamacpp-openreasoning-nemotron-32b-q8-quality |  |  |  |  |  |  |  |  | 95.5 |  | 88.2 |  | 29.1 |  | 38.9 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| homelab-llamacpp-qwen3-30b-q4km-quality |  |  |  |  |  |  |  | 95.5 |  | 94.1 |  | 87.3 |  | 38.9 |  |  |  | 86.8 |  | 65.0 |  |  |  |  |  |  |  |  |  |
-| homelab-llamacpp-qwen3-8b-q8-quality |  |  |  |  |  |  |  | 87.1 |  | 88.2 |  | 83.6 |  | 16.7 |  | 25.1 |  | 57.9 |  | 58.0 |  |  |  |  |  |  |  |  |  |
-| homelab-llamacpp-qwen38-flash-next-q3-bfcl |  |  |  |  |  | 78.2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| homelab-llamacpp-qwen38-flash-next-q3-quality |  |  |  |  |  |  |  | 97.0 |  | 100.0 |  | 80.0 |  | 50.0 |  |  |  | 81.6 |  | 71.0 |  |  |  |  |  |  |  |  |  |
-| homelab-llamacpp-step35-flash-q3-quality |  |  |  |  |  |  |  |  | 94.7 |  | 94.1 |  | 87.3 |  | 44.4 |  |  |  | 84.2 |  | 71.0 |  |  |  |  |  |  |  |  |
-| homelab-llamacpp-xbai-o4-q8-quality |  |  |  |  |  |  |  |  | 96.2 |  | 100.0 |  | 81.8 |  | 50.0 |  |  |  | 76.3 |  |  |  |  |  |  |  |  |  |  |
-| homelab-vllm-exaone45-33b-awq-mtp.quality |  |  |  |  |  | 85.2 |  | 97.0 | 95.5 | 70.6 | 94.1 | 81.8 | 78.2 | 38.9 | 61.1 |  |  | 76.3 | 73.7 | 67.0 | 72.0 |  |  |  |  |  |  |  |  |
-| homelab-vllm-exaone45-33b-awq-mtp.vqa |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 38.0 | 46.0 | 42.2 | 65.0 |  |  |  |  |
-| homelab-vllm-exaone45-33b-fp8-mtp.quality |  |  |  |  |  |  |  | 97.7 |  | 76.5 |  | 83.6 |  | 44.4 |  |  |  | 84.2 |  | 62.0 |  |  |  |  |  |  |  |  |  |
-| homelab-vllm-gemma4-26b-a4b-nvfp4-mtp.quality |  |  |  |  | 100.0 | 87.5 |  | 98.5 | 90.9 | 94.1 | 94.1 | 90.9 | 67.3 | 44.4 | 16.7 | 69.1 |  | 78.9 | 78.9 | 75.0 | 31.0 |  |  |  |  |  |  |  |  |
-| homelab-vllm-gemma4-26b-a4b-nvfp4-mtp.swebench |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 12/50 | 28 | 16 | 1.63 |
-| homelab-vllm-gemma4-26b-a4b-nvfp4-mtp.terminalbench |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 19/89 |  |  |  |
-| homelab-vllm-gemma4-26b-a4b-nvfp4-mtp.vqa |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 60.0 | 86.8 | 48.9 | 80.0 |  |  |  |  |
-| homelab-vllm-gemma4-31b-fp8-mtp.quality |  |  |  |  |  |  |  | 97.0 |  | 94.1 |  | 90.9 |  | 66.7 |  | 74.3 |  | 78.9 |  | 75.0 |  |  |  |  |  |  |  |  |  |
-| homelab-vllm-gemma4-31b-fp8-mtp.vqa |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 59.0 | 90.2 | 48.9 | 80.0 |  |  |  |  |
-| homelab-vllm-gemma4-31b-nvfp4-mtp.quality |  |  |  |  | 100.0 | 91.8 | 92.2 | 97.0 | 97.7 | 94.1 | 100.0 | 92.7 | 94.5 | 66.7 | 55.6 | 70.3 | 64.6 | 84.2 | 81.6 | 78.0 | 76.0 |  |  |  |  |  |  |  |  |
-| homelab-vllm-gemma4-31b-nvfp4-mtp.swebench |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 26/50 | 3 | 1 | 17.59 |
-| homelab-vllm-gemma4-31b-nvfp4-mtp.terminalbench |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 25/89 |  |  |  |
-| homelab-vllm-gemma4-31b-nvfp4-mtp.vqa |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 58.0 | 89.1 | 57.8 | 80.0 |  |  |  |  |
-| homelab-vllm-gemma4-31b-qat-w4a16-mtp.quality |  |  |  |  |  |  |  | 95.5 |  | 94.1 |  | 90.9 |  | 66.7 |  | 69.1 |  | 84.2 |  | 79.0 |  |  |  |  |  |  |  |  |  |
-| homelab-vllm-gemma4-e2b-bf16-mtp.quality |  |  |  |  |  |  |  | 90.2 | 90.9 | 64.7 | 82.4 | 72.7 | 81.8 | 38.9 | 50.0 | 41.1 |  | 44.7 | 71.1 | 54.0 | 56.0 |  |  |  |  |  |  |  |  |
-| homelab-vllm-gemma4-e2b-bf16.quality |  |  |  |  |  |  |  | 90.2 |  | 64.7 |  | 78.2 |  | 38.9 |  |  |  | 50.0 |  | 47.0 |  |  |  |  |  |  |  |  |  |
-| homelab-vllm-gemma4-e2b-bf16.vqa |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 67.0 | 70.7 | 26.7 | 68.0 |  |  |  |  |
-| homelab-vllm-gemma4-e2b-fp8-runtime.quality |  |  |  |  |  |  |  | 88.6 |  | 64.7 |  | 76.4 |  | 38.9 |  | 41.7 |  | 47.4 |  | 55.0 |  |  |  |  |  |  |  |  |  |
-| homelab-vllm-gemma4-e4b-bf16-mtp.quality |  |  |  |  |  | 87.8 |  | 93.2 | 93.2 | 76.5 | 94.1 | 85.5 | 85.5 | 38.9 | 50.0 |  |  | 60.5 | 68.4 | 59.0 | 65.0 |  |  |  |  |  |  |  |  |
-| homelab-vllm-gemma4-e4b-bf16.quality |  |  |  |  |  |  |  | 90.9 |  | 70.6 |  | 85.5 |  | 44.4 |  |  |  | 57.9 |  | 63.0 |  |  |  |  |  |  |  |  |  |
-| homelab-vllm-gemma4-e4b-bf16.vqa |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 62.0 | 75.4 | 42.2 | 71.0 |  |  |  |  |
-| homelab-vllm-gemma4-e4b-fp8-runtime.quality |  |  |  |  |  |  |  | 93.2 |  | 76.5 |  | 83.6 |  | 44.4 |  | 50.3 |  | 60.5 |  | 61.0 |  |  |  |  |  |  |  |  |  |
-| homelab-vllm-gemma4-fp8.quality |  |  |  |  |  |  |  | 97.0 |  | 94.1 |  | 89.1 |  | 55.6 |  | 69.1 |  | 78.9 |  | 80.0 |  |  |  |  |  |  |  |  |  |
-| homelab-vllm-gptoss-120b-mxfp4.quality |  |  |  |  |  |  | 42.2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| homelab-vllm-inkling2-mini-dspark.quality |  |  |  |  |  |  | 88.0 | 97.0 | 96.2 | 100.0 | 100.0 | 87.3 | 81.8 | 50.0 | 55.6 | 52.6 | 52.6 | 81.6 | 73.7 | 79.0 | 69.0 |  |  |  |  |  |  |  |  |
-| homelab-vllm-inkling2-mini-dspark.terminalbench |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 34/89 |  |  |  |
-| homelab-vllm-kimi-linear-48b-a3b-awq.quality |  |  |  |  |  |  |  | 85.6 |  | 76.5 |  | 80.0 |  | 27.8 |  |  |  | 71.1 |  | 40.0 |  |  |  |  |  |  |  |  |  |
-| homelab-vllm-llama8b-bf16.quality |  |  |  |  |  |  |  | 82.6 |  | 41.2 |  | 74.5 |  | 22.2 |  |  |  | 47.4 |  | 46.0 |  |  |  |  |  |  |  |  |  |
-| homelab-vllm-llama8b-fp8-runtime.quality |  |  |  |  |  |  |  | 75.8 |  | 41.2 |  | 74.5 |  | 22.2 |  |  |  | 55.3 |  | 41.0 |  |  |  |  |  |  |  |  |  |
-| homelab-vllm-llama8b-fp8.quality |  |  |  |  |  |  |  | 81.8 |  | 52.9 |  | 76.4 |  | 11.1 |  |  |  | 50.0 |  | 34.0 |  |  |  |  |  |  |  |  |  |
-| homelab-vllm-minicpmv47-35b-a3b-int4.vqa |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 86.0 | 95.0 | 62.2 | 91.0 |  |  |  |  |
-| homelab-vllm-muse-glimmer-30b-bf16-dflash.quality |  |  |  |  |  |  |  |  | 34.1 |  | 100.0 |  | 92.7 |  | 50.0 |  | 61.1 |  | 84.2 |  | 61.0 |  |  |  |  |  |  |  |  |
-| homelab-vllm-muse-glimmer-30b-fp8-dflash.quality |  |  |  |  |  |  |  |  | 34.8 |  | 100.0 |  | 94.5 |  | 55.6 |  | 62.3 |  | 78.9 |  | 61.0 |  |  |  |  |  |  |  |  |
-| homelab-vllm-muse-glimmer-30b-nvfp4-dflash.quality |  |  |  |  |  |  | 46.8 |  | 36.4 |  | 100.0 |  | 90.9 |  | 44.4 |  |  |  | 76.3 |  | 69.0 |  |  |  |  |  |  |  |  |
-| homelab-vllm-muse-glimmer-30b-nvfp4-dflash.terminalbench |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 30/89 |  |  |  |
-| homelab-vllm-nemotron3-nano-30b-a3b-nvfp4.quality |  |  |  |  |  |  |  | 87.9 | 93.2 | 82.4 | 82.4 | 70.9 | 83.6 | 33.3 | 61.1 |  |  | 63.2 | 73.7 | 63.0 | 69.0 |  |  |  |  |  |  |  |  |
-| homelab-vllm-nemotron3-super-120b-a12b-nvfp4-mtp.quality |  |  |  |  | 100.0 | 49.0 |  | 97.7 | 93.9 | 82.4 | 100.0 | 72.7 | 85.5 | 44.4 | 33.3 | 59.4 |  | 78.9 | 84.2 | 68.0 | 75.0 |  |  |  |  |  |  |  |  |
-| homelab-vllm-nemotron3-super-120b-a12b-nvfp4-mtp.terminalbench |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 19/89 |  |  |  |
-| homelab-vllm-nemotron35-bolt-74b-a9b-nvfp4-w4a16.quality |  |  |  |  |  |  |  | 93.2 | 98.5 | 82.4 | 100.0 | 89.1 | 70.9 | 33.3 | 44.4 |  |  | 71.1 | 81.6 | 66.0 | 76.0 |  |  |  |  |  |  |  |  |
-| homelab-vllm-qwen3-8b-bf16.quality |  |  |  |  |  |  |  | 89.4 |  | 88.2 |  | 80.0 |  | 22.2 |  |  |  | 68.4 |  | 58.0 |  |  |  |  |  |  |  |  |  |
-| homelab-vllm-qwen3-8b-fp8-runtime.quality |  |  |  |  |  |  |  | 88.6 |  | 82.4 |  | 81.8 |  | 27.8 |  | 25.7 |  | 60.5 |  | 58.0 |  |  |  |  |  |  |  |  |  |
-| homelab-vllm-qwen3-8b-fp8.quality |  |  |  |  |  | 92.2 |  | 87.1 | 97.0 | 82.4 | 88.2 | 78.2 | 87.3 | 27.8 | 33.3 | 26.3 |  | 57.9 | 78.9 | 59.0 | 57.0 |  |  |  |  |  |  |  |  |
-| homelab-vllm-qwen3-coder-30b-a3b-awq.quality |  |  |  |  |  | 90.0 |  | 88.6 |  | 88.2 |  | 78.2 |  | 33.3 |  |  |  | 71.1 |  | 60.0 |  |  |  |  |  |  |  |  |  |
-| homelab-vllm-qwen3-coder-next-fp8.quality |  |  |  |  |  |  |  | 97.0 |  | 88.2 |  | 81.8 |  | 38.9 |  |  |  | 84.2 |  | 62.0 |  |  |  |  |  |  |  |  |  |
-| homelab-vllm-qwen3-coder-next-nvfp4.quality |  |  |  |  | 100.0 | 91.2 |  | 95.5 |  | 88.2 |  | 83.6 |  | 38.9 |  | 53.7 |  | 86.8 |  | 68.0 |  |  |  |  |  |  |  |  |  |
-| homelab-vllm-qwen3-coder-next-nvfp4.terminalbench |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 27/89 |  |  |  |
-| homelab-vllm-qwen35-9b-fp8.vqa |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 85.0 | 96.1 | 45.6 | 88.0 |  |  |  |  |
-| homelab-vllm-qwen36-27b-nvfp4.quality |  |  |  |  |  |  |  | 98.5 | 97.0 | 94.1 | 88.2 | 87.3 | 90.9 | 22.2 | 11.1 |  |  | 76.3 | 73.7 | 71.0 | 81.0 |  |  |  |  |  |  |  |  |
-| homelab-vllm-qwen36-35b-a3b-nvfp4-mtp-kvbf16.quality |  |  |  |  | 100.0 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| homelab-vllm-qwen36-35b-a3b-nvfp4-mtp-tbsmoke.terminalbench |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 3/3 |  |  |  |
-| homelab-vllm-qwen36-35b-a3b-nvfp4-mtp.quality |  |  |  |  | 100.0 | 90.0 | 91.8 | 97.7 | 97.0 | 94.1 | 94.1 | 85.5 | 85.5 | 44.4 | 50.0 | 56.0 |  | 76.3 | 78.9 | 67.0 | 81.0 |  |  |  |  |  |  |  |  |
-| homelab-vllm-qwen36-35b-a3b-nvfp4-mtp.terminalbench |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 31/89 |  |  |  |
-| homelab-vllm-qwen36-35b-a3b-nvfp4-mtp.vqa |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 86.0 | 96.5 | 46.7 | 87.0 |  |  |  |  |
-| homelab-vllm-qwen38-27b-bf16-dflash2.quality |  |  |  |  |  |  |  | 97.7 |  | 88.2 |  | 87.3 |  | 38.9 |  |  |  | 81.6 |  | 68.0 |  |  |  |  |  |  |  |  |  |
-| homelab-vllm-qwen38-27b-fp8-dflash2.quality |  |  |  |  | 100.0 |  |  | 97.7 |  | 82.4 |  | 83.6 |  | 38.9 |  | 56.0 |  | 78.9 |  | 68.0 |  |  |  |  |  |  |  |  |  |
-| homelab-vllm-qwen38-27b-fp8-dflash2.vqa |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 85.0 | 96.6 | 68.9 | 87.0 |  |  |  |  |
-| homelab-vllm-qwen38-27b-nvfp4-dflash2.quality |  |  |  |  | 100.0 | 88.8 | 91.0 | 97.0 | 96.2 | 88.2 | 100.0 | 81.8 | 87.3 | 33.3 | 72.2 |  | 62.3 | 78.9 | 84.2 | 69.0 | 79.0 |  |  |  |  |  |  |  |  |
-| homelab-vllm-qwen38-27b-nvfp4-dflash2.terminalbench |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 28/89 |  |  |  |
-| homelab-vllm-qwen38-27b-nvfp4-dflash2.vqa |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 86.0 | 96.4 | 60.0 | 86.0 |  |  |  |  |
-| homelab-vllm-qwen4-35b-a3b-fp8-mtp.quality |  |  |  |  |  | 79.2 | 92.0 | 94.0 | 94.1 | 90.9 | 92.7 | 81.9 | 83.0 |  |  | 43.4 | 57.7 | 76.7 | 71.2 | 72.8 | 81.8 |  |  |  |  |  |  |  |  |
-| homelab-vllm-qwen4-35b-a3b-fp8-mtp.swebench |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 42/50 | 0 | 0 | 11.04 |
-| homelab-vllm-qwen4-35b-a3b-fp8-mtp.terminalbench |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 26/89 |  |  |  |
-| homelab-vllm-qwen4-35b-a3b-fp8-mtp.vqa |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 80.0 | 96.7 | 38.9 | 87.0 |  |  |  |  |
-| homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.quality |  |  |  |  |  | 79.0 | 91.8 | 94.5 | 94.2 | 88.4 | 92.1 | 80.8 | 81.7 |  |  | 37.1 | 54.9 | 78.0 | 71.4 | 74.3 | 83.0 |  |  |  |  |  |  |  |  |
-| homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.swebench |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 42/50 | 0 | 0 | 14.90 |
-| homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.terminalbench |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 34/89 |  |  |  |
-| homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.vqa |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 82.0 | 96.9 | 44.4 | 84.0 |  |  |  |  |
+| bench | docparse.olmocr | docparse.omnidocbench | docparse.opb_fr | docparse.opb_hw | qualitybench-needle.needle_by_length.think-off | qualitybench-needle.needle_by_length.think-on | qualitybench.bfcl.think-off | qualitybench.bfcl.think-on | qualitybench.gsm8k.think-off | qualitybench.gsm8k.think-on | qualitybench.humaneval.think-off | qualitybench.humaneval.think-on | qualitybench.ifeval.think-off | qualitybench.ifeval.think-on | qualitybench.lcb.think-off | qualitybench.lcb.think-on | qualitybench.lcb_full.think-off | qualitybench.lcb_full.think-on | qualitybench.mbpp.think-off | qualitybench.mbpp.think-on | qualitybench.mmlu_pro.think-off | qualitybench.mmlu_pro.think-on | vqa.chartqa | vqa.docvqa | vqa.mmmu | vqa.ocrbench | SWE-bench solved | looped | step limit | solved/h |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| homelab-docparse-deepseek-ocr2.quality | 75.3 | 90.4 | 36.5 | 33.2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| homelab-docparse-docling.quality | 53.4 | 47.2 | 41.8 | 21.7 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| homelab-docparse-dots-mocr.quality | 80.6 |  | 54.3 | 57.1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| homelab-docparse-gemma4-26b-a4b-nvfp4-mtp.quality | 54.5 |  | 35.6 | 55.2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| homelab-docparse-gemma4-31b-nvfp4-mtp.quality | 54.9 |  | 38.5 | 56.9 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| homelab-docparse-gemma4-e4b.quality | 47.1 |  | 32.2 | 45.6 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| homelab-docparse-glm-ocr.quality | 72.2 |  | 47.1 | 47.0 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| homelab-docparse-granite-docling-258m.quality | 47.9 |  | 24.5 | 18.4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| homelab-docparse-lightonocr3-0p8b.quality | 72.1 | 88.6 | 53.8 | 61.0 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| homelab-docparse-lightonocr3-4b.quality | 69.8 | 86.6 | 61.1 | 65.9 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| homelab-docparse-mineru25-pro.quality | 69.3 | 92.8 | 49.5 | 41.5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| homelab-docparse-nanonets-ocr2-3b.quality | 66.7 |  | 55.3 | 59.3 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| homelab-docparse-nemotron35-parse.quality | 33.9 | 28.8 | 19.2 | 30.5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| homelab-docparse-olmocr2-7b-fp8.quality | 81.4 |  | 47.1 | 65.7 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| homelab-docparse-paddleocr-vl16.quality | 76.8 | 94.0 | 35.1 | 47.5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| homelab-docparse-ppocrv6.quality | 23.0 | 19.0 | 27.4 | 26.1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| homelab-docparse-qwen35-2b.quality | 74.0 | 76.6 | 49.0 | 54.1 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| homelab-docparse-qwen36-35b-a3b-nvfp4-mtp.quality | 74.6 |  | 63.5 | 66.8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| homelab-docparse-qwen3vl-8b-fp8.quality | 73.9 | 81.0 | 52.9 | 59.6 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| homelab-docparse-tesseract.quality | 35.9 | 17.7 | 25.0 | 3.8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-bonsai25-27b-q2-bfcl |  |  |  |  |  |  | 92.0 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-bonsai25-27b-q2-quality |  |  |  |  |  |  |  |  | 96.2 |  | 94.1 |  | 78.2 |  | 44.4 |  |  |  | 73.7 |  | 60.0 |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-deepseek-v4-flash-q2-bfcl |  |  |  |  |  |  | 92.5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-deepseek-v4-flash-q2-quality |  |  |  |  |  |  |  |  | 97.7 |  | 94.1 |  | 74.5 |  | 27.8 |  |  |  | 76.3 |  | 75.0 |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-drtulu2-4b-bf16-quality |  |  |  |  |  |  |  |  | 95.5 |  | 76.5 |  | 81.8 |  | 27.8 |  |  |  | 68.4 |  | 52.0 |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-drtulu2-4b-iq2m-quality |  |  |  |  |  |  |  |  | 58.3 |  | 47.1 |  | 56.4 |  | 11.1 |  |  |  | 47.4 |  | 17.0 |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-drtulu2-4b-iq4xs-quality |  |  |  |  |  |  |  |  | 90.9 |  | 76.5 |  | 74.5 |  | 22.2 |  |  |  | 60.5 |  | 56.0 |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-drtulu2-4b-q3km-quality |  |  |  |  |  |  |  |  | 94.7 |  | 64.7 |  | 72.7 |  | 33.3 |  |  |  | 63.2 |  | 59.0 |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-drtulu2-4b-q4km-quality |  |  |  |  |  |  |  |  | 94.7 |  | 64.7 |  | 78.2 |  | 27.8 |  |  |  | 63.2 |  | 51.0 |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-drtulu2-4b-q5km-quality |  |  |  |  |  |  |  |  | 93.2 |  | 64.7 |  | 78.2 |  | 27.8 |  |  |  | 57.9 |  | 58.0 |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-drtulu2-4b-q6k-quality |  |  |  |  |  |  |  |  | 91.7 |  | 70.6 |  | 78.2 |  | 27.8 |  |  |  | 63.2 |  | 54.0 |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-drtulu2-4b-q8-bfcl |  |  |  |  |  |  | 86.0 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-drtulu2-4b-q8-quality |  |  |  |  |  |  |  |  | 95.5 |  | 82.4 |  | 80.0 |  | 33.3 |  |  |  | 65.8 |  | 57.0 |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-gemma4-q4-quality |  |  |  |  |  |  |  |  | 97.7 |  | 94.1 |  | 89.1 |  | 50.0 |  | 60.6 |  | 78.9 |  | 72.0 |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-gptoss-q4xl-quality |  |  |  |  |  |  |  |  |  | 93.9 |  | 88.2 |  | 63.6 |  | 55.6 |  | 57.7 |  | 78.9 |  | 44.0 |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-mallard10-27b-bf16-quality |  |  |  |  |  |  |  |  | 97.7 |  | 88.2 |  | 81.8 |  | 38.9 |  |  |  | 78.9 |  | 65.0 |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-mallard10-27b-q8-quality |  |  |  |  |  |  |  |  | 97.7 |  | 88.2 |  | 81.8 |  | 44.4 |  |  |  | 81.6 |  | 71.0 |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-mallard10-27b-ud-q2kxl-quality |  |  |  |  |  |  |  |  | 95.5 |  | 94.1 |  | 78.2 |  | 38.9 |  |  |  | 78.9 |  | 63.0 |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-mallard10-27b-ud-q3kxl-quality |  |  |  |  |  |  |  |  | 97.7 |  | 94.1 |  | 83.6 |  | 38.9 |  |  |  | 76.3 |  | 66.0 |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-mallard10-27b-ud-q4kxl-bfcl |  |  |  |  |  |  | 85.2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-mallard10-27b-ud-q4kxl-quality |  |  |  |  |  |  |  |  | 95.5 |  | 88.2 |  | 85.5 |  | 50.0 |  |  |  | 73.7 |  | 71.0 |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-mallard10-27b-ud-q6kxl-quality |  |  |  |  |  |  |  |  | 97.7 |  | 88.2 |  | 83.6 |  | 38.9 |  |  |  | 73.7 |  | 69.0 |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-mallard10-9b-bf16-quality |  |  |  |  |  |  |  |  | 94.7 |  | 70.6 |  | 83.6 |  | 38.9 |  |  |  | 71.1 |  | 63.0 |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-mallard10-9b-q8-bfcl |  |  |  |  |  |  | 89.2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-mallard10-9b-q8-quality |  |  |  |  |  |  |  |  | 93.9 |  | 70.6 |  | 80.0 |  | 38.9 |  |  |  | 68.4 |  | 60.0 |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-mallard10-9b-ud-q2kxl-quality |  |  |  |  |  |  |  |  | 81.8 |  | 64.7 |  | 65.5 |  | 16.7 |  |  |  | 57.9 |  | 46.0 |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-mallard10-9b-ud-q3kxl-quality |  |  |  |  |  |  |  |  | 94.7 |  | 82.4 |  | 87.3 |  | 27.8 |  |  |  | 73.7 |  | 60.0 |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-mallard10-9b-ud-q4kxl-quality |  |  |  |  |  |  |  |  | 94.7 |  | 76.5 |  | 76.4 |  | 38.9 |  |  |  | 68.4 |  | 66.0 |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-mallard10-9b-ud-q6kxl-quality |  |  |  |  |  |  |  |  | 95.5 |  | 76.5 |  | 78.2 |  | 38.9 |  |  |  | 71.1 |  | 66.0 |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-mellum21-instruct-bf16-quality |  |  |  |  |  |  |  |  | 95.5 |  | 76.5 |  | 81.8 |  | 44.4 |  |  |  | 68.4 |  | 60.0 |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-mellum21-instruct-mxfp4-quality |  |  |  |  |  |  |  |  | 96.2 |  | 82.4 |  | 81.8 |  | 38.9 |  |  |  | 60.5 |  | 56.0 |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-mellum21-instruct-q4km-quality |  |  |  |  |  |  |  |  | 97.0 |  | 70.6 |  | 81.8 |  | 38.9 |  |  |  | 71.1 |  | 64.0 |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-mellum21-instruct-q8-bfcl |  |  |  |  |  |  | 91.8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-mellum21-instruct-q8-quality |  |  |  |  |  |  |  |  | 96.2 |  | 82.4 |  | 85.5 |  | 38.9 |  |  |  | 68.4 |  | 60.0 |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-mellum21-thinking-q4km-quality |  |  |  |  |  |  |  |  |  | 96.2 |  | 88.2 |  | 87.3 |  | 61.1 |  |  |  | 78.9 |  | 71.0 |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-mellum21-thinking-q8-bfcl |  |  |  |  |  |  |  | 91.8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-mellum21-thinking-q8-quality |  |  |  |  |  |  |  |  |  | 97.0 |  | 100.0 |  | 89.1 |  | 61.1 |  |  |  | 84.2 |  | 68.0 |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-opencodereasoning-nemotron-32b-q8-quality |  |  |  |  |  |  |  |  |  | 84.1 |  |  |  | 29.1 |  | 44.4 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-openreasoning-nemotron-32b-q8-quality |  |  |  |  |  |  |  |  |  | 95.5 |  | 88.2 |  | 29.1 |  | 38.9 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-qwen3-30b-q4km-quality |  |  |  |  |  |  |  |  | 95.5 |  | 94.1 |  | 87.3 |  | 38.9 |  |  |  | 86.8 |  | 65.0 |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-qwen3-8b-q8-quality |  |  |  |  |  |  |  |  | 87.1 |  | 88.2 |  | 83.6 |  | 16.7 |  | 25.1 |  | 57.9 |  | 58.0 |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-qwen35-9b-q8-quality |  |  |  |  |  |  |  |  | 94.7 |  | 64.7 |  | 83.6 |  | 38.9 |  |  |  | 71.1 |  | 68.0 |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-qwen35-9b-ud-q4kxl-quality |  |  |  |  |  |  |  |  | 96.2 |  | 64.7 |  | 83.6 |  | 44.4 |  |  |  | 71.1 |  | 58.0 |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-qwen38-27b-hermes-q8-bfcl |  |  |  |  |  |  | 88.8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-qwen38-27b-hermes-q8-quality |  |  |  |  |  |  |  |  | 97.7 |  | 88.2 |  | 81.8 |  | 44.4 |  |  |  | 81.6 |  | 68.0 |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-qwen38-27b-nvfp4-quality |  |  |  |  |  |  |  |  | 97.7 |  | 94.1 |  | 81.8 |  | 38.9 |  |  |  | 78.9 |  | 75.0 |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-qwen38-27b-opencode-q8-bfcl |  |  |  |  |  |  | 88.5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-qwen38-27b-opencode-q8-quality |  |  |  |  |  |  |  |  | 97.7 |  | 82.4 |  | 85.5 |  | 44.4 |  |  |  | 78.9 |  | 66.0 |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-qwen38-27b-pi-q8-bfcl |  |  |  |  |  |  | 88.8 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-qwen38-27b-pi-q8-quality |  |  |  |  |  |  |  |  | 97.7 |  | 88.2 |  | 85.5 |  | 33.3 |  |  |  | 81.6 |  | 67.0 |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-qwen38-27b-q4km-quality |  |  |  |  |  |  |  |  | 98.5 |  | 88.2 |  | 80.0 |  | 44.4 |  |  |  | 81.6 |  | 68.0 |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-qwen38-27b-q8-bfcl |  |  |  |  |  |  | 90.2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-qwen38-27b-q8-quality |  |  |  |  |  |  |  |  | 97.7 |  | 82.4 |  | 83.6 |  | 44.4 |  |  |  | 81.6 |  | 67.0 |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-qwen38-27b-super-q8-bfcl |  |  |  |  |  |  | 88.5 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-qwen38-27b-super-q8-quality |  |  |  |  |  |  |  |  | 98.5 |  | 88.2 |  | 83.6 |  | 44.4 |  |  |  | 81.6 |  | 70.0 |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-qwen38-27b-think-pi-q8-quality |  |  |  |  |  |  |  |  |  | 98.5 |  | 94.1 |  | 92.7 |  | 66.7 |  |  |  | 78.9 |  | 79.0 |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-qwen38-flash-next-q3-bfcl |  |  |  |  |  |  | 78.2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-qwen38-flash-next-q3-quality |  |  |  |  |  |  |  |  | 97.0 |  | 100.0 |  | 80.0 |  | 50.0 |  |  |  | 81.6 |  | 71.0 |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-qwen4-35b-a3b-q4km-bfcl |  |  |  |  |  |  | 80.0 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-qwen4-35b-a3b-q4km-quality |  |  |  |  |  |  |  |  | 97.0 |  | 94.1 |  | 76.4 |  | 38.9 |  |  |  | 76.3 |  | 74.0 |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-qwen4-35b-a3b-q8-quality |  |  |  |  |  |  |  |  | 97.0 |  | 88.2 |  | 81.8 |  | 33.3 |  |  |  | 81.6 |  | 72.0 |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-qwen4-35b-a3b-ud-iq1s-quality |  |  |  |  |  |  |  |  | 95.5 |  | 88.2 |  | 70.9 |  | 33.3 |  |  |  | 76.3 |  | 70.0 |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-qwen4-35b-a3b-ud-iq4xs-quality |  |  |  |  |  |  |  |  | 97.0 |  | 88.2 |  | 74.5 |  | 33.3 |  |  |  | 78.9 |  | 71.0 |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-qwen4-35b-a3b-ud-q2kxl-quality |  |  |  |  |  |  |  |  | 97.0 |  | 94.1 |  | 76.4 |  | 44.4 |  |  |  | 78.9 |  | 70.0 |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-qwen4-35b-a3b-ud-q3kxl-quality |  |  |  |  |  |  |  |  | 95.5 |  | 88.2 |  | 76.4 |  | 38.9 |  |  |  | 78.9 |  | 68.0 |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-qwen4-35b-a3b-ud-q4kxl-quality |  |  |  |  |  |  |  |  | 97.0 |  | 82.4 |  | 81.8 |  | 27.8 |  |  |  | 78.9 |  | 70.0 |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-qwen4-35b-a3b-ud-q6kxl-quality |  |  |  |  |  |  |  |  | 95.5 |  | 94.1 |  | 78.2 |  | 27.8 |  |  |  | 78.9 |  | 71.0 |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-qwen4-35b-a3b-ud-q8kxl-quality |  |  |  |  |  |  |  |  | 95.5 |  | 88.2 |  | 76.4 |  | 44.4 |  |  |  | 73.7 |  | 75.0 |  |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-step35-flash-q3-quality |  |  |  |  |  |  |  |  |  | 94.7 |  | 94.1 |  | 87.3 |  | 44.4 |  |  |  | 84.2 |  | 71.0 |  |  |  |  |  |  |  |  |
+| homelab-llamacpp-xbai-o4-q8-quality |  |  |  |  |  |  |  |  |  | 96.2 |  | 100.0 |  | 81.8 |  | 50.0 |  |  |  | 76.3 |  |  |  |  |  |  |  |  |  |  |
+| homelab-vllm-drtulu2-4b-bf16.quality |  |  |  |  | 100.0 |  | 84.8 |  | 92.9 |  | 79.9 |  | 81.0 |  |  |  | 41.1 |  | 64.0 |  | 62.9 |  |  |  |  |  |  |  |  |  |
+| homelab-vllm-drtulu2-4b-fp8-runtime.quality |  |  |  |  | 100.0 | 100.0 | 82.8 | 92.2 | 92.2 | 88.2 | 78.0 | 89.6 | 81.9 | 34.6 |  |  | 46.3 | 22.9 | 65.3 | 70.9 | 61.7 | 73.1 |  |  |  |  |  |  |  |  |
+| homelab-vllm-exaone45-33b-awq-mtp.quality |  |  |  |  |  |  | 85.2 |  | 97.0 | 95.5 | 70.6 | 94.1 | 81.8 | 78.2 | 38.9 | 61.1 |  |  | 76.3 | 73.7 | 67.0 | 72.0 |  |  |  |  |  |  |  |  |
+| homelab-vllm-exaone45-33b-awq-mtp.swebench |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 0/50 | 0 | 0 | 0.00 |
+| homelab-vllm-exaone45-33b-awq-mtp.vqa |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 38.0 | 46.0 | 42.2 | 65.0 |  |  |  |  |
+| homelab-vllm-exaone45-33b-fp8-mtp.quality |  |  |  |  |  |  |  |  | 97.7 |  | 76.5 |  | 83.6 |  | 44.4 |  |  |  | 84.2 |  | 62.0 |  |  |  |  |  |  |  |  |  |
+| homelab-vllm-gemma4-26b-a4b-nvfp4-mtp.quality |  |  |  |  | 100.0 |  | 87.5 |  | 98.5 | 90.9 | 94.1 | 94.1 | 90.9 | 67.3 | 44.4 | 16.7 | 69.1 |  | 78.9 | 78.9 | 75.0 | 31.0 |  |  |  |  |  |  |  |  |
+| homelab-vllm-gemma4-26b-a4b-nvfp4-mtp.swebench |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 12/50 | 28 | 16 | 1.63 |
+| homelab-vllm-gemma4-26b-a4b-nvfp4-mtp.terminalbench |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 19/89 |  |  |  |
+| homelab-vllm-gemma4-26b-a4b-nvfp4-mtp.vqa |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 60.0 | 86.8 | 48.9 | 80.0 |  |  |  |  |
+| homelab-vllm-gemma4-31b-fp8-mtp.quality |  |  |  |  |  |  |  |  | 97.0 |  | 94.1 |  | 90.9 |  | 66.7 |  | 74.3 |  | 78.9 |  | 75.0 |  |  |  |  |  |  |  |  |  |
+| homelab-vllm-gemma4-31b-fp8-mtp.vqa |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 59.0 | 90.2 | 48.9 | 80.0 |  |  |  |  |
+| homelab-vllm-gemma4-31b-nvfp4-mtp.quality |  |  |  |  | 100.0 |  | 91.8 | 92.2 | 97.0 | 97.7 | 94.1 | 100.0 | 92.7 | 94.5 | 66.7 | 55.6 | 70.3 | 64.6 | 84.2 | 81.6 | 78.0 | 76.0 |  |  |  |  |  |  |  |  |
+| homelab-vllm-gemma4-31b-nvfp4-mtp.swebench |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 26/50 | 3 | 1 | 17.59 |
+| homelab-vllm-gemma4-31b-nvfp4-mtp.terminalbench |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 25/89 |  |  |  |
+| homelab-vllm-gemma4-31b-nvfp4-mtp.vqa |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 58.0 | 89.1 | 57.8 | 80.0 |  |  |  |  |
+| homelab-vllm-gemma4-31b-qat-w4a16-mtp.quality |  |  |  |  |  |  |  |  | 95.5 |  | 94.1 |  | 90.9 |  | 66.7 |  | 69.1 |  | 84.2 |  | 79.0 |  |  |  |  |  |  |  |  |  |
+| homelab-vllm-gemma4-e2b-bf16-mtp.quality |  |  |  |  |  |  |  |  | 90.2 | 90.9 | 64.7 | 82.4 | 72.7 | 81.8 | 38.9 | 50.0 | 41.1 |  | 44.7 | 71.1 | 54.0 | 56.0 |  |  |  |  |  |  |  |  |
+| homelab-vllm-gemma4-e2b-bf16.quality |  |  |  |  |  |  |  |  | 90.2 |  | 64.7 |  | 78.2 |  | 38.9 |  |  |  | 50.0 |  | 47.0 |  |  |  |  |  |  |  |  |  |
+| homelab-vllm-gemma4-e2b-bf16.vqa |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 67.0 | 70.7 | 26.7 | 68.0 |  |  |  |  |
+| homelab-vllm-gemma4-e2b-fp8-runtime.quality |  |  |  |  |  |  |  |  | 88.6 |  | 64.7 |  | 76.4 |  | 38.9 |  | 41.7 |  | 47.4 |  | 55.0 |  |  |  |  |  |  |  |  |  |
+| homelab-vllm-gemma4-e4b-bf16-mtp.quality |  |  |  |  |  |  | 87.8 |  | 93.2 | 93.2 | 76.5 | 94.1 | 85.5 | 85.5 | 38.9 | 50.0 |  |  | 60.5 | 68.4 | 59.0 | 65.0 |  |  |  |  |  |  |  |  |
+| homelab-vllm-gemma4-e4b-bf16.quality |  |  |  |  |  |  |  |  | 90.9 |  | 70.6 |  | 85.5 |  | 44.4 |  |  |  | 57.9 |  | 63.0 |  |  |  |  |  |  |  |  |  |
+| homelab-vllm-gemma4-e4b-bf16.vqa |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 62.0 | 75.4 | 42.2 | 71.0 |  |  |  |  |
+| homelab-vllm-gemma4-e4b-fp8-runtime.quality |  |  |  |  |  |  |  |  | 93.2 |  | 76.5 |  | 83.6 |  | 44.4 |  | 50.3 |  | 60.5 |  | 61.0 |  |  |  |  |  |  |  |  |  |
+| homelab-vllm-gemma4-fp8.quality |  |  |  |  |  |  |  |  | 97.0 |  | 94.1 |  | 89.1 |  | 55.6 |  | 69.1 |  | 78.9 |  | 80.0 |  |  |  |  |  |  |  |  |  |
+| homelab-vllm-gptoss-120b-mxfp4.quality |  |  |  |  |  |  |  | 42.2 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| homelab-vllm-inkling2-mini-dspark.quality |  |  |  |  |  |  |  | 88.0 | 97.0 | 96.2 | 100.0 | 100.0 | 87.3 | 81.8 | 50.0 | 55.6 | 52.6 | 52.6 | 81.6 | 73.7 | 79.0 | 69.0 |  |  |  |  |  |  |  |  |
+| homelab-vllm-inkling2-mini-dspark.swebench |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 27/50 | 9 | 1 | 3.88 |
+| homelab-vllm-inkling2-mini-dspark.terminalbench |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 34/89 |  |  |  |
+| homelab-vllm-kimi-linear-48b-a3b-awq.quality |  |  |  |  |  |  |  |  | 85.6 |  | 76.5 |  | 80.0 |  | 27.8 |  |  |  | 71.1 |  | 40.0 |  |  |  |  |  |  |  |  |  |
+| homelab-vllm-llama8b-bf16.quality |  |  |  |  |  |  |  |  | 82.6 |  | 41.2 |  | 74.5 |  | 22.2 |  |  |  | 47.4 |  | 46.0 |  |  |  |  |  |  |  |  |  |
+| homelab-vllm-llama8b-fp8-runtime.quality |  |  |  |  |  |  |  |  | 75.8 |  | 41.2 |  | 74.5 |  | 22.2 |  |  |  | 55.3 |  | 41.0 |  |  |  |  |  |  |  |  |  |
+| homelab-vllm-llama8b-fp8.quality |  |  |  |  |  |  |  |  | 81.8 |  | 52.9 |  | 76.4 |  | 11.1 |  |  |  | 50.0 |  | 34.0 |  |  |  |  |  |  |  |  |  |
+| homelab-vllm-minicpmv47-35b-a3b-int4.vqa |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 86.0 | 95.0 | 62.2 | 91.0 |  |  |  |  |
+| homelab-vllm-muse-glimmer-30b-bf16-dflash.quality |  |  |  |  |  |  |  |  |  | 34.1 |  | 100.0 |  | 92.7 |  | 50.0 |  | 61.1 |  | 84.2 |  | 61.0 |  |  |  |  |  |  |  |  |
+| homelab-vllm-muse-glimmer-30b-bf16-dflash.swebench |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 32/50 | 0 | 0 | 5.43 |
+| homelab-vllm-muse-glimmer-30b-fp8-dflash.quality |  |  |  |  |  |  |  |  |  | 34.8 |  | 100.0 |  | 94.5 |  | 55.6 |  | 62.3 |  | 78.9 |  | 61.0 |  |  |  |  |  |  |  |  |
+| homelab-vllm-muse-glimmer-30b-nvfp4-dflash.quality |  |  |  |  |  |  |  | 46.8 |  | 36.4 |  | 100.0 |  | 90.9 |  | 44.4 |  |  |  | 76.3 |  | 69.0 |  |  |  |  |  |  |  |  |
+| homelab-vllm-muse-glimmer-30b-nvfp4-dflash.terminalbench |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 30/89 |  |  |  |
+| homelab-vllm-nemotron3-nano-30b-a3b-nvfp4.quality |  |  |  |  |  |  |  |  | 87.9 | 93.2 | 82.4 | 82.4 | 70.9 | 83.6 | 33.3 | 61.1 |  |  | 63.2 | 73.7 | 63.0 | 69.0 |  |  |  |  |  |  |  |  |
+| homelab-vllm-nemotron3-nano-30b-a3b-nvfp4.swebench |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 7/50 | 3 | 3 | 0.80 |
+| homelab-vllm-nemotron3-super-120b-a12b-nvfp4-mtp.quality |  |  |  |  | 100.0 |  | 49.0 |  | 97.7 | 93.9 | 82.4 | 100.0 | 72.7 | 85.5 | 44.4 | 33.3 | 59.4 |  | 78.9 | 84.2 | 68.0 | 75.0 |  |  |  |  |  |  |  |  |
+| homelab-vllm-nemotron3-super-120b-a12b-nvfp4-mtp.terminalbench |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 19/89 |  |  |  |
+| homelab-vllm-nemotron35-bolt-74b-a9b-nvfp4-w4a16.quality |  |  |  |  |  |  |  |  | 93.2 | 98.5 | 82.4 | 100.0 | 89.1 | 70.9 | 33.3 | 44.4 |  |  | 71.1 | 81.6 | 66.0 | 76.0 |  |  |  |  |  |  |  |  |
+| homelab-vllm-qwen3-8b-bf16.quality |  |  |  |  |  |  |  |  | 89.4 |  | 88.2 |  | 80.0 |  | 22.2 |  |  |  | 68.4 |  | 58.0 |  |  |  |  |  |  |  |  |  |
+| homelab-vllm-qwen3-8b-fp8-runtime.quality |  |  |  |  |  |  |  |  | 88.6 |  | 82.4 |  | 81.8 |  | 27.8 |  | 25.7 |  | 60.5 |  | 58.0 |  |  |  |  |  |  |  |  |  |
+| homelab-vllm-qwen3-8b-fp8.quality |  |  |  |  |  |  | 92.2 |  | 87.1 | 97.0 | 82.4 | 88.2 | 78.2 | 87.3 | 27.8 | 33.3 | 26.3 |  | 57.9 | 78.9 | 59.0 | 57.0 |  |  |  |  |  |  |  |  |
+| homelab-vllm-qwen3-coder-30b-a3b-awq.quality |  |  |  |  |  |  | 90.0 |  | 88.6 |  | 88.2 |  | 78.2 |  | 33.3 |  |  |  | 71.1 |  | 60.0 |  |  |  |  |  |  |  |  |  |
+| homelab-vllm-qwen3-coder-next-fp8.quality |  |  |  |  |  |  |  |  | 97.0 |  | 88.2 |  | 81.8 |  | 38.9 |  |  |  | 84.2 |  | 62.0 |  |  |  |  |  |  |  |  |  |
+| homelab-vllm-qwen3-coder-next-nvfp4.quality |  |  |  |  | 100.0 |  | 91.2 |  | 95.5 |  | 88.2 |  | 83.6 |  | 38.9 |  | 53.7 |  | 86.8 |  | 68.0 |  |  |  |  |  |  |  |  |  |
+| homelab-vllm-qwen3-coder-next-nvfp4.swebench |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 16/50 | 7 | 10 | 1.86 |
+| homelab-vllm-qwen3-coder-next-nvfp4.terminalbench |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 27/89 |  |  |  |
+| homelab-vllm-qwen35-9b-fp8.vqa |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 85.0 | 96.1 | 45.6 | 88.0 |  |  |  |  |
+| homelab-vllm-qwen36-27b-nvfp4.quality |  |  |  |  |  |  |  |  | 98.5 | 97.0 | 94.1 | 88.2 | 87.3 | 90.9 | 22.2 | 11.1 |  |  | 76.3 | 73.7 | 71.0 | 81.0 |  |  |  |  |  |  |  |  |
+| homelab-vllm-qwen36-35b-a3b-nvfp4-mtp-kvbf16.quality |  |  |  |  | 100.0 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| homelab-vllm-qwen36-35b-a3b-nvfp4-mtp-tbsmoke.terminalbench |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 3/3 |  |  |  |
+| homelab-vllm-qwen36-35b-a3b-nvfp4-mtp.quality |  |  |  |  | 100.0 |  | 90.0 | 91.8 | 97.7 | 97.0 | 94.1 | 94.1 | 85.5 | 85.5 | 44.4 | 50.0 | 56.0 |  | 76.3 | 78.9 | 67.0 | 81.0 |  |  |  |  |  |  |  |  |
+| homelab-vllm-qwen36-35b-a3b-nvfp4-mtp.swebench |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 20/50 | 10 | 8 | 6.15 |
+| homelab-vllm-qwen36-35b-a3b-nvfp4-mtp.terminalbench |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 31/89 |  |  |  |
+| homelab-vllm-qwen36-35b-a3b-nvfp4-mtp.vqa |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 86.0 | 96.5 | 46.7 | 87.0 |  |  |  |  |
+| homelab-vllm-qwen38-27b-bf16-dflash2.quality |  |  |  |  |  |  |  |  | 97.7 |  | 88.2 |  | 87.3 |  | 38.9 |  |  |  | 81.6 |  | 68.0 |  |  |  |  |  |  |  |  |  |
+| homelab-vllm-qwen38-27b-fp8-dflash2.quality |  |  |  |  | 100.0 |  |  |  | 97.7 |  | 82.4 |  | 83.6 |  | 38.9 |  | 56.0 |  | 78.9 |  | 68.0 |  |  |  |  |  |  |  |  |  |
+| homelab-vllm-qwen38-27b-fp8-dflash2.vqa |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 85.0 | 96.6 | 68.9 | 87.0 |  |  |  |  |
+| homelab-vllm-qwen38-27b-nvfp4-dflash2.quality |  |  |  |  | 100.0 |  | 88.8 | 91.0 | 97.0 | 96.2 | 88.2 | 100.0 | 81.8 | 87.3 | 33.3 | 72.2 |  | 62.3 | 78.9 | 84.2 | 69.0 | 79.0 |  |  |  |  |  |  |  |  |
+| homelab-vllm-qwen38-27b-nvfp4-dflash2.swebench |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 32/50 | 1 | 1 | 6.68 |
+| homelab-vllm-qwen38-27b-nvfp4-dflash2.terminalbench |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 28/89 |  |  |  |
+| homelab-vllm-qwen38-27b-nvfp4-dflash2.vqa |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 86.0 | 96.4 | 60.0 | 86.0 |  |  |  |  |
+| homelab-vllm-qwen4-35b-a3b-fp8-mtp.quality |  |  |  |  |  |  | 79.2 | 92.0 | 94.0 | 94.1 | 90.9 | 92.7 | 81.9 | 83.0 |  |  | 43.4 | 57.7 | 76.7 | 71.2 | 72.8 | 81.8 |  |  |  |  |  |  |  |  |
+| homelab-vllm-qwen4-35b-a3b-fp8-mtp.swebench |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 42/50 | 0 | 0 | 11.04 |
+| homelab-vllm-qwen4-35b-a3b-fp8-mtp.terminalbench |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 26/89 |  |  |  |
+| homelab-vllm-qwen4-35b-a3b-fp8-mtp.vqa |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 80.0 | 96.7 | 38.9 | 87.0 |  |  |  |  |
+| homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.quality |  |  |  |  |  |  | 79.0 | 91.8 | 94.5 | 94.2 | 88.4 | 92.1 | 80.8 | 81.7 |  |  | 37.1 | 54.9 | 78.0 | 71.4 | 74.3 | 83.0 |  |  |  |  |  |  |  |  |
+| homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.swebench |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 42/50 | 0 | 0 | 14.90 |
+| homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.terminalbench |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 34/89 |  |  |  |
+| homelab-vllm-qwen4-35b-a3b-nvfp4-mtp.vqa |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | 82.0 | 96.9 | 44.4 | 84.0 |  |  |  |  |
 
 ## Other benchmarks
 
@@ -540,11 +794,47 @@
 - `homelab-llamacpp-glm53-flash-q2-quality`: killed-oom (return code -15)
 - `homelab-llamacpp-gptoss-q4xl-vulkan-conc1`: failed (return code 1)
 - `homelab-llamacpp-gptoss-q4xl-vulkan-conc8`: failed (return code 1)
+- `homelab-llamacpp-kolibri11-iq4xs-conc1`: failed (return code 1)
+- `homelab-llamacpp-kolibri11-iq4xs-conc4`: failed (return code 1)
+- `homelab-llamacpp-kolibri11-iq4xs-quality`: failed (return code 1)
+- `homelab-llamacpp-kolibri11-q2k-conc1`: failed (return code 1)
+- `homelab-llamacpp-kolibri11-q2k-conc4`: failed (return code 1)
+- `homelab-llamacpp-kolibri11-q2k-quality`: failed (return code 1)
+- `homelab-llamacpp-kolibri11-q4km-bfcl`: failed (return code 1)
+- `homelab-llamacpp-kolibri11-q4km-conc1`: failed (return code 1)
+- `homelab-llamacpp-kolibri11-q4km-conc4`: failed (return code 1)
+- `homelab-llamacpp-kolibri11-q4km-quality`: failed (return code 1)
 - `homelab-llamacpp-qwen3-30b-q4km-vulkan-conc1`: failed (return code 1)
 - `homelab-llamacpp-qwen3-30b-q4km-vulkan-conc8`: failed (return code 1)
 - `homelab-llamacpp-qwen3-8b-q8-vulkan-conc1`: failed (return code 1)
 - `homelab-llamacpp-qwen3-8b-q8-vulkan-conc8`: failed (return code 1)
+- `homelab-llamacpp-raon1-mini-iq4xs-conc1`: failed (return code 1)
+- `homelab-llamacpp-raon1-mini-iq4xs-conc4`: failed (return code 1)
+- `homelab-llamacpp-raon1-mini-iq4xs-quality`: failed (return code 1)
+- `homelab-llamacpp-raon1-mini-q4km-conc1`: failed (return code 1)
+- `homelab-llamacpp-raon1-mini-q4km-conc4`: failed (return code 1)
+- `homelab-llamacpp-raon1-mini-q4km-quality`: failed (return code 1)
+- `homelab-llamacpp-raon1-mini-q6k-conc1`: failed (return code 1)
+- `homelab-llamacpp-raon1-mini-q6k-conc4`: failed (return code 1)
+- `homelab-llamacpp-raon1-mini-q6k-quality`: failed (return code 1)
+- `homelab-llamacpp-raon1-mini-q8-bfcl`: failed (return code 1)
+- `homelab-llamacpp-raon1-mini-q8-conc1`: failed (return code 1)
+- `homelab-llamacpp-raon1-mini-q8-conc4`: failed (return code 1)
+- `homelab-llamacpp-raon1-mini-q8-dflash-conc1`: failed (return code 1)
+- `homelab-llamacpp-raon1-mini-q8-dflash-conc4`: failed (return code 1)
+- `homelab-llamacpp-raon1-mini-q8-quality`: failed (return code 1)
 - `homelab-omni-wan22-5b-ti2v`: missing-end (return code None)
+- `homelab-sglang-exaone45-33b-awq.single`: missing-end (return code None)
+- `homelab-sglang-gemma4-26b-a4b-nvfp4-standalone.single`: missing-end (return code None)
+- `homelab-sglang-gemma4-26b-a4b-nvfp4.single`: missing-end (return code None)
+- `homelab-sglang-gemma4-31b-nvfp4-standalone.single`: missing-end (return code None)
+- `homelab-sglang-inkling2-mini.single`: missing-end (return code None)
+- `homelab-sglang-qwen36-35b-a3b-nvfp4-mtp.single`: missing-end (return code None)
+- `homelab-sglang-qwen36-35b-a3b-nvfp4.single`: missing-end (return code None)
+- `homelab-sglang-qwen38-27b-nvfp4-dflash2.conc32`: killed-oom (return code -15)
+- `homelab-sglang-qwen38-27b-nvfp4-dflash2.conc8`: killed-oom (return code -15)
+- `homelab-vllm-drtulu2-4b-bf16.quality`: missing-end (return code None)
+- `homelab-vllm-exaone45-33b-awq-mtp.swebench`: failed (return code -15)
 - `homelab-vllm-gptoss-120b-mxfp4.quality`: failed (return code 1)
 - `homelab-vllm-nemotron35-bolt-74b-a9b-24gb-dflash.conc32`: failed (return code 1)
 - `homelab-vllm-nemotron35-bolt-74b-a9b-24gb-dflash.conc4-32k`: killed-oom (return code 1)
@@ -559,7 +849,6 @@
 - `homelab-vllm-nemotron35-bolt-74b-a9b-24gb-dflash.ruler`: failed (return code 1)
 - `homelab-vllm-nemotron35-bolt-74b-a9b-24gb-dflash.single`: failed (return code -15)
 - `homelab-vllm-nemotron35-bolt-74b-a9b-24gb-dflash.vqa`: failed (return code 1)
-- `homelab-vllm-qwen38-27b-nvfp4-dflash2.swebench`: running (return code None)
 - `homelab-embed-embeddinggemma2`: failed (return code 1)
 - memguard: MemAvailable 6.0 GiB < 6.0 GiB — killed /usr/local/cuda//bin/../nvvm/bin/cicc --c++17 --host-stub-li, /usr/local/cuda//bin/../nvvm/bin/cicc --c++17 --host-stub-li
 - memguard: MemAvailable 6.0 GiB < 6.0 GiB — killed /usr/local/cuda//bin/../nvvm/bin/cicc --c++17 --host-stub-li, /usr/local/cuda//bin/../nvvm/bin/cicc --c++17 --host-stub-li
@@ -599,3 +888,4 @@
 - memguard: NVIDIA driver: NVRM: Xid (PCI:000f:01:00): 13, pid=78097, name=VLLM::EngineCor, Graphics Exception: channel 0x0000000d, Class 0000cec0, Offset 00000000, Data 00000000 — killed /opt/milabench/venv/homelab-serving/bin/python3 /opt/milaben, python /opt/work/benchdevenv/milabench/milabench/scripts/tor
 - memguard: NVIDIA driver: NVRM: nvCheckOkFailedNoLog: Check failed: Out of memory [NV_ERR_NO_MEMORY] (0x00000051) returned from _memdescAllocInternal(pMemDesc) @ mem_desc.c:1359 — killed VLLM::EngineCore, /usr/bin/python3 /usr/local/bin/vllm serve Qwen/Qwen4-35B-A3
 - memguard: memory pressure full avg10 21% > 20% — killed VLLM::EngineCore, python /k/lcb_gen.py --base http://127.0.0.1:36877 --model m
+- memguard: NVIDIA driver: NVRM: nvCheckOkFailedNoLog: Check failed: Out of memory [NV_ERR_NO_MEMORY] (0x00000051) returned from _memdescAllocInternal(pMemDesc) @ mem_desc.c:1359 — killed sglang::scheduler, python3 -m sglang.launch_server --model-path nvidia/Qwen3.8-

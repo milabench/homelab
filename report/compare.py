@@ -140,6 +140,113 @@ def chart(cid: str, title: str, data: list[dict], metric: str, unit: str, group:
     return (rh.figure(cid, title) + rh.UC_JS.replace("__SPECS__", json.dumps({cid: spec}).replace("</", "<\\/")))
 
 
+DRAFTERS = [("dflash", "DFlash"), ("dspark", "DSpark"), ("eagle", "EAGLE"), ("standalone", "draft model"), ("mtp", "MTP")]
+STACK_ORDER = ["vLLM", "SGLang", "llama.cpp"]
+NO_DRAFT = "∅"  # no speculative decoding
+
+
+def drafting(bench: str) -> str:
+    parts = bench.lower().split("-")
+    for key, name in DRAFTERS:
+        if any(p.startswith(key) for p in parts):
+            return name
+    return NO_DRAFT
+
+
+def flavor(d: dict) -> str:
+    """Precision and drafting, the same on every stack: a GGUF BF16 is the BF16 of llama.cpp."""
+    return f"{d['precision'].removeprefix('GGUF ')} · {drafting(d['bench'])}"
+
+
+def stack_rank(stack: str) -> int:
+    return STACK_ORDER.index(stack) if stack in STACK_ORDER else len(STACK_ORDER)
+
+
+def stack_rows(groups: dict, key: str) -> list[dict]:
+    """One bar per deployment, grouped by model then flavor; the stack is the bar's slot in its group
+    (a grouped bar chart). The group label is a two-column table in monospace."""
+    out = []
+    for i, (base, v) in enumerate(groups.items()):
+        v = sorted((d for d in v if d[key] is not None),
+                   key=lambda d: (d["precision"].removeprefix("GGUF "), drafting(d["bench"]) != NO_DRAFT,
+                                  drafting(d["bench"]), stack_rank(d["stack"]), d["bench"]))
+        first = True
+        for d in v:
+            f = flavor(d)
+            out.append({"base": base, "flavor": f, "stack": d["stack"], "precision": d["precision"],
+                        "deployment": d["name"], key: d[key], "band": i % 2, "cells": (base if first else "", f)})
+            first = False
+    if not out:
+        return out
+    w = max(len(r["cells"][0]) for r in out)
+    wf = max(len(r["flavor"]) for r in out)  # right-aligned: the axis trims trailing spaces
+    label_of, used, slots = {}, set(), set()
+    for r in out:  # non-breaking spaces: SVG text collapses plain ones and the axis trims trailing ones
+        k = (r["base"], r["flavor"])
+        if k not in label_of or (label_of[k], r["stack"]) in slots:  # a new group, or a variant in a taken slot
+            label = r["cells"][0].ljust(w, "\u00a0") + "\u00a0\u00a0" + r["flavor"].rjust(wf, "\u00a0")
+            while label in used:  # the same text in another model: a zero-width space keeps the groups apart
+                label += "\u200b"
+            used.add(label)
+            label_of[k] = label
+        r["group"] = label_of[k]
+        slots.add((r["group"], r["stack"]))
+        del r["cells"]
+    pos, prev = 0.0, None  # each bar its own slot, a gap between groups, a wider one between models
+    for r in out:
+        if prev is not None:
+            pos += 1.0 if r["group"] == prev["group"] else 1.7 if r["base"] == prev["base"] else 2.6
+        r["pos"], prev = pos, r
+    for g in {r["group"] for r in out}:
+        ps = [r["pos"] for r in out if r["group"] == g]
+        for r in out:
+            if r["group"] == g:
+                r["center"] = (min(ps) + max(ps)) / 2
+    return out
+
+
+def stack_chart(cid: str, title: str, unit: str, rows: list[dict], key: str) -> str:
+    """Grouped horizontal bars: a group per model and flavor, only the stacks it has, its label at its centre.
+    Positions are computed here (a quantitative y), so a group has no empty slot and its label sits on its bars."""
+    stacks = sorted({r["stack"] for r in rows}, key=stack_rank)
+    centers = list(dict.fromkeys((r["center"], r["group"]) for r in rows))
+    top = max(r["pos"] for r in rows) + 0.5
+    for r in rows:
+        r["y0"], r["y1"] = r["pos"] - 0.42, r["pos"] + 0.42
+    labels = json.dumps([g for _, g in centers])
+    values = [c for c, _ in centers]
+    bands, half = [], 1.3  # half the gap between two models
+    for i, base in enumerate(dict.fromkeys(r["base"] for r in rows)):
+        ps = [r["pos"] for r in rows if r["base"] == base]
+        if i % 2:
+            bands.append({"b0": min(ps) - half, "b1": max(ps) + half})
+    label_px = max(len(g) for _, g in centers) * 6.7 + 10  # the monospace labels, under the band too
+    domain = [-half, top - 0.5 + half]
+    y_scale = {"domain": domain, "reverse": True, "nice": False, "zero": False}
+    y_axis = {"values": values, "labelExpr": f"{labels}[indexof({json.dumps(values)}, datum.value)]",
+              "labelFont": "Roboto Mono, ui-monospace, monospace", "labelFontSize": 11, "labelLimit": 0,
+              "labelOverlap": False, "labelBound": False, "ticks": False, "domain": False, "grid": False,
+              "zindex": 1}  # both layers share the axis; zindex: the labels above the bands
+    spec = {"height": round(13 * (domain[1] - domain[0])),
+            "layer": [
+                {"data": {"values": bands}, "mark": {"type": "rect", "color": "LINE", "opacity": 0.45},
+                 "encoding": {"y": {"field": "b0", "type": "quantitative", "title": None, "scale": y_scale, "axis": y_axis},
+                              "y2": {"field": "b1"}, "x": {"value": -label_px}, "x2": {"value": "width"}}},
+                {"data": {"values": rows}, "mark": {"type": "bar", "cornerRadiusEnd": 2},
+                 "encoding": {"y": {"field": "y0", "type": "quantitative", "title": None, "scale": y_scale,
+                                    "axis": y_axis},
+                              "y2": {"field": "y1"},
+                              "x": {"field": key, "type": "quantitative", "title": f"{title} ({unit})", "stack": None},
+                              "x2": {"datum": 0},
+                              "color": {"field": "stack", "type": "nominal", "title": None, "legend": {"orient": "top"},
+                                        "scale": {"domain": stacks,
+                                                  "range": ["SERIES0", "SERIES1", "SERIES2", "SERIES3"][:len(stacks)]}},
+                              "tooltip": [{"field": "base", "title": "model"}, {"field": "flavor"}, {"field": "stack"},
+                                          {"field": "deployment"},
+                                          {"field": key, "format": ",.1f", "title": f"{title} {unit}"}]}}]}
+    return rh.figure(cid, title) + rh.UC_JS.replace("__SPECS__", json.dumps({cid: spec}).replace("</", "<\\/"))
+
+
 def hardware_page(machines: list[dict]) -> str:
     measured = [m for m in machines if m["data"]]
     h = [rh.VEGA, "<p class=intro>The same configs on every machine: the same models, engines, precisions and client passes, "
@@ -217,7 +324,9 @@ def versions_section(machines: list[dict]) -> str:
 def stacks_page(machines: list[dict]) -> str:
     h = [rh.VEGA, "<p class=intro>The same model served by different stacks on the same machine: vLLM, SGLang, llama.cpp. "
          "Each stack runs the precision it does best (vLLM FP8 or NVFP4 safetensors, llama.cpp GGUF quants), so a gap "
-         "is the stack and its quantization together; the precision is on every bar. Same client and passes for "
+         "is the stack and its quantization together. Bars are grouped by model, then flavor (precision and "
+         "drafting, ∅ for none), with a bar per stack that ran it: the same flavor on two stacks sits side by side. "
+         "Same client and passes for "
          "every stack: 1 user, 8 and 32 users, a 4k prompt.</p>"]
     any_group = False
     for m in machines:
@@ -227,7 +336,9 @@ def stacks_page(machines: list[dict]) -> str:
         for d in m["data"]["deployments"].values():
             if d["base"]:
                 groups.setdefault(d["base"], []).append(d)
-        groups = {k: sorted(v, key=lambda d: (d["stack"], d["precision"])) for k, v in sorted(groups.items())
+        groups = {k: sorted(v, key=lambda d: (d["precision"].removeprefix("GGUF "), drafting(d["bench"]) != NO_DRAFT,
+                                              drafting(d["bench"]), stack_rank(d["stack"]), d["bench"]))
+                  for k, v in sorted(groups.items())
                   if len({d["stack"] for d in v}) > 1}
         stacks = sorted({d["stack"] for v in groups.values() for d in v})
         h.append(f"<h2>{esc(m['short'])}</h2>")
@@ -236,21 +347,30 @@ def stacks_page(machines: list[dict]) -> str:
             continue
         any_group = True
         h.append(f"<p class=sub>{len(groups)} models on more than one stack: {esc(', '.join(stacks))}.</p>")
-        data = [dict(d, model=d["name"], label=f"{d['stack']} · {d['precision']}") for v in groups.values() for d in v]
-        for key, label, unit, *_ in (METRICS[0], METRICS[2], METRICS[1]):
-            vals = [{"model": x["model"], "base": x["base"], "stack": x["stack"], "precision": x["precision"], key: x[key]}
-                    for x in data if x[key] is not None]
-            if vals:
-                h.append(chart(f"st-{m['id']}-{key}", f"{label}", vals, key, unit, "base", "stack"))
-        head = "".join(f"<th>{esc(label)} <span class=unit>{esc(unit)}</span></th>" for _, label, unit, *_ in METRICS)
+        # memory a quantization saves: each deployment's weights against the largest deployment of the same model
+        # (its BF16 or FP8 one, usually); copies, so the other pages keep their rows as they are
+        groups = {base: [dict(d) for d in v] for base, v in groups.items()}
+        for v in groups.values():
+            ref = max((d["mem"] for d in v if d["mem"]), default=None)
+            for d in v:
+                d["saved"] = 100 * (1 - d["mem"] / ref) if d["mem"] and ref else None
+        for key, label, unit, *_ in (METRICS[0], METRICS[2], METRICS[1], METRICS[6]):
+            rows = stack_rows(groups, key)
+            if rows:
+                h.append(stack_chart(f"st-{m['id']}-{key}", label, unit, rows, key))
+        h.append("<p class=sub>Weights: the memory the model's weights take once loaded (vLLM's own count, draft model "
+                 "included; for llama.cpp the GGUF files). <em>saved</em> in the table: how much less than the largest "
+                 "deployment of the same model.</p>")
+        cols = METRICS + [("saved", "saved", "%", 0, True)]
+        head = "".join(f"<th>{esc(label)} <span class=unit>{esc(unit)}</span></th>" for _, label, unit, *_ in cols)
         rows = []
         for base, v in groups.items():
             for i, d in enumerate(v):
-                rows.append(f"<tr><td class=left>{esc(base) if not i else ''}</td><td class=model>{esc(d['name'])}"
-                            f"<span class=desc>{esc(d['stack'])} · {esc(d['precision'])}</span></td>"
-                            + "".join(f"<td>{fmt(d[k], g)}</td>" for k, _, _, g, _ in METRICS) + "</tr>")
+                rows.append(f"<tr><td class=left>{esc(base) if not i else ''}</td><td class=left>{esc(flavor(d))}</td>"
+                            f"<td class=left>{esc(d['stack'])}</td><td class=model>{esc(d['name'])}</td>"
+                            + "".join(f"<td>{fmt(d[k], g)}</td>" for k, _, _, g, _ in cols) + "</tr>")
         h.append("<details class=tables><summary><h2>Tables</h2> every deployment of these models</summary>"
-                 f"<div class=wrap><table class=uc><tr><th>model</th><th class=model>deployment</th>{head}</tr>"
+                 f"<div class=wrap><table class=uc><tr><th>model</th><th>flavor</th><th>stack</th><th class=model>deployment</th>{head}</tr>"
                  + "".join(rows) + "</table></div></details>")
         off = {}
         for b, e in sorted(m["data"]["unsupported"].items()):

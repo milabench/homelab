@@ -20918,3 +20918,406 @@
 {"time": 1796834490.6749268, "event": "evict", "free_gb": 2.53, "cached_gb": 20.93, "free_after_gb": 2.43, "cached_after_gb": 20.95}
 {"time": 1796834516.759333, "event": "evict", "free_gb": 2.31, "cached_gb": 20.96, "free_after_gb": 2.31, "cached_after_gb": 20.97}
 {"time": 1796834542.6371908, "event": "evict", "free_gb": 2.21, "cached_gb": 21.14, "free_after_gb": 2.33, "cached_after_gb": 21.15}
+{"time": 1796834569.0079818, "event": "evict", "free_gb": 2.42, "cached_gb": 21.17, "free_after_gb": 2.38, "cached_after_gb": 21.19}
+{"time": 1796834594.916503, "event": "evict", "free_gb": 1.64, "cached_gb": 21.19, "free_after_gb": 0.8, "cached_after_gb": 20.76}
+{"time": 1796834620.6505191, "event": "evict", "free_gb": 0.86, "cached_gb": 20.76, "free_after_gb": 2.87, "cached_after_gb": 20.76}
+{"time": 1796834646.30297, "event": "evict", "free_gb": 2.81, "cached_gb": 20.76, "free_after_gb": 2.83, "cached_after_gb": 20.78}
+{"time": 1796834673.1546855, "event": "evict", "free_gb": 2.88, "cached_gb": 20.78, "free_after_gb": 2.85, "cached_after_gb": 20.78}
+{"time": 1796834698.8177903, "event": "evict", "free_gb": 2.84, "cached_gb": 20.79, "free_after_gb": 2.85, "cached_after_gb": 20.79}
+{"time": 1796834724.2371712, "event": "evict", "free_gb": 2.84, "cached_gb": 20.81, "free_after_gb": 2.53, "cached_after_gb": 20.82}
+{"time": 1796834750.1670542, "event": "evict", "free_gb": 2.55, "cached_gb": 20.82, "free_after_gb": 2.73, "cached_after_gb": 20.82}
+{"time": 1796834776.09973, "event": "evict", "free_gb": 2.83, "cached_gb": 20.82, "free_after_gb": 2.8, "cached_after_gb": 20.83}
+{"time": 1796834801.9538944, "event": "evict", "free_gb": 2.76, "cached_gb": 20.84, "free_after_gb": 2.76, "cached_after_gb": 20.84}
+{"time": 1796834828.1471348, "event": "evict", "free_gb": 2.8, "cached_gb": 20.86, "free_after_gb": 2.77, "cached_after_gb": 20.87}
+{"time": 1796834853.6094296, "event": "evict", "free_gb": 2.71, "cached_gb": 20.87, "free_after_gb": 2.73, "cached_after_gb": 20.87}
+{"time": 1796834879.4849539, "event": "evict", "free_gb": 2.76, "cached_gb": 20.87, "free_after_gb": 2.79, "cached_after_gb": 20.87}
+{"time": 1796834905.2476187, "event": "evict", "free_gb": 2.81, "cached_gb": 20.87, "free_after_gb": 2.79, "cached_after_gb": 20.87}
+{"time": 1796834931.2883291, "event": "evict", "free_gb": 2.79, "cached_gb": 20.87, "free_after_gb": 2.79, "cached_after_gb": 20.87}
+{"time": 1796834957.2505891, "event": "evict", "free_gb": 2.8, "cached_gb": 20.87, "free_after_gb": 2.8, "cached_after_gb": 20.87}
+{"time": 1796834979.3438954, "event": "evict", "free_gb": 2.52, "cached_gb": 20.89, "free_after_gb": 2.71, "cached_after_gb": 20.88}
+{"time": 1796835001.5349145, "event": "evict", "free_gb": 2.55, "cached_gb": 20.89, "free_after_gb": 2.68, "cached_after_gb": 20.89}
+{"time": 1796835023.5126076, "event": "evict", "free_gb": 2.74, "cached_gb": 20.89, "free_after_gb": 2.84, "cached_after_gb": 20.89}
+{"time": 1796835045.533503, "event": "evict", "free_gb": 2.77, "cached_gb": 20.89, "free_after_gb": 2.83, "cached_after_gb": 20.89}
+{"time": 1796835067.6292167, "event": "evict", "free_gb": 2.74, "cached_gb": 20.89, "free_after_gb": 2.59, "cached_after_gb": 20.9}
+{"time": 1796835089.8172607, "event": "evict", "free_gb": 2.76, "cached_gb": 20.91, "free_after_gb": 2.49, "cached_after_gb": 20.9}
+{"time": 1796835111.9171174, "event": "evict", "free_gb": 2.74, "cached_gb": 20.91, "free_after_gb": 2.58, "cached_after_gb": 20.93}
+{"time": 1796835133.9998717, "event": "evict", "free_gb": 2.49, "cached_gb": 20.93, "free_after_gb": 2.6, "cached_after_gb": 20.93}
+{"time": 1796835155.9859273, "event": "evict", "free_gb": 2.53, "cached_gb": 20.94, "free_after_gb": 2.63, "cached_after_gb": 20.94}
+{"time": 1796835178.0570173, "event": "evict", "free_gb": 2.69, "cached_gb": 20.93, "free_after_gb": 2.74, "cached_after_gb": 20.92}
+{"time": 1796835200.0321932, "event": "evict", "free_gb": 2.78, "cached_gb": 20.92, "free_after_gb": 84.74, "cached_after_gb": 20.61}
+{"time": 1796835411.3343759, "event": "start", "pid": 1114908, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/session-7.scope/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1796835482.9571126, "event": "evict", "free_gb": 8.1, "cached_gb": 40.32, "free_after_gb": 57.86, "cached_after_gb": 22.72}
+{"time": 1796861130.7277863, "event": "start", "pid": 1520825, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/session-7.scope/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1796861227.2374113, "event": "evict", "free_gb": 8.35, "cached_gb": 28.29, "free_after_gb": 10.7, "cached_after_gb": 24.93}
+{"time": 1796861249.157238, "event": "evict", "free_gb": 6.14, "cached_gb": 27.22, "free_after_gb": 7.34, "cached_after_gb": 24.93}
+{"time": 1796861270.99861, "event": "evict", "free_gb": 3.51, "cached_gb": 26.86, "free_after_gb": 4.33, "cached_after_gb": 24.93}
+{"time": 1796861293.254262, "event": "evict", "free_gb": 4.41, "cached_gb": 22.59, "free_after_gb": 6.06, "cached_after_gb": 20.01}
+{"time": 1796861315.298433, "event": "evict", "free_gb": 3.63, "cached_gb": 20.57, "free_after_gb": 4.96, "cached_after_gb": 18.23}
+{"time": 1796861337.558702, "event": "evict", "free_gb": 4.44, "cached_gb": 16.81, "free_after_gb": 5.11, "cached_after_gb": 14.48}
+{"time": 1796861359.4847379, "event": "evict", "free_gb": 4.93, "cached_gb": 12.33, "free_after_gb": 4.95, "cached_after_gb": 11.33}
+{"time": 1796861408.7960153, "event": "evict", "free_gb": 8.37, "cached_gb": 6.24, "free_after_gb": 11.03, "cached_after_gb": 1.23}
+{"time": 1796861430.741461, "event": "evict", "free_gb": 6.14, "cached_gb": 3.69, "free_after_gb": 7.63, "cached_after_gb": 1.23}
+{"time": 1796861452.7814918, "event": "evict", "free_gb": 4.98, "cached_gb": 3.3, "free_after_gb": 6.23, "cached_after_gb": 1.03}
+{"time": 1796861475.78436, "event": "evict", "free_gb": 4.65, "cached_gb": 3.15, "free_after_gb": 5.46, "cached_after_gb": 0.92}
+{"time": 1796861498.190629, "event": "evict", "free_gb": 4.87, "cached_gb": 2.95, "free_after_gb": 49.33, "cached_after_gb": 0.87}
+{"time": 1796883372.3801737, "event": "start", "pid": 1859823, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/session-7.scope/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1796895721.2445807, "event": "start", "pid": 2206727, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/session-7.scope/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1796925460.2808542, "event": "start", "pid": 2293108, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/session-7.scope/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1796929970.2601612, "event": "evict", "free_gb": 8.33, "cached_gb": 15.37, "free_after_gb": 8.19, "cached_after_gb": 15.37}
+{"time": 1796932035.1118443, "event": "evict", "free_gb": 8.31, "cached_gb": 15.53, "free_after_gb": 7.62, "cached_after_gb": 15.53}
+{"time": 1796932309.8116581, "event": "evict", "free_gb": 8.15, "cached_gb": 15.53, "free_after_gb": 7.69, "cached_after_gb": 15.53}
+{"time": 1796932355.8358228, "event": "evict", "free_gb": 8.3, "cached_gb": 15.54, "free_after_gb": 7.53, "cached_after_gb": 15.54}
+{"time": 1796932405.8022258, "event": "evict", "free_gb": 8.37, "cached_gb": 15.64, "free_after_gb": 7.43, "cached_after_gb": 15.64}
+{"time": 1796932455.577133, "event": "evict", "free_gb": 8.29, "cached_gb": 15.64, "free_after_gb": 7.49, "cached_after_gb": 15.64}
+{"time": 1796938367.9637706, "event": "evict", "free_gb": 8.37, "cached_gb": 15.88, "free_after_gb": 6.5, "cached_after_gb": 15.88}
+{"time": 1796938393.2479174, "event": "evict", "free_gb": 6.22, "cached_gb": 15.88, "free_after_gb": 12.62, "cached_after_gb": 15.88}
+{"time": 1796938422.8833072, "event": "evict", "free_gb": 8.2, "cached_gb": 15.88, "free_after_gb": 6.44, "cached_after_gb": 15.88}
+{"time": 1796938447.878429, "event": "evict", "free_gb": 6.13, "cached_gb": 15.88, "free_after_gb": 12.42, "cached_after_gb": 15.9}
+{"time": 1796938474.6344376, "event": "evict", "free_gb": 6.91, "cached_gb": 15.9, "free_after_gb": 6.23, "cached_after_gb": 15.9}
+{"time": 1796938521.221834, "event": "evict", "free_gb": 8.27, "cached_gb": 15.9, "free_after_gb": 6.31, "cached_after_gb": 15.87}
+{"time": 1796938546.3951883, "event": "evict", "free_gb": 6.12, "cached_gb": 15.87, "free_after_gb": 12.59, "cached_after_gb": 15.87}
+{"time": 1796938574.971624, "event": "evict", "free_gb": 7.53, "cached_gb": 15.87, "free_after_gb": 6.23, "cached_after_gb": 15.88}
+{"time": 1796957583.9230862, "event": "start", "pid": 2899222, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/session-7.scope/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1796989616.0743725, "event": "start", "pid": 3174644, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/session-7.scope/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1796990518.8797867, "event": "start", "pid": 3190271, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/session-7.scope/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1796990583.8035522, "event": "evict", "free_gb": 7.97, "cached_gb": 37.98, "free_after_gb": 59.33, "cached_after_gb": 16.29}
+{"time": 1796992483.745655, "event": "start", "pid": 3202765, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/session-7.scope/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797026360.0170283, "event": "start", "pid": 3361784, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797026441.0102549, "event": "evict", "free_gb": 8.29, "cached_gb": 20.46, "free_after_gb": 7.28, "cached_after_gb": 20.53}
+{"time": 1797026466.3611786, "event": "evict", "free_gb": 8.36, "cached_gb": 19.76, "free_after_gb": 6.14, "cached_after_gb": 19.8}
+{"time": 1797026491.6853683, "event": "evict", "free_gb": 5.51, "cached_gb": 19.85, "free_after_gb": 5.88, "cached_after_gb": 19.79}
+{"time": 1797026517.609216, "event": "evict", "free_gb": 6.24, "cached_gb": 19.79, "free_after_gb": 6.38, "cached_after_gb": 19.79}
+{"time": 1797026542.4565969, "event": "evict", "free_gb": 6.44, "cached_gb": 19.79, "free_after_gb": 6.43, "cached_after_gb": 19.79}
+{"time": 1797026567.3958259, "event": "evict", "free_gb": 6.43, "cached_gb": 19.79, "free_after_gb": 6.4, "cached_after_gb": 19.79}
+{"time": 1797026592.53773, "event": "evict", "free_gb": 6.45, "cached_gb": 19.79, "free_after_gb": 6.44, "cached_after_gb": 19.79}
+{"time": 1797026618.178288, "event": "evict", "free_gb": 6.43, "cached_gb": 19.79, "free_after_gb": 6.45, "cached_after_gb": 19.79}
+{"time": 1797026644.8730376, "event": "evict", "free_gb": 6.42, "cached_gb": 19.79, "free_after_gb": 6.42, "cached_after_gb": 19.79}
+{"time": 1797026670.5611968, "event": "evict", "free_gb": 6.43, "cached_gb": 19.79, "free_after_gb": 6.44, "cached_after_gb": 19.79}
+{"time": 1797026695.7532456, "event": "evict", "free_gb": 6.47, "cached_gb": 19.79, "free_after_gb": 6.47, "cached_after_gb": 19.79}
+{"time": 1797026720.818639, "event": "evict", "free_gb": 6.42, "cached_gb": 19.79, "free_after_gb": 6.45, "cached_after_gb": 19.79}
+{"time": 1797026747.1782863, "event": "evict", "free_gb": 6.4, "cached_gb": 19.79, "free_after_gb": 6.41, "cached_after_gb": 19.79}
+{"time": 1797026772.725825, "event": "evict", "free_gb": 6.42, "cached_gb": 19.79, "free_after_gb": 6.42, "cached_after_gb": 19.79}
+{"time": 1797026798.0303655, "event": "evict", "free_gb": 6.42, "cached_gb": 19.79, "free_after_gb": 6.43, "cached_after_gb": 19.79}
+{"time": 1797026823.8112001, "event": "evict", "free_gb": 6.41, "cached_gb": 19.79, "free_after_gb": 6.43, "cached_after_gb": 19.79}
+{"time": 1797026849.0700436, "event": "evict", "free_gb": 6.43, "cached_gb": 19.79, "free_after_gb": 6.43, "cached_after_gb": 19.79}
+{"time": 1797026874.4494205, "event": "evict", "free_gb": 6.42, "cached_gb": 19.79, "free_after_gb": 6.39, "cached_after_gb": 19.79}
+{"time": 1797026899.2505872, "event": "evict", "free_gb": 6.41, "cached_gb": 19.79, "free_after_gb": 6.43, "cached_after_gb": 19.79}
+{"time": 1797026925.1601744, "event": "evict", "free_gb": 6.42, "cached_gb": 19.79, "free_after_gb": 6.42, "cached_after_gb": 19.79}
+{"time": 1797026950.4500973, "event": "evict", "free_gb": 6.44, "cached_gb": 19.79, "free_after_gb": 6.44, "cached_after_gb": 19.79}
+{"time": 1797026975.508774, "event": "evict", "free_gb": 6.45, "cached_gb": 19.79, "free_after_gb": 6.44, "cached_after_gb": 19.79}
+{"time": 1797027000.1587338, "event": "evict", "free_gb": 6.81, "cached_gb": 19.79, "free_after_gb": 6.32, "cached_after_gb": 19.79}
+{"time": 1797027025.4956973, "event": "evict", "free_gb": 6.39, "cached_gb": 19.79, "free_after_gb": 6.44, "cached_after_gb": 19.79}
+{"time": 1797027050.105643, "event": "evict", "free_gb": 6.43, "cached_gb": 19.79, "free_after_gb": 5.46, "cached_after_gb": 19.79}
+{"time": 1797027076.2090263, "event": "evict", "free_gb": 5.52, "cached_gb": 19.79, "free_after_gb": 5.51, "cached_after_gb": 19.79}
+{"time": 1797027102.416067, "event": "evict", "free_gb": 5.51, "cached_gb": 19.79, "free_after_gb": 5.52, "cached_after_gb": 19.79}
+{"time": 1797027127.572423, "event": "evict", "free_gb": 5.2, "cached_gb": 19.51, "free_after_gb": 5.17, "cached_after_gb": 19.51}
+{"time": 1797027153.0781803, "event": "evict", "free_gb": 5.19, "cached_gb": 19.51, "free_after_gb": 5.17, "cached_after_gb": 19.51}
+{"time": 1797027178.7077258, "event": "evict", "free_gb": 5.18, "cached_gb": 19.51, "free_after_gb": 5.18, "cached_after_gb": 19.51}
+{"time": 1797027203.8679013, "event": "evict", "free_gb": 5.18, "cached_gb": 19.51, "free_after_gb": 5.14, "cached_after_gb": 19.51}
+{"time": 1797027228.9096189, "event": "evict", "free_gb": 5.19, "cached_gb": 19.51, "free_after_gb": 5.16, "cached_after_gb": 19.51}
+{"time": 1797027254.5366366, "event": "evict", "free_gb": 5.19, "cached_gb": 19.51, "free_after_gb": 5.19, "cached_after_gb": 19.51}
+{"time": 1797027281.0659401, "event": "evict", "free_gb": 5.2, "cached_gb": 19.51, "free_after_gb": 5.19, "cached_after_gb": 19.51}
+{"time": 1797027307.6580026, "event": "evict", "free_gb": 5.18, "cached_gb": 19.51, "free_after_gb": 5.18, "cached_after_gb": 19.51}
+{"time": 1797027332.877127, "event": "evict", "free_gb": 5.14, "cached_gb": 19.51, "free_after_gb": 5.19, "cached_after_gb": 19.51}
+{"time": 1797027358.1162724, "event": "evict", "free_gb": 5.15, "cached_gb": 19.51, "free_after_gb": 5.15, "cached_after_gb": 19.51}
+{"time": 1797027383.462085, "event": "evict", "free_gb": 5.19, "cached_gb": 19.51, "free_after_gb": 5.16, "cached_after_gb": 19.51}
+{"time": 1797027408.8827713, "event": "evict", "free_gb": 5.16, "cached_gb": 19.52, "free_after_gb": 5.18, "cached_after_gb": 19.52}
+{"time": 1797027431.8004382, "event": "evict", "free_gb": 5.82, "cached_gb": 19.52, "free_after_gb": 5.01, "cached_after_gb": 19.52}
+{"time": 1797027456.560559, "event": "evict", "free_gb": 5.07, "cached_gb": 19.52, "free_after_gb": 5.14, "cached_after_gb": 19.52}
+{"time": 1797027481.7304118, "event": "evict", "free_gb": 5.16, "cached_gb": 19.52, "free_after_gb": 5.17, "cached_after_gb": 19.52}
+{"time": 1797027507.8332462, "event": "evict", "free_gb": 5.17, "cached_gb": 19.52, "free_after_gb": 5.15, "cached_after_gb": 19.52}
+{"time": 1797027532.8574064, "event": "evict", "free_gb": 5.15, "cached_gb": 19.52, "free_after_gb": 5.17, "cached_after_gb": 19.52}
+{"time": 1797027558.0094173, "event": "evict", "free_gb": 5.18, "cached_gb": 19.52, "free_after_gb": 5.19, "cached_after_gb": 19.52}
+{"time": 1797027584.1794457, "event": "evict", "free_gb": 5.21, "cached_gb": 19.52, "free_after_gb": 5.15, "cached_after_gb": 19.52}
+{"time": 1797027610.474346, "event": "evict", "free_gb": 5.16, "cached_gb": 19.52, "free_after_gb": 5.17, "cached_after_gb": 19.52}
+{"time": 1797027636.4006588, "event": "evict", "free_gb": 5.17, "cached_gb": 19.52, "free_after_gb": 5.18, "cached_after_gb": 19.52}
+{"time": 1797027663.065482, "event": "evict", "free_gb": 5.2, "cached_gb": 19.52, "free_after_gb": 5.17, "cached_after_gb": 19.52}
+{"time": 1797027688.055313, "event": "evict", "free_gb": 5.17, "cached_gb": 19.52, "free_after_gb": 5.16, "cached_after_gb": 19.52}
+{"time": 1797027714.2425554, "event": "evict", "free_gb": 5.15, "cached_gb": 19.52, "free_after_gb": 5.16, "cached_after_gb": 19.52}
+{"time": 1797027739.8849006, "event": "evict", "free_gb": 5.18, "cached_gb": 19.52, "free_after_gb": 5.15, "cached_after_gb": 19.52}
+{"time": 1797027765.0843897, "event": "evict", "free_gb": 5.18, "cached_gb": 19.52, "free_after_gb": 5.16, "cached_after_gb": 19.52}
+{"time": 1797027790.1504278, "event": "evict", "free_gb": 5.17, "cached_gb": 19.52, "free_after_gb": 5.18, "cached_after_gb": 19.52}
+{"time": 1797027816.606173, "event": "evict", "free_gb": 5.13, "cached_gb": 19.52, "free_after_gb": 5.15, "cached_after_gb": 19.52}
+{"time": 1797027843.2508113, "event": "evict", "free_gb": 5.16, "cached_gb": 19.52, "free_after_gb": 5.17, "cached_after_gb": 19.52}
+{"time": 1797027869.729853, "event": "evict", "free_gb": 5.16, "cached_gb": 19.52, "free_after_gb": 5.14, "cached_after_gb": 19.52}
+{"time": 1797027894.948016, "event": "evict", "free_gb": 5.16, "cached_gb": 19.52, "free_after_gb": 5.16, "cached_after_gb": 19.52}
+{"time": 1797027920.8818998, "event": "evict", "free_gb": 5.17, "cached_gb": 19.52, "free_after_gb": 5.17, "cached_after_gb": 19.52}
+{"time": 1797027946.594632, "event": "evict", "free_gb": 5.18, "cached_gb": 19.52, "free_after_gb": 5.16, "cached_after_gb": 19.52}
+{"time": 1797027972.085448, "event": "evict", "free_gb": 5.16, "cached_gb": 19.52, "free_after_gb": 5.16, "cached_after_gb": 19.52}
+{"time": 1797027997.9642713, "event": "evict", "free_gb": 5.17, "cached_gb": 19.52, "free_after_gb": 5.16, "cached_after_gb": 19.52}
+{"time": 1797028023.7664177, "event": "evict", "free_gb": 5.16, "cached_gb": 19.52, "free_after_gb": 5.16, "cached_after_gb": 19.52}
+{"time": 1797028049.8184183, "event": "evict", "free_gb": 5.17, "cached_gb": 19.52, "free_after_gb": 5.17, "cached_after_gb": 19.52}
+{"time": 1797028075.3454924, "event": "evict", "free_gb": 5.2, "cached_gb": 19.52, "free_after_gb": 5.14, "cached_after_gb": 19.52}
+{"time": 1797028100.566143, "event": "evict", "free_gb": 5.15, "cached_gb": 19.52, "free_after_gb": 5.16, "cached_after_gb": 19.52}
+{"time": 1797028126.0229924, "event": "evict", "free_gb": 5.18, "cached_gb": 19.52, "free_after_gb": 5.16, "cached_after_gb": 19.52}
+{"time": 1797028339.474607, "event": "start", "pid": 3368193, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797028433.470988, "event": "evict", "free_gb": 8.26, "cached_gb": 18.45, "free_after_gb": 8.29, "cached_after_gb": 18.3}
+{"time": 1797028653.4201205, "event": "start", "pid": 3369951, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797029610.2636464, "event": "start", "pid": 3374570, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797029748.489169, "event": "evict", "free_gb": 8.06, "cached_gb": 20.37, "free_after_gb": 9.23, "cached_after_gb": 17.66}
+{"time": 1797029959.434502, "event": "start", "pid": 3376338, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797030114.0915318, "event": "evict", "free_gb": 7.98, "cached_gb": 21.13, "free_after_gb": 10.39, "cached_after_gb": 17.67}
+{"time": 1797030325.573627, "event": "start", "pid": 3378124, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797031988.992653, "event": "start", "pid": 3383286, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797032161.7039168, "event": "evict", "free_gb": 8.28, "cached_gb": 21.48, "free_after_gb": 10.57, "cached_after_gb": 17.8}
+{"time": 1797032187.3877442, "event": "evict", "free_gb": 8.12, "cached_gb": 17.86, "free_after_gb": 7.22, "cached_after_gb": 17.87}
+{"time": 1797032212.1317887, "event": "evict", "free_gb": 7.13, "cached_gb": 17.87, "free_after_gb": 7.11, "cached_after_gb": 17.87}
+{"time": 1797032237.3074672, "event": "evict", "free_gb": 7.09, "cached_gb": 17.87, "free_after_gb": 7.05, "cached_after_gb": 17.87}
+{"time": 1797032261.8489687, "event": "evict", "free_gb": 6.91, "cached_gb": 17.87, "free_after_gb": 6.39, "cached_after_gb": 17.87}
+{"time": 1797032284.21416, "event": "evict", "free_gb": 6.76, "cached_gb": 17.95, "free_after_gb": 5.16, "cached_after_gb": 17.98}
+{"time": 1797032309.430643, "event": "evict", "free_gb": 4.79, "cached_gb": 18.0, "free_after_gb": 5.23, "cached_after_gb": 17.97}
+{"time": 1797032334.594888, "event": "evict", "free_gb": 5.66, "cached_gb": 17.97, "free_after_gb": 5.79, "cached_after_gb": 17.97}
+{"time": 1797032360.3311646, "event": "evict", "free_gb": 5.96, "cached_gb": 17.97, "free_after_gb": 5.98, "cached_after_gb": 17.97}
+{"time": 1797032386.531579, "event": "evict", "free_gb": 5.97, "cached_gb": 17.97, "free_after_gb": 5.99, "cached_after_gb": 17.97}
+{"time": 1797032412.1194751, "event": "evict", "free_gb": 5.97, "cached_gb": 17.97, "free_after_gb": 5.99, "cached_after_gb": 17.97}
+{"time": 1797032437.3929183, "event": "evict", "free_gb": 5.97, "cached_gb": 17.97, "free_after_gb": 5.98, "cached_after_gb": 17.97}
+{"time": 1797032462.6007943, "event": "evict", "free_gb": 5.99, "cached_gb": 17.97, "free_after_gb": 6.0, "cached_after_gb": 17.97}
+{"time": 1797032488.523683, "event": "evict", "free_gb": 6.02, "cached_gb": 17.97, "free_after_gb": 6.02, "cached_after_gb": 17.97}
+{"time": 1797032515.1617656, "event": "evict", "free_gb": 6.02, "cached_gb": 17.97, "free_after_gb": 6.02, "cached_after_gb": 17.97}
+{"time": 1797032540.524348, "event": "evict", "free_gb": 6.0, "cached_gb": 17.97, "free_after_gb": 5.99, "cached_after_gb": 17.97}
+{"time": 1797032565.7159975, "event": "evict", "free_gb": 6.01, "cached_gb": 17.97, "free_after_gb": 6.01, "cached_after_gb": 17.97}
+{"time": 1797032591.0215628, "event": "evict", "free_gb": 6.0, "cached_gb": 17.97, "free_after_gb": 5.98, "cached_after_gb": 17.97}
+{"time": 1797032616.6114864, "event": "evict", "free_gb": 5.97, "cached_gb": 17.97, "free_after_gb": 6.0, "cached_after_gb": 17.97}
+{"time": 1797032645.9097576, "event": "evict", "free_gb": 6.0, "cached_gb": 17.97, "free_after_gb": 5.99, "cached_after_gb": 17.97}
+{"time": 1797032672.6380043, "event": "evict", "free_gb": 5.99, "cached_gb": 17.97, "free_after_gb": 5.99, "cached_after_gb": 17.97}
+{"time": 1797032697.9687707, "event": "evict", "free_gb": 5.99, "cached_gb": 17.97, "free_after_gb": 5.99, "cached_after_gb": 17.97}
+{"time": 1797032722.1179085, "event": "evict", "free_gb": 5.99, "cached_gb": 17.97, "free_after_gb": 6.58, "cached_after_gb": 17.97}
+{"time": 1797032747.6474037, "event": "evict", "free_gb": 5.9, "cached_gb": 18.01, "free_after_gb": 5.93, "cached_after_gb": 17.97}
+{"time": 1797032772.8798223, "event": "evict", "free_gb": 5.95, "cached_gb": 17.97, "free_after_gb": 5.12, "cached_after_gb": 17.97}
+{"time": 1797032799.407987, "event": "evict", "free_gb": 5.11, "cached_gb": 17.97, "free_after_gb": 5.13, "cached_after_gb": 17.97}
+{"time": 1797032824.6551316, "event": "evict", "free_gb": 5.14, "cached_gb": 17.97, "free_after_gb": 5.16, "cached_after_gb": 17.97}
+{"time": 1797032850.5455031, "event": "evict", "free_gb": 5.17, "cached_gb": 17.97, "free_after_gb": 5.16, "cached_after_gb": 17.97}
+{"time": 1797032877.270443, "event": "evict", "free_gb": 5.17, "cached_gb": 17.97, "free_after_gb": 5.16, "cached_after_gb": 17.97}
+{"time": 1797032902.8519688, "event": "evict", "free_gb": 5.14, "cached_gb": 17.97, "free_after_gb": 5.14, "cached_after_gb": 17.97}
+{"time": 1797032929.4487283, "event": "evict", "free_gb": 5.15, "cached_gb": 17.97, "free_after_gb": 5.15, "cached_after_gb": 17.97}
+{"time": 1797032955.3144853, "event": "evict", "free_gb": 4.62, "cached_gb": 17.97, "free_after_gb": 4.63, "cached_after_gb": 17.97}
+{"time": 1797032981.1610804, "event": "evict", "free_gb": 4.65, "cached_gb": 17.97, "free_after_gb": 4.65, "cached_after_gb": 17.97}
+{"time": 1797033008.170528, "event": "evict", "free_gb": 4.64, "cached_gb": 17.97, "free_after_gb": 4.6, "cached_after_gb": 17.97}
+{"time": 1797033033.6650693, "event": "evict", "free_gb": 4.6, "cached_gb": 17.97, "free_after_gb": 4.61, "cached_after_gb": 17.97}
+{"time": 1797033059.076637, "event": "evict", "free_gb": 4.61, "cached_gb": 17.97, "free_after_gb": 4.64, "cached_after_gb": 17.97}
+{"time": 1797033084.7718172, "event": "evict", "free_gb": 4.64, "cached_gb": 17.97, "free_after_gb": 4.64, "cached_after_gb": 17.97}
+{"time": 1797033110.1961358, "event": "evict", "free_gb": 4.42, "cached_gb": 18.01, "free_after_gb": 4.54, "cached_after_gb": 17.97}
+{"time": 1797033135.519088, "event": "evict", "free_gb": 4.59, "cached_gb": 17.97, "free_after_gb": 4.61, "cached_after_gb": 17.97}
+{"time": 1797033161.2584753, "event": "evict", "free_gb": 4.61, "cached_gb": 17.97, "free_after_gb": 4.65, "cached_after_gb": 17.97}
+{"time": 1797033190.658268, "event": "evict", "free_gb": 4.66, "cached_gb": 17.97, "free_after_gb": 4.66, "cached_after_gb": 17.97}
+{"time": 1797033217.903279, "event": "evict", "free_gb": 4.65, "cached_gb": 17.97, "free_after_gb": 4.66, "cached_after_gb": 17.97}
+{"time": 1797033243.3526459, "event": "evict", "free_gb": 4.64, "cached_gb": 17.97, "free_after_gb": 4.62, "cached_after_gb": 17.97}
+{"time": 1797033269.9891868, "event": "evict", "free_gb": 4.63, "cached_gb": 17.97, "free_after_gb": 4.61, "cached_after_gb": 17.97}
+{"time": 1797033296.1920383, "event": "evict", "free_gb": 4.64, "cached_gb": 17.97, "free_after_gb": 4.62, "cached_after_gb": 17.97}
+{"time": 1797033321.6591096, "event": "evict", "free_gb": 4.61, "cached_gb": 17.97, "free_after_gb": 4.64, "cached_after_gb": 17.97}
+{"time": 1797033348.1063018, "event": "evict", "free_gb": 4.63, "cached_gb": 17.97, "free_after_gb": 4.62, "cached_after_gb": 17.97}
+{"time": 1797033374.3005223, "event": "evict", "free_gb": 4.64, "cached_gb": 17.97, "free_after_gb": 4.62, "cached_after_gb": 17.97}
+{"time": 1797033403.4454858, "event": "evict", "free_gb": 4.59, "cached_gb": 17.97, "free_after_gb": 4.62, "cached_after_gb": 17.97}
+{"time": 1797033430.1574025, "event": "evict", "free_gb": 4.63, "cached_gb": 17.97, "free_after_gb": 4.61, "cached_after_gb": 17.97}
+{"time": 1797033457.4007123, "event": "evict", "free_gb": 4.64, "cached_gb": 17.97, "free_after_gb": 4.63, "cached_after_gb": 17.97}
+{"time": 1797033483.6254642, "event": "evict", "free_gb": 4.79, "cached_gb": 17.97, "free_after_gb": 4.78, "cached_after_gb": 17.97}
+{"time": 1797033509.5561147, "event": "evict", "free_gb": 4.77, "cached_gb": 17.97, "free_after_gb": 4.76, "cached_after_gb": 17.97}
+{"time": 1797033535.5848598, "event": "evict", "free_gb": 4.78, "cached_gb": 17.97, "free_after_gb": 4.77, "cached_after_gb": 17.97}
+{"time": 1797033562.075529, "event": "evict", "free_gb": 4.78, "cached_gb": 17.97, "free_after_gb": 4.76, "cached_after_gb": 17.97}
+{"time": 1797033587.6605175, "event": "evict", "free_gb": 4.77, "cached_gb": 17.97, "free_after_gb": 4.78, "cached_after_gb": 17.97}
+{"time": 1797033615.4276123, "event": "evict", "free_gb": 4.81, "cached_gb": 17.97, "free_after_gb": 4.79, "cached_after_gb": 17.98}
+{"time": 1797033641.5749907, "event": "evict", "free_gb": 4.75, "cached_gb": 17.99, "free_after_gb": 4.77, "cached_after_gb": 17.99}
+{"time": 1797033664.5268168, "event": "evict", "free_gb": 4.75, "cached_gb": 17.99, "free_after_gb": 87.16, "cached_after_gb": 17.32}
+{"time": 1797033863.3270571, "event": "start", "pid": 3389642, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797034048.7504659, "event": "evict", "free_gb": 7.88, "cached_gb": 25.92, "free_after_gb": 9.86, "cached_after_gb": 17.97}
+{"time": 1797034082.34637, "event": "evict", "free_gb": 7.66, "cached_gb": 17.98, "free_after_gb": 6.5, "cached_after_gb": 17.98}
+{"time": 1797034107.0239553, "event": "evict", "free_gb": 5.66, "cached_gb": 17.98, "free_after_gb": 5.61, "cached_after_gb": 17.98}
+{"time": 1797034131.797472, "event": "evict", "free_gb": 5.56, "cached_gb": 17.98, "free_after_gb": 5.53, "cached_after_gb": 17.98}
+{"time": 1797034156.8792255, "event": "evict", "free_gb": 5.41, "cached_gb": 17.98, "free_after_gb": 4.7, "cached_after_gb": 17.98}
+{"time": 1797034179.2223155, "event": "evict", "free_gb": 6.03, "cached_gb": 18.15, "free_after_gb": 2.67, "cached_after_gb": 18.51}
+{"time": 1797034202.8415475, "event": "evict", "free_gb": 1.64, "cached_gb": 17.83, "free_after_gb": 3.31, "cached_after_gb": 17.83}
+{"time": 1797034228.4873388, "event": "evict", "free_gb": 3.24, "cached_gb": 17.83, "free_after_gb": 3.32, "cached_after_gb": 17.83}
+{"time": 1797034254.8149178, "event": "evict", "free_gb": 3.4, "cached_gb": 17.83, "free_after_gb": 3.4, "cached_after_gb": 17.83}
+{"time": 1797034280.797209, "event": "evict", "free_gb": 3.56, "cached_gb": 17.83, "free_after_gb": 3.58, "cached_after_gb": 17.83}
+{"time": 1797034305.9198716, "event": "evict", "free_gb": 3.6, "cached_gb": 17.83, "free_after_gb": 3.59, "cached_after_gb": 17.83}
+{"time": 1797034331.9999425, "event": "evict", "free_gb": 3.6, "cached_gb": 17.83, "free_after_gb": 3.57, "cached_after_gb": 17.83}
+{"time": 1797034358.0601044, "event": "evict", "free_gb": 3.58, "cached_gb": 17.83, "free_after_gb": 3.58, "cached_after_gb": 17.83}
+{"time": 1797034383.3460512, "event": "evict", "free_gb": 3.58, "cached_gb": 17.83, "free_after_gb": 3.61, "cached_after_gb": 17.83}
+{"time": 1797034408.7538717, "event": "evict", "free_gb": 3.63, "cached_gb": 17.83, "free_after_gb": 3.44, "cached_after_gb": 17.83}
+{"time": 1797034425.2909346, "event": "kill", "reason": "NVIDIA driver: NVRM: nvCheckOkFailedNoLog: Check failed: Out of memory [NV_ERR_NO_MEMORY] (0x00000051) returned from _memdescAllocInternal(pMemDesc) @ mem_desc.c:1359", "available_gb": 27.99, "psi_full_avg10": 0.0, "swap_used_gb": 0.15, "victims": [{"pid": 3389969, "rss_gb": 4.84, "cmd": "sglang::scheduler"}, {"pid": 3389794, "rss_gb": 1.73, "cmd": "python3 -m sglang.launch_server --model-path nvidia/Qwen3.8-27B-NVFP4 --served-model-name model --host 127.0.0.1 --mem-fraction-static 0.65 --context-length 16384 --max-running-requests 32 --kv-cache-dtype fp8_e4m3 --disable-radix-cache --speculative-algorithm DFLASH --speculative-draft-model-path z"}, {"pid": 3391789, "rss_gb": 1.39, "cmd": "/opt/milabench/venv/homelab-serving/bin/python3 /opt/milabench/venv/homelab-serving/bin/voir --config /opt/milabench/extra/serving/voirconf-homelab-sglang-qwen38-27b-nvfp4-dflash2.conc8.0-23497f5916c12deef2122695629c5229.json /opt/work/benchdevenv/milabench/benchmarks/serving/main.py --pass conc8 --"}, {"pid": 3389993, "rss_gb": 1.25, "cmd": "sglang::detokenizer"}, {"pid": 3390949, "rss_gb": 0.67, "cmd": "/opt/sglang/bin/python3 /opt/sglang/lib/python3.12/site-packages/torch/_inductor/compile_worker/__main__.py --pickler=torch._inductor.compile_worker.subproc_pool.SubprocPickler --kind=fork --workers=20 --parent=132 --read-fd=106 --write-fd=109 --torch-key=w8TBZjWdu7josQKwO2IJL0KiNPtQ1muCaaIhESJIB9A="}, {"pid": 3389764, "rss_gb": 0.05, "cmd": "podman run --rm --replace --name milabench-sglang --device nvidia.com/gpu=all --ipc=host --network=host -v /opt/milabench/data/hub:/opt/milabench/data/hub -e HF_HUB_CACHE=/opt/milabench/data/hub -e HF_HUB_OFFLINE=1 docker.io/lmsysorg/sglang:v1.0.0-cu130-runtime python3 -m sglang.launch_server --mode"}, {"pid": 3389968, "rss_gb": 0.02, "cmd": "/opt/sglang/bin/python3 -c from multiprocessing.resource_tracker import main;main(55)"}, {"pid": 3389781, "rss_gb": 0.0, "cmd": "/usr/bin/conmon --api-version 1 -c 7bf907896eba4c6664b3e6055b4adb76b2d2ef4fb85c483bc87696b1af20693b -u 7bf907896eba4c6664b3e6055b4adb76b2d2ef4fb85c483bc87696b1af20693b -r /usr/bin/runc -b ~/.local/share/containers/storage/overlay-containers/7bf907896eba4c6664b3e6055b4adb76b2d2ef4fb85c48"}]}
+{"time": 1797034969.131674, "event": "start", "pid": 3393755, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797036450.9278471, "event": "start", "pid": 3398108, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797037076.6108348, "event": "evict", "free_gb": 7.93, "cached_gb": 41.27, "free_after_gb": 28.66, "cached_after_gb": 19.94}
+{"time": 1797038300.943191, "event": "start", "pid": 3403450, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797039662.4781504, "event": "start", "pid": 3408187, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797040656.1998355, "event": "start", "pid": 3411211, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797040671.9701788, "event": "evict", "free_gb": 7.74, "cached_gb": 59.81, "free_after_gb": 47.3, "cached_after_gb": 11.2}
+{"time": 1797040720.523145, "event": "evict", "free_gb": 8.18, "cached_gb": 48.04, "free_after_gb": 44.52, "cached_after_gb": 11.26}
+{"time": 1797040939.9327738, "event": "evict", "free_gb": 8.02, "cached_gb": 50.5, "free_after_gb": 47.35, "cached_after_gb": 11.19}
+{"time": 1797041675.4537747, "event": "evict", "free_gb": 7.92, "cached_gb": 50.5, "free_after_gb": 40.74, "cached_after_gb": 10.9}
+{"time": 1797044087.6982732, "event": "start", "pid": 3420013, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797044294.4102933, "event": "evict", "free_gb": 8.24, "cached_gb": 14.34, "free_after_gb": 11.17, "cached_after_gb": 9.79}
+{"time": 1797044316.3536415, "event": "evict", "free_gb": 8.03, "cached_gb": 10.82, "free_after_gb": 8.11, "cached_after_gb": 9.79}
+{"time": 1797044338.1720586, "event": "evict", "free_gb": 5.81, "cached_gb": 10.49, "free_after_gb": 6.66, "cached_after_gb": 8.61}
+{"time": 1797044361.149902, "event": "evict", "free_gb": 6.41, "cached_gb": 7.64, "free_after_gb": 7.17, "cached_after_gb": 6.15}
+{"time": 1797044383.0607848, "event": "evict", "free_gb": 6.94, "cached_gb": 8.08, "free_after_gb": 7.93, "cached_after_gb": 6.01}
+{"time": 1797044406.6487732, "event": "evict", "free_gb": 6.73, "cached_gb": 6.4, "free_after_gb": 7.53, "cached_after_gb": 4.19}
+{"time": 1797044428.814937, "event": "evict", "free_gb": 6.37, "cached_gb": 6.27, "free_after_gb": 7.47, "cached_after_gb": 3.98}
+{"time": 1797044450.8015442, "event": "evict", "free_gb": 6.41, "cached_gb": 5.73, "free_after_gb": 7.62, "cached_after_gb": 3.36}
+{"time": 1797047969.1903389, "event": "start", "pid": 3430541, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797048181.8519728, "event": "evict", "free_gb": 8.32, "cached_gb": 13.4, "free_after_gb": 13.34, "cached_after_gb": 7.32}
+{"time": 1797048203.7560678, "event": "evict", "free_gb": 8.27, "cached_gb": 9.81, "free_after_gb": 9.77, "cached_after_gb": 7.32}
+{"time": 1797048225.887546, "event": "evict", "free_gb": 5.04, "cached_gb": 9.67, "free_after_gb": 6.32, "cached_after_gb": 7.32}
+{"time": 1797048252.101886, "event": "evict", "free_gb": 4.84, "cached_gb": 6.85, "free_after_gb": 6.62, "cached_after_gb": 2.93}
+{"time": 1797048277.5078652, "event": "evict", "free_gb": 5.58, "cached_gb": 3.79, "free_after_gb": 5.91, "cached_after_gb": 1.71}
+{"time": 1797048302.9077632, "event": "evict", "free_gb": 6.81, "cached_gb": 1.39, "free_after_gb": 49.67, "cached_after_gb": 0.93}
+{"time": 1797051835.004225, "event": "start", "pid": 3446742, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797052046.5960088, "event": "evict", "free_gb": 8.22, "cached_gb": 13.38, "free_after_gb": 12.33, "cached_after_gb": 8.18}
+{"time": 1797052068.4724038, "event": "evict", "free_gb": 7.19, "cached_gb": 10.75, "free_after_gb": 8.69, "cached_after_gb": 8.17}
+{"time": 1797052090.3002121, "event": "evict", "free_gb": 4.0, "cached_gb": 10.51, "free_after_gb": 5.26, "cached_after_gb": 8.17}
+{"time": 1797052112.4363875, "event": "evict", "free_gb": 4.77, "cached_gb": 6.62, "free_after_gb": 6.51, "cached_after_gb": 3.94}
+{"time": 1797052134.6615198, "event": "evict", "free_gb": 4.92, "cached_gb": 4.69, "free_after_gb": 6.15, "cached_after_gb": 3.88}
+{"time": 1797052159.0054326, "event": "evict", "free_gb": 4.98, "cached_gb": 4.95, "free_after_gb": 5.74, "cached_after_gb": 2.95}
+{"time": 1797055403.0914433, "event": "start", "pid": 3456996, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797055411.1033463, "event": "warning", "message": "NVIDIA driver: NVRM: nvCheckOkFailedNoLog: Check failed: Out of memory [NV_ERR_NO_MEMORY] (0x00000051) returned from _memdescAllocInternal(pMemDesc) @ mem_desc.c:1359", "count": 1, "available_gb": 102.87, "action": "none: MemAvailable >= 32 GiB"}
+{"time": 1797055421.75083, "event": "evict", "free_gb": 2.94, "cached_gb": 57.9, "free_after_gb": 50.69, "cached_after_gb": 8.57}
+{"time": 1797055462.5595417, "event": "evict", "free_gb": 8.3, "cached_gb": 50.89, "free_after_gb": 48.97, "cached_after_gb": 8.75}
+{"time": 1797056351.6933818, "event": "evict", "free_gb": 7.98, "cached_gb": 51.24, "free_after_gb": 50.53, "cached_after_gb": 8.71}
+{"time": 1797057313.756347, "event": "evict", "free_gb": 8.34, "cached_gb": 50.92, "free_after_gb": 50.6, "cached_after_gb": 8.68}
+{"time": 1797058823.2789087, "event": "start", "pid": 3465881, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797058885.148121, "event": "evict", "free_gb": 8.15, "cached_gb": 50.95, "free_after_gb": 50.48, "cached_after_gb": 8.77}
+{"time": 1797059181.056355, "event": "evict", "free_gb": 8.29, "cached_gb": 50.9, "free_after_gb": 50.47, "cached_after_gb": 8.77}
+{"time": 1797059526.0332584, "event": "evict", "free_gb": 8.35, "cached_gb": 32.18, "free_after_gb": 30.33, "cached_after_gb": 9.73}
+{"time": 1797059654.794111, "event": "evict", "free_gb": 8.28, "cached_gb": 50.94, "free_after_gb": 50.49, "cached_after_gb": 8.76}
+{"time": 1797061044.0475016, "event": "start", "pid": 3472119, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797061120.292375, "event": "evict", "free_gb": 8.07, "cached_gb": 55.98, "free_after_gb": 24.2, "cached_after_gb": 39.98}
+{"time": 1797061154.1375046, "event": "evict", "free_gb": 7.98, "cached_gb": 55.72, "free_after_gb": 24.32, "cached_after_gb": 39.96}
+{"time": 1797061199.4762533, "event": "evict", "free_gb": 8.3, "cached_gb": 54.04, "free_after_gb": 21.64, "cached_after_gb": 40.87}
+{"time": 1797062492.253393, "event": "start", "pid": 3476949, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797063958.8870876, "event": "start", "pid": 3482161, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797065400.0390942, "event": "start", "pid": 3487372, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797066248.3693995, "event": "start", "pid": 3491166, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797066683.5596776, "event": "start", "pid": 3493188, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797066843.0936933, "event": "evict", "free_gb": 5.95, "cached_gb": 25.04, "free_after_gb": 16.74, "cached_after_gb": 12.91}
+{"time": 1797066843.0938241, "event": "warning", "message": "NVIDIA driver: NVRM: nvCheckOkFailedNoLog: Check failed: Out of memory [NV_ERR_NO_MEMORY] (0x00000051) returned from _memdescAllocInternal(pMemDesc) @ mem_desc.c:1359", "count": 1, "available_gb": 33.23, "action": "none: MemAvailable >= 32 GiB"}
+{"time": 1797067147.5434885, "event": "start", "pid": 3495281, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797067382.0217245, "event": "start", "pid": 3496659, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797068657.1887252, "event": "start", "pid": 3501062, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797070213.430657, "event": "start", "pid": 3506934, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797070800.7030702, "event": "evict", "free_gb": 7.97, "cached_gb": 43.2, "free_after_gb": 43.2, "cached_after_gb": 12.12}
+{"time": 1797072778.1718516, "event": "start", "pid": 3522746, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797072806.4404576, "event": "evict", "free_gb": 8.22, "cached_gb": 60.88, "free_after_gb": 42.45, "cached_after_gb": 8.87}
+{"time": 1797074651.5468605, "event": "start", "pid": 3535798, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797075845.8082054, "event": "start", "pid": 3547078, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797076263.4937892, "event": "start", "pid": 3548888, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797077049.228301, "event": "start", "pid": 3560243, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797077627.890465, "event": "start", "pid": 3565422, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797078319.1213691, "event": "start", "pid": 3574466, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797079099.9409044, "event": "start", "pid": 3578235, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797079333.3469248, "event": "start", "pid": 3579838, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797079687.5525482, "event": "start", "pid": 3582038, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797080721.2197504, "event": "start", "pid": 3594005, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797081784.705312, "event": "start", "pid": 3606172, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797088050.0089478, "event": "start", "pid": 3633791, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797088089.9529753, "event": "evict", "free_gb": 5.46, "cached_gb": 76.06, "free_after_gb": 68.95, "cached_after_gb": 10.89}
+{"time": 1797092047.7288425, "event": "start", "pid": 3654618, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797097193.0679045, "event": "start", "pid": 3679289, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797097863.4635994, "event": "start", "pid": 3682785, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797102367.1716788, "event": "start", "pid": 3705920, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797106894.3172128, "event": "start", "pid": 3728775, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797111537.5139515, "event": "start", "pid": 3752591, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797113115.0673952, "event": "start", "pid": 3766181, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797114354.0797095, "event": "start", "pid": 3782150, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797221239.972355, "event": "start", "pid": 23543, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797270568.1823897, "event": "start", "pid": 151169, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797270676.9889085, "event": "evict", "free_gb": 8.25, "cached_gb": 42.87, "free_after_gb": 37.29, "cached_after_gb": 13.69}
+{"time": 1797272460.0737157, "event": "start", "pid": 165176, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797272559.0983496, "event": "evict", "free_gb": 8.26, "cached_gb": 43.98, "free_after_gb": 37.8, "cached_after_gb": 13.76}
+{"time": 1797274363.3447242, "event": "start", "pid": 178849, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797274384.9305065, "event": "evict", "free_gb": 7.49, "cached_gb": 47.76, "free_after_gb": 41.74, "cached_after_gb": 13.69}
+{"time": 1797276703.5635474, "event": "start", "pid": 198471, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797276720.7173765, "event": "evict", "free_gb": 7.28, "cached_gb": 64.46, "free_after_gb": 40.55, "cached_after_gb": 32.28}
+{"time": 1797279213.9751287, "event": "start", "pid": 213502, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797279229.289452, "event": "evict", "free_gb": 3.19, "cached_gb": 69.77, "free_after_gb": 31.92, "cached_after_gb": 32.29}
+{"time": 1797279387.6352391, "event": "evict", "free_gb": 8.29, "cached_gb": 34.55, "free_after_gb": 8.46, "cached_after_gb": 34.24}
+{"time": 1797279413.684468, "event": "evict", "free_gb": 8.25, "cached_gb": 34.24, "free_after_gb": 8.23, "cached_after_gb": 34.24}
+{"time": 1797279439.8301392, "event": "evict", "free_gb": 8.22, "cached_gb": 34.24, "free_after_gb": 8.16, "cached_after_gb": 34.24}
+{"time": 1797279468.0086539, "event": "evict", "free_gb": 8.21, "cached_gb": 34.24, "free_after_gb": 8.13, "cached_after_gb": 34.24}
+{"time": 1797279494.035139, "event": "evict", "free_gb": 7.15, "cached_gb": 34.41, "free_after_gb": 7.38, "cached_after_gb": 34.17}
+{"time": 1797279521.4159913, "event": "evict", "free_gb": 7.45, "cached_gb": 34.17, "free_after_gb": 7.48, "cached_after_gb": 34.17}
+{"time": 1797279547.3705928, "event": "evict", "free_gb": 7.47, "cached_gb": 34.17, "free_after_gb": 7.51, "cached_after_gb": 34.17}
+{"time": 1797279573.0551174, "event": "evict", "free_gb": 7.49, "cached_gb": 34.17, "free_after_gb": 7.48, "cached_after_gb": 34.17}
+{"time": 1797279599.0269191, "event": "evict", "free_gb": 7.5, "cached_gb": 34.17, "free_after_gb": 7.5, "cached_after_gb": 34.17}
+{"time": 1797279624.8021457, "event": "evict", "free_gb": 7.46, "cached_gb": 34.17, "free_after_gb": 7.51, "cached_after_gb": 34.17}
+{"time": 1797279650.5718017, "event": "evict", "free_gb": 7.48, "cached_gb": 34.17, "free_after_gb": 7.49, "cached_after_gb": 34.17}
+{"time": 1797279678.9350536, "event": "evict", "free_gb": 7.51, "cached_gb": 34.17, "free_after_gb": 7.49, "cached_after_gb": 34.17}
+{"time": 1797279704.8743486, "event": "evict", "free_gb": 7.49, "cached_gb": 34.17, "free_after_gb": 7.46, "cached_after_gb": 34.17}
+{"time": 1797279730.624744, "event": "evict", "free_gb": 7.49, "cached_gb": 34.17, "free_after_gb": 7.48, "cached_after_gb": 34.17}
+{"time": 1797279754.216446, "event": "evict", "free_gb": 7.49, "cached_gb": 34.4, "free_after_gb": 7.77, "cached_after_gb": 34.22}
+{"time": 1797279780.3571916, "event": "evict", "free_gb": 8.03, "cached_gb": 34.22, "free_after_gb": 7.74, "cached_after_gb": 34.22}
+{"time": 1797279806.323044, "event": "evict", "free_gb": 7.88, "cached_gb": 34.22, "free_after_gb": 7.77, "cached_after_gb": 34.22}
+{"time": 1797279832.4503746, "event": "evict", "free_gb": 7.94, "cached_gb": 34.22, "free_after_gb": 7.92, "cached_after_gb": 34.22}
+{"time": 1797279858.1537023, "event": "evict", "free_gb": 7.92, "cached_gb": 34.22, "free_after_gb": 7.91, "cached_after_gb": 34.22}
+{"time": 1797279884.1111922, "event": "evict", "free_gb": 7.87, "cached_gb": 34.22, "free_after_gb": 8.04, "cached_after_gb": 34.22}
+{"time": 1797279910.443768, "event": "evict", "free_gb": 7.87, "cached_gb": 34.22, "free_after_gb": 7.89, "cached_after_gb": 34.22}
+{"time": 1797279936.9745538, "event": "evict", "free_gb": 5.46, "cached_gb": 34.32, "free_after_gb": 5.97, "cached_after_gb": 34.22}
+{"time": 1797279963.7100534, "event": "evict", "free_gb": 7.14, "cached_gb": 34.22, "free_after_gb": 7.98, "cached_after_gb": 34.22}
+{"time": 1797279985.6964548, "event": "evict", "free_gb": 7.05, "cached_gb": 34.51, "free_after_gb": 7.24, "cached_after_gb": 34.42}
+{"time": 1797280011.5442722, "event": "evict", "free_gb": 5.9, "cached_gb": 34.28, "free_after_gb": 6.26, "cached_after_gb": 34.22}
+{"time": 1797280037.3156507, "event": "evict", "free_gb": 6.06, "cached_gb": 34.26, "free_after_gb": 6.09, "cached_after_gb": 34.23}
+{"time": 1797280064.4642875, "event": "evict", "free_gb": 6.21, "cached_gb": 34.26, "free_after_gb": 7.04, "cached_after_gb": 34.22}
+{"time": 1797280086.805123, "event": "evict", "free_gb": 8.09, "cached_gb": 34.23, "free_after_gb": 6.78, "cached_after_gb": 34.19}
+{"time": 1797280109.0216658, "event": "evict", "free_gb": 6.77, "cached_gb": 34.19, "free_after_gb": 5.46, "cached_after_gb": 34.93}
+{"time": 1797280131.3985882, "event": "evict", "free_gb": 5.68, "cached_gb": 34.93, "free_after_gb": 7.88, "cached_after_gb": 34.22}
+{"time": 1797280157.2794664, "event": "evict", "free_gb": 7.62, "cached_gb": 34.25, "free_after_gb": 7.69, "cached_after_gb": 34.23}
+{"time": 1797280184.8431711, "event": "evict", "free_gb": 7.74, "cached_gb": 34.23, "free_after_gb": 7.79, "cached_after_gb": 34.23}
+{"time": 1797280211.592089, "event": "evict", "free_gb": 7.84, "cached_gb": 34.23, "free_after_gb": 7.72, "cached_after_gb": 34.23}
+{"time": 1797280237.839897, "event": "evict", "free_gb": 7.67, "cached_gb": 34.23, "free_after_gb": 7.69, "cached_after_gb": 34.23}
+{"time": 1797280263.6591148, "event": "evict", "free_gb": 7.79, "cached_gb": 34.23, "free_after_gb": 7.89, "cached_after_gb": 34.23}
+{"time": 1797280289.6393428, "event": "evict", "free_gb": 7.85, "cached_gb": 34.23, "free_after_gb": 7.87, "cached_after_gb": 34.23}
+{"time": 1797280317.1822648, "event": "evict", "free_gb": 7.97, "cached_gb": 34.23, "free_after_gb": 8.0, "cached_after_gb": 34.23}
+{"time": 1797280343.0198631, "event": "evict", "free_gb": 7.81, "cached_gb": 34.23, "free_after_gb": 7.79, "cached_after_gb": 34.23}
+{"time": 1797280368.681204, "event": "evict", "free_gb": 7.84, "cached_gb": 34.23, "free_after_gb": 7.83, "cached_after_gb": 34.23}
+{"time": 1797280394.5886338, "event": "evict", "free_gb": 7.88, "cached_gb": 34.23, "free_after_gb": 7.73, "cached_after_gb": 34.23}
+{"time": 1797280420.9315643, "event": "evict", "free_gb": 7.81, "cached_gb": 34.23, "free_after_gb": 7.82, "cached_after_gb": 34.23}
+{"time": 1797280447.6353319, "event": "evict", "free_gb": 7.79, "cached_gb": 34.23, "free_after_gb": 7.79, "cached_after_gb": 34.23}
+{"time": 1797280473.7329156, "event": "evict", "free_gb": 7.81, "cached_gb": 34.23, "free_after_gb": 7.81, "cached_after_gb": 34.23}
+{"time": 1797281294.1977768, "event": "start", "pid": 227528, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797283056.8983219, "event": "start", "pid": 242397, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797284616.7608876, "event": "start", "pid": 254634, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797285266.7642562, "event": "start", "pid": 257752, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797296374.338056, "event": "start", "pid": 304159, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797301598.0253606, "event": "start", "pid": 327181, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797302913.5850074, "event": "start", "pid": 331796, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797302929.2149708, "event": "evict", "free_gb": 7.31, "cached_gb": 66.7, "free_after_gb": 62.15, "cached_after_gb": 12.86}
+{"time": 1797307769.6812189, "event": "start", "pid": 353689, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797326175.7771497, "event": "evict", "free_gb": 7.05, "cached_gb": 41.6, "free_after_gb": 38.38, "cached_after_gb": 14.4}
+{"time": 1797334631.8995647, "event": "start", "pid": 431581, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797337883.288283, "event": "start", "pid": 449680, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797338838.616019, "event": "start", "pid": 453387, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797339797.668692, "event": "start", "pid": 456997, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797339872.9953654, "event": "evict", "free_gb": 8.34, "cached_gb": 71.22, "free_after_gb": 70.13, "cached_after_gb": 11.04}
+{"time": 1797340859.6020377, "event": "start", "pid": 461006, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797341211.785086, "event": "start", "pid": 466553, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797341380.7512298, "event": "start", "pid": 468028, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797478001.4338946, "event": "start", "pid": 895811, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797479109.3737342, "event": "start", "pid": 907376, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797480292.4093368, "event": "start", "pid": 919125, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797481540.661419, "event": "start", "pid": 931087, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797482871.2936344, "event": "start", "pid": 943368, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797484507.5263007, "event": "start", "pid": 957403, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797486404.8002622, "event": "start", "pid": 970903, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797487968.5146484, "event": "start", "pid": 984174, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797489699.6187637, "event": "start", "pid": 997303, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797491358.5564523, "event": "start", "pid": 1010212, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797493014.4064102, "event": "start", "pid": 1023094, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797494885.7490838, "event": "start", "pid": 1036466, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797497084.9277432, "event": "start", "pid": 1050771, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797499896.512051, "event": "start", "pid": 1068193, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797503222.8313382, "event": "start", "pid": 1084538, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797503890.0893118, "event": "start", "pid": 1087493, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797507856.4230745, "event": "start", "pid": 1105950, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797512407.6788747, "event": "start", "pid": 1126688, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797520353.8376005, "event": "start", "pid": 1157528, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797520463.524742, "event": "evict", "free_gb": 8.13, "cached_gb": 57.64, "free_after_gb": 49.41, "cached_after_gb": 17.54}
+{"time": 1797527351.1671035, "event": "start", "pid": 1183328, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797529079.0061903, "event": "evict", "free_gb": 7.91, "cached_gb": 45.45, "free_after_gb": 36.82, "cached_after_gb": 18.33}
+{"time": 1797535032.708021, "event": "start", "pid": 1211697, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}
+{"time": 1797535047.6774862, "event": "evict", "free_gb": 7.26, "cached_gb": 66.6, "free_after_gb": 33.52, "cached_after_gb": 18.35}
+{"time": 1797535078.864082, "event": "evict", "free_gb": 8.34, "cached_gb": 43.72, "free_after_gb": 33.91, "cached_after_gb": 18.4}
+{"time": 1797535334.0659451, "event": "evict", "free_gb": 8.37, "cached_gb": 30.09, "free_after_gb": 18.75, "cached_after_gb": 19.48}
+{"time": 1797539874.8508615, "event": "evict", "free_gb": 8.01, "cached_gb": 20.55, "free_after_gb": 9.57, "cached_after_gb": 20.18}
+{"time": 1797543456.7911603, "event": "evict", "free_gb": 8.06, "cached_gb": 44.22, "free_after_gb": 33.99, "cached_after_gb": 18.39}
+{"time": 1797544336.9322753, "event": "evict", "free_gb": 8.33, "cached_gb": 43.85, "free_after_gb": 33.93, "cached_after_gb": 18.39}
+{"time": 1797544375.8667636, "event": "evict", "free_gb": 7.98, "cached_gb": 44.3, "free_after_gb": 33.92, "cached_after_gb": 18.42}
+{"time": 1797545693.3447766, "event": "start", "pid": 1246079, "min_available_gb": 5.9815565109252935, "psi_full": 20.0, "psi_source": "/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/app.slice/bujang.service/memory.pressure", "driver_oom_gb": 32.0, "mem_total_gb": 119.6}

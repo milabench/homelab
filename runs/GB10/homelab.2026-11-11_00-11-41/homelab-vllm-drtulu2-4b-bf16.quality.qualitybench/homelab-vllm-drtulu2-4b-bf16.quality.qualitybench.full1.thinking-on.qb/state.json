@@ -1,0 +1,27 @@
+{
+ "partials": {},
+ "run": {
+  "model": "model",
+  "quick": false,
+  "thinking": "on"
+ },
+ "quick": false,
+ "caps": {
+  "bfcl": {
+   "replies": 400,
+   "length": 0,
+   "reasoning": 400,
+   "tokens": 113710,
+   "thinking": "on",
+   "max_tokens": 32768
+  },
+  "ifeval": {
+   "replies": 541,
+   "length": 342,
+   "reasoning": 541,
+   "tokens": 12154342,
+   "thinking": "on",
+   "max_tokens": 32768
+  }
+ }
+}

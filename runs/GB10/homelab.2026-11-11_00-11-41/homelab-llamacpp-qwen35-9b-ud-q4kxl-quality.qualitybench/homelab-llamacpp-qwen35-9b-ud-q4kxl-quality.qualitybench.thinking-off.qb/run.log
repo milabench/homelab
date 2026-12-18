@@ -1,0 +1,19 @@
+[2026-12-17 05:46:55] qualitybench 0.3.0: model at http://127.0.0.1:59005/v1, tasks gsm8k,ifeval,mmlu_pro,humaneval,mbpp,lcb (quick), results /opt/milabench/runs/homelab.2026-11-11_00-11-41/homelab-llamacpp-qwen35-9b-ud-q4kxl-quality.qualitybench/homelab-llamacpp-qwen35-9b-ud-q4kxl-quality.qualitybench.thinking-off.json
+[2026-12-17 05:47:00] ifeval: start
+[2026-12-17 05:48:40] ifeval: 46/55 correct
+[2026-12-17 05:48:40] ifeval: done in 1.7 min
+[2026-12-17 05:48:40] lcb: start
+[2026-12-17 05:51:44] lcb: 8/18 correct
+[2026-12-17 05:51:44] lcb: done in 3.1 min
+[2026-12-17 05:51:44] gsm8k: start
+[2026-12-17 05:54:01] gsm8k: 127/132 correct (lm-eval's stock scoring: 117/132)
+[2026-12-17 05:54:01] gsm8k: done in 2.3 min
+[2026-12-17 05:54:01] humaneval: start
+[2026-12-17 05:55:02] humaneval: 11/17 correct
+[2026-12-17 05:55:02] humaneval: done in 1.0 min
+[2026-12-17 05:55:02] mbpp: start
+[2026-12-17 05:56:38] mbpp: 27/38 correct
+[2026-12-17 05:56:38] mbpp: done in 1.6 min
+[2026-12-17 05:56:38] mmlu_pro: start
+[2026-12-17 06:02:00] mmlu_pro: 58/100 correct
+[2026-12-17 06:02:00] mmlu_pro: done in 5.4 min

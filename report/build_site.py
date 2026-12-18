@@ -106,8 +106,8 @@ a{color:var(--accent);text-decoration:none}main a:hover{text-decoration:underlin
 .tasks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px;margin:12px 0}
 .tasks a{display:block;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:10px 14px;color:var(--fg);text-decoration:none}
 .tasks a:hover{border-color:var(--accent);text-decoration:none}.tasks a b{font:500 15px var(--font-display)}.tasks a span{display:block;color:var(--muted);font-size:12px;margin-top:2px}
-.update-note{background:color-mix(in srgb,#448aff 6%,var(--surface));border:1px solid #448aff;border-left-width:4px;border-radius:var(--radius);box-shadow:0 2px 4px rgba(0,0,0,.05);padding:10px 14px;margin:12px 0;max-width:110ch}
-.intro{max-width:100ch}
+.update-note{background:color-mix(in srgb,#448aff 6%,var(--surface));border:1px solid #448aff;border-left-width:4px;border-radius:var(--radius);box-shadow:0 2px 4px rgba(0,0,0,.05);padding:10px 14px;margin:12px 0}
+
 tr.hl td{background:color-mix(in srgb,var(--run) 16%,transparent)!important}
 tr.hl td:first-child{box-shadow:inset 3px 0 var(--run)}
 tr.new td{background:color-mix(in srgb,#d6336c 10%,transparent)}
