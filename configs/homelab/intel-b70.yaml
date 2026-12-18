@@ -315,6 +315,30 @@ intel-b70-comfyui-flux-schnell-bf16:
       - T5=t5xxl_fp16.safetensors
       - VAE=ae.safetensors
 
+# The same with the FP8 T5: BF16 FLUX (24 GB) and the FP16 T5 (9.5 GB) overflow one 32 GB card, so ComfyUI unloads
+# part of the diffusion model around every VAE decode (about 4 s an image); the FP8 T5 saves about 5 GB
+intel-b70-comfyui-flux-schnell-bf16-t5fp8:
+  release_date: "2024-07-31"  # black-forest-labs/FLUX.1-schnell: first published on Hugging Face
+  name: intel-b70-comfyui-flux-schnell-bf16-t5fp8
+  inherits: _comfyui
+  tags:
+    - image
+    - intel-b70
+  enabled: true
+  weight: 1
+  argv:
+    --workflow: workflows/flux1_schnell_bf16.json
+    --model:
+      - diffusion_models:black-forest-labs/FLUX.1-schnell:flux1-schnell.safetensors
+      - text_encoders:comfyanonymous/flux_text_encoders:clip_l.safetensors
+      - text_encoders:comfyanonymous/flux_text_encoders:t5xxl_fp8_e4m3fn.safetensors
+      - vae:Comfy-Org/z_image_turbo:split_files/vae/ae.safetensors
+    --set:
+      - UNET=flux1-schnell.safetensors
+      - CLIP_L=clip_l.safetensors
+      - T5=t5xxl_fp8_e4m3fn.safetensors
+      - VAE=ae.safetensors
+
 intel-b70-comfyui-z-image-turbo:
   release_date: "2025-11-26"  # Comfy-Org/z_image_turbo: first published on Hugging Face
   name: intel-b70-comfyui-z-image-turbo
