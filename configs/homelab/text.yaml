@@ -98,7 +98,7 @@ _llm_passes:
           tasks: {gsm8k: full, ifeval: full, mmlu_pro: full, humaneval: full, mbpp: full, lcb: {tier: full, max_tokens: 32768}, logprobs: full, bfcl: full, needle: full}
       - &bfcl_ext_off {name: bfcl-ext, bfcl: {every: 2, threads: 16, thinking: ["off"]}}
       - &bfcl_lat_off {name: bfcl-lat, bfcl: {categories: [simple_python, parallel_multiple, multi_turn_base], every: 10, threads: 1, thinking: ["off"]}}
-      # task paths relative to the serving client's cwd (benchmarks/serving or benchmarks/vlm)
+      # task paths relative to the serving client's cwd (benchmarks/serving)
       - &ruler_off
         name: ruler
         eval:
@@ -115,7 +115,7 @@ _llm_passes:
       - &terminalbench {name: terminalbench, terminalbench: {tasks: full, harness: terminus-2, attempts: 1, workers: 4, timeout_multiplier: 1.0, thinking: null, temperature: 0.6, max_tokens: 16384, context: 65536}}
       - &conc32 {name: conc32, argv: {--max-concurrency: 32, --num-warmups: 32, --num-prompts: 160, --random-input-len: 1024, --random-output-len: 512}}
 
-    # hybrids that read images: the same, plus the image passes (benchmarks/vlm's client, chat endpoint)
+    # hybrids that read images: the same, plus the image passes (benchmate.benchserve.vqa, chat endpoint)
     hybrid_vlm: &llm_hybrid_vlm
       - *single
       - *fill4k
@@ -812,7 +812,7 @@ homelab-llamacpp-xbai-o4-q8-quality:
 homelab-vllm-qwen36-35b-a3b-nvfp4-mtp:
   release_date: "2026-04-15"  # Qwen/Qwen3.6-35B-A3B: first published on Hugging Face
   inherits: _llm_vllm
-  definition: /opt/work/benchdevenv/milabench/benchmarks/vlm  # the serving client plus the image passes
+  definition: /opt/work/benchdevenv/milabench/benchmarks/serving  # the serving client plus the image passes (benchmate.benchserve.vqa)
   enabled: true
   weight: 1
   tags:
@@ -848,7 +848,7 @@ homelab-vllm-qwen36-35b-a3b-nvfp4-mtp:
 homelab-vllm-qwen4-35b-a3b-fp8-mtp:
   release_date: "2026-12-03"  # Qwen/Qwen4-35B-A3B: first published on Hugging Face
   inherits: _llm_vllm
-  definition: /opt/work/benchdevenv/milabench/benchmarks/vlm  # the serving client plus the image passes
+  definition: /opt/work/benchdevenv/milabench/benchmarks/serving  # the serving client plus the image passes (benchmate.benchserve.vqa)
   enabled: true
   weight: 1
   tags:
@@ -933,7 +933,7 @@ homelab-vllm-nemotron3-nano-30b-a3b-nvfp4:
 homelab-vllm-gemma4-26b-a4b-nvfp4-mtp:
   release_date: "2026-03-11"  # google/gemma-4-26B-A4B-it: first published on Hugging Face
   inherits: _llm_vllm
-  definition: /opt/work/benchdevenv/milabench/benchmarks/vlm  # the serving client plus the image passes
+  definition: /opt/work/benchdevenv/milabench/benchmarks/serving  # the serving client plus the image passes (benchmate.benchserve.vqa)
   enabled: true
   weight: 1
   tags:
@@ -959,7 +959,7 @@ homelab-vllm-gemma4-26b-a4b-nvfp4-mtp:
 homelab-vllm-qwen38-27b-nvfp4-dflash2:
   release_date: "2026-08-05"  # Qwen/Qwen3.8-27B: first published on Hugging Face
   inherits: _llm_vllm
-  definition: /opt/work/benchdevenv/milabench/benchmarks/vlm  # the serving client plus the image passes
+  definition: /opt/work/benchdevenv/milabench/benchmarks/serving  # the serving client plus the image passes (benchmate.benchserve.vqa)
   enabled: true
   weight: 1
   tags:
@@ -1016,7 +1016,7 @@ homelab-sglang-qwen38-27b-nvfp4-dflash2:
 homelab-vllm-qwen36-27b-nvfp4:
   release_date: "2026-04-21"  # Qwen/Qwen3.6-27B: first published on Hugging Face
   inherits: _llm_vllm
-  definition: /opt/work/benchdevenv/milabench/benchmarks/vlm  # the serving client plus the image passes
+  definition: /opt/work/benchdevenv/milabench/benchmarks/serving  # the serving client plus the image passes (benchmate.benchserve.vqa)
   enabled: true
   weight: 1
   tags:
@@ -1109,7 +1109,7 @@ homelab-vllm-qwen3-coder-next-nvfp4:
 homelab-vllm-nemotron35-bolt-74b-a9b-24gb-dflash:
   release_date: "2026-10-09"  # nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16: first published on Hugging Face
   inherits: _llm_vllm
-  definition: /opt/work/benchdevenv/milabench/benchmarks/vlm  # the serving client plus the image passes
+  definition: /opt/work/benchdevenv/milabench/benchmarks/serving  # the serving client plus the image passes (benchmate.benchserve.vqa)
   enabled: true
   weight: 1
   tags:
@@ -1170,7 +1170,7 @@ homelab-vllm-nemotron3-super-120b-a12b-nvfp4-mtp:
 homelab-vllm-gemma4-31b-nvfp4-mtp:
   release_date: "2026-03-11"  # google/gemma-4-31B-it: first published on Hugging Face
   inherits: _llm_vllm
-  definition: /opt/work/benchdevenv/milabench/benchmarks/vlm  # the serving client plus the image passes
+  definition: /opt/work/benchdevenv/milabench/benchmarks/serving  # the serving client plus the image passes (benchmate.benchserve.vqa)
   enabled: true
   weight: 1
   tags:
@@ -1228,7 +1228,7 @@ homelab-vllm-kimi-linear-48b-a3b-awq:
 homelab-vllm-muse-glimmer-30b-nvfp4-dflash:
   release_date: "2026-08-09"  # meta-models/Muse-Glimmer-30B: first published on Hugging Face
   inherits: _llm_vllm
-  definition: /opt/work/benchdevenv/milabench/benchmarks/vlm  # the serving client plus the image passes
+  definition: /opt/work/benchdevenv/milabench/benchmarks/serving  # the serving client plus the image passes (benchmate.benchserve.vqa)
   enabled: true
   weight: 1
   tags:
@@ -1268,7 +1268,7 @@ homelab-vllm-muse-glimmer-30b-nvfp4-dflash:
 homelab-vllm-inkling2-mini-dspark:
   release_date: "2026-11-17"  # thinkingmachines/Inkling-2-Mini: first published on Hugging Face
   inherits: _llm_vllm
-  definition: /opt/work/benchdevenv/milabench/benchmarks/vlm  # the serving client plus the image passes
+  definition: /opt/work/benchdevenv/milabench/benchmarks/serving  # the serving client plus the image passes (benchmate.benchserve.vqa)
   enabled: true
   weight: 1
   tags:
@@ -1318,7 +1318,7 @@ homelab-vllm-inkling2-mini-dspark-effort-none:
 homelab-vllm-exaone45-33b-awq-mtp:
   release_date: "2026-04-04"  # LGAI-EXAONE/EXAONE-4.5-33B: first published on Hugging Face
   inherits: _llm_vllm
-  definition: /opt/work/benchdevenv/milabench/benchmarks/vlm  # the serving client plus the image passes
+  definition: /opt/work/benchdevenv/milabench/benchmarks/serving  # the serving client plus the image passes (benchmate.benchserve.vqa)
   enabled: true
   weight: 1
   tags:
@@ -1379,7 +1379,7 @@ homelab-vllm-exaone45-33b-awq-mtp:
 homelab-vllm-gemma4-31b-qat-w4a16-mtp:
   release_date: "2026-03-11"  # google/gemma-4-31B-it: first published on Hugging Face
   inherits: _llm_vllm
-  definition: /opt/work/benchdevenv/milabench/benchmarks/vlm  # the serving client plus the image passes
+  definition: /opt/work/benchdevenv/milabench/benchmarks/serving  # the serving client plus the image passes (benchmate.benchserve.vqa)
   enabled: true
   weight: 1
   tags:
@@ -1406,7 +1406,7 @@ homelab-vllm-gemma4-31b-qat-w4a16-mtp:
 homelab-vllm-gemma4-31b-fp8-mtp:
   release_date: "2026-03-11"  # google/gemma-4-31B-it: first published on Hugging Face
   inherits: _llm_vllm
-  definition: /opt/work/benchdevenv/milabench/benchmarks/vlm  # the serving client plus the image passes
+  definition: /opt/work/benchdevenv/milabench/benchmarks/serving  # the serving client plus the image passes (benchmate.benchserve.vqa)
   enabled: true
   weight: 1
   tags:
@@ -1454,7 +1454,7 @@ homelab-vllm-qwen3-coder-next-fp8:
 homelab-vllm-nemotron35-bolt-74b-a9b-nvfp4-w4a16:
   release_date: "2026-10-09"  # nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-BF16: first published on Hugging Face
   inherits: _llm_vllm
-  definition: /opt/work/benchdevenv/milabench/benchmarks/vlm  # the serving client plus the image passes
+  definition: /opt/work/benchdevenv/milabench/benchmarks/serving  # the serving client plus the image passes (benchmate.benchserve.vqa)
   enabled: true
   weight: 1
   tags:
@@ -1481,7 +1481,7 @@ homelab-vllm-nemotron35-bolt-74b-a9b-nvfp4-w4a16:
 homelab-vllm-qwen38-27b-fp8-dflash2:
   release_date: "2026-08-05"  # Qwen/Qwen3.8-27B: first published on Hugging Face
   inherits: _llm_vllm
-  definition: /opt/work/benchdevenv/milabench/benchmarks/vlm  # the serving client plus the image passes
+  definition: /opt/work/benchdevenv/milabench/benchmarks/serving  # the serving client plus the image passes (benchmate.benchserve.vqa)
   enabled: true
   weight: 1
   tags:
@@ -1506,7 +1506,7 @@ homelab-vllm-qwen38-27b-fp8-dflash2:
 homelab-vllm-muse-glimmer-30b-fp8-dflash:
   release_date: "2026-08-09"  # meta-models/Muse-Glimmer-30B: first published on Hugging Face
   inherits: _llm_vllm
-  definition: /opt/work/benchdevenv/milabench/benchmarks/vlm  # the serving client plus the image passes
+  definition: /opt/work/benchdevenv/milabench/benchmarks/serving  # the serving client plus the image passes (benchmate.benchserve.vqa)
   enabled: true
   weight: 1
   tags:
@@ -1537,7 +1537,7 @@ homelab-vllm-muse-glimmer-30b-fp8-dflash:
 homelab-vllm-exaone45-33b-fp8-mtp:
   release_date: "2026-04-04"  # LGAI-EXAONE/EXAONE-4.5-33B: first published on Hugging Face
   inherits: _llm_vllm
-  definition: /opt/work/benchdevenv/milabench/benchmarks/vlm  # the serving client plus the image passes
+  definition: /opt/work/benchdevenv/milabench/benchmarks/serving  # the serving client plus the image passes (benchmate.benchserve.vqa)
   enabled: true
   weight: 1
   tags:
@@ -1566,7 +1566,7 @@ homelab-vllm-exaone45-33b-fp8-mtp:
 homelab-vllm-qwen38-27b-bf16-dflash2:
   release_date: "2026-08-05"  # Qwen/Qwen3.8-27B: first published on Hugging Face
   inherits: _llm_vllm
-  definition: /opt/work/benchdevenv/milabench/benchmarks/vlm  # the serving client plus the image passes
+  definition: /opt/work/benchdevenv/milabench/benchmarks/serving  # the serving client plus the image passes (benchmate.benchserve.vqa)
   enabled: true
   weight: 1
   tags:
@@ -1592,7 +1592,7 @@ homelab-vllm-qwen38-27b-bf16-dflash2:
 homelab-vllm-muse-glimmer-30b-bf16-dflash:
   release_date: "2026-08-09"  # meta-models/Muse-Glimmer-30B: first published on Hugging Face
   inherits: _llm_vllm
-  definition: /opt/work/benchdevenv/milabench/benchmarks/vlm  # the serving client plus the image passes
+  definition: /opt/work/benchdevenv/milabench/benchmarks/serving  # the serving client plus the image passes (benchmate.benchserve.vqa)
   enabled: true
   weight: 1
   tags:

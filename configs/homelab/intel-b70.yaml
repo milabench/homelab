@@ -1,0 +1,360 @@
+# =============================================================================
+# Homelab — Intel Arc Pro B70: the configurations of Intel's B70 review (Oct 2026), run by milabench
+#
+# Intel re-measured our first B70 numbers on their own validated settings. These entries run the same
+# settings on the same models through milabench's harness, so the two sets of numbers can be compared
+# directly. What still differs from Intel's setup:
+#   - engines: our vLLM 0.35 XPU (Intel: vLLM 0.30 eager / 0.31 xpu-graph images), llama.cpp b13007 prebuilt
+#     SYCL fp16 release (Intel: b11580 AOT-compiled for bmg-g31), ComfyUI v0.37 + torch 2.15 XPU
+#     (Intel: intel/llm-scaler-omni 0.2.0-b1, ComfyUI v0.31, torch 2.11)
+#   - client: vllm bench serve on real text, fixed lengths, ignore_eos (Intel: aiperf on synthetic prompts,
+#     ignore_eos + min_tokens). Both report output tok/s = generated tokens / wall time, warmup excluded.
+#
+#   intel-b70-vllm-*       vLLM, dynamic FP8 weights + FP8 KV (gemma-4-E4B: BF16 + FP8 KV), graph mode
+#                          ISL/OSL 1024/1024 at c 1/8/32/48, 8192/1024 and 1024/8192 at c 1/8/32;
+#                          TP=2 and DP=2 at 1024/1024
+#   intel-b70-llamacpp-*   llama.cpp, 512-token prompt / 256 out, c 1/8/32, fixed slot count per model
+#   intel-b70-comfyui-*    ComfyUI, ComfyUI's template settings for each model, 1024x1024
+#
+# Run with:  -c homelab/intel-b70.yaml --select intel-b70
+# The pass names are not in the homelab pass list: run without PASSES (or PASSES=<these names>).
+# =============================================================================
+
+include:
+  - _base.yaml
+
+# --- vLLM ---------------------------------------------------------------------
+# Server flags of every row of Intel's table: 9472-token context (8192 + 1024 + room), 8192 batched tokens,
+# block size 64, no prefix caching, 0.9 of the memory, FP8 KV. Graph mode: no --enforce-eager.
+# Requests per point: 5 x c measured after c warmup requests (Intel's methodology).
+
+_intel_b70_vllm:
+  inherits: _serving_vllm_32gb
+  max_duration: 14400
+  tags:
+    - text
+    - dense
+    - intel-b70
+  env:
+    TORCH_LLM_ALLREDUCE: "1"  # Intel's container environment (oneCCL all-reduce for TP)
+  client:
+    passes: &intel_tp1
+      - {name: 1k1k-c1,  argv: {--max-concurrency: 1,  --num-warmups: 1,  --num-prompts: 5,   --random-input-len: 1024, --random-output-len: 1024}}
+      - {name: 1k1k-c8,  argv: {--max-concurrency: 8,  --num-warmups: 8,  --num-prompts: 40,  --random-input-len: 1024, --random-output-len: 1024}}
+      - {name: 1k1k-c32, argv: {--max-concurrency: 32, --num-warmups: 32, --num-prompts: 160, --random-input-len: 1024, --random-output-len: 1024}}
+      - {name: 1k1k-c48, argv: {--max-concurrency: 48, --num-warmups: 48, --num-prompts: 240, --random-input-len: 1024, --random-output-len: 1024}}
+      - {name: 8k1k-c1,  argv: {--max-concurrency: 1,  --num-warmups: 1,  --num-prompts: 5,   --random-input-len: 8192, --random-output-len: 1024}}
+      - {name: 8k1k-c8,  argv: {--max-concurrency: 8,  --num-warmups: 8,  --num-prompts: 40,  --random-input-len: 8192, --random-output-len: 1024}}
+      - {name: 8k1k-c32, argv: {--max-concurrency: 32, --num-warmups: 32, --num-prompts: 160, --random-input-len: 8192, --random-output-len: 1024}}
+      - {name: 1k8k-c1,  argv: {--max-concurrency: 1,  --num-warmups: 1,  --num-prompts: 5,   --random-input-len: 1024, --random-output-len: 8192}}
+      - {name: 1k8k-c8,  argv: {--max-concurrency: 8,  --num-warmups: 8,  --num-prompts: 40,  --random-input-len: 1024, --random-output-len: 8192}}
+      - {name: 1k8k-c32, argv: {--max-concurrency: 32, --num-warmups: 32, --num-prompts: 160, --random-input-len: 1024, --random-output-len: 8192}}
+  server:
+    argv:
+      --max-model-len: 9472
+      --max-num-batched-tokens: 8192
+      --max-num-seqs: 256  # vLLM's default (Intel sets none): c48 / c64 must all be in flight
+      --block-size: 64
+      --gpu-memory-utilization: 0.9
+      --kv-cache-dtype: fp8
+      --no-enable-prefix-caching: true
+
+_intel_b70_llama8b:
+  inherits: _intel_b70_vllm
+  url: https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct
+  client:
+    argv:
+      --model: meta-llama/Llama-3.1-8B-Instruct
+  server:
+    argv:
+      meta-llama/Llama-3.1-8B-Instruct: true
+      --quantization: fp8  # dynamic FP8 (runtime scales)
+
+_intel_b70_qwen3_8b:
+  inherits: _intel_b70_vllm
+  url: https://huggingface.co/Qwen/Qwen3-8B
+  client:
+    argv:
+      --model: Qwen/Qwen3-8B
+  server:
+    argv:
+      Qwen/Qwen3-8B: true
+      --quantization: fp8
+
+intel-b70-vllm-llama8b-fp8:
+  release_date: "2024-07-23"  # meta-llama/Llama-3.1-8B-Instruct: first published on Hugging Face
+  inherits: _intel_b70_llama8b
+  enabled: true
+  weight: 1
+
+intel-b70-vllm-qwen3-8b-fp8:
+  release_date: "2025-04-27"  # Qwen/Qwen3-8B: first published on Hugging Face
+  inherits: _intel_b70_qwen3_8b
+  enabled: true
+  weight: 1
+
+# gemma-4-E4B (the base checkpoint, as Intel ran it): BF16 weights + FP8 KV, runtime FP8 asserted in oneDNN on
+# vLLM 0.30 / 0.31. 8192/1024 at c32 was cancelled on Intel's side (prefill-bound, ~100 min per point).
+intel-b70-vllm-gemma4-e4b-bf16:
+  release_date: "2026-03-02"  # google/gemma-4-E4B: first published on Hugging Face
+  inherits: _intel_b70_vllm
+  enabled: true
+  weight: 1
+  url: https://huggingface.co/google/gemma-4-E4B
+  client:
+    passes:
+      - {name: 1k1k-c1,  argv: {--max-concurrency: 1,  --num-warmups: 1,  --num-prompts: 5,   --random-input-len: 1024, --random-output-len: 1024}}
+      - {name: 1k1k-c8,  argv: {--max-concurrency: 8,  --num-warmups: 8,  --num-prompts: 40,  --random-input-len: 1024, --random-output-len: 1024}}
+      - {name: 1k1k-c32, argv: {--max-concurrency: 32, --num-warmups: 32, --num-prompts: 160, --random-input-len: 1024, --random-output-len: 1024}}
+      - {name: 1k1k-c48, argv: {--max-concurrency: 48, --num-warmups: 48, --num-prompts: 240, --random-input-len: 1024, --random-output-len: 1024}}
+      - {name: 8k1k-c1,  argv: {--max-concurrency: 1,  --num-warmups: 1,  --num-prompts: 5,   --random-input-len: 8192, --random-output-len: 1024}}
+      - {name: 8k1k-c8,  argv: {--max-concurrency: 8,  --num-warmups: 8,  --num-prompts: 40,  --random-input-len: 8192, --random-output-len: 1024}}
+    argv:
+      --model: google/gemma-4-E4B
+  server:
+    argv:
+      google/gemma-4-E4B: true
+
+# 2 GPUs, 1024/1024: TP=2 at c 8/32/64 (Qwen3-8B also c1), DP=2 at c 8/32/64
+_intel_b70_2gpu_passes:
+  client:
+    passes: &intel_2gpu
+      - {name: 1k1k-c8,  argv: {--max-concurrency: 8,  --num-warmups: 8,  --num-prompts: 40,  --random-input-len: 1024, --random-output-len: 1024}}
+      - {name: 1k1k-c32, argv: {--max-concurrency: 32, --num-warmups: 32, --num-prompts: 160, --random-input-len: 1024, --random-output-len: 1024}}
+      - {name: 1k1k-c64, argv: {--max-concurrency: 64, --num-warmups: 64, --num-prompts: 320, --random-input-len: 1024, --random-output-len: 1024}}
+
+intel-b70-vllm-llama8b-fp8-tp2:
+  release_date: "2024-07-23"  # meta-llama/Llama-3.1-8B-Instruct: first published on Hugging Face
+  inherits: _intel_b70_llama8b
+  enabled: true
+  weight: 1
+  tags:
+    - tp2
+  client:
+    passes: *intel_2gpu
+  server:
+    argv:
+      --tensor-parallel-size: 2
+
+intel-b70-vllm-qwen3-8b-fp8-tp2:
+  release_date: "2025-04-27"  # Qwen/Qwen3-8B: first published on Hugging Face
+  inherits: _intel_b70_qwen3_8b
+  enabled: true
+  weight: 1
+  tags:
+    - tp2
+  client:
+    passes:
+      - {name: 1k1k-c1,  argv: {--max-concurrency: 1,  --num-warmups: 1,  --num-prompts: 5,   --random-input-len: 1024, --random-output-len: 1024}}
+      - {name: 1k1k-c8,  argv: {--max-concurrency: 8,  --num-warmups: 8,  --num-prompts: 40,  --random-input-len: 1024, --random-output-len: 1024}}
+      - {name: 1k1k-c32, argv: {--max-concurrency: 32, --num-warmups: 32, --num-prompts: 160, --random-input-len: 1024, --random-output-len: 1024}}
+      - {name: 1k1k-c64, argv: {--max-concurrency: 64, --num-warmups: 64, --num-prompts: 320, --random-input-len: 1024, --random-output-len: 1024}}
+  server:
+    argv:
+      --tensor-parallel-size: 2
+
+intel-b70-vllm-qwen3-8b-fp8-dp2:
+  release_date: "2025-04-27"  # Qwen/Qwen3-8B: first published on Hugging Face
+  inherits: _intel_b70_qwen3_8b
+  enabled: true
+  weight: 1
+  tags:
+    - dp2
+  client:
+    passes: *intel_2gpu
+  server:
+    argv:
+      --data-parallel-size: 2
+
+# --- llama.cpp ----------------------------------------------------------------
+# Intel's serve flags are the homelab llama.cpp defaults (_llamacpp_serving: -ngl all, --fit off, flash
+# attention, 2048 batch / ubatch, --kv-unified). Slots are fixed per model (8 for the dense models and
+# gpt-oss, 64 for the Qwen3 / Gemma MoE); the client varies the concurrency.
+
+_intel_b70_llamacpp:
+  inherits: _llamacpp_serving
+  tags:
+    - text
+    - intel-b70
+  client:
+    argv:
+      --random-input-len: 512
+      --random-output-len: 256
+
+intel-b70-llamacpp-qwen3-8b-q8:
+  release_date: "2025-04-27"  # Qwen/Qwen3-8B: first published on Hugging Face
+  matrix:
+    concurrency: [1, 8, 32]
+  job:
+    name: 'intel-b70-llamacpp-qwen3-8b-q8-conc{concurrency}'
+    inherits: _intel_b70_llamacpp
+    enabled: true
+    weight: 1
+    server:
+      argv:
+        --repo: ggml-org/Qwen3-8B-GGUF
+        --file: Qwen3-8B-Q8_0.gguf
+        --model: Qwen/Qwen3-8B
+        --backend: native
+        --parallel: 8
+        --ctx-size: 8192  # 8 slots x 1024 (Intel: x 768; room for the prompt template)
+    client:
+      argv:
+        --max-concurrency: "{concurrency}"
+        --num-warmups: "{concurrency}"
+        --num-prompts: "expr({concurrency} * 5)"
+
+intel-b70-llamacpp-gptoss-q4xl:
+  release_date: "2025-08-04"  # openai/gpt-oss-20b: first published on Hugging Face
+  matrix:
+    concurrency: [1, 8, 32]
+  job:
+    name: 'intel-b70-llamacpp-gptoss-q4xl-conc{concurrency}'
+    inherits: _intel_b70_llamacpp
+    enabled: true
+    weight: 1
+    server:
+      argv:
+        --repo: unsloth/gpt-oss-20b-GGUF
+        --file: gpt-oss-20b-UD-Q4_K_XL.gguf
+        --model: openai/gpt-oss-20b
+        --backend: native
+        --parallel: 8
+        --ctx-size: 8192  # 8 slots x 1024 (Intel: x 768; room for the prompt template)
+    client:
+      argv:
+        --max-concurrency: "{concurrency}"
+        --num-warmups: "{concurrency}"
+        --num-prompts: "expr({concurrency} * 5)"
+
+intel-b70-llamacpp-qwen3-30b-q4km:
+  release_date: "2025-07-28"  # Qwen/Qwen3-30B-A3B-Instruct-2507: first published on Hugging Face
+  matrix:
+    concurrency: [1, 8, 32]
+  job:
+    name: 'intel-b70-llamacpp-qwen3-30b-q4km-conc{concurrency}'
+    inherits: _intel_b70_llamacpp
+    enabled: true
+    weight: 1
+    server:
+      argv:
+        --repo: unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF
+        --file: Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf
+        --model: Qwen/Qwen3-30B-A3B-Instruct-2507
+        --backend: native
+        --parallel: 64
+        --ctx-size: 65536  # 64 slots x 1024 (Intel: x 768)
+    client:
+      argv:
+        --max-concurrency: "{concurrency}"
+        --num-warmups: "{concurrency}"
+        --num-prompts: "expr({concurrency} * 5)"
+
+# Intel's file is unsloth's UD-Q4_K_XL (the homelab gemma4-q4 entries use ggml-org's Q4_0)
+intel-b70-llamacpp-gemma4-q4xl:
+  release_date: "2026-03-11"  # google/gemma-4-26B-A4B-it: first published on Hugging Face
+  matrix:
+    concurrency: [1, 8, 32]
+  job:
+    name: 'intel-b70-llamacpp-gemma4-q4xl-conc{concurrency}'
+    inherits: _intel_b70_llamacpp
+    enabled: true
+    weight: 1
+    server:
+      argv:
+        --repo: unsloth/gemma-4-26B-A4B-it-GGUF
+        --file: gemma-4-26B-A4B-it-UD-Q4_K_XL.gguf
+        --model: RedHatAI/gemma-4-26B-A4B-it-FP8-dynamic
+        --backend: native
+        --parallel: 64
+        --ctx-size: 65536  # 64 slots x 1024 (Intel: x 768)
+    client:
+      argv:
+        --max-concurrency: "{concurrency}"
+        --num-warmups: "{concurrency}"
+        --num-prompts: "expr({concurrency} * 5)"
+
+# --- ComfyUI ------------------------------------------------------------------
+# ComfyUI's template settings (Intel's contract.json): FLUX.1-dev FP8 20 steps euler / simple, guidance 3.5;
+# FLUX.1-schnell BF16 4 steps euler / simple; Z-Image-Turbo BF16 8 steps res_multistep / simple, shift 3,
+# no LoRA. CFG off everywhere. No cache-dit.
+
+intel-b70-comfyui-flux-dev-fp8:
+  release_date: "2024-08-03"  # Comfy-Org/flux1-dev: first published on Hugging Face
+  name: intel-b70-comfyui-flux-dev-fp8
+  inherits: _comfyui
+  tags:
+    - image
+    - intel-b70
+  enabled: true
+  weight: 1
+  argv:
+    --workflow: workflows/flux_dev_fp8.json
+    --model: checkpoints:Comfy-Org/flux1-dev:flux1-dev-fp8.safetensors
+    --set: CKPT=flux1-dev-fp8.safetensors
+
+intel-b70-comfyui-flux-schnell-bf16:
+  release_date: "2024-07-31"  # black-forest-labs/FLUX.1-schnell: first published on Hugging Face
+  name: intel-b70-comfyui-flux-schnell-bf16
+  inherits: _comfyui
+  tags:
+    - image
+    - intel-b70
+  enabled: true
+  weight: 1
+  argv:
+    --workflow: workflows/flux1_schnell_bf16.json
+    --model:
+      - diffusion_models:black-forest-labs/FLUX.1-schnell:flux1-schnell.safetensors
+      - text_encoders:comfyanonymous/flux_text_encoders:clip_l.safetensors
+      - text_encoders:comfyanonymous/flux_text_encoders:t5xxl_fp16.safetensors
+      - vae:Comfy-Org/z_image_turbo:split_files/vae/ae.safetensors
+    --set:
+      - UNET=flux1-schnell.safetensors
+      - CLIP_L=clip_l.safetensors
+      - T5=t5xxl_fp16.safetensors
+      - VAE=ae.safetensors
+
+# The same with the FP8 T5: BF16 FLUX (24 GB) and the FP16 T5 (9.5 GB) overflow one 32 GB card, so ComfyUI unloads
+# part of the diffusion model around every VAE decode (about 4 s an image); the FP8 T5 saves about 5 GB
+intel-b70-comfyui-flux-schnell-bf16-t5fp8:
+  release_date: "2024-07-31"  # black-forest-labs/FLUX.1-schnell: first published on Hugging Face
+  name: intel-b70-comfyui-flux-schnell-bf16-t5fp8
+  inherits: _comfyui
+  tags:
+    - image
+    - intel-b70
+  enabled: true
+  weight: 1
+  argv:
+    --workflow: workflows/flux1_schnell_bf16.json
+    --model:
+      - diffusion_models:black-forest-labs/FLUX.1-schnell:flux1-schnell.safetensors
+      - text_encoders:comfyanonymous/flux_text_encoders:clip_l.safetensors
+      - text_encoders:comfyanonymous/flux_text_encoders:t5xxl_fp8_e4m3fn.safetensors
+      - vae:Comfy-Org/z_image_turbo:split_files/vae/ae.safetensors
+    --set:
+      - UNET=flux1-schnell.safetensors
+      - CLIP_L=clip_l.safetensors
+      - T5=t5xxl_fp8_e4m3fn.safetensors
+      - VAE=ae.safetensors
+
+intel-b70-comfyui-z-image-turbo:
+  release_date: "2025-11-26"  # Comfy-Org/z_image_turbo: first published on Hugging Face
+  name: intel-b70-comfyui-z-image-turbo
+  inherits: _comfyui
+  tags:
+    - image
+    - intel-b70
+  enabled: true
+  weight: 1
+  argv:
+    --workflow: workflows/z_image_turbo_shift3.json
+    --model:
+      - diffusion_models:Comfy-Org/z_image_turbo:split_files/diffusion_models/z_image_turbo_bf16.safetensors
+      - text_encoders:Comfy-Org/z_image_turbo:split_files/text_encoders/qwen_3_4b.safetensors
+      - vae:Comfy-Org/z_image_turbo:split_files/vae/ae.safetensors
+    --set:
+      - UNET=z_image_turbo_bf16.safetensors
+      - TE=qwen_3_4b.safetensors
+      - VAE=ae.safetensors

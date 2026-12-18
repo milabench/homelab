@@ -57,6 +57,20 @@ homelab-tp2-gemma4-fp8:
     argv:
       --tensor-parallel-size: 2
 
+# --- TP=2: Gemma 4 31B QAT W4A16 + MTP, the best-quality model of the suite that a 32 GB card can load: on one
+# B70 its 20.5 GiB of weights, the drafter and the activations leave 0.4 GiB of KV (3.9 GiB needed at 40k).
+# Split over the 2 cards (11 GiB each) it keeps its single-GPU twin's whole server, native 262k context
+# included (XPU, vLLM 0.35: a 468k-token KV pool), and its passes. ---
+homelab-tp2-gemma4-31b-qat-w4a16-mtp:
+  inherits: homelab-vllm-gemma4-31b-qat-w4a16-mtp
+  enabled: true
+  weight: 1
+  tags:
+    - tp2
+  server:
+    argv:
+      --tensor-parallel-size: 2
+
 # --- DP=2: Qwen3-8B-FP8, two replicas (one per GPU) behind one server —
 # aggregate-throughput probe. Pure probe, may not be supported on XPU. ---
 homelab-tp2-dp2-qwen3-8b-fp8:
