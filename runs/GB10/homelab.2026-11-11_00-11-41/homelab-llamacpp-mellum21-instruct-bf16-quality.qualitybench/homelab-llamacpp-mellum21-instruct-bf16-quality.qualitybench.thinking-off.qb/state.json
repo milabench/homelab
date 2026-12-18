@@ -1,0 +1,59 @@
+{
+ "partials": {},
+ "run": {
+  "model": "model",
+  "quick": true,
+  "thinking": "off"
+ },
+ "quick": true,
+ "caps": {
+  "ifeval": {
+   "replies": 55,
+   "length": 0,
+   "reasoning": 0,
+   "tokens": 10428,
+   "thinking": "off",
+   "max_tokens": 0
+  },
+  "lcb": {
+   "replies": 18,
+   "length": 3,
+   "reasoning": 0,
+   "tokens": 27121,
+   "thinking": "off",
+   "max_tokens": 0
+  },
+  "gsm8k": {
+   "replies": 132,
+   "length": 0,
+   "reasoning": 0,
+   "tokens": 33535,
+   "thinking": "off",
+   "max_tokens": 0
+  },
+  "humaneval": {
+   "replies": 17,
+   "length": 1,
+   "reasoning": 0,
+   "tokens": 5337,
+   "thinking": "off",
+   "max_tokens": 0
+  },
+  "mbpp": {
+   "replies": 38,
+   "length": 1,
+   "reasoning": 0,
+   "tokens": 7827,
+   "thinking": "off",
+   "max_tokens": 0
+  },
+  "mmlu_pro": {
+   "replies": 100,
+   "length": 16,
+   "reasoning": 0,
+   "tokens": 73505,
+   "thinking": "off",
+   "max_tokens": 0
+  }
+ }
+}

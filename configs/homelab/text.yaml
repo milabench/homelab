@@ -1328,7 +1328,34 @@ homelab-vllm-exaone45-33b-awq-mtp:
     - mtp
   url: https://huggingface.co/LGAI-EXAONE/EXAONE-4.5-33B-AWQ
   client:
-    passes: *llm_hybrid_vlm
+    # = *llm_hybrid_vlm, but SWE-bench in mini-swe-agent's text-command mode (swebench_backticks.yaml, no tool-call
+    # parser): EXAONE writes its tool call as plain text ("bash" then {"command": ...}), not in the <tool_call> tags the
+    # hermes parser reads, so with swebench.yaml every reply had no tool call (0/50, all format errors, 2026-12-10)
+    passes:
+      - *single
+      - *fill4k
+      - *conc8
+      - *ctx8k
+      - *ctx32k
+      - *ctx64k
+      - *ctx128k
+      - *ctx256k
+      - *conc4_32k
+      - *ctx32k_1
+      - *ctx32k_4
+      - *ctx60k_4
+      - *quality_off_on
+      - *bfcl_ext_off
+      - *bfcl_lat_off
+      - *ruler_off
+      - *img1
+      - *img8
+      - *desc1
+      - *desc8
+      - {name: vqa, vqa: {tier: quick, concurrency: 8, max_tokens: 256, tasks: [docvqa, chartqa, ocrbench, mmmu], chat_template_kwargs: {enable_thinking: false}}}
+      - {name: swebench, swebench: {tier: quick, workers: 4, step_limit: 250, time_limit: 3600, temperature: 0.0, config: swebench_backticks.yaml}}
+      - *terminalbench
+      - *conc32
     argv:
       --model: LGAI-EXAONE/EXAONE-4.5-33B-AWQ
   server:
@@ -4814,6 +4841,473 @@ homelab-llamacpp-qwen38-27b-q4km-conc4-60k:
       --num-prompts: 8
       --random-input-len: 60000
       --random-output-len: 256
+
+
+# =============================================================================================================
+# New models from the 2026-12-07..12-14 briefing (added 2026-12-14), with their quantization ladders.
+# Not here: Ling-3.2-flash (560B-A25B; its smallest GGUF, IQ3_M, is 264 GB: beyond one 128 GB GB10), Nex N3-266B
+# (base only, 532 GB BF16), Grafana Gavel-1 Flash / Nano (session classifiers, a text-classification head: no
+# generation to serve), MiniMax M4 and Muse Ember 1.1 (no open weights), Qwen4 EXL3 / MLX (no runtime here).
+# =============================================================================================================
+
+# --- Nanbeige4.3-3B (Nanbeige, 2026-12-08; Apache-2.0): 3B non-embedding parameters (~4B total), a looped transformer
+# (22 layers run twice, num_loops 2), 512k context, hybrid thinking (enable_thinking, default on). Distilled from
+# Nanbeige4.3-33B for agents; its card claims SWE-bench Pro 67.85 and Terminal-Bench 2.1 68.57, far above any 3B
+# model so far: the agent passes run on BF16 to check that. vLLM 0.33 has no native model for it: the registry maps
+# NanbeigeForCausalLM to the Transformers backend (remote code), so the vLLM throughput is that backend's, not a tuned
+# kernel's. Card's parsers: qwen3 / qwen3_coder. First-party FP8 (block 128x128, 5.2 GB) and DFlash2 drafter
+# (872M); llama.cpp has the arch natively (nanbeige, loops included) since b13007: Nanbeige's own GGUFs, Q4_K_M /
+# Q6_K quantization-aware trained (QAD + RL-QAT), Q8_0, BF16. ---
+_h_vllm_nanbeige43_3b:
+  inherits: _llm_vllm
+  tags:
+    - text
+    - dense
+    - quant-compare
+  url: https://huggingface.co/Nanbeige/Nanbeige4.3-3B
+  client:
+    passes: *llm_hybrid
+    argv:
+      --model: Nanbeige/Nanbeige4.3-3B
+  server:
+    argv:
+      --tool-call-parser: qwen3_coder
+      --reasoning-parser: qwen3
+      --trust-remote-code: true  # modeling_nanbeige.py (vLLM 0.33: Transformers backend)
+      Nanbeige/Nanbeige4.3-3B: true
+
+homelab-vllm-nanbeige43-3b-bf16:
+  release_date: "2026-12-08"  # Nanbeige/Nanbeige4.3-3B: first published on Hugging Face
+  inherits: _h_vllm_nanbeige43_3b
+  enabled: true
+  weight: 1
+  tags: [bf16]
+
+homelab-vllm-nanbeige43-3b-fp8:
+  release_date: "2026-12-08"  # Nanbeige/Nanbeige4.3-3B-FP8: first published on Hugging Face
+  inherits: _h_vllm_nanbeige43_3b
+  enabled: true
+  weight: 1
+  tags: [fp8]
+  url: https://huggingface.co/Nanbeige/Nanbeige4.3-3B-FP8
+  client:
+    passes: [*single, *fill4k, *conc8, *ctx8k, *ctx32k, *ctx64k, *ctx128k, *ctx256k, *conc4_32k, *ctx32k_1, *ctx32k_4,
+             *ctx60k_4, *quality_off_on, *bfcl_ext_off, *bfcl_lat_off, *ruler_off, *conc32]
+    argv:
+      --model: Nanbeige/Nanbeige4.3-3B-FP8
+  server:
+    argv:
+      Nanbeige/Nanbeige4.3-3B: null
+      Nanbeige/Nanbeige4.3-3B-FP8: true
+
+# BF16 with Nanbeige's DFlash2 drafter (throughput only: the drafter is lossless). Untested: vLLM's dflash needs the
+# target's hidden states, which the Transformers backend may not expose; a failure here says that, not the model.
+homelab-vllm-nanbeige43-3b-bf16-dflash2:
+  release_date: "2026-12-08"  # Nanbeige/Nanbeige4.3-3B-Dflash2: first published on Hugging Face
+  inherits: _h_vllm_nanbeige43_3b
+  enabled: true
+  weight: 1
+  tags: [bf16, dflash]
+  client:
+    passes: [*single, *conc8, *conc32]
+  server:
+    argv:
+      --speculative-config: '{"method": "dflash", "model": "Nanbeige/Nanbeige4.3-3B-Dflash2", "num_speculative_tokens": 7}'
+
+# Nanbeige4.3-3B GGUF (Nanbeige's own): 2.8 GB (Q4_K_M) to 8.3 GB (BF16), stock llama.cpp b13007 (nanbeige). Hybrid:
+# quality thinking off, as the other llama.cpp hybrids. -bfcl on Q6_K, the card's recommended tier.
+
+homelab-llamacpp-nanbeige43-3b-q4km-quality:
+  release_date: "2026-12-08"  # Nanbeige/Nanbeige4.3-3B: first published on Hugging Face
+  inherits: _llamacpp_quality
+  enabled: true
+  weight: 1
+  tags: [text, dense, gguf, llamacpp-b13007]
+  server:
+    argv:
+      --repo: Nanbeige/Nanbeige4.3-3B-GGUF
+      --file: Nanbeige4.3-3B-Q4_K_M.gguf
+      --model: Nanbeige/Nanbeige4.3-3B
+
+homelab-llamacpp-nanbeige43-3b-q4km:
+  release_date: "2026-12-08"  # Nanbeige/Nanbeige4.3-3B: first published on Hugging Face
+  matrix:
+    concurrency: [1, 4]
+  job:
+    name: 'homelab-llamacpp-nanbeige43-3b-q4km-conc{concurrency}'
+    tags:
+      - text
+      - dense
+      - gguf
+      - llamacpp-b13007
+    inherits: _llamacpp_serving
+    enabled: true
+    weight: 1
+    url: https://huggingface.co/Nanbeige/Nanbeige4.3-3B-GGUF
+    server:
+      argv:
+        --repo: Nanbeige/Nanbeige4.3-3B-GGUF
+        --file: Nanbeige4.3-3B-Q4_K_M.gguf
+        --model: Nanbeige/Nanbeige4.3-3B
+        --backend: native
+        --parallel: "{concurrency}"
+        --ctx-size: "expr({concurrency} * 8192)"
+    client:
+      argv:
+        --max-concurrency: "{concurrency}"
+        --num-warmups: "{concurrency}"
+        --num-prompts: "expr({concurrency} * 5)"
+
+homelab-llamacpp-nanbeige43-3b-q6k-quality:
+  release_date: "2026-12-08"  # Nanbeige/Nanbeige4.3-3B: first published on Hugging Face
+  inherits: _llamacpp_quality
+  enabled: true
+  weight: 1
+  tags: [text, dense, gguf, llamacpp-b13007]
+  server:
+    argv:
+      --repo: Nanbeige/Nanbeige4.3-3B-GGUF
+      --file: Nanbeige4.3-3B-Q6_K.gguf
+      --model: Nanbeige/Nanbeige4.3-3B
+
+homelab-llamacpp-nanbeige43-3b-q6k:
+  release_date: "2026-12-08"  # Nanbeige/Nanbeige4.3-3B: first published on Hugging Face
+  matrix:
+    concurrency: [1, 4]
+  job:
+    name: 'homelab-llamacpp-nanbeige43-3b-q6k-conc{concurrency}'
+    tags:
+      - text
+      - dense
+      - gguf
+      - llamacpp-b13007
+    inherits: _llamacpp_serving
+    enabled: true
+    weight: 1
+    url: https://huggingface.co/Nanbeige/Nanbeige4.3-3B-GGUF
+    server:
+      argv:
+        --repo: Nanbeige/Nanbeige4.3-3B-GGUF
+        --file: Nanbeige4.3-3B-Q6_K.gguf
+        --model: Nanbeige/Nanbeige4.3-3B
+        --backend: native
+        --parallel: "{concurrency}"
+        --ctx-size: "expr({concurrency} * 8192)"
+    client:
+      argv:
+        --max-concurrency: "{concurrency}"
+        --num-warmups: "{concurrency}"
+        --num-prompts: "expr({concurrency} * 5)"
+
+homelab-llamacpp-nanbeige43-3b-q8-quality:
+  release_date: "2026-12-08"  # Nanbeige/Nanbeige4.3-3B: first published on Hugging Face
+  inherits: _llamacpp_quality
+  enabled: true
+  weight: 1
+  tags: [text, dense, gguf, llamacpp-b13007]
+  server:
+    argv:
+      --repo: Nanbeige/Nanbeige4.3-3B-GGUF
+      --file: Nanbeige4.3-3B-Q8_0.gguf
+      --model: Nanbeige/Nanbeige4.3-3B
+
+homelab-llamacpp-nanbeige43-3b-q8:
+  release_date: "2026-12-08"  # Nanbeige/Nanbeige4.3-3B: first published on Hugging Face
+  matrix:
+    concurrency: [1, 4]
+  job:
+    name: 'homelab-llamacpp-nanbeige43-3b-q8-conc{concurrency}'
+    tags:
+      - text
+      - dense
+      - gguf
+      - llamacpp-b13007
+    inherits: _llamacpp_serving
+    enabled: true
+    weight: 1
+    url: https://huggingface.co/Nanbeige/Nanbeige4.3-3B-GGUF
+    server:
+      argv:
+        --repo: Nanbeige/Nanbeige4.3-3B-GGUF
+        --file: Nanbeige4.3-3B-Q8_0.gguf
+        --model: Nanbeige/Nanbeige4.3-3B
+        --backend: native
+        --parallel: "{concurrency}"
+        --ctx-size: "expr({concurrency} * 8192)"
+    client:
+      argv:
+        --max-concurrency: "{concurrency}"
+        --num-warmups: "{concurrency}"
+        --num-prompts: "expr({concurrency} * 5)"
+
+homelab-llamacpp-nanbeige43-3b-bf16-quality:
+  release_date: "2026-12-08"  # Nanbeige/Nanbeige4.3-3B: first published on Hugging Face
+  inherits: _llamacpp_quality
+  enabled: true
+  weight: 1
+  tags: [text, dense, gguf, llamacpp-b13007]
+  server:
+    argv:
+      --repo: Nanbeige/Nanbeige4.3-3B-GGUF
+      --file: Nanbeige4.3-3B-BF16.gguf
+      --model: Nanbeige/Nanbeige4.3-3B
+
+homelab-llamacpp-nanbeige43-3b-bf16:
+  release_date: "2026-12-08"  # Nanbeige/Nanbeige4.3-3B: first published on Hugging Face
+  matrix:
+    concurrency: [1, 4]
+  job:
+    name: 'homelab-llamacpp-nanbeige43-3b-bf16-conc{concurrency}'
+    tags:
+      - text
+      - dense
+      - gguf
+      - llamacpp-b13007
+    inherits: _llamacpp_serving
+    enabled: true
+    weight: 1
+    url: https://huggingface.co/Nanbeige/Nanbeige4.3-3B-GGUF
+    server:
+      argv:
+        --repo: Nanbeige/Nanbeige4.3-3B-GGUF
+        --file: Nanbeige4.3-3B-BF16.gguf
+        --model: Nanbeige/Nanbeige4.3-3B
+        --backend: native
+        --parallel: "{concurrency}"
+        --ctx-size: "expr({concurrency} * 8192)"
+    client:
+      argv:
+        --max-concurrency: "{concurrency}"
+        --num-warmups: "{concurrency}"
+        --num-prompts: "expr({concurrency} * 5)"
+
+homelab-llamacpp-nanbeige43-3b-q6k-bfcl:
+  inherits: homelab-llamacpp-nanbeige43-3b-q6k-quality
+  max_duration: 14400
+  tags: [text, dense, gguf, llamacpp-b13007, agent]
+  server:
+    argv:
+      --quality-tier: full
+      --quality-tasks: bfcl
+
+# --- Grafana O11y-1 Flash (Grafana Labs, 2026-12-06 on Hugging Face, announced 12-10; Apache-2.0): Qwen3.8-27B with a
+# LoRA (merged) for observability agents driving the Grafana MCP server (dashboards, PromQL / LogQL / TraceQL,
+# incidents). Grafana: 81.3% Pass^3 on o11y-bench 1.1 (base 64.1%), IFBench / HLE kept within noise. Same
+# architecture as Qwen3.8-27B (vision tower included), so the same passes and parsers as the qwen38-27b entries:
+# the comparison is what the fine-tune costs or gains on general tasks. Grafana's tested vLLM 0.33 recipe drafts with
+# the built-in MTP head (qwen3_next_mtp, 3 tokens). Our passes have no Grafana environment (o11y-bench is not here).
+# FP8 is Grafana's own (31 GB, the practical build: agent passes there); BF16 (56 GB) is the reference, without
+# the agent passes (~5 tok/s a stream before drafting on a GB10). ---
+_h_vllm_o11y1_flash:
+  inherits: _llm_vllm
+  definition: /opt/work/benchdevenv/milabench/benchmarks/vlm  # the serving client plus the image passes
+  tags:
+    - text
+    - dense
+    - mtp
+    - finetune
+    - quant-compare
+  server:
+    argv:
+      --tool-call-parser: qwen3_xml  # Grafana's recipe (the qwen38-27b entries use qwen3_coder)
+      --reasoning-parser: qwen3
+      --limit-mm-per-prompt: '{"image": 1, "video": 0}'  # the image passes: one image per request
+      --speculative-config: '{"method": "qwen3_next_mtp", "num_speculative_tokens": 3}'
+
+homelab-vllm-o11y1-flash-fp8-mtp:
+  release_date: "2026-12-06"  # grafanalabs/o11y-1-flash: first published on Hugging Face
+  inherits: _h_vllm_o11y1_flash
+  enabled: true
+  weight: 1
+  tags: [fp8]
+  url: https://huggingface.co/grafanalabs/o11y-1-flash-fp8
+  client:
+    passes: *llm_hybrid_vlm
+    argv:
+      --model: grafanalabs/o11y-1-flash-fp8
+  server:
+    argv:
+      grafanalabs/o11y-1-flash-fp8: true
+
+homelab-vllm-o11y1-flash-bf16-mtp:
+  release_date: "2026-12-06"  # grafanalabs/o11y-1-flash: first published on Hugging Face
+  inherits: _h_vllm_o11y1_flash
+  enabled: true
+  weight: 1
+  tags: [bf16]
+  url: https://huggingface.co/grafanalabs/o11y-1-flash
+  client:
+    passes: [*single, *fill4k, *conc8, *ctx8k, *ctx32k, *ctx64k, *ctx128k, *ctx256k, *conc4_32k, *ctx32k_1, *ctx32k_4,
+             *ctx60k_4, *quality_off_on, *bfcl_ext_off, *bfcl_lat_off, *ruler_off, *conc32]
+    argv:
+      --model: grafanalabs/o11y-1-flash
+  server:
+    argv:
+      grafanalabs/o11y-1-flash: true
+
+# O11y-1 Flash GGUF (Grafana's own, Q8_0 only, 29 GB): next to qwen38-27b-q8 (same engine, same quant, base weights).
+
+homelab-llamacpp-o11y1-flash-q8-quality:
+  release_date: "2026-12-06"  # grafanalabs/o11y-1-flash: first published on Hugging Face
+  inherits: _llamacpp_quality
+  enabled: true
+  weight: 1
+  max_duration: 14400
+  tags: [text, dense, gguf, finetune, llamacpp-b13007]
+  server:
+    argv:
+      --repo: grafanalabs/o11y-1-flash-gguf
+      --file: O11y-1-Flash-Q8_0.gguf
+      --model: grafanalabs/o11y-1-flash
+
+homelab-llamacpp-o11y1-flash-q8:
+  release_date: "2026-12-06"  # grafanalabs/o11y-1-flash: first published on Hugging Face
+  matrix:
+    concurrency: [1, 4]
+  job:
+    name: 'homelab-llamacpp-o11y1-flash-q8-conc{concurrency}'
+    tags:
+      - text
+      - dense
+      - gguf
+      - finetune
+      - llamacpp-b13007
+    inherits: _llamacpp_serving
+    enabled: true
+    weight: 1
+    url: https://huggingface.co/grafanalabs/o11y-1-flash-gguf
+    server:
+      argv:
+        --repo: grafanalabs/o11y-1-flash-gguf
+        --file: O11y-1-Flash-Q8_0.gguf
+        --model: grafanalabs/o11y-1-flash
+        --backend: native
+        --parallel: "{concurrency}"
+        --ctx-size: "expr({concurrency} * 8192)"
+    client:
+      argv:
+        --max-concurrency: "{concurrency}"
+        --num-warmups: "{concurrency}"
+        --num-prompts: "expr({concurrency} * 5)"
+
+homelab-llamacpp-o11y1-flash-q8-bfcl:
+  inherits: homelab-llamacpp-o11y1-flash-q8-quality
+  max_duration: 14400
+  tags: [text, dense, gguf, finetune, llamacpp-b13007, agent]
+  server:
+    argv:
+      --quality-tier: full
+      --quality-tasks: bfcl
+
+# --- Qwen4-35B-A3B, unsloth's MTP update (2026-12-07): every UD quant now carries the official MTP layer, and MTP/
+# holds it standalone (mtp-*.gguf) plus DFlash2 drafters (dflash-*.gguf, 12-09). Unsloth (B200, UD-Q4_K_XL, 3 draft
+# tokens): 1.51x built in, 1.63x with the separate Q8_0 head (1.31x before the update). The main weights did not
+# change (only the MTP tensors were grafted), so the ud-* ladder above stands; these add drafting on unsloth's
+# 4-bit reference. The ggml-org -mtp entries above already used ggml-org's 12-07 head (cache at a13293c).
+# Throughput only: drafters are lossless. ---
+
+# ud-q4kxl with its built-in (updated) MTP layer
+homelab-llamacpp-qwen4-35b-a3b-ud-q4kxl-mtp:
+  release_date: "2026-12-03"  # Qwen/Qwen4-35B-A3B: first published on Hugging Face
+  matrix:
+    concurrency: [1, 4]
+  job:
+    name: 'homelab-llamacpp-qwen4-35b-a3b-ud-q4kxl-mtp-conc{concurrency}'
+    tags:
+      - text
+      - moe
+      - gguf
+      - llamacpp-b13007
+      - mtp
+    inherits: _llamacpp_serving
+    enabled: true
+    weight: 1
+    url: https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF
+    server:
+      argv:
+        --repo: unsloth/Qwen4-35B-A3B-GGUF
+        --file: UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf
+        --model: Qwen/Qwen4-35B-A3B-FP8
+        --backend: native
+        --parallel: "{concurrency}"
+        --ctx-size: "expr({concurrency} * 8192)"
+        --spec-type: draft-mtp  # the MTP layer built into the quant
+        --spec-draft-n-max: 3
+    client:
+      argv:
+        --max-concurrency: "{concurrency}"
+        --num-warmups: "{concurrency}"
+        --num-prompts: "expr({concurrency} * 5)"
+        --trust-remote-code: true  # the client loads its tokenizer (tokenization_qwen4.py)
+
+# ud-q4kxl with unsloth's standalone Q8_0 MTP head (their fastest setting)
+homelab-llamacpp-qwen4-35b-a3b-ud-q4kxl-mtp-q8head:
+  release_date: "2026-12-03"  # Qwen/Qwen4-35B-A3B: first published on Hugging Face
+  matrix:
+    concurrency: [1, 4]
+  job:
+    name: 'homelab-llamacpp-qwen4-35b-a3b-ud-q4kxl-mtp-q8head-conc{concurrency}'
+    tags:
+      - text
+      - moe
+      - gguf
+      - llamacpp-b13007
+      - mtp
+    inherits: _llamacpp_serving
+    enabled: true
+    weight: 1
+    url: https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF
+    server:
+      argv:
+        --repo: unsloth/Qwen4-35B-A3B-GGUF
+        --file: UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf
+        --model: Qwen/Qwen4-35B-A3B-FP8
+        --backend: native
+        --parallel: "{concurrency}"
+        --ctx-size: "expr({concurrency} * 8192)"
+        --draft-file: MTP/mtp-Qwen4-35B-A3B-Q8_0.gguf
+        --spec-type: draft-mtp
+        --spec-draft-n-max: 3
+    client:
+      argv:
+        --max-concurrency: "{concurrency}"
+        --num-warmups: "{concurrency}"
+        --num-prompts: "expr({concurrency} * 5)"
+        --trust-remote-code: true  # the client loads its tokenizer (tokenization_qwen4.py)
+
+# ud-q4kxl with unsloth's DFlash2 drafter (Q8_0)
+homelab-llamacpp-qwen4-35b-a3b-ud-q4kxl-dflash:
+  release_date: "2026-12-03"  # Qwen/Qwen4-35B-A3B: first published on Hugging Face
+  matrix:
+    concurrency: [1, 4]
+  job:
+    name: 'homelab-llamacpp-qwen4-35b-a3b-ud-q4kxl-dflash-conc{concurrency}'
+    tags:
+      - text
+      - moe
+      - gguf
+      - llamacpp-b13007
+      - dflash
+    inherits: _llamacpp_serving
+    enabled: true
+    weight: 1
+    url: https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF
+    server:
+      argv:
+        --repo: unsloth/Qwen4-35B-A3B-GGUF
+        --file: UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf
+        --model: Qwen/Qwen4-35B-A3B-FP8
+        --backend: native
+        --parallel: "{concurrency}"
+        --ctx-size: "expr({concurrency} * 8192)"
+        --draft-file: MTP/dflash-Qwen4-35B-A3B-Q8_0.gguf
+        --spec-type: draft-dflash
+    client:
+      argv:
+        --max-concurrency: "{concurrency}"
+        --num-warmups: "{concurrency}"
+        --num-prompts: "expr({concurrency} * 5)"
+        --trust-remote-code: true  # the client loads its tokenizer (tokenization_qwen4.py)
 
 
 # =============================================================================

@@ -499,8 +499,9 @@ def gguf_sizes(run_dir: str, update: dict | None = None) -> dict:
 
 
 def weights_gib(m: dict, run_dir: str):
-    """Memory the model's weights take: vLLM's own count (draft model included), or for llama.cpp the GGUF file's
-    size (all its shards; the repo folder may hold other quantizations)."""
+    """Memory the model's weights take: the server's own count (vLLM: draft model included; SGLang: the target
+    model's "Load weight end ... mem usage"), or for llama.cpp the GGUF file's size (all its shards; the repo folder
+    may hold other quantizations, so never its size)."""
     if m.get("vllm.weights_gib"):
         return m["vllm.weights_gib"]
     import glob
@@ -526,8 +527,33 @@ def weights_gib(m: dict, run_dir: str):
             return sum(sizes.values()) / 2**30
         if known.get(f"{repo}/{name}"):  # the GGUF since deleted: its size when it was there
             return known[f"{repo}/{name}"] / 2**30
-    # the GGUF since deleted: the model folder's size recorded at run time
+        size = hub_gguf_size(repo, name)  # deleted before a refresh saw it: the sizes Hugging Face lists
+        if size:
+            known[f"{repo}/{name}"] = size
+            gguf_sizes(run_dir, known)
+            return size / 2**30
+        # not the model folder's size: one GGUF repo holds several quantizations, it would count them all
+        return None
+    # the checkpoint since deleted: the model folder's size recorded at run time
     return m.get("disk_gb") if (m.get("disk_gb") or 0) > 0.5 else None
+
+
+def hub_gguf_size(repo: str, name: str) -> int | None:
+    """Bytes of every shard of a GGUF, from the Hugging Face file list (public metadata, no download)."""
+    import urllib.request
+
+    folder = os.path.dirname(name)
+    base = os.path.basename(name)
+    m = re.match(r"^(.*)-00001-of-(\d+)\.gguf$", base)
+    pattern = re.escape(m.group(1)) + r"-\d+-of-" + m.group(2) + r"\.gguf" if m else re.escape(base)
+    url = f"https://huggingface.co/api/models/{repo}/tree/main" + (f"/{folder}" if folder else "")
+    try:
+        with urllib.request.urlopen(url, timeout=20) as r:
+            files = json.load(r)
+    except (OSError, ValueError):
+        return None
+    sizes = [f.get("size") or 0 for f in files if re.fullmatch(pattern, os.path.basename(f.get("path", "")))]
+    return sum(sizes) or None
 
 
 LCB_FULL, LCB_QUICK = "thinking off · LiveCode full (175 problems)", "thinking off · LiveCode quick (18)"
@@ -3125,7 +3151,7 @@ table.same-prompt td{vertical-align:middle}table.same-prompt th.prompt{white-spa
 .vega{width:100%;min-height:120px}.vega svg{max-width:100%}
 #vg-tooltip-element{font:12px var(--font-body)}
 ul{margin:6px 0;padding-left:20px}li{margin:3px 0}code{font:.85em var(--font-data);background:color-mix(in srgb,var(--fg) 6%,transparent);border-radius:2px;padding:0 .3em}
-.note{color:var(--muted);font-size:12px;margin-top:6px;max-width:110ch}
+.note{color:var(--muted);font-size:12px;margin-top:6px}
 .progress{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px;margin:6px 0 4px}
 .bar{display:flex;height:12px;border-radius:var(--radius);overflow:hidden;background:var(--line);margin:8px 0 6px}
 .bar span{display:block;height:100%}.bar .s-ok{background:var(--ok)}.bar .s-bad{background:var(--bad)}.bar .s-run{background:var(--run)}

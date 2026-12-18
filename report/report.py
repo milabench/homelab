@@ -116,15 +116,23 @@ def describe(cfg: dict) -> dict:
     client = (cfg.get("client") or {}).get("argv") or {}
     out = {}
     if definition == "serving":
-        out["engine"] = {"vllm": "vLLM", "sglang": "SGLang", "atom": "ATOM"}.get((cfg.get("server") or {}).get("backend", "vllm"), "vLLM")
-        precision = [QUANT_TAGS[t] for t in sorted(tags) if t in QUANT_TAGS] or [str(server.get("--dtype", "BF16")).upper()]
+        backend = (cfg.get("server") or {}).get("backend", "vllm")
+        # SGLang entries run the server from a container command (sglang.launch_server), without `backend: sglang`
+        if "sglang" in tags or any("sglang" in str(c) for c in (cfg.get("server") or {}).get("command") or []):
+            backend = "sglang"
+        out["engine"] = {"vllm": "vLLM", "sglang": "SGLang", "atom": "ATOM"}.get(backend, "vLLM")
+        # no quant tag (the SGLang entries): the quantization named in the checkpoint, e.g. gemma-4-31B-it-NVFP4
+        model = str(server.get("--model-path") or server.get("--model") or client.get("--model") or "").lower()
+        named = [v for k, v in QUANT_TAGS.items() if k not in ("gguf",) and re.search(rf"(^|[-_/]){k}($|[-_])", model)]
+        precision = ([QUANT_TAGS[t] for t in sorted(tags) if t in QUANT_TAGS] or named[:1]
+                     or [str(server.get("--dtype", "BF16")).upper()])
         if server.get("--quantization") == "fp8":
             precision = ["FP8 (quantized at load)"]
         spec = server.get("--speculative-config")
         out["precision"] = ", ".join(precision)
         out["workload"] = ("real-text prompts" if client.get("--real-text") else "random prompts") + \
             (f", speculative decoding ({json.loads(spec).get('method') or 'draft model'})" if spec else "") + \
-            f", context {server.get('--max-model-len', '?')}"
+            f", context {server.get('--max-model-len') or server.get('--context-length') or '?'}"
         out["metric"] = "output tokens/s, all streams"
     elif definition == "llamacpp":
         out["engine"] = f"llama.cpp ({server.get('--backend', '?')})"
@@ -212,7 +220,8 @@ def disk_gb(repo: str) -> float | None:
 
 # vLLM's own accounting of the memory it reserved (torch allocator, per engine core)
 VLLM_PATTERNS = {
-    "weights_gib": re.compile(r"Model loading took ([\d.]+) Gi?B"),
+    # SGLang's count too: "Load weight end. elapsed=174.59 s, ..., mem usage=56.84 GB" (its GB are GiB)
+    "weights_gib": re.compile(r"(?:Model loading took |Load weight end\..*?mem usage=)([\d.]+) Gi?B"),
     "kv_cache_gib": re.compile(r"(?:Available KV cache memory: |reserved )([\d.]+) Gi?B(?: memory for KV Cache)?"),
     "kv_cache_tokens": re.compile(r"GPU KV cache size: ([\d,]+) tokens"),
     "max_concurrency_x": re.compile(r"Maximum concurrency for [\d,]+ tokens per request: ([\d.]+)x"),

@@ -1,0 +1,12 @@
+[2026-12-13 04:21:12] qualitybench 0.3.0: model at http://127.0.0.1:8100/v1, tasks gsm8k,ifeval,mmlu_pro,humaneval,mbpp,bfcl,logprobs,needle, results /opt/milabench/runs/homelab.2026-11-11_00-11-41/homelab-vllm-drtulu2-4b-bf16.quality.qualitybench/homelab-vllm-drtulu2-4b-bf16.quality.qualitybench.full1.thinking-on.json
+[2026-12-13 04:21:19] bfcl: start
+[2026-12-13 04:27:56] bfcl: 367/400 correct
+[2026-12-13 04:27:56] bfcl: done in 6.6 min
+[2026-12-13 04:27:56] ifeval: start
+[2026-12-13 18:25:24] ifeval: 189/541 correct
+[2026-12-13 18:25:24] ifeval: done in 837.5 min
+[2026-12-13 18:25:24] needle: start
+[2026-12-13 20:21:03] needle: done in 115.7 min
+[2026-12-13 20:21:03] logprobs: start
+[2026-12-13 20:29:23] logprobs: done in 8.3 min
+[2026-12-13 20:29:23] gsm8k: start

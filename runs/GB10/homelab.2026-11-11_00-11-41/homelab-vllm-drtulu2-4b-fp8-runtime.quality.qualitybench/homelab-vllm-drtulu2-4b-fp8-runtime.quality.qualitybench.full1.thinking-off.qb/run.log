@@ -1,0 +1,23 @@
+[2026-12-15 14:03:27] qualitybench 0.3.0: model at http://127.0.0.1:8100/v1, tasks gsm8k,ifeval,mmlu_pro,humaneval,mbpp,bfcl,logprobs,needle, results /opt/milabench/runs/homelab.2026-11-11_00-11-41/homelab-vllm-drtulu2-4b-fp8-runtime.quality.qualitybench/homelab-vllm-drtulu2-4b-fp8-runtime.quality.qualitybench.full1.thinking-off.json
+[2026-12-15 14:03:29] bfcl: start
+[2026-12-15 14:05:27] bfcl: 331/400 correct
+[2026-12-15 14:05:27] bfcl: done in 2.0 min
+[2026-12-15 14:05:27] ifeval: start
+[2026-12-15 14:12:07] ifeval: 443/541 correct
+[2026-12-15 14:12:07] ifeval: done in 6.7 min
+[2026-12-15 14:12:07] needle: start
+[2026-12-15 14:17:22] needle: done in 5.2 min
+[2026-12-15 14:17:22] logprobs: start
+[2026-12-15 14:25:19] logprobs: done in 7.9 min
+[2026-12-15 14:25:19] gsm8k: start
+[2026-12-15 14:38:09] gsm8k: 1216/1319 correct (lm-eval's stock scoring: 1099/1319)
+[2026-12-15 14:38:09] gsm8k: done in 12.8 min
+[2026-12-15 14:38:09] humaneval: start
+[2026-12-15 14:40:55] humaneval: 128/164 correct
+[2026-12-15 14:40:55] humaneval: done in 2.8 min
+[2026-12-15 14:40:55] mbpp: start
+[2026-12-15 14:45:38] mbpp: 247/378 correct
+[2026-12-15 14:45:38] mbpp: done in 4.7 min
+[2026-12-15 14:45:38] mmlu_pro: start
+[2026-12-15 15:23:39] mmlu_pro: 617/1000 correct
+[2026-12-15 15:23:39] mmlu_pro: done in 38.0 min

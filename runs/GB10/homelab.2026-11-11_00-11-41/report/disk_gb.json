@@ -62,6 +62,7 @@
  "nanonets/Nanonets-OCR2-3B": 7.53,
  "nvidia/Gemma-4-26B-A4B-NVFP4": 18.83,
  "nvidia/Muse-Glimmer-30B-NVFP4": 24.7,
+ "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-NVFP4": 19.36,
  "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-NVFP4": 80.37,
  "nvidia/Nemotron-3.5-Parse": 2.73,
  "nvidia/Qwen3.6-35B-A3B-NVFP4": 23.46,

@@ -1,0 +1,4 @@
+[2026-12-15 00:24:16] qualitybench 0.3.0: model at http://127.0.0.1:44045/v1, tasks bfcl, results /opt/milabench/runs/homelab.2026-11-11_00-11-41/homelab-llamacpp-mellum21-thinking-q8-bfcl.qualitybench/homelab-llamacpp-mellum21-thinking-q8-bfcl.qualitybench.thinking-on.json
+[2026-12-15 00:24:16] bfcl: start
+[2026-12-15 00:49:44] bfcl: 367/400 correct
+[2026-12-15 00:49:44] bfcl: done in 25.5 min
