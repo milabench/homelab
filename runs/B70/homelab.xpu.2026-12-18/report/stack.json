@@ -1,0 +1,931 @@
+{
+ "run": {
+  "vllm": "0.35.0",
+  "torch": "2.15.0+xpu",
+  "kernel": "7.0.0-38-generic",
+  "milabench": "v1.3.2-202-g8f07c5bd"
+ },
+ "deployments": {
+  "homelab-asr-whisper": {
+   "torch": "2.16.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-batch-gemma4-e2b-fp8": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-199-gab7fa023",
+   "vllm": "0.35.0"
+  },
+  "homelab-comfyui-ace-step15": {
+   "torch": "2.16.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-comfyui-flux-dev-fp8": {
+   "torch": "2.16.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-comfyui-flux-schnell": {
+   "torch": "2.16.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-200-ga6b6f8e3"
+  },
+  "homelab-comfyui-flux1-dev-bf16": {
+   "torch": "2.16.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-comfyui-flux2-dev-bf16": {
+   "torch": "2.16.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-comfyui-flux2-dev-bf16-rec": {
+   "torch": "2.16.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-comfyui-flux2-dev-fp8": {
+   "torch": "2.16.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-comfyui-hunyuan3d21": {
+   "torch": "2.16.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-comfyui-idol": {
+   "torch": "2.16.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-comfyui-krea2-turbo": {
+   "torch": "2.16.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-comfyui-pid-flux1-4step": {
+   "torch": "2.16.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-comfyui-pixal3d-int8": {
+   "torch": "2.16.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-comfyui-qwen-image-21-bf16": {
+   "torch": "2.16.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-comfyui-qwen-image-21-bf16-rec": {
+   "torch": "2.16.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-comfyui-qwen-image-21-int8": {
+   "torch": "2.16.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-comfyui-seedvr2-3b-fp16": {
+   "torch": "2.16.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-comfyui-seedvr2-7b-fp16": {
+   "torch": "2.16.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-comfyui-sr-nomos2-dat2": {
+   "torch": "2.16.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-comfyui-sr-realesrgan": {
+   "torch": "2.16.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-comfyui-sr-ultrasharpv2": {
+   "torch": "2.16.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-comfyui-stable-audio3-music": {
+   "torch": "2.16.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-comfyui-stable-audio3-sfx": {
+   "torch": "2.16.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-comfyui-trellis2-bf16": {
+   "torch": "2.16.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-comfyui-trellis2-int8": {
+   "torch": "2.16.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-comfyui-trellis2-int8-textured": {
+   "torch": "2.16.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-comfyui-triposplat": {
+   "torch": "2.16.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-comfyui-wan22-5b-ti2v": {
+   "torch": "2.16.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-comfyui-wan22-a14b-t2v": {
+   "torch": "2.16.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-comfyui-wan22-a14b-t2v-fp16": {
+   "torch": "2.16.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-comfyui-z-image-turbo": {
+   "torch": "2.16.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-comfyui-zimage-refine": {
+   "torch": "2.16.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-bonsai25-27b-q2-conc1": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-bonsai25-27b-q2-conc4": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-bonsai25-27b-q2-mtp-conc1": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-bonsai25-27b-q2-mtp-conc4": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-drtulu2-4b-bf16-conc1": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-drtulu2-4b-bf16-conc4": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-drtulu2-4b-iq2m-conc1": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-drtulu2-4b-iq2m-conc4": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-drtulu2-4b-iq4xs-conc1": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-drtulu2-4b-iq4xs-conc4": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-drtulu2-4b-q3km-conc1": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-drtulu2-4b-q3km-conc4": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-drtulu2-4b-q4km-conc1": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-drtulu2-4b-q4km-conc4": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-drtulu2-4b-q5km-conc1": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-drtulu2-4b-q5km-conc4": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-drtulu2-4b-q6k-conc1": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-drtulu2-4b-q6k-conc4": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-drtulu2-4b-q8-conc1": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-drtulu2-4b-q8-conc4": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-gemma4-q4-native-conc1": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-gemma4-q4-native-conc8": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-gptoss-q4xl-native-conc1": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-gptoss-q4xl-native-conc8": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-inkling2-mini-bf16-conc1": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-inkling2-mini-bf16-conc32": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-inkling2-mini-bf16-conc8": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-kolibri11-iq4xs-conc1": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-kolibri11-iq4xs-conc4": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-kolibri11-q2k-conc1": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-kolibri11-q2k-conc4": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-kolibri11-q4km-conc1": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-kolibri11-q4km-conc4": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-kolibri11-q6k-conc1": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-kolibri11-q6k-conc4": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-kolibri11-q8-conc1": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-kolibri11-q8-conc4": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-mellum21-instruct-bf16-conc1": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-mellum21-instruct-bf16-conc4": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-mellum21-instruct-mxfp4-conc1": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-mellum21-instruct-mxfp4-conc4": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-mellum21-instruct-q4km-conc1": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-mellum21-instruct-q4km-conc4": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-mellum21-instruct-q8-conc1": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-mellum21-instruct-q8-conc4": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-mellum21-instruct-q8-mtp-conc1": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-mellum21-instruct-q8-mtp-conc4": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-mellum21-thinking-q4km-conc1": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-mellum21-thinking-q4km-conc4": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-mellum21-thinking-q8-conc1": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-mellum21-thinking-q8-conc4": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-muse-glimmer-30b-bf16-conc1": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-muse-glimmer-30b-bf16-conc32": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-muse-glimmer-30b-bf16-conc8": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-muse-glimmer-30b-bf16-dflash-conc1": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-muse-glimmer-30b-bf16-dflash-conc32": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-muse-glimmer-30b-bf16-dflash-conc8": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-opencodereasoning-nemotron-32b-q8-native-conc1": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-opencodereasoning-nemotron-32b-q8-native-conc8": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-openreasoning-nemotron-32b-q8-native-conc1": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-openreasoning-nemotron-32b-q8-native-conc8": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-qwen3-30b-q4km-native-conc1": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-qwen3-30b-q4km-native-conc8": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-qwen3-8b-q8-native-conc1": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-200-ga6b6f8e3"
+  },
+  "homelab-llamacpp-qwen3-8b-q8-native-conc8": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-qwen35-9b-q8-conc1": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-qwen35-9b-q8-conc4": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-qwen35-9b-ud-q4kxl-conc1": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-qwen35-9b-ud-q4kxl-conc4": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-qwen38-27b-q4km-conc1": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-qwen38-27b-q4km-conc4": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-qwen38-27b-q4km-conc4-60k": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-qwen38-27b-q4km-ctx128k": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-qwen38-27b-q8-conc1": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-qwen38-27b-q8-conc4": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-qwen38-27b-q8-dflash-conc1": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-qwen38-27b-q8-dflash-conc4": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-qwen38-27b-q8-mtp-conc1": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-qwen38-27b-q8-mtp-conc4": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-qwen4-35b-a3b-q4km-conc1": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-qwen4-35b-a3b-q4km-conc4": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-qwen4-35b-a3b-q4km-mtp-conc1": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-qwen4-35b-a3b-q4km-mtp-conc4": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-qwen4-35b-a3b-q8-conc1": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-qwen4-35b-a3b-q8-conc4": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-qwen4-35b-a3b-q8-mtp-conc1": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-qwen4-35b-a3b-q8-mtp-conc4": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-qwen4-35b-a3b-ud-iq1s-conc1": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-qwen4-35b-a3b-ud-iq1s-conc4": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-qwen4-35b-a3b-ud-iq4xs-conc1": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-qwen4-35b-a3b-ud-iq4xs-conc4": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-qwen4-35b-a3b-ud-q2kxl-conc1": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-qwen4-35b-a3b-ud-q2kxl-conc4": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-qwen4-35b-a3b-ud-q3kxl-conc1": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-qwen4-35b-a3b-ud-q3kxl-conc4": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-qwen4-35b-a3b-ud-q4kxl-conc1": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-qwen4-35b-a3b-ud-q4kxl-conc4": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-qwen4-35b-a3b-ud-q6kxl-conc1": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-qwen4-35b-a3b-ud-q6kxl-conc4": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-qwen4-35b-a3b-ud-q8kxl-conc1": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-qwen4-35b-a3b-ud-q8kxl-conc4": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-raon1-mini-iq4xs-conc1": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-raon1-mini-iq4xs-conc4": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-raon1-mini-q4km-conc1": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-raon1-mini-q4km-conc4": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-raon1-mini-q6k-conc1": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-raon1-mini-q6k-conc4": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-raon1-mini-q8-conc1": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-raon1-mini-q8-conc4": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-raon1-mini-q8-dflash-conc1": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-raon1-mini-q8-dflash-conc4": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-xbai-o4-q8-native-conc1": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-llamacpp-xbai-o4-q8-native-conc8": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd"
+  },
+  "homelab-tp2-dp2-qwen3-8b-fp8": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-199-gab7fa023",
+   "vllm": "0.35.0"
+  },
+  "homelab-tp2-gemma4-fp8": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-199-gab7fa023",
+   "vllm": "0.35.0"
+  },
+  "homelab-tp2-llama8b-w8a8": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-199-gab7fa023",
+   "vllm": "0.35.0"
+  },
+  "homelab-tp2-mistral-dense": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-199-gab7fa023",
+   "vllm": "0.35.0"
+  },
+  "homelab-tp2-qwen3-8b-fp8": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-199-gab7fa023",
+   "vllm": "0.35.0"
+  },
+  "homelab-vllm-drtulu2-4b-bf16": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-199-gab7fa023",
+   "vllm": "0.35.0"
+  },
+  "homelab-vllm-drtulu2-4b-fp8-runtime": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-199-gab7fa023",
+   "vllm": "0.35.0"
+  },
+  "homelab-vllm-exaone45-33b-awq-mtp": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-200-ga6b6f8e3",
+   "vllm": "0.35.0"
+  },
+  "homelab-vllm-exaone45-33b-fp8-mtp": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd",
+   "vllm": "0.35.0"
+  },
+  "homelab-vllm-gemma4-31b-fp8-mtp": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd",
+   "vllm": "0.35.0"
+  },
+  "homelab-vllm-gemma4-e2b-bf16": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-199-gab7fa023",
+   "vllm": "0.35.0"
+  },
+  "homelab-vllm-gemma4-e2b-bf16-mtp": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-199-gab7fa023",
+   "vllm": "0.35.0"
+  },
+  "homelab-vllm-gemma4-e2b-fp8-runtime": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-199-gab7fa023",
+   "vllm": "0.35.0"
+  },
+  "homelab-vllm-gemma4-e4b-bf16": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-199-gab7fa023",
+   "vllm": "0.35.0"
+  },
+  "homelab-vllm-gemma4-e4b-bf16-mtp": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-199-gab7fa023",
+   "vllm": "0.35.0"
+  },
+  "homelab-vllm-gemma4-e4b-fp8-runtime": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-199-gab7fa023",
+   "vllm": "0.35.0"
+  },
+  "homelab-vllm-gemma4-fp8": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-199-gab7fa023",
+   "vllm": "0.35.0"
+  },
+  "homelab-vllm-kimi-linear-48b-a3b-awq": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-199-gab7fa023",
+   "vllm": "0.35.0"
+  },
+  "homelab-vllm-llama8b-bf16": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-199-gab7fa023",
+   "vllm": "0.35.0"
+  },
+  "homelab-vllm-llama8b-fp8": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-199-gab7fa023",
+   "vllm": "0.35.0"
+  },
+  "homelab-vllm-llama8b-fp8-runtime": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-199-gab7fa023",
+   "vllm": "0.35.0"
+  },
+  "homelab-vllm-llama8b-w8a8": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-199-gab7fa023",
+   "vllm": "0.35.0"
+  },
+  "homelab-vllm-muse-glimmer-30b-fp8-dflash": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd",
+   "vllm": "0.35.0"
+  },
+  "homelab-vllm-qwen3-8b-bf16": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-199-gab7fa023",
+   "vllm": "0.35.0"
+  },
+  "homelab-vllm-qwen3-8b-fp8": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-199-gab7fa023",
+   "vllm": "0.35.0"
+  },
+  "homelab-vllm-qwen3-8b-fp8-runtime": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-199-gab7fa023",
+   "vllm": "0.35.0"
+  },
+  "homelab-vllm-qwen3-coder-30b-a3b-awq": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd",
+   "vllm": "0.35.0"
+  },
+  "homelab-vllm-qwen38-27b-fp8-dflash2": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-202-g8f07c5bd",
+   "vllm": "0.35.0"
+  },
+  "homelab-vllm-qwen4-35b-a3b-fp8-mtp": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-199-gab7fa023"
+  },
+  "homelab-vllm-qwen4-35b-a3b-fp8-nospec": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-199-gab7fa023"
+  },
+  "homelab-vllm-minicpmv47-35b-a3b-int4": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-199-gab7fa023",
+   "vllm": "0.35.0"
+  },
+  "homelab-vllm-qwen35-9b-fp8": {
+   "torch": "2.15.0+xpu",
+   "kernel": "7.0.0-38-generic",
+   "milabench": "v1.3.2-199-gab7fa023",
+   "vllm": "0.35.0"
+  }
+ }
+}

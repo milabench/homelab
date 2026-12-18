@@ -1,0 +1,426 @@
+{"event": "config", "data": {"run_name": "homelab.xpu.homelab-vllm-qwen35-9b-fp8", "system": {"arch": "xpu", "sshkey": "~/.ssh/id_ed25519", "nodes": [{"name": "athena", "ip": "127.0.0.1", "main": true, "user": "mila", "hostname": "athena", "local": true}], "gpu": {"capacity": "32656 MiB", "count": 2}, "run_name": "homelab.xpu.homelab-vllm-qwen35-9b-fp8", "base": "~/milabench_base", "dirs": {"venv": "~/milabench_base/venv", "data": "~/milabench_base/data", "runs": "~/milabench_base/runs", "extra": "~/milabench_base/extra", "cache": "~/milabench_base/cache"}, "env": {"CPATH": "~/milabench_base/extra/xpu-dev/usr/include", "LIBRARY_PATH": "~/milabench_base/extra/xpu-dev/usr/lib/x86_64-linux-gnu", "LD_LIBRARY_PATH": "~/milabench_base/extra/xpu-dev/usr/lib/x86_64-linux-gnu"}, "self": {"name": "athena", "ip": "127.0.0.1", "main": true, "user": "mila", "hostname": "athena", "local": true}}, "group": "serving", "install_group": "homelab-serving", "install_variant": "xpu", "enabled": true, "capabilities": {"nodes": 1}, "dirs": {"venv": "~/milabench_base/venv/homelab-serving", "data": "~/milabench_base/data", "runs": "~/milabench_base/runs", "extra": "~/milabench_base/extra/serving", "cache": "~/milabench_base/cache"}, "max_duration": 86400, "voir": {"options": {"stop": 1000000, "interval": "1s", "gpu_poll": 0.5}}, "validation": {"usage": {"gpu_load_threshold": 0.5, "gpu_mem_threshold": 0.5}}, "config_base": "~/work/homelab/configs/homelab", "config_file": "~/work/homelab/configs/homelab/vision.yaml", "passes_toggle": ["single", "fill4k", "conc8", "conc16", "conc32", "conc64", "conc256", "ctx8k", "ctx32k", "ctx64k", "ctx128k", "ctx256k", "conc4-32k", "ctx32k-1", "ctx32k-4", "ctx60k-4", "img1", "img8", "desc1", "desc8", "summarize", "classify", "longdoc"], "definition": "~/work/milabench/benchmarks/serving", "num_machines": 1, "plan": {"method": "njobs", "n": 1}, "tags": ["dense", "fp8", "homelab", "inference", "monogpu", "vision", "vllm"], "client": {"argv": {"--served-model-name": "model", "--request-rate": "inf", "--dataset-name": "random", "--real-text": null, "--random-range-ratio": 0.0, "--ignore-eos": true, "--label": "homelab", "--backend": "openai-chat", "--endpoint": "/v1/chat/completions", "--ready-check-timeout-sec": 3600, "--custom-ensure-client-side-data": true, "--model": "RedHatAI/Qwen3.5-9B-FP8-dynamic"}, "passes": [{"name": "img1", "argv": {"--dataset-name": "custom_image", "--dataset-path": "vlm/perf-doc.jsonl", "--custom-output-len": 64, "--max-concurrency": 1, "--num-warmups": 1, "--num-prompts": 16}}, {"name": "img8", "argv": {"--dataset-name": "custom_image", "--dataset-path": "vlm/perf-doc.jsonl", "--custom-output-len": 64, "--max-concurrency": 8, "--num-warmups": 8, "--num-prompts": 64}}, {"name": "desc1", "argv": {"--dataset-name": "custom_image", "--dataset-path": "vlm/perf-describe.jsonl", "--custom-output-len": 256, "--max-concurrency": 1, "--num-warmups": 1, "--num-prompts": 8}}, {"name": "desc8", "argv": {"--dataset-name": "custom_image", "--dataset-path": "vlm/perf-describe.jsonl", "--custom-output-len": 256, "--max-concurrency": 8, "--num-warmups": 8, "--num-prompts": 48}}]}, "server": {"backend": "vllm", "argv": {"--served-model-name": "model", "--gpu-memory-utilization": 0.9, "--max-model-len": 40960, "--max-num-seqs": 32, "--kv-cache-dtype": "fp8", "--no-enable-prefix-caching": true, "--max-logprobs": 64, "--limit-mm-per-prompt": "{\"image\": 1, \"video\": 0}", "RedHatAI/Qwen3.5-9B-FP8-dynamic": true}}, "release_date": "2026-02-27", "weight": 1, "url": "https://huggingface.co/RedHatAI/Qwen3.5-9B-FP8-dynamic", "name": "homelab-vllm-qwen35-9b-fp8.img8", "tag": ["homelab-vllm-qwen35-9b-fp8.img8", "0"], "job-number": 0, "devices": ["level_zero:0", "level_zero:1"]}, "pipe": null}
+{"event": "meta", "data": {"cpu": {"count": 72, "brand": "Intel(R) Xeon(R) w9-3475X"}, "os": {"sysname": "Linux", "nodename": "athena", "release": "7.0.0-38-generic", "version": "#38~24.04.4-Ubuntu SMP PREEMPT_DYNAMIC Mon Sep 14 16:37:11 UTC 2", "machine": "x86_64"}, "accelerators": {"arch": "xpu", "gpus": {"0": {"device": "level_zero:0", "product": "Intel(R) Arc(TM) Pro B70 Graphics", "memory": {"used": 0, "total": 32656.0}, "utilization": {"compute": 0, "memory": 0}, "temperature": 0, "power": 0, "selection_variable": "ONEAPI_DEVICE_SELECTOR"}, "1": {"device": "level_zero:1", "product": "Intel(R) Arc(TM) Pro B70 Graphics", "memory": {"used": 0, "total": 32656.0}, "utilization": {"compute": 0, "memory": 0}, "temperature": 0, "power": 0, "selection_variable": "ONEAPI_DEVICE_SELECTOR"}}, "system": {"GPU_DRIVER_VERSION": "1.17.39395+14", "XPU_SMI_VERSION": "2.0.1.20250225", "LEVEL_ZERO_VERSION": "1.32.0"}}, "date": 1797464753.882532, "milabench": {"tag": "v1.3.2-199-gab7fa023", "commit": "ab7fa0232a6ea09a6661cbf5c521d3e8b93fa66a", "date": "2026-12-16 13:23:25 -0500", "branch": "homelab-xpu", "repo": "milabench/milabench", "pr_url": null}, "pytorch": {"torch": "2.15.0+xpu", "hip": null, "cuda": null, "compiler": "GCC 13.3", "cpp": "C++ Version: 202002", "intel": "Intel(R) oneAPI Math Kernel Library Version 2026.1-Product Build 20260612 for Intel(R) 64 architecture applications", "mkl": "OpenMP 201511 (a.k.a. OpenMP 4.5)", "openmp": "OpenMP 201511 (a.k.a. OpenMP 4.5)", "lapack": "LAPACK is enabled (usually provided by MKL)", "nnpack": "NNPACK is enabled", "cpu": "CPU capability usage: AVX512", "build_settings": {"BLAS_INFO": "mkl", "BUILD_TYPE": "Release", "COMMIT_SHA": "d0f2af8b66b20da4baa50644c0cd3f887a2eae2e", "CUDA_FLAGS": "-DLIBCUDACXX_ENABLE_SIMPLIFIED_COMPLEX_OPERATIONS -Xfatbin -compress-all  -Wno-deprecated-gpu-targets --expt-extended-lambda -DCUB_WRAPPED_NAMESPACE=at_cuda_detail -DDISABLE_CUSPARSE_DEPRECATED -DCUDA_HAS_FP16=1 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -DC10_NODEPRECATED", "CXX_COMPILER": "/opt/rh/gcc-toolset-13/root/usr/bin/c++", "CXX_FLAGS": "-fvisibility-inlines-hidden -DUSE_PTHREADPOOL -DNDEBUG -DUSE_KINETO -DHAS_XPUPTI -DUSE_FBGEMM -DUSE_PYTORCH_QNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE -O2 -fPIC -DC10_NODEPRECATED -Wall -Wextra -Werror=return-type -Werror=non-virtual-dtor -Werror=range-loop-construct -Werror=bool-operation -Wnarrowing -Wno-missing-field-initializers -Wno-unknown-pragmas -Wno-unused-parameter -Wno-strict-overflow -Wno-strict-aliasing -Wno-stringop-overflow -Wsuggest-override -Wno-psabi -Wno-error=old-style-cast -faligned-new -Wno-maybe-uninitialized -fno-math-errno -fno-trapping-math -Werror=format -Wno-dangling-reference -Wno-error=dangling-reference -Wno-stringop-overflow", "LAPACK_INFO": "mkl", "PERF_WITH_AVX": "1", "PERF_WITH_AVX2": "1", "SYCL_COMPILER_VERSION": "20260101", "TORCH_VERSION": "2.15.0", "USE_CUDA": "0", "USE_CUDNN": "OFF", "USE_CUSPARSELT": "OFF", "USE_GFLAGS": "OFF", "USE_GLOG": "OFF", "USE_GLOO": "ON", "USE_HIPSPARSELT": "OFF", "USE_MKL": "ON", "USE_MKLDNN": "ON", "USE_MPI": "0", "USE_NCCL": "OFF", "USE_NNPACK": "ON", "USE_OPENMP": "ON", "USE_ROCM": "OFF", "USE_ROCM_KERNEL_ASSERT": "OFF", "USE_XCCL": "1", "USE_XPU": "ON"}}, "overrides": {"dirs.venv": "${system.base}/venv", "dirs.data": "${system.base}/data", "dirs.runs": "${system.base}/runs", "dirs.extra": "${system.base}/extra", "dirs.cache": "${system.base}/cache", "sizer.batch_size": null, "sizer.add": null, "sizer.mult": null, "sizer.auto": 0, "sizer.multiple": 8, "sizer.power": null, "sizer.optimized": null, "sizer.capacity": null, "sizer.save": "~/milabench_base/runs/scaling.yaml", "sizer.config": "~/milabench_base/runs/scaling.yaml", "sizer.cap_observed": 0, "sizer.overhead_override": null, "serve.port": 8000, "cpu.enabled": false, "cpu.total_count": null, "cpu.max": 16, "cpu.min": 2, "cpu.reserved_cores": 0, "cpu.n_workers": null, "base": "~/milabench_base", "executor.timeout": 86400}}, "pipe": null}
+{"event": "start", "data": {"command": ["~/milabench_base/venv/homelab-serving/bin/voir", "--config", "~/milabench_base/extra/serving/voirconf-homelab-vllm-qwen35-9b-fp8.img8.0-23497f5916c12deef2122695629c5229.json", "~/work/milabench/benchmarks/serving/main.py", "--pass", "img8", "--served-model-name", "model", "--request-rate", "inf", "--dataset-name", "random", "--random-range-ratio", "0.0", "--ignore-eos", "--label", "homelab", "--backend", "openai-chat", "--endpoint", "/v1/chat/completions", "--ready-check-timeout-sec", "3600", "--custom-ensure-client-side-data", "--model", "RedHatAI/Qwen3.5-9B-FP8-dynamic", "--port", "8000"], "time": 1797464754.4829462}, "pipe": null}
+{"event": "phase", "data": {"name": "init"}, "pipe": "data"}
+{"event": "phase", "data": {"name": "parse_args"}, "pipe": "data"}
+{"event": "phase", "data": {"name": "load_script"}, "pipe": "data"}
+{"event": "phase", "data": {"name": "run_script"}, "pipe": "data"}
+{"event": "data", "data": {"start": 0.0, "input_rate": 1369.012430342987, "output_rate": 15.456208426740258, "active_jobs": 8, "start_job": 8, "finished_job": 1, "ran_through": 0, "active_jobs_pct": 7.996232818461575, "in_window": false, "ttft_mean": 10.035709265968762, "ttft_min": 1.4982468048110604, "ttft_max": 28.314264520071447, "ttft_p50": 4.687596970703453, "ttft_p90": 26.371063596569, "ttft_p95": 27.34266405832022, "ttft_p99": 28.1199444277212, "itl_mean": 0.3466200653955307, "itl_min": 0.01490072626620531, "itl_max": 16.826331130228937, "itl_p50": 0.024642130360007286, "itl_p90": 0.34433867372572424, "itl_p95": 0.3868940823711454, "itl_p99": 16.82629271503538, "context_rate": 210.45732384901726, "time": 29.43800882063806, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"start": 29.43800882063806, "rate": 375.96096650803855, "input_rate": 3931.533852182168, "output_rate": 13.397174751988665, "active_jobs": 14, "start_job": 6, "finished_job": 6, "ran_through": 2, "active_jobs_pct": 7.998494918820597, "in_window": true, "ttft_mean": 2.267037769779563, "ttft_min": 2.267037769779563, "ttft_max": 2.267037769779563, "ttft_p50": 2.267037769779563, "ttft_p90": 2.267037769779563, "ttft_p95": 2.267037769779563, "ttft_p99": 2.267037769779563, "itl_mean": 0.18918904636732556, "itl_min": 0.01763724721968174, "itl_max": 1.0629822807386518, "itl_p50": 0.025643484201282263, "itl_p90": 0.8535492531023919, "itl_p95": 1.0311238402500753, "itl_p99": 1.06295567760244, "time": 32.72228336467718, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"start": 32.72228336467718, "rate": 419.50112400592155, "input_rate": 2610.4613953799408, "output_rate": 5.785143642904196, "active_jobs": 9, "start_job": 1, "finished_job": 1, "ran_through": 7, "active_jobs_pct": 7.999588048414247, "in_window": true, "ttft_mean": 4.5180178680457175, "ttft_min": 3.792586679570377, "ttft_max": 5.243449056521058, "ttft_p50": 4.5180178680457175, "ttft_p90": 5.09836281882599, "ttft_p95": 5.170905937673524, "ttft_p99": 5.228940432751552, "itl_mean": 0.8913300689309835, "itl_min": 0.2850603749975562, "itl_max": 1.2618569154292345, "itl_p50": 1.1860757088288665, "itl_p90": 1.2617663530632854, "itl_p95": 1.2618308167904615, "itl_p99": 1.26185169570148, "time": 36.0065579087163, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"start": 36.0065579087163, "rate": 429.5719697298401, "input_rate": 1614.0860432422892, "output_rate": 6.698587375994332, "active_jobs": 8, "start_job": 0, "finished_job": 0, "ran_through": 8, "active_jobs_pct": 8.0, "in_window": true, "ttft_mean": 7.096915676258504, "ttft_min": 6.74383266735822, "ttft_max": 7.449998685158789, "ttft_p50": 7.096915676258504, "ttft_p90": 7.379382083378732, "ttft_p95": 7.414690384268761, "ttft_p99": 7.442937024980783, "itl_mean": 0.8110154130496084, "itl_min": 0.29079165030270815, "itl_max": 1.2692886414006352, "itl_p50": 1.2070817025378346, "itl_p90": 1.2692490231245757, "itl_p95": 1.2692635311279445, "itl_p99": 1.2692836193460972, "time": 39.290832452755424, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"start": 39.290832452755424, "rate": 425.96884476483115, "input_rate": 1401.3850075084958, "output_rate": 139.45240991842746, "active_jobs": 12, "start_job": 4, "finished_job": 4, "ran_through": 4, "active_jobs_pct": 7.998981174887781, "in_window": true, "ttft_mean": 4.8102015523860855, "ttft_min": 1.5696686720475554, "ttft_max": 7.585532583296299, "ttft_p50": 5.275403401814401, "ttft_p90": 7.12350674699992, "ttft_p95": 7.354519665148109, "ttft_p99": 7.539329999666661, "itl_mean": 0.054965065540438826, "itl_min": 0.010478402487933636, "itl_max": 0.8980613360181451, "itl_p50": 0.0244410652667284, "itl_p90": 0.038065825961530214, "itl_p95": 0.2868448906578124, "itl_p99": 0.8979775122739375, "time": 42.575106996794545, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"start": 42.575106996794545, "rate": 433.0573035545703, "input_rate": 3093.911791343086, "output_rate": 5.1761811541774385, "active_jobs": 10, "start_job": 2, "finished_job": 2, "ran_through": 6, "active_jobs_pct": 7.999240019802836, "in_window": true, "ttft_mean": 3.066437211818993, "ttft_min": 3.066437211818993, "ttft_max": 3.066437211818993, "ttft_p50": 3.066437211818993, "ttft_p90": 3.066437211818993, "ttft_p95": 3.066437211818993, "ttft_p99": 3.066437211818993, "itl_mean": 0.7977769164717756, "itl_min": 0.2779366970062256, "itl_max": 1.2621967568993568, "itl_p50": 1.1225623995997012, "itl_p90": 1.262186327483505, "itl_p95": 1.262189795030281, "itl_p99": 1.2621953645255417, "time": 45.85938154083367, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"start": 45.85938154083367, "rate": 459.37737504512944, "input_rate": 2913.0254880118405, "output_rate": 5.17618115417745, "active_jobs": 10, "start_job": 2, "finished_job": 2, "ran_through": 6, "active_jobs_pct": 7.999208880385838, "in_window": true, "ttft_mean": 5.037152976728976, "ttft_min": 4.916235586628318, "ttft_max": 5.158070366829634, "ttft_p50": 5.037152976728976, "ttft_p90": 5.133886888809503, "ttft_p95": 5.145978627819568, "ttft_p99": 5.15565201902762, "itl_mean": 0.7967435798918208, "itl_min": 0.28452670481055975, "itl_max": 1.2244859291240573, "itl_p50": 0.6729082465171814, "itl_p90": 1.2243775712326168, "itl_p95": 1.224446504563093, "itl_p99": 1.2244780442118643, "time": 49.14365608487278, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"start": 49.14365608487278, "rate": 461.3760830369004, "input_rate": 2374.1610711150674, "output_rate": 6.698587375994332, "active_jobs": 9, "start_job": 1, "finished_job": 1, "ran_through": 7, "active_jobs_pct": 7.999552926536567, "in_window": true, "ttft_mean": 5.586942566869159, "ttft_min": 5.117725336924195, "ttft_max": 6.220788490958512, "ttft_p50": 5.4223138727247715, "ttft_p90": 6.061093567311763, "ttft_p95": 6.140941029135138, "ttft_p99": 6.204818998593837, "itl_mean": 0.6701957268248263, "itl_min": 0.2970998603850603, "itl_max": 1.2287729065865278, "itl_p50": 0.3053045654669404, "itl_p90": 1.2287631701678037, "itl_p95": 1.2287668481469154, "itl_p99": 1.2287716948986054, "time": 52.4279306289119, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"start": 52.4279306289119, "rate": 457.33269731148846, "input_rate": 1322.0234908622322, "output_rate": 141.8882598733345, "active_jobs": 12, "start_job": 4, "finished_job": 4, "ran_through": 4, "active_jobs_pct": 7.998506180529761, "in_window": true, "ttft_mean": 4.359723427332938, "ttft_min": 3.285189563408494, "ttft_max": 5.434257291257381, "ttft_p50": 4.359723427332938, "ttft_p90": 5.219350518472493, "ttft_p95": 5.326803904864937, "ttft_p99": 5.412766613978893, "itl_mean": 0.057629376643835085, "itl_min": 0.01528862677514553, "itl_max": 1.2377843968570232, "itl_p50": 0.02429613657295704, "itl_p90": 0.027469982206821442, "itl_p95": 0.27322468501515335, "itl_p99": 1.237493317835033, "time": 55.71220517295102, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"start": 55.71220517295102, "rate": 445.36135739356206, "input_rate": 3476.214972194176, "output_rate": 6.698587375994332, "active_jobs": 11, "start_job": 3, "finished_job": 3, "ran_through": 5, "active_jobs_pct": 7.998706251255618, "in_window": true, "ttft_mean": 3.058858159929514, "ttft_min": 2.4398141093552113, "ttft_max": 4.08532792981714, "ttft_p50": 2.6514324406161904, "ttft_p90": 3.7985488319769503, "ttft_p95": 3.941938380897045, "ttft_p99": 4.056650020033121, "itl_mean": 0.6337175944722012, "itl_min": 0.2780393147841096, "itl_max": 1.1839372413232923, "itl_p50": 0.4349947106093168, "itl_p90": 1.183625370450318, "itl_p95": 1.1837921606376767, "itl_p99": 1.1839082251861692, "time": 58.996479716990144, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"start": 58.996479716990144, "rate": 453.8195273424548, "input_rate": 2705.1599200609153, "output_rate": 4.262737421087302, "active_jobs": 9, "start_job": 1, "finished_job": 1, "ran_through": 7, "active_jobs_pct": 7.9995477389022955, "in_window": true, "ttft_mean": 5.530699841212481, "ttft_min": 5.459144528023899, "ttft_max": 5.602255154401064, "ttft_p50": 5.530699841212481, "ttft_p90": 5.587944091763347, "ttft_p95": 5.595099623082206, "ttft_p99": 5.600824048137292, "itl_mean": 0.8603369931224734, "itl_min": 0.29236804600805044, "itl_max": 1.1617861622944474, "itl_p50": 1.12830669619143, "itl_p90": 1.161726070381701, "itl_p95": 1.161756340926513, "itl_p99": 1.1617801980208606, "time": 62.280754261029266, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"start": 62.280754261029266, "rate": 456.00119310512304, "input_rate": 1524.7228563868023, "output_rate": 60.5917676283125, "active_jobs": 8, "start_job": 0, "finished_job": 0, "ran_through": 8, "active_jobs_pct": 8.0, "in_window": true, "ttft_mean": 4.973355868210395, "ttft_min": 3.8289802400395274, "ttft_max": 5.610996486619115, "ttft_p50": 5.480090877972543, "ttft_p90": 5.584815364889801, "ttft_p95": 5.597905925754457, "ttft_p99": 5.6083783744461835, "itl_mean": 0.1228227833456987, "itl_min": 0.0190006410703063, "itl_max": 1.2412430783733726, "itl_p50": 0.024451390840113163, "itl_p90": 0.2970254234969616, "itl_p95": 1.1875792848877609, "itl_p99": 1.2411493957974016, "time": 65.56502880506838, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"start": 65.56502880506838, "rate": 451.56938140185963, "input_rate": 3169.453242701852, "output_rate": 87.69059837665309, "active_jobs": 14, "start_job": 6, "finished_job": 6, "ran_through": 2, "active_jobs_pct": 7.998103330414957, "in_window": true, "ttft_mean": 2.4404229717329144, "ttft_min": 2.4404229717329144, "ttft_max": 2.4404229717329144, "ttft_p50": 2.4404229717329144, "ttft_p90": 2.4404229717329144, "ttft_p95": 2.4404229717329144, "ttft_p99": 2.4404229717329144, "itl_mean": 0.05059859887388525, "itl_min": 0.0011542905122041702, "itl_max": 1.2134073255583644, "itl_p50": 0.024042492732405663, "itl_p90": 0.02691658325493336, "itl_p95": 0.052094276435673104, "itl_p99": 0.8829392866603978, "time": 68.8493033491075, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"start": 68.8493033491075, "rate": 419.68079939931704, "input_rate": 3066.7114358917734, "output_rate": 4.262737421087302, "active_jobs": 10, "start_job": 2, "finished_job": 2, "ran_through": 6, "active_jobs_pct": 7.999104829668078, "in_window": true, "ttft_mean": 4.5663160239346325, "ttft_min": 3.861137457191944, "ttft_max": 5.271494590677321, "ttft_p50": 4.5663160239346325, "ttft_p90": 5.130458877328783, "ttft_p95": 5.200976734003052, "ttft_p99": 5.257391019342467, "itl_mean": 0.7301476534145573, "itl_min": 0.28937047626823187, "itl_max": 1.2316074036061764, "itl_p50": 0.6985120130702853, "itl_p90": 1.231507223006338, "itl_p95": 1.2315686740912497, "itl_p99": 1.2315996577031911, "time": 72.13357789314662, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"start": 72.13357789314662, "rate": 396.1412376077688, "input_rate": 2273.6401098566685, "output_rate": 4.87169990981406, "active_jobs": 8, "start_job": 0, "finished_job": 0, "ran_through": 8, "active_jobs_pct": 8.0, "in_window": true, "ttft_mean": 7.144008771516383, "ttft_min": 6.7983345948159695, "ttft_max": 7.489682948216796, "ttft_p50": 7.144008771516383, "ttft_p90": 7.4205481128767135, "ttft_p95": 7.455115530546755, "ttft_p99": 7.482769464682788, "itl_mean": 0.7619883517867753, "itl_min": 0.2946920283138752, "itl_max": 1.2434581005945802, "itl_p50": 0.7519644419662654, "itl_p90": 1.2434223828837276, "itl_p95": 1.2434348898939787, "itl_p99": 1.2434534584544599, "time": 75.41785243718574, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"start": 75.41785243718574, "rate": 396.1412376077688, "input_rate": 1013.15061025874, "output_rate": 63.0276175832194, "active_jobs": 8, "start_job": 0, "finished_job": 0, "ran_through": 8, "active_jobs_pct": 8.0, "in_window": true, "ttft_mean": 7.182313961908221, "ttft_min": 6.486003085970879, "ttft_max": 7.598360449075699, "ttft_p50": 7.462578350678086, "ttft_p90": 7.571204029396177, "ttft_p95": 7.584782239235937, "ttft_p99": 7.595644807107747, "itl_mean": 0.11620538345738954, "itl_min": 0.011945842765271664, "itl_max": 1.249459228478372, "itl_p50": 0.024827180430293083, "itl_p90": 0.2904285280033946, "itl_p95": 1.0658740958198853, "itl_p99": 1.2494416350033133, "time": 78.70212698122486, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"start": 78.70212698122486, "rate": 422.63556181152677, "input_rate": 2528.648558196024, "output_rate": 80.68752975629538, "active_jobs": 12, "start_job": 4, "finished_job": 4, "ran_through": 4, "active_jobs_pct": 7.998686763456887, "in_window": true, "ttft_mean": 2.3243452915921807, "ttft_min": 2.3243452915921807, "ttft_max": 2.3243452915921807, "ttft_p50": 2.3243452915921807, "ttft_p90": 2.3243452915921807, "ttft_p95": 2.3243452915921807, "ttft_p99": 2.3243452915921807, "itl_mean": 0.06406583400993524, "itl_min": 0.015285898931324482, "itl_max": 1.0949480459094048, "itl_p50": 0.024307651445269585, "itl_p90": 0.02784551763907075, "itl_p95": 0.2528240361716584, "itl_p99": 1.0946637911628931, "time": 81.98640152526399, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"start": 81.98640152526399, "rate": 435.4666962969636, "input_rate": 2426.946192569892, "output_rate": 7.916512353447848, "active_jobs": 11, "start_job": 3, "finished_job": 3, "ran_through": 5, "active_jobs_pct": 7.998481032101571, "in_window": true, "ttft_mean": 4.221404234257837, "ttft_min": 3.6706109046936035, "ttft_max": 5.31624454818666, "ttft_p50": 3.677357249893248, "ttft_p90": 4.988467088527978, "ttft_p95": 5.152355818357319, "ttft_p99": 5.283466802220792, "itl_mean": 0.6671301450013466, "itl_min": 0.28541683219373226, "itl_max": 1.2282357905060053, "itl_p50": 0.45742003060877323, "itl_p90": 1.2281522240489722, "itl_p95": 1.2282228926196694, "itl_p99": 1.2282342997193336, "time": 85.27067606930311, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"start": 85.27067606930311, "rate": 490.31573753542824, "input_rate": 2785.231924684262, "output_rate": 24.3584995490703, "active_jobs": 9, "start_job": 1, "finished_job": 1, "ran_through": 7, "active_jobs_pct": 7.999556223324368, "in_window": true, "ttft_mean": 2.8464978709816933, "ttft_min": 1.9444317175075412, "ttft_max": 3.683719669468701, "ttft_p50": 2.8789200484752655, "ttft_p90": 3.4603653751313685, "ttft_p95": 3.572042522300034, "ttft_p99": 3.6613842400349674, "itl_mean": 0.26663096175578077, "itl_min": 0.014932923950254917, "itl_max": 1.1142015689983964, "itl_p50": 0.03390019852668047, "itl_p90": 1.1084238807670772, "itl_p95": 1.1141419177874923, "itl_p99": 1.1141964993439615, "time": 88.55495061334223, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"start": 88.55495061334223, "rate": 416.9841632596789, "input_rate": 2236.391660704818, "output_rate": 125.14179143334867, "active_jobs": 12, "start_job": 4, "finished_job": 4, "ran_through": 4, "active_jobs_pct": 7.998738647455993, "in_window": true, "itl_mean": 0.04401855471197271, "itl_min": 0.013204911723732948, "itl_max": 1.0862465966492891, "itl_p50": 0.023917864076793194, "itl_p90": 0.025382302701473236, "itl_p95": 0.028739463072270155, "itl_p99": 0.825435190834105, "time": 91.83922515738135, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"start": 91.83922515738135, "rate": 308.8779890364289, "input_rate": 2209.774060223392, "output_rate": 5.785143642904196, "active_jobs": 12, "start_job": 4, "finished_job": 4, "ran_through": 4, "active_jobs_pct": 7.998358725981413, "in_window": true, "ttft_mean": 3.6782772472749152, "ttft_min": 2.308653887361288, "ttft_max": 5.058897950686514, "ttft_p50": 3.6672799037769437, "ttft_p90": 4.7805743413046, "ttft_p95": 4.919736145995557, "ttft_p99": 5.031065589748323, "itl_mean": 0.6077563771978021, "itl_min": 0.2863360121846199, "itl_max": 1.1502496423199773, "itl_p50": 0.2998954514041543, "itl_p90": 1.149888878222555, "itl_p95": 1.1501698759384453, "itl_p99": 1.150233689043671, "time": 95.12349970142047, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"start": 95.12349970142047, "rate": 224.61077565679264, "input_rate": 1253.950229662381, "output_rate": 0.9134437330901363, "active_jobs": 8, "start_job": 0, "finished_job": 0, "ran_through": 8, "active_jobs_pct": 8.0, "in_window": true, "itl_mean": 0.4660807264347871, "itl_min": 0.46589530259370804, "itl_max": 0.46619504131376743, "itl_p50": 0.46615183539688587, "itl_p90": 0.46618640013039114, "itl_p95": 0.4661907207220793, "itl_p99": 0.46619417719542977, "time": 98.40777424545959, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"start": 98.40777424545959, "rate": 224.61077565679264, "input_rate": 1253.950229662381, "output_rate": 0.0, "active_jobs": 8, "start_job": 0, "finished_job": 0, "ran_through": 8, "active_jobs_pct": 8.0, "in_window": true, "time": 101.69204878949871, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"start": 101.69204878949871, "rate": 224.61077565679264, "input_rate": 1253.950229662381, "output_rate": 0.0, "active_jobs": 8, "start_job": 0, "finished_job": 0, "ran_through": 8, "active_jobs_pct": 8.0, "in_window": true, "time": 104.97632333353783, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"start": 104.97632333353783, "rate": 224.6107756567926, "input_rate": 1253.9502296623812, "output_rate": 0.0, "active_jobs": 8, "start_job": 0, "finished_job": 0, "ran_through": 8, "active_jobs_pct": 8.0, "in_window": true, "time": 108.26059787757694, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"start": 108.26059787757694, "rate": 224.61077565679264, "input_rate": 1253.950229662381, "output_rate": 0.0, "active_jobs": 8, "start_job": 0, "finished_job": 0, "ran_through": 8, "active_jobs_pct": 8.0, "in_window": true, "time": 111.54487242161606, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"start": 111.54487242161606, "rate": 224.61077565679264, "input_rate": 1054.3435811657425, "output_rate": 12.17924977453515, "active_jobs": 8, "start_job": 0, "finished_job": 0, "ran_through": 8, "active_jobs_pct": 8.0, "in_window": true, "ttft_mean": 20.895068465266377, "ttft_min": 20.200742560438812, "ttft_max": 21.58939437009394, "ttft_p50": 20.895068465266377, "ttft_p90": 21.450529189128428, "ttft_p95": 21.519961779611187, "ttft_p99": 21.57550785199739, "itl_mean": 1.6474623161515123, "itl_min": 0.28882000781595707, "itl_max": 16.88965466618538, "itl_p50": 0.34222996747121215, "itl_p90": 0.3877999615855515, "itl_p95": 16.889566847216336, "itl_p99": 16.889654103470967, "time": 114.82914696565518, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"start": 114.82914696565518, "rate": 224.61077565679264, "input_rate": 473.2348666899698, "output_rate": 39.58256176723924, "active_jobs": 8, "start_job": 0, "finished_job": 0, "ran_through": 8, "active_jobs_pct": 8.0, "in_window": true, "ttft_mean": 23.56628947239369, "ttft_min": 22.970499631017447, "ttft_max": 23.881718944758177, "ttft_p50": 23.84664984140545, "ttft_p90": 23.87470512408763, "ttft_p95": 23.8782120344229, "ttft_p99": 23.88101756269112, "itl_mean": 0.1656284763103747, "itl_min": 0.023766417056322098, "itl_max": 1.255751778371632, "itl_p50": 0.025316594168543816, "itl_p90": 0.3034859297797084, "itl_p95": 1.1457707642577588, "itl_p99": 1.2557188559137284, "time": 118.1134215096943, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"start": 118.1134215096943, "rate": 309.1656087257541, "input_rate": 2626.503456231146, "output_rate": 92.56229828646714, "active_jobs": 13, "start_job": 5, "finished_job": 5, "ran_through": 3, "active_jobs_pct": 7.998736364998999, "in_window": true, "ttft_mean": 2.369126847013831, "ttft_min": 2.369126847013831, "ttft_max": 2.369126847013831, "ttft_p50": 2.369126847013831, "ttft_p90": 2.369126847013831, "ttft_p95": 2.369126847013831, "ttft_p99": 2.369126847013831, "itl_mean": 0.059011670348938346, "itl_min": 0.01467958278954029, "itl_max": 1.117087023332715, "itl_p50": 0.024561655707657337, "itl_p90": 0.026171511784195908, "itl_p95": 0.03437395626679063, "itl_p99": 1.1170156330056489, "time": 121.39769605373343, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"start": 121.39769605373343, "rate": 415.8978539227118, "input_rate": 2589.9515391466416, "output_rate": 6.089624887267575, "active_jobs": 8, "start_job": 0, "finished_job": 0, "ran_through": 8, "active_jobs_pct": 8.0, "in_window": true, "ttft_mean": 4.5146273812279105, "ttft_min": 3.781313883140683, "ttft_max": 5.247940879315138, "ttft_p50": 4.5146273812279105, "ttft_p90": 5.101278179697692, "ttft_p95": 5.174609529506415, "ttft_p99": 5.233274609353393, "itl_mean": 0.7288538226857781, "itl_min": 0.296997114084661, "itl_max": 1.2100697392597795, "itl_p50": 0.7091291067190468, "itl_p90": 1.2100211867131292, "itl_p95": 1.2100284790154547, "itl_p99": 1.2100614872109143, "time": 124.68197059777255, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"start": 124.68197059777255, "rate": 494.9976544128331, "input_rate": 2096.8860775184635, "output_rate": 12.48373101889853, "active_jobs": 11, "start_job": 3, "finished_job": 3, "ran_through": 5, "active_jobs_pct": 7.997961822051318, "in_window": true, "ttft_mean": 4.839779334142804, "ttft_min": 4.634151769801974, "ttft_max": 5.045406898483634, "ttft_p50": 4.839779334142804, "ttft_p90": 5.004281385615468, "ttft_p95": 5.024844142049551, "ttft_p99": 5.041294347196817, "itl_mean": 0.4545921410362308, "itl_min": 0.025480703450739384, "itl_max": 1.1140304552391171, "itl_p50": 0.3435023818165064, "itl_p90": 1.1139840204268694, "itl_p95": 1.1139895007945597, "itl_p99": 1.114017037730664, "time": 127.96624514181167, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"start": 127.96624514181167, "input_rate": 1620.904215001885, "output_rate": 126.9787879236653, "active_jobs": 8, "start_job": 1, "finished_job": 8, "ran_through": 0, "active_jobs_pct": 7.621757380815739, "in_window": false, "ttft_mean": 2.7548557426780462, "ttft_min": 2.2568608298897743, "ttft_max": 3.698916799388826, "ttft_p50": 2.3087895987555385, "ttft_p90": 3.4208913592621686, "ttft_p95": 3.559904079325497, "ttft_p99": 3.67111425537616, "itl_mean": 0.06230772372515959, "itl_min": 0.01703958958387375, "itl_max": 1.1943128006532788, "itl_p50": 0.02438523154705763, "itl_p90": 0.02683783257380128, "itl_p95": 0.28704114076681436, "itl_p99": 1.1940762620512397, "context_rate": 691.3705705966576, "time": 131.7227780856192, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 1.4982468048110604, "units": "s", "time": 1797464918.0709448, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 29.43800882063806, "units": "s", "time": 1797464918.0709598, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.44348828596550793, "units": "s", "time": 1797464918.0709743, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 22, "units": "count", "time": 1797464918.070988, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.0710003, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 2.9213932410981585, "units": "tok/s", "time": 1797464918.0710125, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 8.089771864935756, "units": "s", "time": 1797464918.0710263, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 31.748873035423458, "units": "s", "time": 1797464918.0710385, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.3755412884204397, "units": "s", "time": 1797464918.0710511, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 26, "units": "count", "time": 1797464918.0710626, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.0710735, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 2.8347462884614356, "units": "tok/s", "time": 1797464918.0710838, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 25.53826320078224, "units": "s", "time": 1797464918.0710962, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 34.47330227680504, "units": "s", "time": 1797464918.0711071, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.14182601707972706, "units": "s", "time": 1797464918.0711188, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 26, "units": "count", "time": 1797464918.0711293, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.0711396, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 2.610715947005618, "units": "tok/s", "time": 1797464918.0711498, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 4.5455666948109865, "units": "s", "time": 1797464918.0711615, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 29.514704082161188, "units": "s", "time": 1797464918.0711722, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.39633551408492385, "units": "s", "time": 1797464918.0711834, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 25, "units": "count", "time": 1797464918.0711935, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.0712032, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 3.015446123133993, "units": "tok/s", "time": 1797464918.0712132, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 28.314264520071447, "units": "s", "time": 1797464918.0712235, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 39.64050635881722, "units": "s", "time": 1797464918.0712335, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.17978161648802815, "units": "s", "time": 1797464918.0712435, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 24, "units": "count", "time": 1797464918.0712528, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.071262, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 2.2199514608477298, "units": "tok/s", "time": 1797464918.0712717, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 2.9301978209987283, "units": "s", "time": 1797464918.0712821, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 29.465361654758453, "units": "s", "time": 1797464918.0712917, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.4211930767263448, "units": "s", "time": 1797464918.071302, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 21, "units": "count", "time": 1797464918.0713115, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.0713203, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 2.8847431433536497, "units": "tok/s", "time": 1797464918.0713289, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 4.829627246595919, "units": "s", "time": 1797464918.0713384, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 30.367369788698852, "units": "s", "time": 1797464918.0713477, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.4053609927317926, "units": "s", "time": 1797464918.0713575, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 20, "units": "count", "time": 1797464918.071367, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.0713756, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 2.7661269508846438, "units": "tok/s", "time": 1797464918.071384, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 4.539735974743962, "units": "s", "time": 1797464918.0713937, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 29.512581662274897, "units": "s", "time": 1797464918.071403, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.3963943759925545, "units": "s", "time": 1797464918.0714126, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 23, "units": "count", "time": 1797464918.0714216, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.0714302, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 2.947895273804855, "units": "tok/s", "time": 1797464918.071439, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 3.792586679570377, "units": "s", "time": 1797464918.0714488, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 13.01171164214611, "units": "s", "time": 1797464918.0714586, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.14633531686628148, "units": "s", "time": 1797464918.0714688, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 21, "units": "count", "time": 1797464918.0714784, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.0714874, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 6.532576369482191, "units": "tok/s", "time": 1797464918.0714965, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 2.267037769779563, "units": "s", "time": 1797464918.0715065, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 12.916567520238459, "units": "s", "time": 1797464918.0715158, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.16904015476918882, "units": "s", "time": 1797464918.0715256, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 23, "units": "count", "time": 1797464918.071535, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.0715442, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 6.735535571945344, "units": "tok/s", "time": 1797464918.0715528, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 6.74383266735822, "units": "s", "time": 1797464918.0715628, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 14.240940840914845, "units": "s", "time": 1797464918.0715723, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.11900171704058136, "units": "s", "time": 1797464918.0715818, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 26, "units": "count", "time": 1797464918.0715914, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.0716002, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 6.319807167615363, "units": "tok/s", "time": 1797464918.0716088, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 5.243449056521058, "units": "s", "time": 1797464918.0716186, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 12.960795626044273, "units": "s", "time": 1797464918.0716276, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.1224975645956066, "units": "s", "time": 1797464918.0716372, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 17, "units": "count", "time": 1797464918.0716462, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.0716548, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 6.249616330438332, "units": "tok/s", "time": 1797464918.0716634, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 7.449998685158789, "units": "s", "time": 1797464918.071673, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 14.79242052603513, "units": "s", "time": 1797464918.0716822, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.11654637842660859, "units": "s", "time": 1797464918.0716918, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 22, "units": "count", "time": 1797464918.0717008, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.0717094, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 5.813788206510035, "units": "tok/s", "time": 1797464918.071718, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 7.585532583296299, "units": "s", "time": 1797464918.0717275, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 14.386731380596757, "units": "s", "time": 1797464918.0717366, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.10795553646508664, "units": "s", "time": 1797464918.0717463, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 17, "units": "count", "time": 1797464918.0717554, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.0717642, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 5.630187834690783, "units": "tok/s", "time": 1797464918.0717726, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 5.275403401814401, "units": "s", "time": 1797464918.0717824, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 13.16804061178118, "units": "s", "time": 1797464918.0717914, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.12527995571375838, "units": "s", "time": 1797464918.0718005, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 21, "units": "count", "time": 1797464918.0718093, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.0718184, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 6.455022619231006, "units": "tok/s", "time": 1797464918.071827, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 1.5696686720475554, "units": "s", "time": 1797464918.0718367, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 10.631694319657981, "units": "s", "time": 1797464918.0718458, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.14384167694619723, "units": "s", "time": 1797464918.0718582, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 39, "units": "count", "time": 1797464918.0718675, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.071876, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 9.688013679019459, "units": "tok/s", "time": 1797464918.0718853, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 3.066437211818993, "units": "s", "time": 1797464918.0718951, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 12.41387443151325, "units": "s", "time": 1797464918.0719042, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.1483720193602263, "units": "s", "time": 1797464918.0719135, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 21, "units": "count", "time": 1797464918.071923, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.0719314, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 6.847177363436446, "units": "tok/s", "time": 1797464918.0719404, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 4.916235586628318, "units": "s", "time": 1797464918.0719497, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 12.412983566522598, "units": "s", "time": 1797464918.071959, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.1189959996808616, "units": "s", "time": 1797464918.0719683, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 19, "units": "count", "time": 1797464918.071977, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.0719857, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 6.68654715888356, "units": "tok/s", "time": 1797464918.0719945, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 5.158070366829634, "units": "s", "time": 1797464918.0720043, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 12.392290426418185, "units": "s", "time": 1797464918.0720134, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.1148288898347389, "units": "s", "time": 1797464918.0720227, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 17, "units": "count", "time": 1797464918.0720322, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.0720408, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 6.5363219560544055, "units": "tok/s", "time": 1797464918.0720491, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 6.220788490958512, "units": "s", "time": 1797464918.0720592, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 11.862116214819252, "units": "s", "time": 1797464918.0720685, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.08954488450572604, "units": "s", "time": 1797464918.0720778, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 30, "units": "count", "time": 1797464918.0728157, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.0728247, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 7.924387040026341, "units": "tok/s", "time": 1797464918.0728333, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 5.117725336924195, "units": "s", "time": 1797464918.072843, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 10.890515021048486, "units": "s", "time": 1797464918.0728552, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.09163158228768715, "units": "s", "time": 1797464918.072865, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 17, "units": "count", "time": 1797464918.072874, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.0728827, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 7.437664779255013, "units": "tok/s", "time": 1797464918.0728912, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 5.4223138727247715, "units": "s", "time": 1797464918.0729005, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 11.398396576754749, "units": "s", "time": 1797464918.0729094, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.09485845561952345, "units": "s", "time": 1797464918.072919, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 22, "units": "count", "time": 1797464918.0729277, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.0729368, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 7.544920851006674, "units": "tok/s", "time": 1797464918.0729454, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 5.434257291257381, "units": "s", "time": 1797464918.0729551, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 11.287984620779753, "units": "s", "time": 1797464918.0729644, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.09291630681781542, "units": "s", "time": 1797464918.072974, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 27, "units": "count", "time": 1797464918.0729833, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.0729918, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 8.061669381838145, "units": "tok/s", "time": 1797464918.0730002, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 3.285189563408494, "units": "s", "time": 1797464918.0730095, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 10.93996480666101, "units": "s", "time": 1797464918.0730188, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.12150436894051612, "units": "s", "time": 1797464918.0730283, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 27, "units": "count", "time": 1797464918.0730371, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.0730457, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 8.318125479214785, "units": "tok/s", "time": 1797464918.0730543, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 2.4398141093552113, "units": "s", "time": 1797464918.0730639, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 11.472750225104392, "units": "s", "time": 1797464918.0730734, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.14337993834522508, "units": "s", "time": 1797464918.073083, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 20, "units": "count", "time": 1797464918.0730917, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.0731003, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 7.321696921126484, "units": "tok/s", "time": 1797464918.0731087, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 4.08532792981714, "units": "s", "time": 1797464918.0731184, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 11.518030281178653, "units": "s", "time": 1797464918.0731277, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.1179794024025637, "units": "s", "time": 1797464918.073137, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 23, "units": "count", "time": 1797464918.073146, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.0731544, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 7.553374828521218, "units": "tok/s", "time": 1797464918.0731633, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 2.6514324406161904, "units": "s", "time": 1797464918.0731726, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 11.427159848622978, "units": "s", "time": 1797464918.0731816, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.13929726044455218, "units": "s", "time": 1797464918.073191, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 21, "units": "count", "time": 1797464918.0732005, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.0732093, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 7.4384187432402875, "units": "tok/s", "time": 1797464918.0742352, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 5.602255154401064, "units": "s", "time": 1797464918.0742452, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 10.7709864936769, "units": "s", "time": 1797464918.074254, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.08204335459167995, "units": "s", "time": 1797464918.0742638, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 16, "units": "count", "time": 1797464918.0742729, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.0742815, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 7.427360534428665, "units": "tok/s", "time": 1797464918.0742903, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 5.459144528023899, "units": "s", "time": 1797464918.0742998, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 11.158423877321184, "units": "s", "time": 1797464918.0743086, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.09046475157614738, "units": "s", "time": 1797464918.0743182, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 25, "units": "count", "time": 1797464918.0743275, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.074336, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 7.976036847003731, "units": "tok/s", "time": 1797464918.0743444, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 5.480090877972543, "units": "s", "time": 1797464918.074354, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 11.209107044152915, "units": "s", "time": 1797464918.074363, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.0909367645425456, "units": "s", "time": 1797464918.0743723, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 25, "units": "count", "time": 1797464918.0743814, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.0743902, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 7.939972350110234, "units": "tok/s", "time": 1797464918.0743988, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 5.610996486619115, "units": "s", "time": 1797464918.0744085, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 11.209406069479883, "units": "s", "time": 1797464918.0744178, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.08886364417239315, "units": "s", "time": 1797464918.0744271, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 21, "units": "count", "time": 1797464918.0756588, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.0756671, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 7.5829173707455855, "units": "tok/s", "time": 1797464918.075676, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 3.8289802400395274, "units": "s", "time": 1797464918.0756857, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 10.440866368822753, "units": "s", "time": 1797464918.075695, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.10495057347274962, "units": "s", "time": 1797464918.0757046, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 27, "units": "count", "time": 1797464918.0757136, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.075722, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 8.715751814593963, "units": "tok/s", "time": 1797464918.0757303, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 3.861137457191944, "units": "s", "time": 1797464918.07574, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 13.115648969076574, "units": "s", "time": 1797464918.0757492, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.14689700812515286, "units": "s", "time": 1797464918.075759, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 22, "units": "count", "time": 1797464918.0757675, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.075776, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 6.557052586781373, "units": "tok/s", "time": 1797464918.0757844, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 2.4404229717329144, "units": "s", "time": 1797464918.0757942, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 13.043747393414378, "units": "s", "time": 1797464918.075803, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.16830673685208672, "units": "s", "time": 1797464918.0758126, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 20, "units": "count", "time": 1797464918.0758216, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.0758302, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 6.439867123033257, "units": "tok/s", "time": 1797464918.0758388, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 6.7983345948159695, "units": "s", "time": 1797464918.0758483, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 15.005625129677355, "units": "s", "time": 1797464918.077145, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.1302744529343077, "units": "s", "time": 1797464918.077182, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 24, "units": "count", "time": 1797464918.0771995, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.0772135, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 5.864467440677171, "units": "tok/s", "time": 1797464918.077226, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 5.271494590677321, "units": "s", "time": 1797464918.0772405, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 13.046912681311369, "units": "s", "time": 1797464918.077253, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.12341933477196902, "units": "s", "time": 1797464918.0772657, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 27, "units": "count", "time": 1797464918.0772772, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.0772882, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 6.974830155056531, "units": "tok/s", "time": 1797464918.077299, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 7.489682948216796, "units": "s", "time": 1797464918.0773125, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 15.560124666430056, "units": "s", "time": 1797464918.0773234, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.12810224949544857, "units": "s", "time": 1797464918.077335, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 18, "units": "count", "time": 1797464918.0773454, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.077355, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 5.269880656991752, "units": "tok/s", "time": 1797464918.0773647, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 7.462578350678086, "units": "s", "time": 1797464918.0773768, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 14.789922094903886, "units": "s", "time": 1797464918.0773873, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.11630704355913968, "units": "s", "time": 1797464918.0773985, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 16, "units": "count", "time": 1797464918.0774088, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.0774188, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 5.409088667719577, "units": "tok/s", "time": 1797464918.0774288, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 7.598360449075699, "units": "s", "time": 1797464918.07744, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 14.905017450451851, "units": "s", "time": 1797464918.0774508, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.11597868256152623, "units": "s", "time": 1797464918.0774615, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 22, "units": "count", "time": 1797464918.0774717, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.0774815, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 5.769869125338922, "units": "tok/s", "time": 1797464918.077491, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 6.486003085970879, "units": "s", "time": 1797464918.0775018, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 14.799904451705515, "units": "s", "time": 1797464918.0775125, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.13196668834499423, "units": "s", "time": 1797464918.0775235, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 21, "units": "count", "time": 1797464918.0775335, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.077543, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 5.74328032166483, "units": "tok/s", "time": 1797464918.0775526, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 2.3243452915921807, "units": "s", "time": 1797464918.077564, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 10.306975744664669, "units": "s", "time": 1797464918.077575, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.1267084198900395, "units": "s", "time": 1797464918.077586, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 18, "units": "count", "time": 1797464918.0775967, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.0776062, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 7.955776944798449, "units": "tok/s", "time": 1797464918.077616, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 3.677357249893248, "units": "s", "time": 1797464918.0776267, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 10.306286959908903, "units": "s", "time": 1797464918.0776372, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.10522110650818499, "units": "s", "time": 1797464918.0776486, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 24, "units": "count", "time": 1797464918.0785494, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.07856, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 8.538477566393885, "units": "tok/s", "time": 1797464918.07857, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 5.31624454818666, "units": "s", "time": 1797464918.0785813, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 10.306057592853904, "units": "s", "time": 1797464918.0785918, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.07920338166138483, "units": "s", "time": 1797464918.0786028, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 27, "units": "count", "time": 1797464918.0786135, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.0786235, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 8.829758535708, "units": "tok/s", "time": 1797464918.0786326, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 3.6706109046936035, "units": "s", "time": 1797464918.0786443, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 9.196976675651968, "units": "s", "time": 1797464918.078655, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.08772009160251372, "units": "s", "time": 1797464918.0786657, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 19, "units": "count", "time": 1797464918.078676, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.0786855, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 9.024704848902553, "units": "tok/s", "time": 1797464918.078695, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 3.683719669468701, "units": "s", "time": 1797464918.0787063, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 9.177221157588065, "units": "s", "time": 1797464918.0787165, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.08719843631935498, "units": "s", "time": 1797464918.078727, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 23, "units": "count", "time": 1797464918.0787373, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.0787468, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 9.479993835395936, "units": "tok/s", "time": 1797464918.078756, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 2.9392053550109267, "units": "s", "time": 1797464918.0787668, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 8.437058787792921, "units": "s", "time": 1797464918.0799568, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.0872675148060634, "units": "s", "time": 1797464918.079967, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 34, "units": "count", "time": 1797464918.0799766, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.079985, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 11.615422206348779, "units": "tok/s", "time": 1797464918.079994, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 2.8186347419396043, "units": "s", "time": 1797464918.080004, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 8.322180365212262, "units": "s", "time": 1797464918.0800133, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.08735786703607393, "units": "s", "time": 1797464918.0800228, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 20, "units": "count", "time": 1797464918.0800316, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.0800402, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 10.093508709704292, "units": "tok/s", "time": 1797464918.0800488, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 1.9444317175075412, "units": "s", "time": 1797464918.080059, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 8.342003455385566, "units": "s", "time": 1797464918.0800683, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.10154875774409562, "units": "s", "time": 1797464918.0800776, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 20, "units": "count", "time": 1797464918.0800865, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.080095, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 10.069523520248595, "units": "tok/s", "time": 1797464918.0801034, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 2.308653887361288, "units": "s", "time": 1797464918.080113, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 29.23300583753735, "units": "s", "time": 1797464918.080122, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.42737066587581046, "units": "s", "time": 1797464918.0801322, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 17, "units": "count", "time": 1797464918.0801415, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.0801501, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 2.770840619338227, "units": "tok/s", "time": 1797464918.081311, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 3.6672799037769437, "units": "s", "time": 1797464918.081321, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 29.234293358400464, "units": "s", "time": 1797464918.0813305, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.4058256103908495, "units": "s", "time": 1797464918.0813403, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 18, "units": "count", "time": 1797464918.0813496, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.0813582, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 2.8049249897958397, "units": "tok/s", "time": 1797464918.0813665, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 5.058897950686514, "units": "s", "time": 1797464918.0813766, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 29.235856978222728, "units": "s", "time": 1797464918.0813856, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.3837612544053367, "units": "s", "time": 1797464918.081395, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 28, "units": "count", "time": 1797464918.081404, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.0814123, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 3.146820702691533, "units": "tok/s", "time": 1797464918.0814207, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 21.58939437009394, "units": "s", "time": 1797464918.0814304, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 30.381472108885646, "units": "s", "time": 1797464918.0814393, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.1395567895046302, "units": "s", "time": 1797464918.0814493, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 27, "units": "count", "time": 1797464918.0814579, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.0814667, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 2.995246565862926, "units": "tok/s", "time": 1797464918.081475, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 23.84664984140545, "units": "s", "time": 1797464918.0814846, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 33.973597154952586, "units": "s", "time": 1797464918.0814936, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.16074519545312912, "units": "s", "time": 1797464918.0815027, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 24, "units": "count", "time": 1797464918.0827622, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.082772, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 2.59024676129038, "units": "tok/s", "time": 1797464918.0827816, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 20.200742560438812, "units": "s", "time": 1797464918.0827925, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 28.995228643529117, "units": "s", "time": 1797464918.0828025, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.13959501719190961, "units": "s", "time": 1797464918.082813, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 24, "units": "count", "time": 1797464918.0828226, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.0828323, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 3.034982102810181, "units": "tok/s", "time": 1797464918.0828419, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 23.881718944758177, "units": "s", "time": 1797464918.082858, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 32.66015054658055, "units": "s", "time": 1797464918.0828686, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.13934018415591073, "units": "s", "time": 1797464918.0828793, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 20, "units": "count", "time": 1797464918.0828896, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.0828989, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 2.5719416045004917, "units": "tok/s", "time": 1797464918.0829082, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 22.970499631017447, "units": "s", "time": 1797464918.0829191, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 33.14266994316131, "units": "s", "time": 1797464918.0829291, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.16146302082768035, "units": "s", "time": 1797464918.0829394, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 18, "units": "count", "time": 1797464918.0829499, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.0829592, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 2.4741519057042645, "units": "tok/s", "time": 1797464918.0829685, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 2.369126847013831, "units": "s", "time": 1797464918.0829794, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 12.46409545559436, "units": "s", "time": 1797464918.0842273, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.1602375969615957, "units": "s", "time": 1797464918.084238, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 18, "units": "count", "time": 1797464918.0842483, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.0842583, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 6.578896983911919, "units": "tok/s", "time": 1797464918.0842679, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 5.247940879315138, "units": "s", "time": 1797464918.0842788, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 12.510516571812332, "units": "s", "time": 1797464918.0842886, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.1152789792459872, "units": "s", "time": 1797464918.0842996, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 34, "units": "count", "time": 1797464918.0843098, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.0843189, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 7.833409550873826, "units": "tok/s", "time": 1797464918.0843287, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 3.781313883140683, "units": "s", "time": 1797464918.0843396, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 12.415868662297726, "units": "s", "time": 1797464918.0843496, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.1370564250659848, "units": "s", "time": 1797464918.0843604, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 33, "units": "count", "time": 1797464918.0843706, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.08438, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 7.812582642288423, "units": "tok/s", "time": 1797464918.0843894, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 4.634151769801974, "units": "s", "time": 1797464918.0844, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 10.536901366896927, "units": "s", "time": 1797464918.08441, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.09369443804912624, "units": "s", "time": 1797464918.0844202, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 22, "units": "count", "time": 1797464918.0844302, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.0844398, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 8.161792258033316, "units": "tok/s", "time": 1797464918.0858352, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 5.045406898483634, "units": "s", "time": 1797464918.085846, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 10.579362537711859, "units": "s", "time": 1797464918.0858595, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.08784056570203531, "units": "s", "time": 1797464918.08587, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 26, "units": "count", "time": 1797464918.0858803, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.0858898, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 8.507128825501571, "units": "tok/s", "time": 1797464918.0858994, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 2.3087895987555385, "units": "s", "time": 1797464918.0859106, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 5.687027194537222, "units": "s", "time": 1797464918.085921, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.05362281898066165, "units": "s", "time": 1797464918.0859315, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 22, "units": "count", "time": 1797464918.0859418, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.085951, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 15.122136233603536, "units": "tok/s", "time": 1797464918.0859606, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 3.698916799388826, "units": "s", "time": 1797464918.0859714, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 5.640585927292705, "units": "s", "time": 1797464918.0859814, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.030820144887363152, "units": "s", "time": 1797464918.0859919, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 20, "units": "count", "time": 1797464918.086002, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.0860116, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 14.892069916629607, "units": "tok/s", "time": 1797464918.086021, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"ttfts": 2.2568608298897743, "units": "s", "time": 1797464918.086032, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"e2els": 3.7565329438075423, "units": "s", "time": 1797464918.086042, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"itl": 0.023804319268536, "units": "s", "time": 1797464918.0860524, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"input_tok": 18, "units": "count", "time": 1797464918.0872297, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"output_tok": 64, "units": "count", "time": 1797464918.0872383, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"request_rate": 21.82863859484393, "units": "tok/s", "time": 1797464918.0872471, "task": "train"}, "pipe": "data"}
+{"event": "data", "data": {"pass_summary": {"name": "img8", "start_time": 1797464786.3629813, "end_time": 1797464918.0872762, "completed": 64, "failed": 0, "duration_s": 131.72429487202317, "request_throughput": 0.4858632954701276, "output_throughput": 31.095250910088165, "total_throughput": 42.14104926804185, "mean_input_len": 22.734375, "mean_output_len": 64.0, "ttft_ms_mean": 6572.517994572991, "ttft_ms_p50": 4980.821242555976, "ttft_ms_p90": 16567.45135178793, "ttft_ms_p99": 26565.38368891924, "tpot_ms_mean": 156.63247598572593, "tpot_ms_p50": 122.9584496837878, "tpot_ms_p90": 392.5632361810477, "tpot_ms_p99": 433.3341853089985, "itl_ms_mean": 156.63247598572596, "itl_ms_p50": 24.451843928545713, "itl_ms_p90": 305.04349023103714, "itl_ms_p99": 1243.4223825857043, "e2el_ms_mean": 16440.363981673727, "e2el_ms_p50": 12487.306013703346, "e2el_ms_p90": 30377.241412829608, "e2el_ms_p99": 36385.167787149534, "itl_by_context": {"0-1024": {"itl_mean_ms": 156.63247598572596, "tokens": 4032}}}, "time": 1797464918.0888755, "task": "train"}, "pipe": "data"}
+{"event": "phase", "data": {"name": "finalize"}, "pipe": "data"}
+{"event": "end", "data": {"command": ["~/milabench_base/venv/homelab-serving/bin/voir", "--config", "~/milabench_base/extra/serving/voirconf-homelab-vllm-qwen35-9b-fp8.img8.0-23497f5916c12deef2122695629c5229.json", "~/work/milabench/benchmarks/serving/main.py", "--pass", "img8", "--served-model-name", "model", "--request-rate", "inf", "--dataset-name", "random", "--random-range-ratio", "0.0", "--ignore-eos", "--label", "homelab", "--backend", "openai-chat", "--endpoint", "/v1/chat/completions", "--ready-check-timeout-sec", "3600", "--custom-ensure-client-side-data", "--model", "RedHatAI/Qwen3.5-9B-FP8-dynamic", "--port", "8000"], "time": 1797464918.5039482, "return_code": 0}, "pipe": null}

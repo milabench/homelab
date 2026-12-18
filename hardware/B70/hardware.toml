@@ -1,0 +1,36 @@
+# Measured from the machine (lscpu, /proc/meminfo, xpu-smi discovery, lsblk) except where a figure says it is
+# Intel's. Two cards: most deployments use one (as on GB10); a model too large for one card runs on both (vLLM
+# tensor parallel 2, llama.cpp layer split), which its run records.
+
+name = "Xeon W workstation with 2 × Intel Arc Pro B70"
+short = "B70"
+status = "measured"                         # measured | planned
+unified_memory = false                      # each card has its own 32 GB; peak memory is the card's
+# its runs: runs/B70/<run>/
+
+[chip]
+name = "Intel Arc Pro B70 (Battlemage), × 2"
+gpu = "32 Xe2 cores (256 EUs) per card, 32 GB GDDR6 per card"
+cpu = "Intel Xeon w9-3475X, 36 cores, 72 threads, up to 4.8 GHz"
+ai_compute = "XMX matrix engines (INT8, FP16, BF16); no FP8 compute: FP8 weights are converted on the fly"
+low_precision = ["BF16", "FP16", "INT8"]   # formats with hardware support
+
+[memory]
+size_gb = 32                                 # per card (2 cards: 64 GB of GPU memory); 128 GB system memory
+kind = "GDDR6 on each card; 128 GB DDR5 system memory (125.3 GiB MemTotal)"
+bandwidth_gbs = 608                          # per card, Intel's figure (256-bit, 19 Gb/s); decode speed is bound by it
+usable_gib = 31.9                            # per card, as xpu-smi reports it (32656 MiB)
+
+[system]
+storage = "4 TB NVMe (Samsung 9100 PRO) + 3.5 TB SATA SSD"
+network = "10 GbE"
+power = "not measured: the cards' power reads 0 W through xpu-smi, so the energy figures are missing"
+
+[software]                                   # at export time (2026-12); each benchmark's .data records its own
+os = "Ubuntu 24.04.3 LTS (kernel 7.0.0-38-generic)"
+driver = "Intel GPU driver 1.17.39395, Level Zero 1.32.0"
+torch = "2.15.0+xpu"
+vllm = "0.35.0 (XPU build, homelab-serving venv)"
+llama_cpp = "b13007 SYCL prebuilt release with the oneAPI 2026.2 runtime"
+comfyui = "v0.37.0, torch 2.15 XPU"
+containers = "podman 4.9.3 (the NVIDIA container images of some entries do not run here)"

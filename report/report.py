@@ -179,6 +179,13 @@ def describe(cfg: dict) -> dict:
         out["engine"] = "vLLM-Omni"
         out["workload"] = "image editing"
         out["metric"] = "edits/s"
+    # one deployment over several GPUs: vLLM tensor parallel (weights split) / data parallel (copies), llama.cpp's
+    # layer split over the GPUs its --device lists
+    tp, dp = int(server.get("--tensor-parallel-size", 1)), int(server.get("--data-parallel-size", 1))
+    if tp * dp > 1:
+        out.update(gpus=tp * dp, tensor_parallel=tp)
+    elif len(devices := str(server.get("--device", "")).split(",")) > 1:
+        out["gpus"] = len(devices)
     return out
 
 

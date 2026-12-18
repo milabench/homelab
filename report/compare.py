@@ -55,13 +55,17 @@ def load_run(run_dir: str) -> dict:
         single = p.get("single") or p.get("conc1")
         effs = [r.get("output_tokens_per_joule") for r in p.values() if r.get("output_tokens_per_joule")]
         b = board.get(m["bench"], {})
+        what = m.get("what") or {}
         gib = rh.weights_gib(m, run_dir)
+        if gib and what.get("tensor_parallel", 1) > 1:  # vLLM reports one GPU's share of the weights
+            gib *= what["tensor_parallel"]
         d = {"bench": m["bench"], "name": rh.board_name(m["bench"]) if hasattr(rh, "board_name") else
              m["bench"].replace("homelab-", "").replace("vllm-", "").replace("llamacpp-", "llama.cpp "),
              "base": base_model(m), "stack": stack_of(m), "precision": (m.get("what") or {}).get("precision") or "",
              "speed": rh.per_user(single), "ttft": (single or {}).get("ttft_ms_p50"),
              "c8": (p.get("conc8") or {}).get("output_throughput"), "c32": (p.get("conc32") or {}).get("output_throughput"),
-             "quality": b.get("quality"), "eff": max(effs) if effs else None, "mem": gib}
+             "quality": b.get("quality"), "eff": max(effs) if effs else None, "mem": gib,
+             "gpus": what.get("gpus") or 1}
         if any(d[k] is not None for k, *_ in METRICS):
             out[m["bench"]] = d
     return {"run": os.path.basename(os.path.normpath(run_dir)), "deployments": out, "unsupported": quarantine,
@@ -88,6 +92,11 @@ def load_hardware(hardware: str | None = None, runs: str | None = None) -> list[
         m["data"] = {"run": names[-1] if len(names) == 1 else f"{len(names)} runs, latest {names[-1]}",
                      "deployments": deployments, "unsupported": unsupported}
     return out
+
+
+def cards(d: dict, sep: str = "") -> str:
+    """"2 GPUs" for a deployment that ran on more than one GPU of its machine, else nothing"""
+    return f"{sep}{d['gpus']} GPUs" if d.get("gpus", 1) > 1 else ""
 
 
 def fmt(v, digits):
@@ -145,7 +154,9 @@ def hardware_page(machines: list[dict]) -> str:
     h = [rh.VEGA, "<p class=intro>The same configs on every machine: the same models, engines, precisions and client passes, "
          "so a deployment's numbers compare directly from one machine to the next. A deployment only one machine can "
          "run (NVFP4 needs Blackwell, for one) has no comparison. Add a machine: <code>hardware/&lt;id&gt;/hardware.toml"
-         "</code>, its runs exported to <code>runs/</code> (see the README).</p>",
+         "</code>, its runs exported to <code>runs/</code> (see the README). A deployment too large for one GPU of a "
+         "machine with several runs on more of them (vLLM tensor parallel, llama.cpp layer split): its machine says how "
+         "many, and its weights are the whole model's.</p>",
          "<h2>Specifications</h2>", specs_table(machines)]
     if len(measured) < 2:
         planned = [m["short"] for m in machines if not m["data"]]
@@ -160,7 +171,7 @@ def hardware_page(machines: list[dict]) -> str:
     charts, rows = [], []
     for key, label, unit, digits, up in METRICS[:4] + METRICS[5:6]:
         data = [{"model": m["data"]["deployments"][b]["name"], "machine": m["short"], key: m["data"]["deployments"][b][key],
-                 "precision": m["data"]["deployments"][b]["precision"]}
+                 "precision": m["data"]["deployments"][b]["precision"] + cards(m["data"]["deployments"][b], " · ")}
                 for b in shared for m in measured if m["data"]["deployments"][b][key] is not None]
         if data:
             charts.append(chart(f"hw-{key}", f"{label}", data, key, unit, "model", "machine", offset=True))
@@ -174,7 +185,8 @@ def hardware_page(machines: list[dict]) -> str:
             for key, _, _, digits, up in METRICS:
                 ratio = (f" <span class=sub>×{d[key] / r0[key]:.2f}</span>" if i and d[key] and r0[key] else "")
                 cells.append(f"<td>{fmt(d[key], digits)}{ratio}</td>")
-            rows.append(f"<tr><td class=model>{esc(d['name']) if not i else ''}</td><td class=left>{esc(m['short'])}</td>"
+            rows.append(f"<tr><td class=model>{esc(d['name']) if not i else ''}</td><td class=left>{esc(m['short'])}"
+                        f"{'<span class=desc>' + cards(d) + '</span>' if d.get('gpus', 1) > 1 else ''}</td>"
                         + "".join(cells) + "</tr>")
     h.append("<h2>Comparison</h2>" + "".join(charts))
     h.append(f"<details class=tables><summary><h2>Tables</h2> every shared deployment, ratios against {esc(ref['short'])}"

@@ -1,0 +1,9 @@
+{
+ "layout": "one entry per deployment",
+ "migrated": {
+  "homelab-vlm-gemma4-e2b-bf16": "homelab-vllm-gemma4-e2b-bf16",
+  "homelab-vlm-gemma4-e4b-bf16": "homelab-vllm-gemma4-e4b-bf16",
+  "homelab-vlm-minicpmv47-35b-a3b-int4": "homelab-vllm-minicpmv47-35b-a3b-int4",
+  "homelab-vlm-qwen35-9b-fp8": "homelab-vllm-qwen35-9b-fp8"
+ }
+}
