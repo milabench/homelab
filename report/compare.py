@@ -66,7 +66,13 @@ def load_run(run_dir: str) -> dict:
              "speed": rh.per_user(single), "ttft": (single or {}).get("ttft_ms_p50"),
              "c8": (p.get("conc8") or {}).get("output_throughput"), "c32": (p.get("conc32") or {}).get("output_throughput"),
              "quality": b.get("quality"), "eff": max(effs) if effs else None, "mem": gib,
-             "gpus": what.get("gpus") or 1}
+             "gpus": what.get("gpus") or 1,
+             # 1 user's output tok/s and inter-token time: the median time per output token (TPOT; not the gap between
+             # streamed chunks, ~0 when llama.cpp streams a speculative draft's tokens back to back), and the best
+             # output tok/s of the serving passes
+             "c1": (single or {}).get("output_throughput"), "itt": (single or {}).get("tpot_ms_p50"),
+             "peak": max((r["output_throughput"] for k, r in p.items() if (k == "single" or k.startswith("conc"))
+                          and r.get("output_throughput")), default=None)}
         if any(d[k] is not None for k, *_ in METRICS):
             out[m["bench"]] = d
     return {"run": os.path.basename(os.path.normpath(run_dir)), "deployments": out, "unsupported": quarantine,
@@ -150,56 +156,129 @@ def chart(cid: str, title: str, data: list[dict], metric: str, unit: str, group:
     return (rh.figure(cid, title) + rh.UC_JS.replace("__SPECS__", json.dumps({cid: spec}).replace("</", "<\\/")))
 
 
-def line_chart(cid: str, title: str, data: list[dict], metric: str, unit: str, order: list[str], machines: list[str]) -> str:
-    """A line per machine over the deployments (x, in the order given: fastest first), y = `metric` on a log scale, so
-    the gap between two lines is the ratio between the machines wherever it sits."""
-    spec = {"data": {"values": data}, "height": 260,
+SERIES = ["SERIES0", "SERIES1", "SERIES2", "SERIES3"]
+SHAPES = ["circle", "square", "triangle-up", "diamond"]
+
+
+def vega(cid: str, caption: str, spec: dict) -> str:
+    return rh.figure(cid, caption) + rh.UC_JS.replace("__SPECS__", json.dumps({cid: spec}).replace("</", "<\\/"))
+
+
+def machine_scale(names: list[str]) -> dict:
+    return {"domain": names, "range": SERIES[:len(names)]}
+
+
+def geomean(xs: list[float]) -> float:
+    return math.exp(sum(map(math.log, xs)) / len(xs))
+
+
+def speed_chart(cid: str, measured: list[dict], shared: list[str]) -> str:
+    """Output tok/s at 1, 8 and 32 users in one chart: the deployments on x, best first on the reference machine at 1
+    user; a colour per machine, a dash and a symbol per load. A deployment with no number at a load breaks its line."""
+    ref, names = measured[0], [m["short"] for m in measured]
+    loads = [("c1", "1 user"), ("c8", "8 users"), ("c32", "32 users")]
+    both = [b for b in shared if all(m["data"]["deployments"][b]["c1"] for m in measured)]
+    both.sort(key=lambda b: -ref["data"]["deployments"][b]["c1"])
+    data = []
+    for m in measured:
+        for key, label in loads:
+            seg = 0  # a line per run of deployments with a number: a gap starts a new segment
+            for b in both:
+                d = m["data"]["deployments"][b]
+                if not d[key]:
+                    seg += 1
+                    continue
+                data.append({"model": d["name"], "machine": m["short"], "load": label, "tok/s": d[key],
+                             "seg": f"{m['short']} {label} {seg}", "precision": d["precision"] + cards(d, " · ")})
+    if not data:
+        return ""
+    order = [ref["data"]["deployments"][b]["name"] for b in both]
+    labels = [label for _, label in loads]
+    spec = {"data": {"values": data}, "height": 320,
             "encoding": {"x": {"field": "model", "type": "nominal", "title": None, "sort": order,
                                "axis": {"labelAngle": -90, "labelLimit": 200, "labelFontSize": 9, "labelPadding": 3}},
-                         "y": {"field": metric, "type": "quantitative", "title": f"{title} ({unit})",
-                               "scale": {"type": "log", "nice": False, "zero": False}, "axis": {"grid": True}},
-                         "color": {"field": "machine", "type": "nominal", "title": None, "legend": {"orient": "top"},
-                                   "scale": {"domain": machines,
-                                             "range": ["SERIES0", "SERIES1", "SERIES2", "SERIES3"][:len(machines)]}},
-                         "tooltip": [{"field": "model", "title": "deployment"}, {"field": "machine"},
-                                     {"field": "precision"}, {"field": metric, "format": ",.1f", "title": f"{title} {unit}"}]},
-            "layer": [{"mark": {"type": "line", "strokeWidth": 1.5, "interpolate": "linear"}},
-                      {"mark": {"type": "point", "filled": True, "size": 28}}]}
-    return (rh.figure(cid, title) + rh.UC_JS.replace("__SPECS__", json.dumps({cid: spec}).replace("</", "<\\/")))
+                         "y": {"field": "tok/s", "type": "quantitative", "title": "output tok/s",
+                               "scale": {"type": "log", "nice": False}, "axis": {"grid": True}},
+                         "color": {"field": "machine", "type": "nominal", "title": None, "scale": machine_scale(names),
+                                   "legend": {"orient": "top"}},
+                         "strokeDash": {"field": "load", "type": "nominal", "title": None, "legend": {"orient": "top"},
+                                        "scale": {"domain": labels, "range": [[1, 0], [5, 3], [1, 2]]}},
+                         "shape": {"field": "load", "type": "nominal", "title": None, "legend": None,
+                                   "scale": {"domain": labels, "range": SHAPES[:3]}},
+                         "detail": {"field": "seg"},
+                         "tooltip": [{"field": "model", "title": "deployment"}, {"field": "machine"}, {"field": "load"},
+                                     {"field": "precision"}, {"field": "tok/s", "format": ",.1f"}]},
+            "layer": [{"mark": {"type": "line", "strokeWidth": 1.4}},
+                      {"mark": {"type": "point", "filled": True, "size": 26}}]}
+    return vega(cid, f"Output tok/s at 1, 8 and 32 users, sorted by {ref['short']} at 1 user", spec)
 
 
-def summary_chart(cid: str, measured: list[dict], shared: list[str]) -> str:
-    """Speed | Efficiency: each machine against the reference (the first), the geometric mean of its ratio over the
-    deployments both have the number for; n is how many."""
-    ref, rows = measured[0], []
-    for key, label in (("speed", "Speed (1 user tok/s)"), ("eff", "Efficiency (tok/J)")):
+# the summary's terms: (key, label, higher is better)
+SCORE = [("peak", "tok/s", True), ("itt", "1/ITT", False), ("eff", "tok/J", True)]
+
+
+def score_chart(cid: str, measured: list[dict], shared: list[str]) -> tuple[str, list[str]]:
+    """Each machine against the reference (the first): per term, the geometric mean of its ratio over the deployments
+    every machine has the term for (ITT inverted: shorter is better); the score is the geometric mean of the terms.
+    Returns the chart and the terms no deployment has on every machine (left out of the score)."""
+    ref, names, rows, missing = measured[0], [m["short"] for m in measured], [], []
+    terms = {}
+    for key, label, up in SCORE:
+        both = [b for b in shared if all(m["data"]["deployments"][b][key] for m in measured)]
+        if not both:
+            missing.append(label)
+            continue
         for m in measured:
-            ratios = [m["data"]["deployments"][b][key] / ref["data"]["deployments"][b][key] for b in shared
-                      if m["data"]["deployments"][b][key] and ref["data"]["deployments"][b][key]]
-            if ratios:
-                g = math.exp(sum(map(math.log, ratios)) / len(ratios))
-                rows.append({"metric": label, "machine": m["short"], "ratio": g, "n": len(ratios),
-                             "text": f"×{g:.2f}  (n={len(ratios)})"})
-    if not rows:
-        return ""
+            r = [(m["data"]["deployments"][b][key] / ref["data"]["deployments"][b][key]) ** (1 if up else -1) for b in both]
+            terms.setdefault(m["short"], []).append(geomean(r))
+            rows.append({"machine": m["short"], "term": label, "ratio": geomean(r), "n": len(both)})
+    if not terms:
+        return "", missing
+    for m in names:
+        rows.append({"machine": m, "term": "score", "ratio": geomean(terms[m]), "n": None})
+    order = [label for _, label, _ in SCORE if label not in missing] + ["score"]
+    for r in rows:
+        r["text"] = f"×{r['ratio']:.2f}"
+    spec = {"data": {"values": rows}, "height": 240, "width": {"step": 30 * len(order)},
+            "encoding": {"x": {"field": "machine", "type": "nominal", "title": None, "sort": names,
+                               "axis": {"labelAngle": 0, "labelFontSize": 12, "labelFontWeight": 600}},
+                         "xOffset": {"field": "term", "sort": order},
+                         "y": {"field": "ratio", "type": "quantitative", "title": f"× {ref['short']} (geometric mean)",
+                               "scale": {"domainMin": 0}},
+                         "color": {"field": "term", "type": "nominal", "title": None, "legend": {"orient": "top"},
+                                   "scale": {"domain": order, "range": SERIES[:len(order) - 1] + ["MUTED"]}},
+                         "tooltip": [{"field": "machine"}, {"field": "term"}, {"field": "ratio", "format": ".2f"},
+                                     {"field": "n", "title": "deployments"}]},
+            "layer": [{"mark": {"type": "bar", "cornerRadiusEnd": 2}},
+                      {"mark": {"type": "text", "dy": -6, "fontSize": 10, "color": "TEXT"},
+                       "encoding": {"text": {"field": "text"}}}],
+            "autosize": {"type": "pad"}}
+    return vega(cid, f"Score: geometric mean of tok/s, 1/ITT and tok/J, against {ref['short']}", spec), missing
+
+
+def scatter_chart(cid: str, measured: list[dict], shared: list[str], ykey: str, ylabel: str) -> str:
+    """Peak output tok/s (x) against another number (y), both on log scales: a point per deployment and machine, a
+    colour and a symbol per machine."""
     names = [m["short"] for m in measured]
-    bar = {"mark": {"type": "bar", "cornerRadiusEnd": 2, "height": {"band": 0.7}},
-           "encoding": {"color": {"field": "machine", "type": "nominal", "legend": None,
-                                  "scale": {"domain": names, "range": ["SERIES0", "SERIES1", "SERIES2", "SERIES3"][:len(names)]}}}}
-    text = {"mark": {"type": "text", "align": "left", "dx": 4, "color": "TEXT", "fontSize": 10.5},
-            "encoding": {"text": {"field": "text"}}}
-    spec = {"data": {"values": rows},
-            "facet": {"column": {"field": "metric", "type": "nominal", "title": None, "sort": None,
-                                 "header": {"labelFontSize": 12, "labelFontWeight": 600, "labelColor": "TEXT"}}},
-            "spec": {"width": 300, "height": {"step": 26},
-                     "encoding": {"y": {"field": "machine", "type": "nominal", "title": None, "sort": names},
-                                  "x": {"field": "ratio", "type": "quantitative", "title": f"× {ref['short']} (geometric mean)",
-                                        "scale": {"domainMin": 0}},
-                                  "tooltip": [{"field": "machine"}, {"field": "ratio", "format": ".2f"}, {"field": "n"}]},
-                     "layer": [bar, text]},
-            "resolve": {"scale": {"x": "independent"}}, "autosize": {"type": "pad"}}
-    return (rh.figure(cid, f"Summary: every machine against {ref['short']}") +
-            rh.UC_JS.replace("__SPECS__", json.dumps({cid: spec}).replace("</", "<\\/")))
+    data = [{"model": d["name"], "machine": m["short"], "peak": d["peak"], ykey: d[ykey],
+             "precision": d["precision"] + cards(d, " · ")}
+            for b in shared for m in measured for d in [m["data"]["deployments"][b]] if d["peak"] and d[ykey]]
+    if not data:
+        return ""
+    spec = {"data": {"values": data}, "height": 320,
+            "mark": {"type": "point", "filled": True, "size": 46, "opacity": 0.85},
+            "encoding": {"x": {"field": "peak", "type": "quantitative", "title": "peak output tok/s",
+                               "scale": {"type": "log", "nice": False}, "axis": {"grid": True}},
+                         "y": {"field": ykey, "type": "quantitative", "title": ylabel,
+                               "scale": {"type": "log", "nice": False}, "axis": {"grid": True}},
+                         "color": {"field": "machine", "type": "nominal", "title": None, "scale": machine_scale(names),
+                                   "legend": {"orient": "top"}},
+                         "shape": {"field": "machine", "type": "nominal", "title": None,
+                                   "scale": {"domain": names, "range": SHAPES[:len(names)]}},
+                         "tooltip": [{"field": "model", "title": "deployment"}, {"field": "machine"}, {"field": "precision"},
+                                     {"field": "peak", "format": ",.1f", "title": "peak tok/s"},
+                                     {"field": ykey, "format": ",.2f", "title": ylabel}]}}
+    return vega(cid, f"Speed vs {ylabel.split(' (')[0]}", spec)
 
 
 DRAFTERS = [("dflash", "DFlash"), ("dspark", "DSpark"), ("eagle", "EAGLE"), ("standalone", "draft model"), ("mtp", "MTP")]
@@ -328,20 +407,8 @@ def hardware_page(machines: list[dict]) -> str:
     if not shared:
         h.append("<h2>Comparison</h2><p class=sub>No deployment measured on every machine yet.</p>")
         return "\n".join(h)
-    charts, rows = [], []
-    ref = measured[0]
-    names = [m["short"] for m in measured]
-    for key, label, unit, digits, up in METRICS[:4] + METRICS[5:6]:
-        # the deployments every machine has this number for, sorted by the reference machine's: best first (highest
-        # throughput, lowest TTFT)
-        both = [b for b in shared if all(m["data"]["deployments"][b][key] for m in measured)]
-        both.sort(key=lambda b: ref["data"]["deployments"][b][key], reverse=up)
-        data = [{"model": m["data"]["deployments"][b]["name"], "machine": m["short"], key: m["data"]["deployments"][b][key],
-                 "precision": m["data"]["deployments"][b]["precision"] + cards(m["data"]["deployments"][b], " · ")}
-                for b in both for m in measured]
-        if data:
-            order = list(dict.fromkeys(ref["data"]["deployments"][b]["name"] for b in both))
-            charts.append(line_chart(f"hw-{key}", f"{label}, sorted by {ref['short']}", data, key, unit, order, names))
+    rows, ref = [], measured[0]
+    score, missing = score_chart("hw-score", measured, shared)
     head = "".join(f"<th>{esc(label)} <span class=unit>{esc(unit)}</span></th>" for _, label, unit, *_ in METRICS)
     for b in shared:
         for i, m in enumerate(measured):
@@ -354,8 +421,17 @@ def hardware_page(machines: list[dict]) -> str:
             rows.append(f"<tr><td class=model>{esc(d['name']) if not i else ''}</td><td class=left>{esc(m['short'])}"
                         f"{'<span class=desc>' + cards(d) + '</span>' if d.get('gpus', 1) > 1 else ''}</td>"
                         + "".join(cells) + "</tr>")
-    h.append("<h2>Summary</h2>" + summary_chart("hw-summary", measured, shared))
-    h.append("<h2>Comparison</h2>" + "".join(charts))
+    h.append("<h2>Summary</h2><p class=sub>Speed is the best output tok/s of a deployment's serving passes (1, 8 or 32 "
+             "users); ITT, the inter-token time, is the median time per output token for one user (TPOT); efficiency "
+             "is output tokens per joule of GPU energy. Each term is the geometric mean, over the deployments every "
+             "machine measured, of the ratio to " + esc(ref["short"]) + "; the score is the geometric mean of the terms"
+             + (f" ({esc(', '.join(missing))}: not measured on every machine yet, left out)" if missing else "")
+             + ".</p>" + score)
+    h.append("<h2>Speed</h2>" + speed_chart("hw-speed", measured, shared))
+    h.append("<h2>Speed vs latency and efficiency</h2>"
+             + scatter_chart("hw-ttft", measured, shared, "ttft", "TTFT, 1 user (ms)")
+             + scatter_chart("hw-itt", measured, shared, "itt", "ITT, 1 user (ms per token)")
+             + scatter_chart("hw-eff", measured, shared, "eff", "efficiency (tok/J)"))
     h.append(f"<details class=tables><summary><h2>Tables</h2> every shared deployment, ratios against {esc(ref['short'])}"
              f"</summary><div class=wrap><table class=uc><tr><th class=model>deployment</th><th>machine</th>{head}</tr>"
              + "".join(rows) + "</table></div></details>")
