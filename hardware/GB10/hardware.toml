@@ -1,5 +1,5 @@
 # One folder per machine the homelab suite runs on: hardware/<id>/hardware.toml.
-# build_site.py reads every one for the Hardware page (the specs side by side) and, for the machines with runs,
+# build_site.py reads every one for the Hardware pages (the specs side by side) and, for the machines with runs,
 # compares the same deployments across machines. Measured from this machine (nvidia-smi, lscpu, /proc/meminfo).
 
 name = "Dell Pro Max with GB10"

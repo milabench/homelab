@@ -572,3 +572,157 @@ def stacks_page(machines: list[dict]) -> str:
         h.append("<div class=note>SGLang: configured (<code>homelab-sglang-*</code> in <code>configs/homelab/text.yaml</code>) "
                  "but not measured yet: it needs its own environment, which milabench does not install yet.</div>")
     return "\n".join(h) if any_group or len(h) > 1 else ""
+
+
+# --- the other domains: the same benchmark on each machine ----------------------------------------------------------
+
+LLM_FAMILIES = ("vllm", "llamacpp", "sglang", "tp", "llm")
+
+
+def family(bench: str) -> str:
+    return re.sub(r"^homelab-([a-z]+).*", r"\1", bench)
+
+
+def domain_of(r: dict) -> str | None:
+    """The site section a non-LLM-serving row belongs to (None: the LLM serving pages)"""
+    uc, fam = rh.use_case(r), family(r["bench"])
+    if uc in ("ocr", "tts", "embed", "finetune"):
+        return uc
+    if uc in ("3d", "upscale", "edit") or fam in ("comfyui", "omni"):
+        return "generation"
+    if fam == "asr":
+        return "stt"
+    return None
+
+
+def _rate(r):
+    return r.get("rate_median") or r.get("rate_mean")
+
+
+# domain: (speed of a row, its unit, efficiency of a row (None: speed per W of mean GPU power), its unit)
+DOMAINS = {
+    "generation": (_rate, "generations/s", None, "generations/s per W"),
+    "ocr": (lambda r: r.get("pages_per_min"), "pages/min", None, "pages/min per W"),
+    "tts": (lambda r: r.get("tts.x_realtime"), "× real time", None, "× real time per W"),
+    "stt": (_rate, "audio samples/s", None, "samples/s per W"),
+    "embed": (lambda r: r.get("docs_per_s"), "docs/s", None, "docs/s per W"),
+    "finetune": (lambda r: r.get("ft.train_tokens_per_s"), "training tok/s", lambda r: r.get("ft.tokens_per_joule"),
+                 "tok/J"),
+}
+
+
+def domain_rows(m: dict, domain: str) -> dict:
+    """bench (with its pass) -> {speed, eff, unit}: a machine's benchmarks of the domain, each from the newest run
+    that measured it"""
+    speed, unit, eff, _ = DOMAINS[domain]
+    out = {}
+    for run in m["per_run"]:  # oldest first
+        for r in run["rows"]:
+            if r.get("status", "ok") != "ok" or domain_of(r) != domain or not speed(r):
+                continue
+            e = eff(r) if eff else (speed(r) / r["power_mean_w"] if r.get("power_mean_w") else None)
+            out[r["bench"]] = {"speed": speed(r), "eff": e, "unit": r.get("rate_metric") or unit,
+                               "name": r["bench"].removeprefix("homelab-")}
+    return out
+
+
+def domain_section(machines: list[dict], domain: str, title: str) -> str:
+    """domain_page as a section of another page: under an <h2> of its title, its headings one level down"""
+    body = domain_page(machines, domain, title, intro=False)
+    return f"<h2>{esc(title)}</h2>" + body.replace("<h2>", "<h3>").replace("</h2>", "</h3>")
+
+
+def domain_page(machines: list[dict], domain: str, title: str, intro: bool = True) -> str:
+    """The same benchmarks of one domain on every machine: a score per machine, each benchmark's speed against the
+    reference machine, the numbers."""
+    _, unit, _, eff_unit = DOMAINS[domain]
+    measured = [m for m in machines if m["data"]]
+    data = {m["short"]: domain_rows(m, domain) for m in measured}
+    have = [m for m in measured if data[m["short"]]]
+    h = [rh.VEGA, f"<p class=intro>The same {esc(title)} benchmarks on every machine: the same models, settings and "
+         "inputs. Speed is each benchmark's own throughput; efficiency is that speed per watt of mean GPU power over "
+         "the run (fine tuning: training tokens per joule). The machines' specifications are on the "
+         "<a href='llm-hardware.html'>LLM › Hardware</a> page.</p>"] if intro else []
+    if len(have) < 2:
+        h.append("<p class=sub>Only " + esc(" and ".join(m["short"] for m in have) or "no machine")
+                 + f" has {esc(title)} results so far: the comparison appears once a second machine runs them.</p>")
+        return "\n".join(h)
+    ref, names = have[0]["short"], [m["short"] for m in have]
+    shared = sorted(set.intersection(*(set(data[n]) for n in names)))
+    if not shared:
+        h.append(f"<p class=sub>No {esc(title)} benchmark measured on every machine yet.</p>")
+        return "\n".join(h)
+    # the summary: speed and efficiency, each machine against the reference
+    rows, terms, missing = [], {}, []
+    for key, label in (("speed", "speed"), ("eff", "efficiency")):
+        both = [b for b in shared if all(data[n][b][key] for n in names)]
+        if not both:
+            missing.append(label)
+            continue
+        for n in names:
+            g = geomean([data[n][b][key] / data[ref][b][key] for b in both])
+            terms.setdefault(n, []).append(g)
+            rows.append({"machine": n, "term": label, "ratio": g, "n": len(both)})
+    for n in names:
+        rows.append({"machine": n, "term": "score", "ratio": geomean(terms[n]), "n": None})
+    for r in rows:
+        r["text"] = f"×{r['ratio']:.2f}"
+    order = [t for t in ("speed", "efficiency") if t not in missing] + ["score"]
+    spec = {"data": {"values": rows}, "height": 220,
+            "encoding": {"x": {"field": "machine", "type": "nominal", "title": None, "sort": names,
+                               "axis": {"labelAngle": 0, "labelFontSize": 12, "labelFontWeight": 600}},
+                         "xOffset": {"field": "term", "sort": order},
+                         "y": {"field": "ratio", "type": "quantitative", "title": f"× {ref} (geometric mean)",
+                               "scale": {"domainMin": 0}},
+                         "color": {"field": "term", "type": "nominal", "title": None, "legend": {"orient": "top"},
+                                   "scale": {"domain": order, "range": SERIES[:len(order) - 1] + ["MUTED"]}},
+                         "tooltip": [{"field": "machine"}, {"field": "term"}, {"field": "ratio", "format": ".2f"},
+                                     {"field": "n", "title": "benchmarks"}]},
+            "layer": [{"mark": {"type": "bar", "cornerRadiusEnd": 2}},
+                      {"mark": {"type": "text", "dy": -6, "fontSize": 10, "color": "TEXT"},
+                       "encoding": {"text": {"field": "text"}}}]}
+    h.append("<h2>Summary</h2><p class=sub>Each term is the geometric mean, over the benchmarks every machine ran, of "
+             f"the ratio to {esc(ref)}; the score is the geometric mean of the terms"
+             + (f" ({esc(', '.join(missing))}: not measured on every machine yet, left out)" if missing else "")
+             + ".</p>" + vega(f"dom-{domain}-score", f"Score: speed and efficiency against {ref}", spec))
+    # each benchmark's speed against the reference: the units differ from one benchmark to the next
+    pts = [{"bench": data[n][b]["name"], "machine": n, "ratio": data[n][b]["speed"] / data[ref][b]["speed"],
+            "speed": data[n][b]["speed"], "unit": data[n][b]["unit"]} for b in shared for n in names]
+    others = [n for n in names if n != ref]
+    order_b = sorted(shared, key=lambda b: -data[others[0]][b]["speed"] / data[ref][b]["speed"])
+    spec = {"data": {"values": pts}, "height": 260,
+            "mark": {"type": "point", "filled": True, "size": 50, "opacity": 0.9},
+            "encoding": {"x": {"field": "bench", "type": "nominal", "title": None,
+                               "sort": [data[ref][b]["name"] for b in order_b],
+                               "axis": {"labelAngle": -90, "labelLimit": 220, "labelFontSize": 9, "labelPadding": 3}},
+                         "y": {"field": "ratio", "type": "quantitative", "title": f"speed, × {ref}",
+                               "scale": {"type": "log", "nice": False}, "axis": {"grid": True, "tickCount": 10}},
+                         "color": {"field": "machine", "type": "nominal", "title": None, "scale": machine_scale(names),
+                                   "legend": {"orient": "top"}},
+                         "shape": {"field": "machine", "type": "nominal", "title": None,
+                                   "scale": {"domain": names, "range": SHAPES[:len(names)]}},
+                         "tooltip": [{"field": "bench", "title": "benchmark"}, {"field": "machine"},
+                                     {"field": "speed", "format": ",.3f"}, {"field": "unit"},
+                                     {"field": "ratio", "format": ".2f", "title": f"× {ref}"}]}}
+    h.append("<h2>Speed</h2>" + vega(f"dom-{domain}-speed", f"Each benchmark's speed against {ref}, "
+                                     f"sorted by {others[0]}", spec))
+    head = "".join(f"<th>{esc(n)} <span class=unit>speed</span></th>" for n in names) + "".join(
+        f"<th>{esc(n)} <span class=unit>{esc(eff_unit)}</span></th>" for n in names)
+    trs = []
+    for b in order_b:
+        cells = []
+        for n in names:
+            d = data[n][b]
+            ratio = f" <span class=sub>×{d['speed'] / data[ref][b]['speed']:.2f}</span>" if n != ref else ""
+            cells.append(f"<td>{fmt(d['speed'], 3)}{ratio}</td>")
+        cells += [f"<td>{fmt(data[n][b]['eff'], 4)}</td>" for n in names]
+        trs.append(f"<tr><td class=model>{esc(data[ref][b]['name'])}</td><td class=left>{esc(data[ref][b]['unit'])}</td>"
+                   + "".join(cells) + "</tr>")
+    h.append(f"<details class=tables><summary><h2>Tables</h2> every shared benchmark, ratios against {esc(ref)}"
+             f"</summary><div class=wrap><table class=uc><tr><th class=model>benchmark</th><th>unit</th>{head}</tr>"
+             + "".join(trs) + "</table></div></details>")
+    only = {n: sorted(set(data[n]) - set(shared)) for n in names}
+    if any(only.values()):
+        h.append("<p class=sub>Measured on one machine only: " + "; ".join(
+            f"{esc(n)} {len(v)}" for n, v in only.items() if v) + ".</p>")
+    return "\n".join(h)

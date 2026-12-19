@@ -44,7 +44,7 @@ recorded in `report/stack.json`. A machine can have any number of runs.
 
 - **The pages show each machine's latest results:** for each benchmark, the newest run that measured it (`make
   site` builds them from a merged view of the machine's runs; nothing is copied). Older results stay in their run.
-- **The Serving Stacks page compares the runs:** a deployment measured in two runs of a machine shows each run's
+- **LLM › Serving Stacks compares the runs:** a deployment measured in two runs of a machine shows each run's
   numbers, labelled with its software.
 - **Start a new run** (`RUN_NAME=...`, or no `RESUME`) for a new batch of models or a new stack version. **Resume a
   run** (`RESUME=<run>`) only to redo its own failed passes, on the same software.
@@ -109,7 +109,7 @@ The build stops if a listed benchmark has no results.
    Blackwell, for example). On a machine nodemon can't read the GPU of (it reads NVIDIA's only, for now), energy
    comes from the benchmarks' own GPU samples (power × time), which is rougher.
 3. On that machine, `make refresh MACHINE=<id> SRC=$MILABENCH_BASE/runs/<run>`. The run lands in
-   `runs/<id>/<run>/`. Set `status = "measured"` and run `make site`: the Hardware page compares the deployments
+   `runs/<id>/<run>/`. Set `status = "measured"` and run `make site`: each section's Hardware page (LLM › Hardware, Asset Generation › Hardware...) compares the benchmarks
    that two or more machines have measured. The other pages show `MACHINE` (default `GB10`).
 
 ## Change the report
@@ -121,7 +121,7 @@ The build stops if a listed benchmark has no results.
 | `report/machines.py` | the machines and their runs; a machine's merged view (each benchmark from its newest run); `make runs` |
 | `report/report_html.py` | rows → the HTML sections and charts (Vega-Lite) |
 | `report/build_site.py` | sections → the pages, the sidebars, the weekly updates, heading links |
-| `report/compare.py` | the Hardware and Serving Stacks pages |
+| `report/compare.py` | the Hardware pages (LLM › Hardware, and one per domain: Asset Generation, OCR, TTS, STT) and LLM › Serving Stacks |
 | `report/whatsnew.py` | what landed in a week (`make whatsnew`) |
 | `report/config_dates.py` | each config entry's `release_date:` (`make dates`) |
 

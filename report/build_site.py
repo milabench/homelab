@@ -47,18 +47,24 @@ SITE = [
         ("llm-embedding", "Embedding", ["case:embed"]),
         ("llm-vision", "Multi Modality (Image)", ["case:vision"]),
         ("llm-finetune", "Fine Tuning", ["case:finetune"]),
+        ("llm-hardware", "Hardware", ["build:hardware", "build:hw:embed", "build:hw:finetune"]),
+        ("llm-stacks", "Serving Stacks", ["build:stacks"]),
     ]),
     ("generation", "Asset Generation", ["build:generation"], [
         ("generation-image", "Image", ["gallery:image", "case:edit", "case:upscale", "case:3d"]),
         ("generation-video", "Video", ["gallery:video"]),
         ("generation-audio", "Audio", ["gallery:audio"]),
+        ("generation-hardware", "Hardware", ["build:hw:generation"]),
     ]),
-    ("ocr", "OCR", ["case:ocr"], []),
-    ("tts", "Text To Speech", ["case:tts"], []),
-    ("stt", "Speech to Text", ["build:stt"], []),
-    ("hardware", "Hardware", ["build:hardware"], []),
-    ("stacks", "Serving Stacks", ["build:stacks"], []),
+    ("ocr", "OCR", ["case:ocr"], [("ocr-hardware", "Hardware", ["build:hw:ocr"])]),
+    ("tts", "Text To Speech", ["case:tts"], [("tts-hardware", "Hardware", ["build:hw:tts"])]),
+    ("stt", "Speech to Text", ["build:stt"], [("stt-hardware", "Hardware", ["build:hw:stt"])]),
 ]
+# the pages that moved: a redirect keeps their old links working
+MOVED = {"hardware": "llm-hardware", "stacks": "llm-stacks"}
+# each domain's hardware comparison (compare.DOMAINS): (page key, title)
+DOMAIN_TITLES = {"generation": "Asset Generation", "ocr": "OCR", "tts": "Text To Speech", "stt": "Speech to Text",
+                 "embed": "Embedding", "finetune": "Fine Tuning"}
 
 EXTRA_CSS = """
 body{margin:0}
@@ -583,7 +589,7 @@ def main(argv=None):
     parts, ctx = dict(rh.page.parts), rh.page.ctx
     parts.update({f"gallery:{k}": v for k, v in getattr(rh.gallery, "pieces", {}).items()})
     ctx["run"] = label
-    ctx["machine"] = (f"<a href='hardware.html' title='{esc(here['name'])}'>{esc(here['short'])}</a>" if here
+    ctx["machine"] = (f"<a href='llm-hardware.html' title='{esc(here['name'])}'>{esc(here['short'])}</a>" if here
                       else esc(ctx["gpu"]))
     updates = load_updates(args.updates)
     known = {m["bench"] for m in ctx["models"]} | {rh.model_key(r["bench"])[0] for r in rows} | {rh.split(r["bench"])[0] for r in rows}
@@ -595,6 +601,9 @@ def main(argv=None):
     parts["build:stt"] = stt_section(rows)
     parts["build:hardware"] = compare.hardware_page(machines)
     parts["build:stacks"] = compare.stacks_page(machines)
+    for d, t in DOMAIN_TITLES.items():  # embedding and fine tuning: sections of the LLM hardware page
+        parts[f"build:hw:{d}"] = (compare.domain_section if d in ("embed", "finetune") else compare.domain_page)(
+            machines, d, t)
 
     pages = [(stem, title, keys) for stem, title, keys, _ in SITE] + [c for *_, children in SITE for c in children]
     filled = {stem for stem, _, keys in pages if any(parts.get(k) for k in keys)} | {f"update-{u['slug']}" for u in updates}
@@ -605,7 +614,10 @@ def main(argv=None):
             f.write(document(title, body, sidebar(stem, ctx, updates, filled), extra))
         written.append(stem + ".html")
 
+    parent_of = {c[0]: title for _, title, _, children in SITE for c in children}
     for stem, title, keys in pages:
+        if title in ("Hardware", "Serving Stacks") and stem in parent_of:  # one per section: say which
+            title = f"{parent_of[stem]} › {title}"
         shown = [parts[k] for k in keys if parts.get(k)]
         if stem == "index":
             write(stem, "Homelab benchmarks", "\n".join(shown))
@@ -623,6 +635,11 @@ def main(argv=None):
     for u in updates:
         body, extra = update_page(u, parts, ctx, run_dir, rows)
         write(f"update-{u['slug']}", f"{u['heading']} — Homelab benchmarks", body, extra)
+    for old, new in MOVED.items():
+        with open(os.path.join(out, old + ".html"), "w") as f:
+            f.write(f"<!DOCTYPE html><meta charset=utf-8><title>Moved</title><link rel=canonical href='{new}.html'>"
+                    f"<meta http-equiv=refresh content='0; url={new}.html'><p>Moved to <a href='{new}.html'>{new}.html</a>.</p>")
+        written.append(old + ".html")
 
     # pages and media of earlier builds that nothing links any more: removed, so the site is this build's
     for path in glob.glob(os.path.join(out, "*.html")):

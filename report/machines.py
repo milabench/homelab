@@ -2,7 +2,7 @@
 each benchmark, its result from the newest run that measured it.
 
 A run is one campaign on one machine: a batch of new models, or the same models on a new version of the stack. The
-pages show a machine's current view; older results stay in their runs (the Serving Stacks page compares them).
+pages show a machine's current view; older results stay in their runs (LLM › Serving Stacks compares them).
 
 The view is a folder of links to the winning files of each run, with the runs' report state merged, so report.py
 and report_html.py read it like a single run.
