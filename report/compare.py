@@ -4,6 +4,7 @@ exported run's report/report.json."""
 
 import glob
 import json
+import math
 import os
 import re
 import tomllib
@@ -149,6 +150,58 @@ def chart(cid: str, title: str, data: list[dict], metric: str, unit: str, group:
     return (rh.figure(cid, title) + rh.UC_JS.replace("__SPECS__", json.dumps({cid: spec}).replace("</", "<\\/")))
 
 
+def line_chart(cid: str, title: str, data: list[dict], metric: str, unit: str, order: list[str], machines: list[str]) -> str:
+    """A line per machine over the deployments (x, in the order given: fastest first), y = `metric` on a log scale, so
+    the gap between two lines is the ratio between the machines wherever it sits."""
+    spec = {"data": {"values": data}, "height": 260,
+            "encoding": {"x": {"field": "model", "type": "nominal", "title": None, "sort": order,
+                               "axis": {"labelAngle": -90, "labelLimit": 200, "labelFontSize": 9, "labelPadding": 3}},
+                         "y": {"field": metric, "type": "quantitative", "title": f"{title} ({unit})",
+                               "scale": {"type": "log", "nice": False, "zero": False}, "axis": {"grid": True}},
+                         "color": {"field": "machine", "type": "nominal", "title": None, "legend": {"orient": "top"},
+                                   "scale": {"domain": machines,
+                                             "range": ["SERIES0", "SERIES1", "SERIES2", "SERIES3"][:len(machines)]}},
+                         "tooltip": [{"field": "model", "title": "deployment"}, {"field": "machine"},
+                                     {"field": "precision"}, {"field": metric, "format": ",.1f", "title": f"{title} {unit}"}]},
+            "layer": [{"mark": {"type": "line", "strokeWidth": 1.5, "interpolate": "linear"}},
+                      {"mark": {"type": "point", "filled": True, "size": 28}}]}
+    return (rh.figure(cid, title) + rh.UC_JS.replace("__SPECS__", json.dumps({cid: spec}).replace("</", "<\\/")))
+
+
+def summary_chart(cid: str, measured: list[dict], shared: list[str]) -> str:
+    """Speed | Efficiency: each machine against the reference (the first), the geometric mean of its ratio over the
+    deployments both have the number for; n is how many."""
+    ref, rows = measured[0], []
+    for key, label in (("speed", "Speed (1 user tok/s)"), ("eff", "Efficiency (tok/J)")):
+        for m in measured:
+            ratios = [m["data"]["deployments"][b][key] / ref["data"]["deployments"][b][key] for b in shared
+                      if m["data"]["deployments"][b][key] and ref["data"]["deployments"][b][key]]
+            if ratios:
+                g = math.exp(sum(map(math.log, ratios)) / len(ratios))
+                rows.append({"metric": label, "machine": m["short"], "ratio": g, "n": len(ratios),
+                             "text": f"×{g:.2f}  (n={len(ratios)})"})
+    if not rows:
+        return ""
+    names = [m["short"] for m in measured]
+    bar = {"mark": {"type": "bar", "cornerRadiusEnd": 2, "height": {"band": 0.7}},
+           "encoding": {"color": {"field": "machine", "type": "nominal", "legend": None,
+                                  "scale": {"domain": names, "range": ["SERIES0", "SERIES1", "SERIES2", "SERIES3"][:len(names)]}}}}
+    text = {"mark": {"type": "text", "align": "left", "dx": 4, "color": "TEXT", "fontSize": 10.5},
+            "encoding": {"text": {"field": "text"}}}
+    spec = {"data": {"values": rows},
+            "facet": {"column": {"field": "metric", "type": "nominal", "title": None, "sort": None,
+                                 "header": {"labelFontSize": 12, "labelFontWeight": 600, "labelColor": "TEXT"}}},
+            "spec": {"width": 300, "height": {"step": 26},
+                     "encoding": {"y": {"field": "machine", "type": "nominal", "title": None, "sort": names},
+                                  "x": {"field": "ratio", "type": "quantitative", "title": f"× {ref['short']} (geometric mean)",
+                                        "scale": {"domainMin": 0}},
+                                  "tooltip": [{"field": "machine"}, {"field": "ratio", "format": ".2f"}, {"field": "n"}]},
+                     "layer": [bar, text]},
+            "resolve": {"scale": {"x": "independent"}}, "autosize": {"type": "pad"}}
+    return (rh.figure(cid, f"Summary: every machine against {ref['short']}") +
+            rh.UC_JS.replace("__SPECS__", json.dumps({cid: spec}).replace("</", "<\\/")))
+
+
 DRAFTERS = [("dflash", "DFlash"), ("dspark", "DSpark"), ("eagle", "EAGLE"), ("standalone", "draft model"), ("mtp", "MTP")]
 STACK_ORDER = ["vLLM", "SGLang", "llama.cpp"]
 NO_DRAFT = "∅"  # no speculative decoding
@@ -276,13 +329,19 @@ def hardware_page(machines: list[dict]) -> str:
         h.append("<h2>Comparison</h2><p class=sub>No deployment measured on every machine yet.</p>")
         return "\n".join(h)
     charts, rows = [], []
+    ref = measured[0]
+    names = [m["short"] for m in measured]
     for key, label, unit, digits, up in METRICS[:4] + METRICS[5:6]:
+        # the deployments every machine has this number for, sorted by the reference machine's: best first (highest
+        # throughput, lowest TTFT)
+        both = [b for b in shared if all(m["data"]["deployments"][b][key] for m in measured)]
+        both.sort(key=lambda b: ref["data"]["deployments"][b][key], reverse=up)
         data = [{"model": m["data"]["deployments"][b]["name"], "machine": m["short"], key: m["data"]["deployments"][b][key],
                  "precision": m["data"]["deployments"][b]["precision"] + cards(m["data"]["deployments"][b], " · ")}
-                for b in shared for m in measured if m["data"]["deployments"][b][key] is not None]
+                for b in both for m in measured]
         if data:
-            charts.append(chart(f"hw-{key}", f"{label}", data, key, unit, "model", "machine", offset=True))
-    ref = measured[0]
+            order = list(dict.fromkeys(ref["data"]["deployments"][b]["name"] for b in both))
+            charts.append(line_chart(f"hw-{key}", f"{label}, sorted by {ref['short']}", data, key, unit, order, names))
     head = "".join(f"<th>{esc(label)} <span class=unit>{esc(unit)}</span></th>" for _, label, unit, *_ in METRICS)
     for b in shared:
         for i, m in enumerate(measured):
@@ -295,6 +354,7 @@ def hardware_page(machines: list[dict]) -> str:
             rows.append(f"<tr><td class=model>{esc(d['name']) if not i else ''}</td><td class=left>{esc(m['short'])}"
                         f"{'<span class=desc>' + cards(d) + '</span>' if d.get('gpus', 1) > 1 else ''}</td>"
                         + "".join(cells) + "</tr>")
+    h.append("<h2>Summary</h2>" + summary_chart("hw-summary", measured, shared))
     h.append("<h2>Comparison</h2>" + "".join(charts))
     h.append(f"<details class=tables><summary><h2>Tables</h2> every shared deployment, ratios against {esc(ref['short'])}"
              f"</summary><div class=wrap><table class=uc><tr><th class=model>deployment</th><th>machine</th>{head}</tr>"
