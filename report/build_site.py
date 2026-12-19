@@ -386,9 +386,15 @@ def load_updates(folder: str) -> list[dict]:
     return out
 
 
-def mini_header(ctx: dict, title: str) -> str:
-    return (f"<h1>{esc(title)}</h1><div class=sub>Measured on {ctx['machine']} · run <code>{esc(ctx['run'])}</code>"
-            f" · updated {esc(ctx['updated'])}</div>")
+def mini_header(ctx: dict, title: str, compares: bool = False) -> str:
+    """The page's heading and where its numbers come from: the machine the site shows, or, on a comparison page,
+    every measured machine with its run"""
+    if compares and ctx.get("measured"):
+        src = "Compares " + " · ".join(f"<span title='{esc(m['name'])}'>{esc(m['short'])}</span> run <code>"
+                                       f"{esc(m['data']['run'])}</code>" for m in ctx["measured"])
+    else:
+        src = f"Measured on {ctx['machine']} · run <code>{esc(ctx['run'])}</code>"
+    return f"<h1>{esc(title)}</h1><div class=sub>{src} · updated {esc(ctx['updated'])}</div>"
 
 
 def updates_page(ctx: dict, rows: list[dict], updates: list[dict]) -> str:
@@ -591,6 +597,7 @@ def main(argv=None):
     ctx["run"] = label
     ctx["machine"] = (f"<a href='llm-hardware.html' title='{esc(here['name'])}'>{esc(here['short'])}</a>" if here
                       else esc(ctx["gpu"]))
+    ctx["measured"] = [m for m in machines if m["data"]]
     updates = load_updates(args.updates)
     known = {m["bench"] for m in ctx["models"]} | {rh.model_key(r["bench"])[0] for r in rows} | {rh.split(r["bench"])[0] for r in rows}
     for u in updates:
@@ -631,7 +638,8 @@ def main(argv=None):
             titles = getattr(rh.page, "case_titles", {})
             shown = [plots_first([(names.get(k) or titles.get(k[5:], k), parts[k]) for k in keys if parts.get(k)])]
         body = "\n".join(shown) if shown else "<p class=sub>No results in this run yet.</p>"
-        write(stem, f"{title} — Homelab benchmarks", mini_header(ctx, title) + body)
+        compares = stem.endswith("-hardware") or stem == "llm-stacks"
+        write(stem, f"{title} — Homelab benchmarks", mini_header(ctx, title, compares) + body)
     for u in updates:
         body, extra = update_page(u, parts, ctx, run_dir, rows)
         write(f"update-{u['slug']}", f"{u['heading']} — Homelab benchmarks", body, extra)
