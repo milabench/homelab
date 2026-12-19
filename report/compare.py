@@ -174,7 +174,7 @@ def geomean(xs: list[float]) -> float:
 
 def speed_chart(cid: str, measured: list[dict], shared: list[str]) -> str:
     """Output tok/s at 1, 8 and 32 users in one chart: the deployments on x, best first on the reference machine at 1
-    user; a colour per machine, a dash and a symbol per load. A deployment with no number at a load breaks its line."""
+    user; a point per number, a colour per machine and a symbol per load."""
     ref, names = measured[0], [m["short"] for m in measured]
     loads = [("c1", "1 user"), ("c8", "8 users"), ("c32", "32 users")]
     both = [b for b in shared if all(m["data"]["deployments"][b]["c1"] for m in measured)]
@@ -182,14 +182,11 @@ def speed_chart(cid: str, measured: list[dict], shared: list[str]) -> str:
     data = []
     for m in measured:
         for key, label in loads:
-            seg = 0  # a line per run of deployments with a number: a gap starts a new segment
             for b in both:
                 d = m["data"]["deployments"][b]
-                if not d[key]:
-                    seg += 1
-                    continue
-                data.append({"model": d["name"], "machine": m["short"], "load": label, "tok/s": d[key],
-                             "seg": f"{m['short']} {label} {seg}", "precision": d["precision"] + cards(d, " · ")})
+                if d[key]:
+                    data.append({"model": d["name"], "machine": m["short"], "load": label, "tok/s": d[key],
+                                 "precision": d["precision"] + cards(d, " · ")})
     if not data:
         return ""
     order = [ref["data"]["deployments"][b]["name"] for b in both]
@@ -201,15 +198,11 @@ def speed_chart(cid: str, measured: list[dict], shared: list[str]) -> str:
                                "scale": {"type": "log", "nice": False}, "axis": {"grid": True}},
                          "color": {"field": "machine", "type": "nominal", "title": None, "scale": machine_scale(names),
                                    "legend": {"orient": "top"}},
-                         "strokeDash": {"field": "load", "type": "nominal", "title": None, "legend": {"orient": "top"},
-                                        "scale": {"domain": labels, "range": [[1, 0], [5, 3], [1, 2]]}},
-                         "shape": {"field": "load", "type": "nominal", "title": None, "legend": None,
+                         "shape": {"field": "load", "type": "nominal", "title": None, "legend": {"orient": "top"},
                                    "scale": {"domain": labels, "range": SHAPES[:3]}},
-                         "detail": {"field": "seg"},
                          "tooltip": [{"field": "model", "title": "deployment"}, {"field": "machine"}, {"field": "load"},
                                      {"field": "precision"}, {"field": "tok/s", "format": ",.1f"}]},
-            "layer": [{"mark": {"type": "line", "strokeWidth": 1.4}},
-                      {"mark": {"type": "point", "filled": True, "size": 26}}]}
+            "mark": {"type": "point", "filled": True, "size": 34, "opacity": 0.9}}
     return vega(cid, f"Output tok/s at 1, 8 and 32 users, sorted by {ref['short']} at 1 user", spec)
 
 
