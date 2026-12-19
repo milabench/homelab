@@ -61,11 +61,34 @@ def owner(name: str, benches: list[str], entries: list[str]) -> tuple[str, str] 
 
 SHARED = {"nodemon", "report", "inputs", "memguard.log", "kv_capacity.json"}
 
+# Quality is the model's, not the machine's: a score measured on one machine stands for every machine. The passes
+# that only score (no throughput of their own), and the entries that only run them (llama.cpp's -quality, -bfcl).
+QUALITY_PASSES = {"quality", "vqa", "ruler", "needle", "bfcl-ext", "bfcl-lat", "swebench", "terminalbench"}
+QUALITY_ENTRIES = ("-quality", "-bfcl")
+# what a quality row measures of its machine (time, energy, memory): dropped from another machine's row
+MACHINE_KEYS = ("work_s", "duration_s", "swebench.agent_hours", "swebench.solved_per_hour", "power_", "energy",
+                "temp_", "mem_", "node_mem", "disk_gb")
 
-def build_view(runs: list[str], dest: str | None = None) -> tuple[str, list[dict]]:
+
+def is_quality(r: dict) -> bool:
+    """A row that scores the model: a scoring pass, or an entry that only runs those"""
+    entry, _, pass_ = r["bench"].partition(".")
+    return pass_ in QUALITY_PASSES or (not pass_ and entry.endswith(QUALITY_ENTRIES))
+
+
+def scores_only(r: dict, machine: str) -> dict:
+    return {k: v for k, v in r.items() if not k.startswith(MACHINE_KEYS)} | {"machine": machine}
+
+
+def build_view(runs: list[str], dest: str | None = None, machine: str | None = None,
+               quality_from: list[tuple[str, str]] = ()) -> tuple[str, list[dict]]:
     """The current view of a machine's runs in `dest` (a new temporary folder by default): its path and its rows.
     Each benchmark's row and files come from the newest run that has it; a deployment's server logs from the newest
-    run that has one of its benchmarks. Monitoring sessions, inputs and report state are merged."""
+    run that has one of its benchmarks. Monitoring sessions, inputs and report state are merged.
+
+    `quality_from`: (machine, run) of the other machines. A quality row (is_quality) finished on one of them that is
+    newer than the machine's own, or that the machine does not have, joins the view with its files, its scores only
+    (scores_only). Every row says its machine ("machine")."""
     if dest is None:
         dest = os.path.join(tempfile.mkdtemp(prefix="homelab-view-"), os.path.basename(runs[-1]))
     os.makedirs(os.path.join(dest, "report"), exist_ok=True)
@@ -76,6 +99,23 @@ def build_view(runs: list[str], dest: str | None = None) -> tuple[str, list[dict
             bench_run[r["bench"]] = run
             entry_run[split(r["bench"])] = run
     rows = [r for run in runs for r in rows_of[run] if bench_run[r["bench"]] == run]
+    if machine:
+        rows = [dict(r, machine=machine) for r in rows]
+    # quality from the other machines: the newest finished score of each quality row, whichever machine ran it
+    own = {r["bench"]: r for r in rows if is_quality(r)}
+    pooled = {}
+    for other, run in quality_from:
+        for r in json.load(open(os.path.join(run, "report", "report.json"))):
+            if not is_quality(r) or r.get("status") != "ok":
+                continue
+            mine = own.get(r["bench"])
+            if mine and mine.get("status") == "ok" and (mine.get("start") or 0) >= (r.get("start") or 0):
+                continue  # the machine's own score is as new
+            if r["bench"] in pooled and (pooled[r["bench"]][2].get("start") or 0) >= (r.get("start") or 0):
+                continue
+            pooled[r["bench"]] = (other, run, r)
+    if pooled:
+        rows = [r for r in rows if r["bench"] not in pooled] + [scores_only(r, o) for o, _, r in pooled.values()]
 
     for run in runs:
         benches = [r["bench"] for r in rows_of[run]]
@@ -113,6 +153,10 @@ def build_view(runs: list[str], dest: str | None = None) -> tuple[str, list[dict
                 if os.path.lexists(os.path.join(dest, "report", name)):
                     os.remove(os.path.join(dest, "report", name))
                 link(os.path.join(run, "report", name), os.path.join(dest, "report", name))
+    for bench, (_, run, _) in pooled.items():  # a pooled row's own files (its .data, its client logs)
+        for name in os.listdir(run):
+            if name == bench or name.startswith(bench + "."):
+                link(os.path.join(run, name), os.path.join(dest, name))
     with open(os.path.join(dest, "memguard.log"), "w") as out:
         for run in runs:
             if os.path.exists(os.path.join(run, "memguard.log")):

@@ -393,13 +393,21 @@ def mini_header(ctx: dict, title: str, compares: bool = False) -> str:
         src = "Compares " + " · ".join(f"<span title='{esc(m['name'])}'>{esc(m['short'])}</span> run <code>"
                                        f"{esc(m['data']['run'])}</code>" for m in ctx["measured"])
     else:
-        src = f"Measured on {ctx['machine']} · run <code>{esc(ctx['run'])}</code>"
+        src = sources(ctx)
     return f"<h1>{esc(title)}</h1><div class=sub>{src} · updated {esc(ctx['updated'])}</div>"
+
+
+def sources(ctx: dict) -> str:
+    """Where a page's numbers come from: throughput, latency and energy from the site's machine; quality scores
+    from whichever machine ran them (a model's score does not depend on the hardware)"""
+    q = ctx.get("quality_machines") or []
+    return (f"Throughput on {ctx['machine']} · run <code>{esc(ctx['run'])}</code>"
+            + (f" · quality from {esc(' and '.join(q))}" if q else ""))
 
 
 def updates_page(ctx: dict, rows: list[dict], updates: list[dict]) -> str:
     h = ["<h1>Homelab benchmarks</h1>",
-         f"<div class=sub>Measured on {ctx['machine']} · run <code>{esc(ctx['run'])}</code> · updated {esc(ctx['updated'])}</div>",
+         f"<div class=sub>{sources(ctx)} · updated {esc(ctx['updated'])}</div>",
          "<h2>Updates</h2>"]
     if updates:
         h.append("<p class=sub>One update per week the suite changed: the models added that week, against the "
@@ -531,7 +539,7 @@ def update_page(u: dict, parts: dict, ctx: dict, run_dir: str, rows: list[dict])
     new = [board_name(b) for b in u["models"]]
     only = [d["model"].lstrip("* ") for d in top] + new
     body = [f"<h1>{esc(u['heading'])}" + (f": {esc(u['title'])}" if u.get("title") else "") + "</h1>",
-            f"<div class=sub>Measured on {ctx['machine']} · run <code>{esc(ctx['run'])}</code>"
+            f"<div class=sub>{sources(ctx)}"
             f" · {len(u['new'])} new model{'' if len(u['new']) == 1 else 's'}</div>"]
     if u.get("summary"):
         body.append("<div class=update-note>" + "".join(f"<p>{esc(p.strip())}</p>" for p in u["summary"].split("\n\n") if p.strip())
@@ -581,7 +589,9 @@ def main(argv=None):
             next((m for m in machines if m["runs"]), None)
         if not here or not here["runs"]:
             sys.exit(f"no runs for machine {args.machine or '(any)'}: runs/<machine>/<run>/report/report.json")
-        run_dir, _ = mc.build_view(here["runs"])  # a temporary folder of links: removed at the end
+        # a temporary folder of links, removed at the end: the machine's runs, and the quality scores of the others
+        run_dir, _ = mc.build_view(here["runs"], machine=here["short"],
+                                   quality_from=[(m["short"], r) for m in machines if m is not here for r in m["runs"]])
         view_tmp = os.path.dirname(run_dir)
         names = [os.path.basename(r) for r in here["runs"]]
         label = names[-1] if len(names) == 1 else f"{len(names)} runs, latest {names[-1]}"
@@ -598,6 +608,8 @@ def main(argv=None):
     ctx["machine"] = (f"<a href='llm-hardware.html' title='{esc(here['name'])}'>{esc(here['short'])}</a>" if here
                       else esc(ctx["gpu"]))
     ctx["measured"] = [m for m in machines if m["data"]]
+    ctx["quality_machines"] = sorted({r["machine"] for r in rows if r.get("machine") and mc.is_quality(r)
+                                      and r.get("status") == "ok"}, key=lambda s: (s != (here or {}).get("short"), s))
     updates = load_updates(args.updates)
     known = {m["bench"] for m in ctx["models"]} | {rh.model_key(r["bench"])[0] for r in rows} | {rh.split(r["bench"])[0] for r in rows}
     for u in updates:
