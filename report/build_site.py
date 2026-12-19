@@ -90,6 +90,12 @@ aside.pick{position:sticky;top:48px;height:calc(100vh - 48px);overflow-y:auto;bo
 aside.pick .title{font:700 12.8px var(--font-body)}aside.pick .sub2{color:var(--muted);font-size:11.5px;margin:2px 0 10px}
 aside.pick input{width:100%;box-sizing:border-box;font:12.8px var(--font-body);padding:5px 8px;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg);color:var(--fg)}
 aside.pick .row{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:8px 0 2px;overflow-wrap:anywhere}
+aside.pick .filter{display:grid;gap:6px;padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+aside.pick .filter .sub2{margin-bottom:2px}aside.pick .filter label{display:grid;gap:3px;color:var(--muted)}
+aside.pick .filter label.chk{display:flex;align-items:center;gap:6px}aside.pick .filter label.chk input{width:auto}
+aside.pick .filter input[type=range]{padding:0;border:0}aside.pick .filter .qv{color:var(--fg);font-weight:600}
+aside.pick .filter button{justify-self:start}aside.pick .filter.on{border-bottom-color:var(--run)}
+aside.pick .filter.on .title{color:var(--run)}
 aside.pick .cur{color:var(--run)}aside.pick .count{color:var(--muted);font-size:11px;margin-bottom:6px}
 aside.pick ul{list-style:none;margin:0;padding:0}
 aside.pick button{font:12.8px var(--font-body);color:var(--fg);background:none;border:0;border-radius:4px;padding:3px 6px;cursor:pointer;text-align:left;width:100%;overflow-wrap:anywhere}
@@ -138,7 +144,15 @@ function norm(s){s=String(s||'').trim().replace(/^\*\s*/,'').replace(/^homelab-/
 window.homelabNorm=norm;
 const names=new Set(),views=[];let pick=null;
 const ONLY=(window.HOMELAB_ONLY||null)&&window.HOMELAB_ONLY.map(norm),UPDATE=window.HOMELAB_MODE==='update',NEW_COLOR='#d6336c';
-function kept(n){return !ONLY||ONLY.some(p=>n===p||n.startsWith(p+' ')||n.startsWith(p+'.'));}
+// the filter: models released since a month, with a quality score at least q (models with no score stay, unless
+// hide); META: each model's release date (d) and leaderboard score (q), by its name in the charts and tables
+const META=window.HOMELAB_META||{},F={since:'',q:0,hide:false};
+function metaOf(n){if(n in META)return META[n];let best=null;for(const k in META)if((n.startsWith(k+' ')||n.startsWith(k+'.'))&&(!best||k.length>best.length))best=k;return best?META[best]:null;}
+function filtering(){return !!(F.since||F.q>0);}
+function passes(n){if(!filtering())return true;const m=metaOf(n);if(!m)return true;
+ if(F.since&&(!m.d||m.d<F.since))return false;
+ if(F.q>0&&(m.q==null?F.hide:m.q<F.q))return false;return true;}
+function kept(n){return (!ONLY||ONLY.some(p=>n===p||n.startsWith(p+' ')||n.startsWith(p+'.')))&&passes(n);}
 const hitOf=p=>`(datum._m===${p}||indexof(datum._m||'',${p}+' ')===0||indexof(datum._m||'',${p}+'.')===0)`;
 const HIT=hitOf('pick');
 const NEW=(window.HOMELAB_NEW||[]).map(norm),NEWHIT=NEW.length?'('+NEW.map(m=>hitOf(JSON.stringify(m))).join('||')+')':'false';
@@ -148,7 +162,7 @@ const TEST="pick!==null&&!"+HIT+"&&!datum.frontier";  // the optimal frontier st
 function aug(node){if(Array.isArray(node)){node.forEach(aug);return;}if(!node||typeof node!=='object')return;
  const vals=node.data&&node.data.values;
  if(Array.isArray(vals)){for(const r of vals)if(r&&typeof r==='object'){const m=r.model??r.name;if(typeof m==='string')r._m=norm(m);}
-  if(ONLY)node.data.values=vals.filter(r=>!(r&&typeof r==='object'&&'_m' in r)||kept(r._m));
+  if(ONLY||filtering())node.data.values=vals.filter(r=>!(r&&typeof r==='object'&&'_m' in r)||kept(r._m));
   for(const r of node.data.values)if(r&&r._m&&!('repo' in r))names.add(r._m);}
  if(node.mark&&node.encoding){const e=node.encoding;
   let fadeOld=false;
@@ -179,7 +193,8 @@ function cellName(tr){if(tr.closest('table.nopick'))return null;const board=tr.c
  const t=first?first.textContent.trim():'';return t&&!/^\d+$/.test(t)?norm(t):null;}
 function match(n){return pick!==null&&n!==null&&(n===pick||n.startsWith(pick+' ')||n.startsWith(pick+'.')||n.startsWith(pick+' ·'));}
 function rows(){for(const tr of document.querySelectorAll('main tr')){const n=cellName(tr);tr.classList.toggle('hl',match(n));if(UPDATE)tr.classList.toggle('new',isNew(n));
-  if(ONLY&&n!==null&&tr.querySelector('td'))tr.style.display=kept(n)?'':'none';}}
+  if((ONLY||filtering()||tr.dataset.filtered)&&n!==null&&tr.querySelector('td')){const k=kept(n);tr.style.display=k?'':'none';
+   if(k)delete tr.dataset.filtered;else tr.dataset.filtered=1;}}}
 function apply(){for(const v of views){try{v.signal('pick',pick).runAsync();}catch(e){}}
  rows();
  for(const b of document.querySelectorAll('aside.pick button[data-m]'))b.classList.toggle('on',b.dataset.m===pick);
@@ -196,7 +211,25 @@ function list(){const box=document.querySelector('aside.pick ul');if(!box)return
  document.querySelector('aside.pick .count').textContent=all.length+' models on this page';
  for(const b of box.querySelectorAll('button'))b.addEventListener('click',()=>set(pick===b.dataset.m?null:b.dataset.m));apply();}
 let t=null;function schedule(){clearTimeout(t);t=setTimeout(list,150);}
-function init(){const q=new URLSearchParams(location.search).get('pick');
+(function(){const u=new URLSearchParams(location.search);let saved={};  // before the first chart draws
+ try{saved=JSON.parse(localStorage.getItem('homelab-filter')||'{}');}catch(e){}
+ F.since=u.get('since')??saved.since??'';F.q=+(u.get('q')??saved.q??0)||0;F.hide=(u.get('hide')??(saved.hide?'1':''))==='1';})();
+function filterInit(){const box=document.querySelector('aside.pick .filter');if(!box)return;
+ const since=box.querySelector('input[type=month]'),q=box.querySelector('input[type=range]'),qv=box.querySelector('.qv'),
+  hide=box.querySelector('input[type=checkbox]'),reset=box.querySelector('button');
+ const show=()=>{since.value=F.since;q.value=F.q;qv.textContent=F.q>0?'≥ '+F.q:'any';hide.checked=F.hide;hide.disabled=!(F.q>0);
+  box.classList.toggle('on',filtering());};
+ const changed=()=>{try{localStorage.setItem('homelab-filter',JSON.stringify(F));}catch(e){}
+  try{const url=new URL(location.href);for(const[k,v]of[['since',F.since],['q',F.q>0?F.q:''],['hide',F.hide&&F.q>0?'1':'']])v?url.searchParams.set(k,v):url.searchParams.delete(k);
+   history.replaceState(history.state,'',url);}catch(e){}
+  show();names.clear();window.dispatchEvent(new Event('homelab-filter'));rows();schedule();};
+ since.addEventListener('change',()=>{F.since=since.value;changed();});
+ q.addEventListener('input',()=>{F.q=+q.value;qv.textContent=F.q>0?'≥ '+F.q:'any';});
+ q.addEventListener('change',()=>{F.q=+q.value;changed();});
+ hide.addEventListener('change',()=>{F.hide=hide.checked;changed();});
+ reset.addEventListener('click',()=>{F.since='';F.q=0;F.hide=false;changed();});
+ show();}
+function init(){filterInit();const q=new URLSearchParams(location.search).get('pick');
  try{pick=q??localStorage.getItem('homelab-pick');}catch(e){pick=q;}
  if(pick)pick=norm(pick);
  if(pick&&!q&&ONLY&&!kept(pick))pick=null;  // a model picked on another page that this page leaves out: no fade
@@ -215,7 +248,13 @@ function init(){const q=new URLSearchParams(location.search).get('pick');
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();</script>"""
 
-PICK_ASIDE = ("<aside class=pick><div class=title>Highlight a model</div><div class=sub2>in every chart and table; "
+PICK_ASIDE = ("<aside class=pick><div class=filter><div class=title>Filter the models</div>"
+              "<div class=sub2>every chart and table of every page</div>"
+              "<label>released since <input type=month aria-label='released since'></label>"
+              "<label>quality <b class=qv>any</b><input type=range min=0 max=100 step=5 value=0 aria-label='minimum quality'></label>"
+              "<label class=chk><input type=checkbox> hide models with no quality score</label>"
+              "<button type=button class=clear>reset</button></div>"
+              "<div class=title>Highlight a model</div><div class=sub2>in every chart and table; "
               "it stays on as you change page</div><input type=search placeholder='filter…' aria-label='filter models'>"
               "<div class=row><span>picked: <b class=cur>none</b></span><button type=button class=clear>clear</button></div>"
               "<div class=count></div><ul></ul></aside>")
@@ -343,13 +382,45 @@ def header(title: str) -> str:
 def document(title: str, body: str, side: str, extra: str = "") -> str:
     body = permalinks(dedupe_vega(body))
     at = body.find(rh.VEGA)
-    body = body[:at + len(rh.VEGA)] + PICK_JS + body[at + len(rh.VEGA):] if at >= 0 else body + PICK_JS
+    pick = META_JS + PICK_JS
+    body = body[:at + len(rh.VEGA)] + pick + body[at + len(rh.VEGA):] if at >= 0 else body + pick
     return ("<!DOCTYPE html><html lang=en><head><meta charset=utf-8>"
             "<meta name=viewport content='width=device-width,initial-scale=1'>"
             f"<title>{esc(title)}</title>{THEME_HEAD}{rh.FONTS}<style>{rh.CSS}{EXTRA_CSS}</style></head><body>{header(title)}<div class=layout>"
             + side + "<main>" + extra + body
             + "<footer>Generated by <code>report/build_site.py</code> from the run data in this repository. "
               "How to reproduce: see the README.</footer></main>" + PICK_ASIDE + "</div></body></html>\n")
+
+
+META_JS = ""  # window.HOMELAB_META (model_meta), set by main
+
+
+def norm(name: str) -> str:
+    """The name a model goes by in the charts and tables: PICK_JS's norm()"""
+    s = re.sub(r"^\*\s*", "", name.strip()).removeprefix("homelab-")
+    s = "llama.cpp " + s[len("llamacpp-"):] if s.startswith("llamacpp-") else s
+    return re.sub(r"^(?:vllm|toolcall|embed|rerank|longctx|vlm|docparse|tts|voice|batch|ftd?|comfyui|omni|asr|stt|tb2)-",
+                  "", s)
+
+
+def model_meta(ctx: dict, rows: list[dict]) -> dict:
+    """{name: {"d": its release month, "q": its leaderboard score}}: what the filter tests. Every LLM deployment of
+    the leaderboard, and every other benchmark with a release date (no score)."""
+    import config_dates
+    try:
+        known = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "release_dates.json")))
+    except (OSError, ValueError):
+        known = {}
+    config = config_dates.release_dates()
+    meta = {}
+    for b in {rh.split(r["bench"])[0] for r in rows}:
+        if b in config and config[b].get("date"):
+            meta[norm(b)] = {"d": config[b]["date"][:7], "q": None}
+    for m in ctx["models"]:
+        got, scored = rh.release_date(m, config, known), rh.best_mode(m, ctx["weights"])
+        meta[norm(m["bench"])] = {"d": got["date"][:7] if got else None,
+                                  "q": round(scored[1], 1) if scored else None}
+    return meta
 
 
 WEEK_FILE = re.compile(r"^(\d{4})-W(\d{2})$")
@@ -608,6 +679,8 @@ def main(argv=None):
     ctx["machine"] = (f"<a href='llm-hardware.html' title='{esc(here['name'])}'>{esc(here['short'])}</a>" if here
                       else esc(ctx["gpu"]))
     ctx["measured"] = [m for m in machines if m["data"]]
+    global META_JS
+    META_JS = "<script>window.HOMELAB_META=" + json.dumps(model_meta(ctx, rows)).replace("</", "<\\/") + ";</script>"
     ctx["quality_machines"] = sorted({r["machine"] for r in rows if r.get("machine") and mc.is_quality(r)
                                       and r.get("status") == "ok"}, key=lambda s: (s != (here or {}).get("short"), s))
     updates = load_updates(args.updates)

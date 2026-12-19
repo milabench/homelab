@@ -1075,7 +1075,7 @@ function render(){if(!window.vegaEmbed){if(document.readyState!=='complete')addE
 // one model family highlighted across every chart (every Gemma, every Qwen...): hover a bar, a dot or an axis label
 let views=[],current=null;
 function highlight(m){if(m===current)return;current=m;for(const v of views)v.signal('hl',m).runAsync();}
-render();matchMedia('(prefers-color-scheme: dark)').addEventListener('change',render);
+render();matchMedia('(prefers-color-scheme: dark)').addEventListener('change',render);addEventListener('homelab-filter',render);
 new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 })();</script>"""]
     return "\n".join(h)
@@ -2384,7 +2384,7 @@ function render(){if(!window.vegaEmbed){if(document.readyState!=='complete')addE
    axis:{labelColor:t.MUTED,titleColor:t.MUTED,gridColor:t.LINE,domainColor:t.LINE,tickColor:t.LINE,labelFontSize:10.5,titleFontSize:11,titleFontWeight:600},
    axisX:{grid:false},legend:{labelColor:t.TEXT,titleColor:t.MUTED,titleFontSize:11,titleFontWeight:600,labelFontSize:11,symbolStrokeWidth:0},text:{font:'Roboto Mono, ui-monospace, monospace'}};
   vegaEmbed(el,spec,{actions:false,renderer:'svg'}).then(r=>views.push(r.view)).catch(e=>{el.textContent='chart failed to render: '+e.message;});}}
-render();matchMedia('(prefers-color-scheme: dark)').addEventListener('change',render);
+render();matchMedia('(prefers-color-scheme: dark)').addEventListener('change',render);addEventListener('homelab-filter',render);
 new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
 })();</script>"""
 
