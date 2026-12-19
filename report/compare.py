@@ -232,7 +232,7 @@ def score_chart(cid: str, measured: list[dict], shared: list[str]) -> tuple[str,
     order = [label for _, label, _ in SCORE if label not in missing] + ["score"]
     for r in rows:
         r["text"] = f"×{r['ratio']:.2f}"
-    spec = {"data": {"values": rows}, "height": 240, "width": {"step": 30 * len(order)},
+    spec = {"data": {"values": rows}, "height": 240,
             "encoding": {"x": {"field": "machine", "type": "nominal", "title": None, "sort": names,
                                "axis": {"labelAngle": 0, "labelFontSize": 12, "labelFontWeight": 600}},
                          "xOffset": {"field": "term", "sort": order},
@@ -244,8 +244,7 @@ def score_chart(cid: str, measured: list[dict], shared: list[str]) -> tuple[str,
                                      {"field": "n", "title": "deployments"}]},
             "layer": [{"mark": {"type": "bar", "cornerRadiusEnd": 2}},
                       {"mark": {"type": "text", "dy": -6, "fontSize": 10, "color": "TEXT"},
-                       "encoding": {"text": {"field": "text"}}}],
-            "autosize": {"type": "pad"}}
+                       "encoding": {"text": {"field": "text"}}}]}
     return vega(cid, f"Score: geometric mean of tok/s, 1/ITT and tok/J, against {ref['short']}", spec), missing
 
 
@@ -294,91 +293,6 @@ def flavor(d: dict) -> str:
 
 def stack_rank(stack: str) -> int:
     return STACK_ORDER.index(stack) if stack in STACK_ORDER else len(STACK_ORDER)
-
-
-def stack_rows(groups: dict, key: str) -> list[dict]:
-    """One bar per deployment, grouped by model then flavor; the stack is the bar's slot in its group
-    (a grouped bar chart). The group label is a two-column table in monospace."""
-    out = []
-    for i, (base, v) in enumerate(groups.items()):
-        v = sorted((d for d in v if d[key] is not None),
-                   key=lambda d: (d["precision"].removeprefix("GGUF "), drafting(d["bench"]) != NO_DRAFT,
-                                  drafting(d["bench"]), stack_rank(d["stack"]), d["bench"]))
-        first = True
-        for d in v:
-            f = flavor(d)
-            out.append({"base": base, "flavor": f, "stack": d["stack"], "precision": d["precision"],
-                        "deployment": d["name"], key: d[key], "band": i % 2, "cells": (base if first else "", f)})
-            first = False
-    if not out:
-        return out
-    w = max(len(r["cells"][0]) for r in out)
-    wf = max(len(r["flavor"]) for r in out)  # right-aligned: the axis trims trailing spaces
-    label_of, used, slots = {}, set(), set()
-    for r in out:  # non-breaking spaces: SVG text collapses plain ones and the axis trims trailing ones
-        k = (r["base"], r["flavor"])
-        if k not in label_of or (label_of[k], r["stack"]) in slots:  # a new group, or a variant in a taken slot
-            label = r["cells"][0].ljust(w, "\u00a0") + "\u00a0\u00a0" + r["flavor"].rjust(wf, "\u00a0")
-            while label in used:  # the same text in another model: a zero-width space keeps the groups apart
-                label += "\u200b"
-            used.add(label)
-            label_of[k] = label
-        r["group"] = label_of[k]
-        slots.add((r["group"], r["stack"]))
-        del r["cells"]
-    pos, prev = 0.0, None  # each bar its own slot, a gap between groups, a wider one between models
-    for r in out:
-        if prev is not None:
-            pos += 1.0 if r["group"] == prev["group"] else 1.7 if r["base"] == prev["base"] else 2.6
-        r["pos"], prev = pos, r
-    for g in {r["group"] for r in out}:
-        ps = [r["pos"] for r in out if r["group"] == g]
-        for r in out:
-            if r["group"] == g:
-                r["center"] = (min(ps) + max(ps)) / 2
-    return out
-
-
-def stack_chart(cid: str, title: str, unit: str, rows: list[dict], key: str) -> str:
-    """Grouped horizontal bars: a group per model and flavor, only the stacks it has, its label at its centre.
-    Positions are computed here (a quantitative y), so a group has no empty slot and its label sits on its bars."""
-    stacks = sorted({r["stack"] for r in rows}, key=stack_rank)
-    centers = list(dict.fromkeys((r["center"], r["group"]) for r in rows))
-    top = max(r["pos"] for r in rows) + 0.5
-    for r in rows:
-        r["y0"], r["y1"] = r["pos"] - 0.42, r["pos"] + 0.42
-    labels = json.dumps([g for _, g in centers])
-    values = [c for c, _ in centers]
-    bands, half = [], 1.3  # half the gap between two models
-    for i, base in enumerate(dict.fromkeys(r["base"] for r in rows)):
-        ps = [r["pos"] for r in rows if r["base"] == base]
-        if i % 2:
-            bands.append({"b0": min(ps) - half, "b1": max(ps) + half})
-    label_px = max(len(g) for _, g in centers) * 6.7 + 10  # the monospace labels, under the band too
-    domain = [-half, top - 0.5 + half]
-    y_scale = {"domain": domain, "reverse": True, "nice": False, "zero": False}
-    y_axis = {"values": values, "labelExpr": f"{labels}[indexof({json.dumps(values)}, datum.value)]",
-              "labelFont": "Roboto Mono, ui-monospace, monospace", "labelFontSize": 11, "labelLimit": 0,
-              "labelOverlap": False, "labelBound": False, "ticks": False, "domain": False, "grid": False,
-              "zindex": 1}  # both layers share the axis; zindex: the labels above the bands
-    spec = {"height": round(13 * (domain[1] - domain[0])),
-            "layer": [
-                {"data": {"values": bands}, "mark": {"type": "rect", "color": "LINE", "opacity": 0.45},
-                 "encoding": {"y": {"field": "b0", "type": "quantitative", "title": None, "scale": y_scale, "axis": y_axis},
-                              "y2": {"field": "b1"}, "x": {"value": -label_px}, "x2": {"value": "width"}}},
-                {"data": {"values": rows}, "mark": {"type": "bar", "cornerRadiusEnd": 2},
-                 "encoding": {"y": {"field": "y0", "type": "quantitative", "title": None, "scale": y_scale,
-                                    "axis": y_axis},
-                              "y2": {"field": "y1"},
-                              "x": {"field": key, "type": "quantitative", "title": f"{title} ({unit})", "stack": None},
-                              "x2": {"datum": 0},
-                              "color": {"field": "stack", "type": "nominal", "title": None, "legend": {"orient": "top"},
-                                        "scale": {"domain": stacks,
-                                                  "range": ["SERIES0", "SERIES1", "SERIES2", "SERIES3"][:len(stacks)]}},
-                              "tooltip": [{"field": "base", "title": "model"}, {"field": "flavor"}, {"field": "stack"},
-                                          {"field": "deployment"},
-                                          {"field": key, "format": ",.1f", "title": f"{title} {unit}"}]}}]}
-    return rh.figure(cid, title) + rh.UC_JS.replace("__SPECS__", json.dumps({cid: spec}).replace("</", "<\\/"))
 
 
 def hardware_page(machines: list[dict]) -> str:
@@ -462,14 +376,121 @@ def versions_section(machines: list[dict]) -> str:
     return "\n".join(h)
 
 
+def stack_scale(stacks: list[str], range_=None) -> dict:
+    """A stack keeps its colour (and symbol) on every machine, whichever stacks the machine ran"""
+    range_ = range_ or SERIES
+    return {"domain": stacks, "range": [range_[min(stack_rank(s), len(range_) - 1)] for s in stacks]}
+
+
+def best(v: list[dict], stack: str, key: str, up: bool):
+    """A model's best number on a stack (its fastest deployment, the lowest TTFT...)"""
+    vals = [d[key] for d in v if d["stack"] == stack and d[key]]
+    return (max(vals) if up else min(vals)) if vals else None
+
+
+def stack_score_chart(cid: str, groups: dict, stacks: list[str]) -> tuple[str, list[str]]:
+    """Each stack against the reference stack (vLLM): per term, the geometric mean over the models both stacks ran of
+    the ratio of their best deployments; the score is the geometric mean of the terms."""
+    ref, rows, missing, terms = stacks[0], [], [], {}
+    for key, label, up in SCORE:
+        found = False
+        for st in stacks:
+            r = [(best(v, st, key, up) / best(v, ref, key, up)) ** (1 if up else -1)
+                 for v in groups.values() if best(v, st, key, up) and best(v, ref, key, up)]
+            if r:
+                found = True
+                terms.setdefault(st, []).append(geomean(r))
+                rows.append({"stack": st, "term": label, "ratio": geomean(r), "n": len(r)})
+        if not found:
+            missing.append(label)
+    if not rows:
+        return "", missing
+    for st in stacks:
+        if st in terms:
+            rows.append({"stack": st, "term": "score", "ratio": geomean(terms[st]), "n": None})
+    for r in rows:
+        r["text"] = f"×{r['ratio']:.2f}"
+    order = [label for _, label, _ in SCORE if label not in missing] + ["score"]
+    spec = {"data": {"values": rows}, "height": 240,
+            "encoding": {"x": {"field": "stack", "type": "nominal", "title": None, "sort": stacks,
+                               "axis": {"labelAngle": 0, "labelFontSize": 12, "labelFontWeight": 600}},
+                         "xOffset": {"field": "term", "sort": order},
+                         "y": {"field": "ratio", "type": "quantitative", "title": f"× {ref} (geometric mean)",
+                               "scale": {"domainMin": 0}},
+                         "color": {"field": "term", "type": "nominal", "title": None, "legend": {"orient": "top"},
+                                   "scale": {"domain": order, "range": SERIES[:len(order) - 1] + ["MUTED"]}},
+                         "tooltip": [{"field": "stack"}, {"field": "term"}, {"field": "ratio", "format": ".2f"},
+                                     {"field": "n", "title": "models"}]},
+            "layer": [{"mark": {"type": "bar", "cornerRadiusEnd": 2}},
+                      {"mark": {"type": "text", "dy": -6, "fontSize": 10, "color": "TEXT"},
+                       "encoding": {"text": {"field": "text"}}}]}
+    return vega(cid, f"Score: geometric mean of tok/s, 1/ITT and tok/J, against {ref}", spec), missing
+
+
+def stack_speed_chart(cid: str, groups: dict, stacks: list[str]) -> str:
+    """Output tok/s at 1, 8 and 32 users: a column per model (fastest first), a slot per stack in it; a point per
+    deployment and load, a colour per stack, a symbol per load."""
+    loads = [("c1", "1 user"), ("c8", "8 users"), ("c32", "32 users")]
+    data = [{"model": base, "stack": d["stack"], "load": label, "tok/s": d[key], "deployment": d["name"],
+             "flavor": flavor(d)}
+            for base, v in groups.items() for d in v for key, label in loads if d[key]]
+    if not data:
+        return ""
+    order = sorted(groups, key=lambda base: -max((d["c1"] or 0) for d in groups[base]))
+    labels = [label for _, label in loads]
+    spec = {"data": {"values": data}, "height": 300,
+            "mark": {"type": "point", "filled": True, "size": 40, "opacity": 0.85},
+            "encoding": {"x": {"field": "model", "type": "nominal", "title": None, "sort": order,
+                               "axis": {"labelAngle": -40, "labelLimit": 200, "labelFontSize": 10, "grid": True}},
+                         "xOffset": {"field": "stack", "sort": stacks},
+                         "y": {"field": "tok/s", "type": "quantitative", "title": "output tok/s",
+                               "scale": {"type": "log", "nice": False}, "axis": {"grid": True}},
+                         "color": {"field": "stack", "type": "nominal", "title": None, "scale": stack_scale(stacks),
+                                   "legend": {"orient": "top"}},
+                         "shape": {"field": "load", "type": "nominal", "title": None, "legend": {"orient": "top"},
+                                   "scale": {"domain": labels, "range": SHAPES[:3]}},
+                         "tooltip": [{"field": "deployment"}, {"field": "stack"}, {"field": "flavor"},
+                                     {"field": "load"}, {"field": "tok/s", "format": ",.1f"}]}}
+    return vega(cid, "Output tok/s at 1, 8 and 32 users, by model", spec)
+
+
+def stack_scatter(cid: str, groups: dict, stacks: list[str], ykey: str, ylabel: str, log: bool = True) -> str:
+    """Peak output tok/s (x) against another number (y): a point per deployment, a colour and a symbol per stack."""
+    data = [{"model": base, "deployment": d["name"], "stack": d["stack"], "flavor": flavor(d), "peak": d["peak"],
+             ykey: d[ykey]} for base, v in groups.items() for d in v if d["peak"] and d[ykey]]
+    if not data:
+        return ""
+    spec = {"data": {"values": data}, "height": 300,
+            "mark": {"type": "point", "filled": True, "size": 46, "opacity": 0.85},
+            "encoding": {"x": {"field": "peak", "type": "quantitative", "title": "peak output tok/s",
+                               "scale": {"type": "log", "nice": False}, "axis": {"grid": True}},
+                         "y": {"field": ykey, "type": "quantitative", "title": ylabel,
+                               "scale": {"type": "log" if log else "linear", "nice": False}, "axis": {"grid": True}},
+                         "color": {"field": "stack", "type": "nominal", "title": None, "scale": stack_scale(stacks),
+                                   "legend": {"orient": "top"}},
+                         "shape": {"field": "stack", "type": "nominal", "title": None,
+                                   "scale": stack_scale(stacks, SHAPES)},
+                         "tooltip": [{"field": "deployment"}, {"field": "model"}, {"field": "stack"}, {"field": "flavor"},
+                                     {"field": "peak", "format": ",.1f", "title": "peak tok/s"},
+                                     {"field": ykey, "format": ",.2f", "title": ylabel}]}}
+    return vega(cid, f"Speed vs {ylabel.split(' (')[0].split(',')[0]}", spec)
+
+
+MACHINE_TOGGLE = """<script>(function(){const bs=document.querySelectorAll('.hwpick button');
+function show(id){for(const s of document.querySelectorAll('.hwsec'))s.hidden=s.dataset.machine!==id;
+ for(const b of bs)b.classList.toggle('on',b.dataset.machine===id);dispatchEvent(new Event('resize'));}
+for(const b of bs)b.addEventListener('click',()=>show(b.dataset.machine));})();</script>"""
+
+
 def stacks_page(machines: list[dict]) -> str:
     h = [rh.VEGA, "<p class=intro>The same model served by different stacks on the same machine: vLLM, SGLang, llama.cpp. "
          "Each stack runs the precision it does best (vLLM FP8 or NVFP4 safetensors, llama.cpp GGUF quants), so a gap "
-         "is the stack and its quantization together. Bars are grouped by model, then flavor (precision and "
-         "drafting, ∅ for none), with a bar per stack that ran it: the same flavor on two stacks sits side by side. "
-         "Same client and passes for "
-         "every stack: 1 user, 8 and 32 users, a 4k prompt.</p>"]
+         "is the stack and its quantization together. Pick the machine below. Same client and passes for every stack: "
+         "1 user, 8 and 32 users, a 4k prompt. Speed is a deployment's best output tok/s over those passes; ITT, the "
+         "inter-token time, is its median time per output token for one user; efficiency is output tokens per joule "
+         "of GPU energy.</p>"]
     any_group = False
+    per_machine = {}
     for m in machines:
         if not m["data"]:
             continue
@@ -481,10 +502,24 @@ def stacks_page(machines: list[dict]) -> str:
                                               drafting(d["bench"]), stack_rank(d["stack"]), d["bench"]))
                   for k, v in sorted(groups.items())
                   if len({d["stack"] for d in v}) > 1}
-        stacks = sorted({d["stack"] for v in groups.values() for d in v})
+        per_machine[m["id"]] = groups
+    # the same colour for a stack on every machine
+    all_stacks = sorted({d["stack"] for g in per_machine.values() for v in g.values() for d in v}, key=stack_rank)
+    shown = [m for m in machines if m["id"] in per_machine]
+    default = max(shown, key=lambda m: len(per_machine[m["id"]]))["id"] if shown else None
+    if len(shown) > 1:
+        h.append("<div class='presets hwpick'>" + "".join(
+            f"<button type=button data-machine='{esc(m['id'])}'{' class=on' if m['id'] == default else ''}>"
+            f"{esc(m['short'])} <span class=sub>{len(per_machine[m['id']])} models</span></button>" for m in shown)
+            + "</div><style>.hwpick{margin:8px 0 4px}.hwpick button.on{border-color:var(--accent);"
+              "background:color-mix(in srgb,var(--accent) 12%,transparent);font-weight:600}</style>")
+    for m in shown:
+        groups = per_machine[m["id"]]
+        stacks = [s for s in all_stacks if any(d["stack"] == s for v in groups.values() for d in v)]
+        h.append(f"<div class=hwsec data-machine='{esc(m['id'])}'{'' if m['id'] == default else ' hidden'}>")
         h.append(f"<h2>{esc(m['short'])}</h2>")
         if not groups:
-            h.append("<p class=sub>No model measured on two stacks on this machine yet.</p>")
+            h.append("<p class=sub>No model measured on two stacks on this machine yet.</p></div>")
             continue
         any_group = True
         h.append(f"<p class=sub>{len(groups)} models on more than one stack: {esc(', '.join(stacks))}.</p>")
@@ -495,10 +530,18 @@ def stacks_page(machines: list[dict]) -> str:
             ref = max((d["mem"] for d in v if d["mem"]), default=None)
             for d in v:
                 d["saved"] = 100 * (1 - d["mem"] / ref) if d["mem"] and ref else None
-        for key, label, unit, *_ in (METRICS[0], METRICS[2], METRICS[1], METRICS[6]):
-            rows = stack_rows(groups, key)
-            if rows:
-                h.append(stack_chart(f"st-{m['id']}-{key}", label, unit, rows, key))
+        score, missing = stack_score_chart(f"st-{m['id']}-score", groups, [s for s in STACK_ORDER if s in stacks]
+                                           + [s for s in stacks if s not in STACK_ORDER])
+        h.append("<h3>Summary</h3><p class=sub>For each model two stacks ran, the best deployment of each (its fastest, "
+                 "its lowest ITT, its most efficient), as a ratio; each term is the geometric mean of those ratios, "
+                 "the score the geometric mean of the terms"
+                 + (f" ({esc(', '.join(missing))}: not measured yet, left out)" if missing else "") + ".</p>" + score)
+        h.append("<h3>Speed</h3>" + stack_speed_chart(f"st-{m['id']}-speed", groups, stacks))
+        h.append("<h3>Speed vs latency, efficiency and memory</h3>"
+                 + stack_scatter(f"st-{m['id']}-ttft", groups, stacks, "ttft", "TTFT, 1 user (ms)")
+                 + stack_scatter(f"st-{m['id']}-itt", groups, stacks, "itt", "ITT, 1 user (ms per token)")
+                 + stack_scatter(f"st-{m['id']}-eff", groups, stacks, "eff", "efficiency (tok/J)")
+                 + stack_scatter(f"st-{m['id']}-mem", groups, stacks, "mem", "weights (GiB)"))
         h.append("<p class=sub>Weights: the memory the model's weights take once loaded (vLLM's own count, draft model "
                  "included; for llama.cpp the GGUF files). <em>saved</em> in the table: how much less than the largest "
                  "deployment of the same model.</p>")
@@ -521,6 +564,9 @@ def stacks_page(machines: list[dict]) -> str:
         if off:
             items = ["<li>" + ", ".join(f"<code>{esc(b)}</code>" for b in bs) + f": {esc(why)}</li>" for why, bs in off.items()]
             h.append("<div class=note>Not measured on this machine:<ul>" + "".join(items) + "</ul></div>")
+        h.append("</div>")
+    if len(shown) > 1:
+        h.append(MACHINE_TOGGLE)
     h.append(versions_section(machines))
     if not any(d["stack"].lower().startswith("sglang") for m in machines if m["data"] for d in m["data"]["deployments"].values()):
         h.append("<div class=note>SGLang: configured (<code>homelab-sglang-*</code> in <code>configs/homelab/text.yaml</code>) "
